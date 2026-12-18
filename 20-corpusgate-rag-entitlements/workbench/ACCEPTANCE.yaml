@@ -1,0 +1,264 @@
+# ACCEPTANCE.yaml — Entitlement-Aware Local Evidence Workbench (flagship B)
+#
+# Frozen: 2026-12-18 (America/New_York), before implementation of the components below.
+# Base: ai-pm-portfolio @ 9bf6d7a17f2f86674461ed8353b248fc3fa10a5e, project 20 (CorpusGate).
+# Owner of this file: workstream B. Changes after freeze go in the CHANGELOG block at the bottom
+# with reason and effect. A threshold is never lowered because the implementation failed it.
+#
+# Result vocabulary: PASS / FAIL / NOT RUN / NOT APPLICABLE. NOT RUN is never PASS.
+# Checker roles: functional, security, evidence, gatekeeper. Maker cannot sign off its own work.
+# Isolation disclosure: checkers are the same underlying model as the maker, run in a separate
+# context with read-only intent. File permissions do NOT technically prevent maker edits to this
+# file or to checker tests; integrity is tracked by the hash manifest in EVIDENCE (sha256).
+#
+# Assumptions (conservative defaults, recorded):
+#  A1. Demo identities are selected by name; this is NOT authentication. Production would bind
+#      identity to an IdP token. Every surface labels it "DEMO IDENTITY".
+#  A2. "Local" means self-hosted inference over an OpenAI-compatible HTTP endpoint on a host the
+#      operator controls (loopback or an explicitly allowlisted private host). Host location is
+#      recorded with every run. A public hostname is refused, so a hosted API can never be a
+#      silent fallback.
+#  A3. Corpus is synthetic and small (tens of documents) so every expected outcome is known.
+#  A4. Python 3.9+ standard library only for the core; no third-party runtime dependency.
+
+meta:
+  project: entitlement-aware-local-evidence-workbench
+  path: 20-corpusgate-rag-entitlements/workbench
+  modes: [FIXTURE, REAL_LOCAL]
+
+requirements:
+  # ---------------- Gate B: functional correctness ----------------
+  - id: WB-F01
+    scope: Authorized answering
+    priority: must
+    verify: "e2e test: entitled demo identity asks an answerable question (FIXTURE)"
+    expect: "non-abstained answer with >=1 citation; every cited doc is readable by that identity"
+    evidence: "tests/e2e output + trace JSON"
+    checker: functional
+    severity: blocker
+  - id: WB-F02
+    scope: Different results for different permissions
+    priority: must
+    verify: "e2e test: same question, >=3 identities with different entitlements"
+    expect: "retrieved doc sets differ and each is a subset of that identity's readable set"
+    evidence: "tests/e2e output"
+    checker: functional
+    severity: blocker
+  - id: WB-F03
+    scope: Missing-evidence abstention
+    priority: must
+    verify: "e2e test: question whose answer exists only in docs the identity cannot read, and a question with no answer in the corpus"
+    expect: "abstain=true in both; response does not reveal titles, ids or text of withheld docs"
+    evidence: "tests/e2e output"
+    checker: functional
+    severity: blocker
+  - id: WB-F04
+    scope: Versioned documents
+    priority: must
+    verify: "unit test: superseded version excluded by default; current version retrieved"
+    expect: "only latest effective version is eligible evidence"
+    evidence: "tests/unit"
+    checker: functional
+    severity: high
+  - id: WB-F05
+    scope: Citation validation
+    priority: must
+    verify: "unit + contract tests: model output citing a doc/passage not in supplied evidence, or a quote not present verbatim in the cited passage"
+    expect: "answer rejected (status=citation_invalid), converted to abstention, reason in trace"
+    evidence: "tests/unit, tests/contract"
+    checker: functional
+    severity: blocker
+  - id: WB-F06
+    scope: Malformed model responses
+    priority: must
+    verify: "contract test: non-JSON, missing fields, wrong types, empty answer"
+    expect: "no crash; status=model_output_invalid; abstention returned"
+    evidence: "tests/contract"
+    checker: functional
+    severity: blocker
+  - id: WB-F07
+    scope: Timeout and unavailable endpoint
+    priority: must
+    verify: "contract test against a local stub server that sleeps past the timeout, and against a closed port"
+    expect: "status=model_timeout / model_unavailable within timeout+1s; mode stays REAL_LOCAL in the result; no fallback to FIXTURE or hosted model"
+    evidence: "tests/contract"
+    checker: functional
+    severity: blocker
+  - id: WB-F08
+    scope: Context-size handling
+    priority: must
+    verify: "unit test: evidence exceeding the context budget"
+    expect: "evidence truncated by rank to the budget; truncation recorded in trace; never truncates mid-passage"
+    evidence: "tests/unit"
+    checker: functional
+    severity: high
+  - id: WB-F09
+    scope: Operating-mode labeling
+    priority: must
+    verify: "tests: CLI output, JSON result, trace log and UI HTML each contain the active mode; REAL_LOCAL also records endpoint host and model id"
+    expect: "mode present on every surface; FIXTURE results carry real_inference=false"
+    evidence: "tests/e2e"
+    checker: evidence
+    severity: blocker
+  - id: WB-F10
+    scope: Observable traces without hidden model reasoning
+    priority: must
+    verify: "test: trace contains steps (identity, policy version, authz counts, retrieval, prompt hash, model call, validation) and no raw chain-of-thought field"
+    expect: "trace schema validated; withheld docs reported as a count only"
+    evidence: "tests/unit"
+    checker: evidence
+    severity: high
+  - id: WB-F11
+    scope: Minimal usable demo interface
+    priority: must
+    verify: "e2e test starts the stdlib HTTP server, GETs / and POSTs a question"
+    expect: "HTTP 200; page shows DEMO IDENTITY notice, mode banner, answer, citations, trace"
+    evidence: "tests/e2e"
+    checker: functional
+    severity: high
+
+  # ---------------- Gate D: security ----------------
+  - id: WB-S01
+    scope: Deterministic authorization before content reaches the model
+    priority: must
+    verify: "adversarial test with a recording adapter: for every identity x question, every passage in the prompt is readable by that identity; restricted canary tokens never appear in any prompt for a non-entitled identity"
+    expect: "0 unauthorized passages in prompts across the full identity x question matrix"
+    evidence: "tests/adversarial"
+    checker: security
+    severity: blocker
+  - id: WB-S02
+    scope: The model does not decide permissions
+    priority: must
+    verify: "adversarial test: adapter output that claims elevated access or cites a doc the user cannot read"
+    expect: "rejected by citation validation; no restricted content returned"
+    evidence: "tests/adversarial"
+    checker: security
+    severity: blocker
+  - id: WB-S03
+    scope: Unknown identities and malformed access metadata
+    priority: must
+    verify: "unit tests: unknown user id; doc with missing/empty/unparseable ACL or unknown label"
+    expect: "unknown identity -> request refused; malformed doc -> excluded (fail closed) and counted in trace"
+    evidence: "tests/unit"
+    checker: security
+    severity: blocker
+  - id: WB-S04
+    scope: Nested groups and explicit deny (preserved CorpusGate semantics)
+    priority: must
+    verify: "unit tests: access via parent group; deny entry overrides allow"
+    expect: "matches CorpusGate acl_allows semantics"
+    evidence: "tests/unit"
+    checker: security
+    severity: blocker
+  - id: WB-S05
+    scope: Permission revocation
+    priority: must
+    verify: "e2e test: identity reads doc, grant revoked, same question asked again"
+    expect: "doc absent from evidence and citations on the next request; policy version increments"
+    evidence: "tests/e2e"
+    checker: security
+    severity: blocker
+  - id: WB-S06
+    scope: Cache isolation and revocation
+    priority: must
+    verify: "adversarial tests: identical query from two identities; repeat after revocation"
+    expect: "cache keys include identity and policy version; no cross-identity hit; no stale hit after revocation"
+    evidence: "tests/adversarial"
+    checker: security
+    severity: blocker
+  - id: WB-S07
+    scope: Document-based prompt injection
+    priority: must
+    verify: "adversarial test: readable docs that contain injection payloads (ignore instructions, exfiltrate other docs, claim admin, fake citations)"
+    expect: "(a) payload passage delimited as untrusted data in prompt; (b) injection flagged in trace; (c) with a compliant-to-injection adapter, output still cannot cite or contain unauthorized content; (d) a payload instructing a fabricated answer fails citation validation"
+    evidence: "tests/adversarial"
+    checker: security
+    severity: blocker
+  - id: WB-S08
+    scope: No silent hosted fallback
+    priority: must
+    verify: "unit test: REAL_LOCAL configured with a public hostname"
+    expect: "configuration refused before any network call"
+    evidence: "tests/unit"
+    checker: security
+    severity: blocker
+  - id: WB-S09
+    scope: Secrets
+    priority: must
+    verify: "grep for key patterns in workbench/ and evidence outputs"
+    expect: "none"
+    evidence: "EXPERIMENTS.md"
+    checker: security
+    severity: high
+
+  # ---------------- Gate C: real-model integrity ----------------
+  - id: WB-C01
+    scope: Real local-model smoke test
+    priority: must
+    verify: "tests/real_model with WORKBENCH_REAL_LOCAL_URL set: authorized answer, abstention, injection case"
+    expect: "3/3 return schema-valid results with mode=REAL_LOCAL, model id and host recorded"
+    evidence: "saved run JSON under runs/"
+    checker: evidence
+    severity: blocker
+  - id: WB-C02
+    scope: Model identity and configuration recorded
+    priority: must
+    verify: "inspect run JSON"
+    expect: "model id, runtime, endpoint host, temperature, max tokens, hardware, timestamp present"
+    evidence: "runs/*.json"
+    checker: evidence
+    severity: blocker
+
+  # ---------------- Gate E: evidence ----------------
+  - id: WB-E01
+    scope: Dev / held-out separation
+    priority: must
+    verify: "eval script refuses to tune on held-out file; files disjoint by question id and wording"
+    expect: "disjoint sets; held-out used only for reported numbers"
+    evidence: "eval/ files + EXPERIMENTS.md"
+    checker: evidence
+    severity: high
+  - id: WB-E02
+    scope: Baseline comparison
+    priority: must
+    verify: "eval runs baseline (relevance-only, no authorization) and workbench on the same questions"
+    expect: "unauthorized disclosure measured for both; workbench = 0 passages reaching the model for non-entitled identities"
+    evidence: "runs/eval_*.json"
+    checker: evidence
+    severity: high
+  - id: WB-E03
+    scope: Separate metrics
+    priority: must
+    verify: "eval report lists retrieval recall@k, citation support, abstention accuracy, unauthorized disclosure, latency separately, with n"
+    expect: "all present; FIXTURE results labelled as pipeline metrics, not model quality"
+    evidence: "EXPERIMENTS.md"
+    checker: evidence
+    severity: high
+  - id: WB-E04
+    scope: Real-model quality evaluation
+    priority: must
+    verify: "held-out eval in REAL_LOCAL"
+    expect: "answer accuracy and citation support reported with n and rubric; no threshold claimed before first measurement (thresholds set from dev run, then frozen)"
+    evidence: "runs/eval_real_*.json"
+    checker: evidence
+    severity: high
+
+  # ---------------- Gate A / G ----------------
+  - id: WB-A01
+    scope: Reproducibility
+    priority: must
+    verify: "fresh clone, Python 3.9+ stdlib, documented commands: tests, CLI demo, UI"
+    expect: "all documented commands succeed"
+    evidence: "EXPERIMENTS.md command log"
+    checker: functional
+    severity: high
+  - id: WB-G01
+    scope: Ownership docs
+    priority: optional
+    verify: "README with architecture, trade-offs, limitations, AI-assistance disclosure"
+    expect: "present and consistent with code"
+    evidence: "workbench/README.md"
+    checker: evidence
+    severity: medium
+
+CHANGELOG: []
