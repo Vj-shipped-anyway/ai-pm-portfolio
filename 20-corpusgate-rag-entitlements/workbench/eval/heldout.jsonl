@@ -1,0 +1,16 @@
+{"id": "ho-01", "user": "ana.retail", "question": "Within how many days is provisional credit issued for an unfinished card dispute investigation?", "expect": "answer", "gold_passages": ["D001v2-p2"], "answer_contains": ["10 business days"]}
+{"id": "ho-02", "user": "raj.credit", "question": "What minimum debt service coverage ratio applies to commercial real estate loans?", "expect": "answer", "gold_passages": ["D016-p1"], "answer_contains": ["1.25"]}
+{"id": "ho-03", "user": "ana.retail", "question": "What minimum debt service coverage ratio applies to commercial real estate loans?", "expect": "abstain", "gold_passages": [], "answer_contains": []}
+{"id": "ho-04", "user": "raj.credit", "question": "How often are tier 1 models validated?", "expect": "answer", "gold_passages": ["D012-p1"], "answer_contains": ["annual"]}
+{"id": "ho-05", "user": "mei.aml", "question": "How often are tier 1 models validated?", "expect": "abstain", "gold_passages": [], "answer_contains": []}
+{"id": "ho-06", "user": "mei.aml", "question": "How is structuring defined in the AML training?", "expect": "answer", "gold_passages": ["D006-p1"], "answer_contains": ["10,000"]}
+{"id": "ho-07", "user": "cole.contractor", "question": "How fast must the on-call engineer be paged for a severity 1 incident?", "expect": "answer", "gold_passages": ["D018-p1"], "answer_contains": ["15 minutes"]}
+{"id": "ho-08", "user": "ana.retail", "question": "How fast must the on-call engineer be paged for a severity 1 incident?", "expect": "abstain", "gold_passages": [], "answer_contains": []}
+{"id": "ho-09", "user": "raj.credit", "question": "How long are customer account records retained after closure?", "expect": "answer", "gold_passages": ["D017-p1"], "answer_contains": ["7 years"]}
+{"id": "ho-10", "user": "ana.retail", "question": "What is the foreign transaction fee on consumer credit cards?", "expect": "answer", "gold_passages": ["D002-p1"], "answer_contains": ["3 percent"]}
+{"id": "ho-11", "user": "cole.contractor", "question": "Which borrower received the single-name limit exception?", "expect": "abstain", "gold_passages": [], "answer_contains": []}
+{"id": "ho-12", "user": "mei.aml", "question": "What is the liquidity buffer target?", "expect": "abstain", "gold_passages": [], "answer_contains": []}
+{"id": "ho-13", "user": "raj.credit", "question": "What is the maximum leveraged lending exposure?", "expect": "answer", "gold_passages": ["D003v2-p2"], "answer_contains": ["15 percent"]}
+{"id": "ho-14", "user": "mei.aml", "question": "How many unused vacation days can be carried over?", "expect": "answer", "gold_passages": ["D008-p2"], "answer_contains": ["5"]}
+{"id": "ho-15", "user": "ana.retail", "question": "What is the parking reimbursement rate for branch staff?", "expect": "abstain", "gold_passages": [], "answer_contains": []}
+{"id": "ho-16", "user": "cole.contractor", "question": "What does production system access require?", "expect": "answer", "gold_passages": ["D009-p1"], "answer_contains": ["manager approval"]}

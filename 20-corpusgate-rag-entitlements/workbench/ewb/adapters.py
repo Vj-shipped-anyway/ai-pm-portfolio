@@ -1,0 +1,187 @@
+"""Model adapters. Two operating modes, never mixed and never silently swapped:
+
+  FIXTURE     deterministic extractive responder for tests and demos. No model. Its outputs say
+              nothing about model quality and never satisfy a real-inference check.
+  REAL_LOCAL  an OpenAI-compatible /v1/chat/completions endpoint (llama.cpp server, llama-cpp-python,
+              Ollama, vLLM) on a host the operator controls. Public hostnames are refused at
+              construction time, so a hosted API cannot be reached through this adapter.
+"""
+
+from __future__ import annotations
+
+import ipaddress
+import json
+import os
+import platform
+import socket
+import time
+import urllib.error
+import urllib.request
+from urllib.parse import urlparse
+
+FIXTURE = "FIXTURE"
+
+# Sent with REAL_LOCAL requests so runtimes that support grammar-constrained JSON (llama.cpp,
+# llama-cpp-python) emit the right types. The workbench still validates every field itself.
+ANSWER_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "answer": {"type": "string"},
+        "citations": {"type": "array", "items": {"type": "object", "properties": {
+            "doc_id": {"type": "string"}, "passage_id": {"type": "string"}, "quote": {"type": "string"}},
+            "required": ["doc_id", "passage_id", "quote"]}},
+        "abstain": {"type": "boolean"},
+    },
+    "required": ["answer", "citations", "abstain"],
+}
+REAL_LOCAL = "REAL_LOCAL"
+
+
+class ModelError(Exception):
+    def __init__(self, status: str, detail: str):
+        super().__init__(f"{status}: {detail}")
+        self.status = status
+        self.detail = detail
+
+
+class FixtureAdapter:
+    """Returns the first sentence of the top-ranked evidence passage as the answer, citing it.
+    Abstains when no evidence is supplied. Deterministic by construction."""
+
+    mode = FIXTURE
+    real_inference = False
+
+    def describe(self) -> dict:
+        return {"mode": FIXTURE, "real_inference": False, "model_id": "fixture-extractive-v1",
+                "endpoint_host": None, "runtime": "in-process deterministic stub"}
+
+    def complete(self, messages: list, evidence: list) -> str:
+        if not evidence:
+            return json.dumps({"abstain": True, "answer": "", "citations": []})
+        top = evidence[0]
+        sentence = top["text"].split(". ")[0].rstrip(".") + "."
+        return json.dumps({"abstain": False, "answer": sentence,
+                           "citations": [{"doc_id": top["doc_id"], "passage_id": top["passage_id"],
+                                          "quote": sentence.rstrip(".")}]})
+
+
+def _host_is_local(host: str, extra_allowed: tuple) -> bool:
+    if not host:
+        return False
+    if host in extra_allowed:
+        return True
+    if host == "localhost":
+        return True
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        return False                      # a DNS name that is not explicitly allowlisted is refused
+    return ip.is_loopback or ip.is_private
+
+
+class LocalOpenAICompatibleAdapter:
+    """REAL_LOCAL adapter. Configuration:
+        WORKBENCH_REAL_LOCAL_URL          e.g. http://127.0.0.1:8080  (required)
+        WORKBENCH_REAL_LOCAL_MODEL        model name sent in the request (optional; read from /v1/models)
+        WORKBENCH_ALLOWED_PRIVATE_HOSTS   comma-separated hostnames the operator vouches for (optional)
+        WORKBENCH_TIMEOUT_S               request timeout, default 60
+    """
+
+    mode = REAL_LOCAL
+    real_inference = True
+
+    def __init__(self, base_url: str, model: str | None = None, timeout_s: float = 60.0,
+                 allowed_hosts: tuple = (), temperature: float = 0.0, max_tokens: int = 300,
+                 host_location: str | None = None):
+        u = urlparse(base_url)
+        if u.scheme not in ("http", "https"):
+            raise ValueError(f"REAL_LOCAL refused: unsupported scheme {u.scheme!r}")
+        if not _host_is_local(u.hostname or "", tuple(allowed_hosts)):
+            raise ValueError(f"REAL_LOCAL refused: host {u.hostname!r} is not loopback, private or allowlisted. "
+                             "Hosted model APIs are not a permitted fallback.")
+        self.base_url = base_url.rstrip("/")
+        self.host = u.hostname
+        self.timeout_s = float(timeout_s)
+        self.temperature = temperature
+        self.max_tokens = max_tokens
+        self._model = model
+        self.host_location = host_location or ("this machine (%s)" % socket.gethostname())
+
+    @classmethod
+    def from_env(cls) -> "LocalOpenAICompatibleAdapter":
+        url = os.environ.get("WORKBENCH_REAL_LOCAL_URL")
+        if not url:
+            raise ValueError("REAL_LOCAL requires WORKBENCH_REAL_LOCAL_URL; no fallback is used")
+        extra = tuple(h.strip() for h in os.environ.get("WORKBENCH_ALLOWED_PRIVATE_HOSTS", "").split(",") if h.strip())
+        return cls(url, os.environ.get("WORKBENCH_REAL_LOCAL_MODEL"),
+                   float(os.environ.get("WORKBENCH_TIMEOUT_S", "60")), extra,
+                   host_location=os.environ.get("WORKBENCH_HOST_LOCATION"))
+
+    def _request(self, path: str, body: dict | None = None) -> dict:
+        data = json.dumps(body).encode("utf-8") if body is not None else None
+        req = urllib.request.Request(self.base_url + path, data=data, method="POST" if body is not None else "GET",
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout_s) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except socket.timeout as e:
+            raise ModelError("model_timeout", str(e))
+        except urllib.error.URLError as e:
+            if isinstance(e.reason, socket.timeout) or "timed out" in str(e.reason):
+                raise ModelError("model_timeout", str(e.reason))
+            raise ModelError("model_unavailable", str(e.reason))
+        except (ConnectionError, OSError) as e:
+            if "timed out" in str(e):
+                raise ModelError("model_timeout", str(e))
+            raise ModelError("model_unavailable", str(e))
+        except ValueError as e:
+            raise ModelError("model_output_invalid", "endpoint returned non-JSON: " + str(e)[:120])
+
+    def model_id(self) -> str:
+        if self._model:
+            return self._model
+        d = self._request("/v1/models")
+        try:
+            self._model = d["data"][0]["id"]
+        except (KeyError, IndexError, TypeError):
+            raise ModelError("model_unavailable", "/v1/models returned no model")
+        return self._model
+
+    def describe(self) -> dict:
+        return {"mode": REAL_LOCAL, "real_inference": True, "model_id": self._model, "endpoint_host": self.host,
+                "endpoint": self.base_url, "host_location": self.host_location,
+                "runtime": "OpenAI-compatible HTTP endpoint", "temperature": self.temperature,
+                "max_tokens": self.max_tokens, "timeout_s": self.timeout_s}
+
+    def complete(self, messages: list, evidence: list) -> str:
+        body = {"model": self.model_id(), "messages": messages, "temperature": self.temperature,
+                "max_tokens": self.max_tokens,
+                "response_format": {"type": "json_object", "schema": ANSWER_SCHEMA}}
+        d = self._request("/v1/chat/completions", body)
+        try:
+            return d["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError):
+            raise ModelError("model_output_invalid", "response has no choices[0].message.content")
+
+
+def hardware() -> dict:
+    info = {"platform": platform.platform(), "machine": platform.machine(), "cpus": os.cpu_count(),
+            "python": platform.python_version()}
+    try:
+        with open("/proc/meminfo") as f:
+            info["mem_total_kb"] = int(f.readline().split()[1])
+    except OSError:
+        pass
+    return info
+
+
+def build_adapter(mode: str):
+    if mode == FIXTURE:
+        return FixtureAdapter()
+    if mode == REAL_LOCAL:
+        return LocalOpenAICompatibleAdapter.from_env()
+    raise ValueError(f"unknown mode {mode!r}; expected FIXTURE or REAL_LOCAL")
+
+
+def now_ms() -> float:
+    return time.perf_counter() * 1000.0

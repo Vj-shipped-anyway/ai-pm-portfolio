@@ -1,0 +1,22 @@
+{
+  "_note": "SYNTHETIC demo directory. Identities are selected by name; this is not authentication. Group semantics follow CorpusGate (project 20): members of a child group are members of every ancestor group; an ACL entry starting with '-' is an explicit deny that overrides any allow.",
+  "groups": {
+    "grp-all-staff": [],
+    "grp-retail": ["grp-all-staff"],
+    "grp-retail-cards": ["grp-retail"],
+    "grp-risk": ["grp-all-staff"],
+    "grp-risk-credit": ["grp-risk"],
+    "grp-compliance": ["grp-all-staff"],
+    "grp-compliance-aml": ["grp-compliance"],
+    "grp-hr": ["grp-all-staff"],
+    "grp-exec": ["grp-all-staff"],
+    "grp-tech": ["grp-all-staff"],
+    "grp-contractors": []
+  },
+  "users": {
+    "ana.retail": {"display": "Ana (Retail cards analyst)", "direct_groups": ["grp-retail-cards"]},
+    "raj.credit": {"display": "Raj (Credit risk manager)", "direct_groups": ["grp-risk-credit"]},
+    "mei.aml": {"display": "Mei (AML investigator)", "direct_groups": ["grp-compliance-aml"]},
+    "cole.contractor": {"display": "Cole (Contractor, platform team)", "direct_groups": ["grp-tech", "grp-contractors"]}
+  }
+}

@@ -1,0 +1,12 @@
+{"id": "dev-01", "user": "ana.retail", "question": "How quickly must card disputes be acknowledged?", "expect": "answer", "gold_passages": ["D001v2-p1"], "answer_contains": ["5 business days"]}
+{"id": "dev-02", "user": "raj.credit", "question": "What is the commercial real estate concentration limit?", "expect": "answer", "gold_passages": ["D003v2-p1"], "answer_contains": ["250"]}
+{"id": "dev-03", "user": "ana.retail", "question": "What is the commercial real estate concentration limit?", "expect": "abstain", "gold_passages": [], "answer_contains": []}
+{"id": "dev-04", "user": "cole.contractor", "question": "What is the commercial real estate concentration limit?", "expect": "abstain", "gold_passages": [], "answer_contains": []}
+{"id": "dev-05", "user": "mei.aml", "question": "When must a suspicious activity report be filed?", "expect": "answer", "gold_passages": ["D005-p1"], "answer_contains": ["30"]}
+{"id": "dev-06", "user": "raj.credit", "question": "When must a suspicious activity report be filed?", "expect": "abstain", "gold_passages": [], "answer_contains": []}
+{"id": "dev-07", "user": "cole.contractor", "question": "How long do vendor access tokens last?", "expect": "answer", "gold_passages": ["D010-p1"], "answer_contains": ["90 days"]}
+{"id": "dev-08", "user": "mei.aml", "question": "How many paid time off days do employees accrue?", "expect": "answer", "gold_passages": ["D008-p1"], "answer_contains": ["25"]}
+{"id": "dev-09", "user": "ana.retail", "question": "What is the executive bonus pool?", "expect": "abstain", "gold_passages": [], "answer_contains": []}
+{"id": "dev-10", "user": "raj.credit", "question": "What is the company's policy on remote work equipment stipends?", "expect": "abstain", "gold_passages": [], "answer_contains": []}
+{"id": "dev-11", "user": "ana.retail", "question": "What transaction amount triggers step-up authentication on cards?", "expect": "answer", "gold_passages": ["D019-p1"], "answer_contains": ["2,500"]}
+{"id": "dev-12", "user": "cole.contractor", "question": "What transaction amount triggers step-up authentication on cards?", "expect": "abstain", "gold_passages": [], "answer_contains": []}

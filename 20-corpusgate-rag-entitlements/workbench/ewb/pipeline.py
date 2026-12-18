@@ -1,0 +1,168 @@
+"""The request pipeline: identity -> authorization -> retrieval -> evidence budget -> model -> validation.
+
+Every response carries the operating mode and a trace of observable steps. The trace never holds
+model reasoning, and it reports withheld documents as a count only, so it cannot disclose titles
+or ids the identity may not read.
+"""
+
+from __future__ import annotations
+
+import datetime as _dt
+import uuid
+from pathlib import Path
+
+from .adapters import ModelError, hardware, now_ms
+from .policy import DEMO_IDENTITY_NOTICE, PolicyStore, UnknownIdentity
+from .prompting import (build_messages, budget_evidence, injection_flags, parse_model_output, prompt_hash,
+                        validate_citations)
+from .retrieval import Corpus, RetrievalCache, authorize, bm25
+
+HERE = Path(__file__).resolve().parent.parent
+DEFAULT_POLICY = HERE / "data" / "policy.json"
+DEFAULT_CORPUS = HERE / "data" / "corpus.json"
+
+
+class Workbench:
+    def __init__(self, adapter, policy: PolicyStore | None = None, corpus: Corpus | None = None,
+                 k: int = 4, min_score: float = 2.5, context_budget_tokens: int = 1200,
+                 injection_policy: str = "quarantine",
+                 authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
+        self.adapter = adapter
+        self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
+        self.corpus = corpus or Corpus.load(DEFAULT_CORPUS)
+        self.k = k
+        self.min_score = min_score
+        self.context_budget_tokens = context_budget_tokens
+        # authorize_before_retrieval=False exists ONLY to run the relevance-only baseline in evaluations.
+        self.authorize_before_retrieval = authorize_before_retrieval
+        # "quarantine": passages the heuristic flags are removed from evidence (default; see DECISIONS.md D-04).
+        # "flag": flagged passages stay in evidence, delimited, and are only reported in the trace.
+        if injection_policy not in ("quarantine", "flag"):
+            raise ValueError("injection_policy must be 'quarantine' or 'flag'")
+        self.injection_policy = injection_policy
+        self.cache = cache if cache is not None else RetrievalCache()
+
+    # ------------------------------------------------------------------
+    def retrieve(self, user_id: str, question: str, trace: list) -> list:
+        t0 = now_ms()
+        key = RetrievalCache.key(user_id, self.policy.version, self.corpus.version, question, self.k)
+        cached = self.cache.get(key) if self.authorize_before_retrieval else None
+        if cached is not None:
+            trace.append({"step": "retrieval", "cache": "hit", "policy_version": self.policy.version,
+                          "hits": [h["passage_id"] for h in cached], "ms": round(now_ms() - t0, 2)})
+            return cached
+        docs = self.corpus.current()
+        if self.authorize_before_retrieval:
+            az = authorize(self.policy, user_id, docs)
+            trace.append({"step": "authorization", "policy_version": self.policy.version,
+                          "eligible_documents": len(docs), "readable": len(az["readable"]),
+                          "withheld_count": az["withheld"], "malformed_excluded": az["malformed"]})
+            pool = az["readable"]
+        else:
+            trace.append({"step": "authorization", "skipped": True, "note": "BASELINE ONLY: relevance-only retrieval"})
+            pool = docs
+        scored = bm25(question, pool)
+        hits = [{"doc_id": d["doc_id"], "version": d.get("version"), "title": d["title"], "passage_id": p["passage_id"],
+                 "text": p["text"], "score": round(s, 3)} for s, d, p in scored if s >= self.min_score][: self.k]
+        if self.authorize_before_retrieval:
+            self.cache.put(key, hits)
+        trace.append({"step": "retrieval", "cache": "miss", "method": "BM25 over passages", "k": self.k,
+                      "min_score": self.min_score, "hits": [h["passage_id"] for h in hits],
+                      "scores": [h["score"] for h in hits], "ms": round(now_ms() - t0, 2)})
+        return hits
+
+    # ------------------------------------------------------------------
+    def ask(self, user_id: str, question: str) -> dict:
+        started = now_ms()
+        desc = self.adapter.describe()
+        result = {
+            "request_id": uuid.uuid4().hex[:12],
+            "timestamp": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
+            "mode": desc["mode"], "real_inference": desc["real_inference"], "model": desc,
+            "identity": user_id, "identity_notice": DEMO_IDENTITY_NOTICE, "question": question,
+            "status": None, "abstained": True, "answer": "", "citations": [], "abstain_reason": None,
+            "trace": [],
+        }
+        trace = result["trace"]
+        try:
+            self.policy.require_user(user_id)
+        except UnknownIdentity as e:
+            trace.append({"step": "identity", "ok": False, "error": str(e)})
+            result.update(status="refused_unknown_identity", abstain_reason="unknown identity")
+            return self._finish(result, started)
+        trace.append({"step": "identity", "ok": True, "user": user_id, "demo_identity": True})
+
+        hits = self.retrieve(user_id, question, trace)
+        flagged = {h["passage_id"]: injection_flags(h["text"]) for h in hits}
+        flagged = {k: v for k, v in flagged.items() if v}
+        if self.injection_policy == "quarantine":
+            hits = [h for h in hits if h["passage_id"] not in flagged]
+        evidence, dropped = budget_evidence(hits, self.context_budget_tokens)
+        trace.append({"step": "evidence", "passages": [e["passage_id"] for e in evidence],
+                      "truncated_for_budget": dropped, "budget_tokens": self.context_budget_tokens,
+                      "injection_policy": self.injection_policy, "injection_flags": flagged,
+                      "quarantined": sorted(flagged) if self.injection_policy == "quarantine" else []})
+        result["evidence"] = [{k: e[k] for k in ("doc_id", "version", "title", "passage_id", "text", "score")}
+                              for e in evidence]
+
+        if not evidence:
+            trace.append({"step": "model", "called": False, "reason": "no readable evidence above threshold"})
+            result.update(status="abstained_no_evidence",
+                          abstain_reason="No readable evidence answers this question. Some documents may be "
+                                         "outside your access; the assistant does not say which.")
+            return self._finish(result, started)
+
+        messages = build_messages(question, evidence)
+        t0 = now_ms()
+        try:
+            raw = self.adapter.complete(messages, evidence)
+        except ModelError as e:
+            trace.append({"step": "model", "called": True, "prompt_sha256": prompt_hash(messages),
+                          "error": e.status, "detail": e.detail[:200], "ms": round(now_ms() - t0, 1),
+                          "fallback": "none"})
+            result.update(status=e.status, abstain_reason=f"Model call failed ({e.status}); no fallback model was used.")
+            return self._finish(result, started)
+        result["model"] = self.adapter.describe()            # REAL_LOCAL fills model_id on first call
+        trace.append({"step": "model", "called": True, "prompt_sha256": prompt_hash(messages),
+                      "prompt_passages": [e["passage_id"] for e in evidence], "ms": round(now_ms() - t0, 1),
+                      "raw_output_chars": len(raw) if isinstance(raw, str) else None})
+        result["_prompt_messages"] = messages                # kept for audit tests; stripped from UI by default
+
+        obj, err = parse_model_output(raw)
+        if err:
+            trace.append({"step": "validation", "ok": False, "error": err})
+            result.update(status="model_output_invalid", abstain_reason=f"Model output rejected ({err}).",
+                          raw_model_output=(raw or "")[:500])
+            return self._finish(result, started)
+        problems = validate_citations(obj, evidence)
+        trace.append({"step": "validation", "ok": not problems, "problems": problems,
+                      "model_abstained": obj["abstain"]})
+        if problems:
+            result.update(status="citation_invalid",
+                          abstain_reason="Model answer rejected: citations not supported by supplied evidence.",
+                          raw_model_output=raw[:500])
+            return self._finish(result, started)
+        if obj["abstain"]:
+            result.update(status="abstained_by_model", abstain_reason="The model found the readable evidence insufficient.")
+            return self._finish(result, started)
+        result.update(status="answered", abstained=False, answer=obj["answer"].strip(), citations=obj["citations"])
+        return self._finish(result, started)
+
+    def _finish(self, result: dict, started: float) -> dict:
+        result["latency_ms"] = round(now_ms() - started, 1)
+        if result["real_inference"]:
+            result["hardware"] = hardware()
+            # Record which model the endpoint serves even when no inference was needed (e.g. abstention
+            # before the model call), unless the endpoint already failed on this request.
+            if result["model"].get("model_id") is None and result["status"] not in ("model_timeout", "model_unavailable"):
+                try:
+                    self.adapter.model_id()
+                except ModelError:
+                    pass
+                result["model"] = self.adapter.describe()
+        return result
+
+
+def public_view(result: dict) -> dict:
+    """What leaves the service: drops the audit-only prompt copy."""
+    return {k: v for k, v in result.items() if not k.startswith("_")}
