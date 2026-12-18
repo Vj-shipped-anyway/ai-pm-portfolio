@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>41 narrative-trace (citation check): AI PM Portfolio</title>
+<meta name="description" content="I wanted to know how much of a suspicious-activity narrative a program can check against the ledger before a person reads it. This is a command-line check: it splits a narrative into sentences, looks up the transaction each one cites as [txn: ID], and compares the amount, date, counterparty, direction, channel and count the sentence states with the record.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-fraud-disputes-and-financial-crime">Fraud, disputes and financial crime</a> / 41</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">41</span> check · Command line</p>
+  <h1>narrative-trace (citation check): every sentence of a case narrative, traced to a transaction</h1>
+  <p class="lede">I wanted to know how much of a suspicious-activity narrative a program can check against the ledger before a person reads it. This is a command-line check: it splits a narrative into sentences, looks up the transaction each one cites as [txn: ID], and compares the amount, date, counterparty, direction, channel and count the sentence states with the record.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../41-narrative-trace/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/41-narrative-trace">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>A financial-crime operations lead at a modeled bank owns the review step for case narratives. Each narrative states amounts, dates, counterparties, directions, channels and counts, and the reviewer confirms every one by opening the transaction behind it. When a sentence cites no record, cites one that does not exist, or states a figure the record does not show, the reviewer finds out only by reading all of it. [measured] On 40 synthetic narratives holding 408 sentences and 478 transaction records, a process with no trace stops 0 of 140 planted defects before a reviewer reads them, the reviewer looks up 471 citations by hand, and 38 of 40 narratives hold at least one defect (step_01_no_trace.py). The cost is reviewer time on every sentence, and a wrong figure that nobody opened the record to catch.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+  <p>narrative-trace is a command that reads a narrative and a transactions file and sorts every sentence as traced, unchecked or not traced. It splits the text into sentences without cutting at &quot;Inc.&quot; or &quot;Ltd.&quot; and keeps a citation that follows the period with its sentence. A sentence with no [txn: ID] is not traced. So is one that cites an ID missing from the file, or from the case when you pass --case. A stated amount, date, counterparty, direction, channel or count that no cited record supports is not traced; amounts are read to the precision written and may equal the sum of the cited records. A sentence that cites a real record and states nothing it can compare is unchecked. The command exits 1 on a sentence that is not traced (or also on unchecked, if you ask) and 2 for input it cannot read. There is no model call; the rules are plain code you can read.</p>
+  <p class='muted'>Repository index summary: Every sentence of a case narrative, traced to a transaction</p>
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+  <p>Inputs are the synthetic files in <code>41-narrative-trace/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's first docstring line, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_no_trace.py</code><span class="step-doc">Step 1 - Status quo: a person checks each sentence against the ledger by hand.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_bracket_check.py</code><span class="step-doc">Step 2 - The common basic approach: every sentence must carry a [txn: ...] bracket.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - What each added check buys, and where the whole ladder still fails.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_trace.py</code><span class="step-doc">Step 4 - The fix: the full trace, with the known limit printed.</span></li></ol>
+  <figure><img src="../../41-narrative-trace/assets/narrative-trace-flow.svg" alt="Flow diagram for narrative-trace (citation check), drawn by the author"><figcaption>Flow diagram from <code>41-narrative-trace/assets/narrative-trace-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> No trace: 0 of 140 planted defects stopped. The reviewer looks up 471 citations by hand, and 38 of 40 narratives hold at least one defect (step_01_no_trace.py).</li><li><span class="ev-tag ev-measured">Measured</span> A missing-bracket pattern flags 44 of 140 defects and 99 of 268 fine sentences. It finds 19 of 20 uncited sentences; 96 of 140 defects pass because a bracket is present (step_02_bracket_check.py).</li><li><span class="ev-tag ev-measured">Measured</span> Each added check buys something: the tool&#x27;s own splitter and a bracket check find 20 of 140; looking up each ID finds 46 of 140; comparing facts to the cent finds 120 of 140 but flags 64 of 268 fine sentences; rounding and sums bring that to 10 of 268 (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> The full trace flags 120 of 140 planted defects and 10 of 268 fine sentences, and leaves 158 of 408 sentences for a person to read instead of 408 (step_04_with_trace.py).</li><li><span class="ev-tag ev-measured">Measured</span> The splitter cuts 408 of 408 sentences where I planted the boundaries (step_04_with_trace.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known miss: 20 of 140 defects pass by default, 12 laundered and 8 mixed-record. With --fail-on unchecked the tool flags 132 of 140 and 26 of 268 fine sentences (step_04_with_trace.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (120/140 − 44/140) × 1,000 = 543 defective sentences a year flagged beyond what a bracket pattern flags, assuming 1,000 defective sentences reach review each year.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a trace result within 30 seconds of a draft being saved to the case. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call; the rules are plain code you can read&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 41-narrative-trace/src &amp;&amp; python3 narrative_trace.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/41-narrative-trace/src
+python3 step_01_no_trace.py
+python3 step_02_bracket_check.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_trace.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>61 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Evidence log</dt><dd><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/41-narrative-trace/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/41-narrative-trace/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/41-narrative-trace/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>20 of 140 planted defects pass by default: 12 sentences that cite a real record and say something no field of it can confirm, and 8 whose figures are each right for some cited record but bound to the wrong one. step_04 prints every one.</li><li>The tool cannot tell those 12 from 16 fine connecting sentences, because both come back &quot;unchecked&quot;. --fail-on unchecked flags 132 of 140 defects and 26 of 268 fine sentences (step_04). Pick the setting by what a missed sentence costs you.</li><li>A date that is not a transaction date is read as a claim about the cited records, so a sentence about when the account was opened is flagged: 10 of 10 such sentences (step_04).</li><li>The data and the rules share an author. I planted the defects and wrote the rules, so 120 of 140 shows that the rules cover what I planted. The sentences are built from templates and are more regular than an analyst&#x27;s prose; the first run of this set had no false alarms, so I added the opening-date sentences to give the rules something to get wrong. Treat the result as a ceiling, not a rate on real narratives, which I have not tested.</li><li>The direction check knows a short list of words (deposited, received, credited, sent, paid, withdrew, debited and a few more). &quot;Wrote a check&quot; carries none, so a sentence with the wrong direction and only that verb is not caught (tests/test_trace.py pins it). It did not occur in this data.</li><li>A counterparty is checked only if the ledger holds its name. A name that is not in the file, a person&#x27;s name, a relative date such as &quot;the next day&quot; and an amount in words are not read. The abbreviation list is short and English only, and a sentence that ends on &quot;Inc.&quot; runs into the next one.</li><li>It checks that a sentence agrees with the record it cites. It does not check that the narrative is complete, well argued or ready to file, and it does not read a sentence for what it implies.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Builds on</h3><ul class="rel"><li><a href="39-claims-check.html"><span class="pid">39</span> Claims Check</a> <span class="muted">check</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="08-oversightops-hitl-workflow.html"><span class="pid">08</span> OversightOps</a> <span class="muted">case study</span></li><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li></ul><h3>Same category: Fraud, disputes and financial crime</h3><ul class="rel"><li><a href="49-dispute-clock.html"><span class="pid">49</span> ⏳ dispute-clock (Reg E style clocks)</a> <span class="muted">check</span></li><li><a href="72-scam-friction-sim.html"><span class="pid">72</span> ⏳ scam-friction-sim (real-time payments)</a> <span class="muted">check</span></li><li><a href="76-name-match-eval.html"><span class="pid">76</span> name-match-eval</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="40-eval-gate.html">← 40 Eval Gate</a><a rel="next" href="42-trajectory-eval.html">42 Trajectory Eval (task suite) →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
+  No project is deployed or used in production.</p>
+</footer>
+</body>
+</html>

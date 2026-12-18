@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 AdoptionPulse: AI PM Portfolio</title>
+<meta name="description" content="A portfolio prototype for measuring AI adoption as stages, units and weeks instead of license counts and logins: a four-stage funnel (licensed, activated, habitual, proficient), a cut by org unit, a training-to-usage read, champion coverage, a retention curve and a ranked list of units to act on. Aligned to the NIST AI RMF &#x27;Govern&#x27; function (people, training and accountability for AI use).">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-show-it-pays-and-is-used">Show it pays and is used</a> / 21</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">21</span> case study · Four-step walkthrough + Streamlit app</p>
+  <h1>AdoptionPulse — AI Enablement Funnel: Real Usage by Team and Stage</h1>
+  <p class="lede">A portfolio prototype for measuring AI adoption as stages, units and weeks instead of license counts and logins: a four-stage funnel (licensed, activated, habitual, proficient), a cut by org unit, a training-to-usage read, champion coverage, a retention curve and a ranked list of units to act on. Aligned to the NIST AI RMF &#x27;Govern&#x27; function (people, training and accountability for AI use).</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../21-adoptionpulse-ai-enablement-funnel/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/21-adoptionpulse-ai-enablement-funnel">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>A modeled bank licensed an AI assistant to 800 staff in 20 org units and reports adoption as licenses issued and people who logged in: [measured] 704 of 800 (88.0%). The program lead cannot say who uses it every week, which team lags, or whether training and champions changed anything. [measured] 221 of 800 users (27.6%) are habitual, and [measured] 337 of 558 activated users (60.4%) never became habitual yet all count as adopted.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+  <p>AdoptionPulse, a staging layer on weekly AI usage: a four-stage funnel (licensed, activated, habitual, proficient) from plain rules in a policy file; a cut by org unit with the leak between stages; a training-to-usage read; champion coverage; a retention curve by week; and a ranked list of units to act on with a rule-based action. No model is used.</p>
+  <p class='muted'>Repository index summary: Four-stage funnel (licensed, activated, habitual, proficient) from weekly usage telemetry, cut by org unit, with training-to-usage conversion, champion coverage and a retention curve</p>
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+  <p>Inputs are the synthetic files in <code>21-adoptionpulse-ai-enablement-funnel/data/</code>; outputs are what each script prints
+  . Each step's first docstring line, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_license_counts_status_quo.py</code><span class="step-doc">Step 1 - Before AdoptionPulse: licenses issued and users who logged in.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_login_adoption_baseline.py</code><span class="step-doc">Step 2 - With the basic approach: one adoption percentage from licenses and logins.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where the basic approach breaks: six named deficiencies, each with a count.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_adoptionpulse.py</code><span class="step-doc">Step 4 - The fix: AdoptionPulse.</span></li></ol>
+  <figure><img src="../../21-adoptionpulse-ai-enablement-funnel/assets/adoptionpulse-flow.svg" alt="Flow diagram for AdoptionPulse, drawn by the author"><figcaption>Flow diagram from <code>21-adoptionpulse-ai-enablement-funnel/assets/adoptionpulse-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> Funnel: 800 licensed, 558 activated (69.8%), 221 habitual (27.6%), 80 proficient (10.0%) (step_04). Counts are nested: a proficient user is also habitual.</li><li><span class="ev-tag ev-measured">Measured</span> Unit spread: 4.0% habitual (Customer Service, 100 users) to 66.7% (Internal Audit, 9 users), while the login view shows 70.0% to 100.0% (step_03). Customer Service reads 80.0% adopted and 85.0% of its staff completed training.</li><li><span class="ev-tag ev-measured">Measured</span> Staging: 762 of 800 users (95.2%) staged as the generator decided, against 407 of 800 (50.9%) for the login flag at its best (step_04). The agreement is partly by construction: the generator&#x27;s behaviors were written around the same thresholds.</li><li><span class="ev-tag ev-measured">Measured</span> Weekly decay: among 558 activated users, 51.6% had a session in week 4 and 36.4% in week 12, while the login view rose from 83.2% to 88.0% (step_03).</li><li><span class="ev-tag ev-measured">Measured</span> Training and champions, planted by construction: habitual gap measured 7.4 points against 10.0 planted for training, and 23.1 against 13.9 for champions (step_04). The champion gap is larger because unit appetite is not balanced across the two groups.</li><li><span class="ev-tag ev-measured">Measured</span> Known limit: 13 of 80 users staged proficient (16.2%) produce poor work in the generator, and weekly counts cannot show it (step_04).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (95.2% − 50.9%) × 800 = about 355 users correctly staged, assuming the modeled bank&#x27;s full license count is in scope and the accuracy measured here holds on real usage data.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a weekly stage job and a unit-level report with a minimum group size. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>yes, <code>src/app.py</code>, importing pandas, plotly, streamlit</dd>
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;The usage counts are produced by a seeded script, not by people or a model, and no model is used anywhere in this repo&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/21-adoptionpulse-ai-enablement-funnel/src
+python3 step_01_license_counts_status_quo.py
+python3 step_02_login_adoption_baseline.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_adoptionpulse.py</code></pre><p>The step scripts use the Python standard library only; the Streamlit app needs <code>src/requirements.txt</code> (streamlit&gt;=1.32,&lt;1.40, pandas&gt;=2.0, numpy&gt;=1.24, plotly&gt;=5.18).</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>none</dd>
+    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Evidence log</dt><dd><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/21-adoptionpulse-ai-enablement-funnel/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/21-adoptionpulse-ai-enablement-funnel/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/21-adoptionpulse-ai-enablement-funnel/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Known limit: 13 of 80 users staged proficient (16.2%) produce poor work in the generator, and weekly counts cannot show it (step_04).</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Linked from its README</h3><ul class="rel"><li><a href="07-inferencelens-inference-finops.html"><span class="pid">07</span> InferenceLens</a> <span class="muted">case study</span></li><li><a href="11-tiergate-ai-usecase-intake.html"><span class="pid">11</span> TierGate</a> <span class="muted">case study</span></li><li><a href="12-valueledger-ai-benefit-tracking.html"><span class="pid">12</span> ValueLedger</a> <span class="muted">case study</span></li><li><a href="24-portfolioboard-ai-program-portfolio.html"><span class="pid">24</span> PortfolioBoard</a> <span class="muted">case study</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="20-corpusgate-rag-entitlements.html">← 20 CorpusGate</a><a rel="next" href="22-shadowscan-unsanctioned-ai-discovery.html">22 ShadowScan →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
+  No project is deployed or used in production.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>53 feature-contract (schema check): AI PM Portfolio</title>
+<meta name="description" content="I wanted to know how much of a changed model input a header and type check lets through, and what a contract with type, range and null checks stops before the model scores the batch. This is a command-line gate and a staged GitHub Action: you write a contract for a feature table, it checks each delivery of data against it and prints PASS, WARN or FAIL.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-data">Data</a> / 53</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">53</span> check · GitHub Action (staged)</p>
+  <h1>feature-contract (schema check): a data contract for model inputs</h1>
+  <p class="lede">I wanted to know how much of a changed model input a header and type check lets through, and what a contract with type, range and null checks stops before the model scores the batch. This is a command-line gate and a staged GitHub Action: you write a contract for a feature table, it checks each delivery of data against it and prints PASS, WARN or FAIL.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../53-feature-contract/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/53-feature-contract">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>An engineer owns a feature table that a credit, fraud or AML model reads, and another team owns the feed behind it. When the feed changes a field (a ratio sent as a percent, a null surge, a renamed column) the pipeline still runs and the model still scores, and the first sign is a score that moved. [measured] In 90 synthetic deliveries of 100 rows from three feeds, a pipeline with no input check stops 0 of 90 batches, 47 of 90 carry a changed field, and 3,323 of the 4,700 rows in those 47 hold a changed value (step_01_no_check.py). The model scores all of them.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+  <p>Feature Contract is a command that reads a contract, one JSON file per feature table, and one delivery of data (CSV, or JSON lines with their JSON types), and prints PASS, WARN or FAIL. Per field the contract states a type, a range or an allowed list, and the share of nulls it allows. A column the contract lists and the batch lacks is a FAIL. A value that does not parse as the declared type, falls under min, rises over max or is not in allowed fails its field once more than max_bad_rate of the rows break it (2.0% in the bundled contracts), so one or two typo rows do not stop a delivery. A null share over max_null_rate is a FAIL. A column the contract does not list is a WARN by default. The highest level wins. The command exits 1 at the level you choose (FAIL by default) and 2 for malformed input. There is no model call; the rules are plain code you can read.</p>
+  <p class='muted'>Repository index summary: A data contract for model inputs</p>
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+  <p>Inputs are the synthetic files in <code>53-feature-contract/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's first docstring line, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_no_check.py</code><span class="step-doc">Step 1 - Status quo: nothing checks the data before the model reads it.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_header_and_type.py</code><span class="step-doc">Step 2 - The common basic approach: check the header and the column types.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where each part fails when used alone.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_contract.py</code><span class="step-doc">Step 4 - The fix: one contract, checked before the model scores the batch.</span></li></ol>
+  <figure><img src="../../53-feature-contract/assets/feature-contract-flow.svg" alt="Flow diagram for feature-contract (schema check), drawn by the author"><figcaption>Flow diagram from <code>53-feature-contract/assets/feature-contract-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> No check: 0 of 90 batches stopped. 47 of 90 carry a changed field, and 3,323 of the 4,700 rows in those 47 hold a changed value (step_01_no_check.py).</li><li><span class="ev-tag ev-measured">Measured</span> A header and type check stops 16 of 47 bad batches and blocks 14 of 43 harmless ones, so 46.7% of its blocks are harmless (step_02_header_and_type.py).</li><li><span class="ev-tag ev-measured">Measured</span> Each layer fails alone: structure alone stops 16 of 47 and blocks 0 of 43; values alone with zero tolerance stop 22 of 47 and block 5 of 43; with a 2.0% tolerance they stop 21 of 47 and block 0 of 43 (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> Together: 37 of 47 bad batches stopped, 0 of 43 harmless blocked and 5 of 43 warned; the decision is right on 80 of 90 (step_04_with_contract.py).</li><li><span class="ev-tag ev-measured">Measured</span> Reading load: a person reads 42 of 90 batches (37 failures and 5 warnings), where the step 2 check blocked 30 (step_04_with_contract.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known miss: 10 of 47 bad batches pass, null_zero_fill 3, unit_cents 2 and unit_in_range 5. A change that stays inside the declared type, range and null rate is not seen (step_03_deficiencies_exposed.py, step_04_with_contract.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (37/47 − 16/47) × 20 = 8.9 bad batches a year stopped that a header and type check would pass, assuming 20 bad batches reach the gate each year.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a decision within 120 seconds of a delivery landing, before the scoring job starts. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call; the rules are plain code you can read&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 53-feature-contract/src &amp;&amp; python3 feature_contract.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/53-feature-contract/src
+python3 step_01_no_check.py
+python3 step_02_header_and_type.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_contract.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>74 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Evidence log</dt><dd><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/53-feature-contract/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/53-feature-contract/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/53-feature-contract/README.md">Full README</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/53-feature-contract/action">GitHub Action (staged, not published)</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Ten of the 47 bad batches pass (step_04 prints each one): null_zero_fill 3, unit_in_range 5 and unit_cents 2. A zero-fill replaces missing values with 0, which is inside every range, so an outage turns into a valid-looking value. Days become weeks and months become years under the same column name, and the new numbers still sit inside the declared range. This is the known limit: a change that stays inside the declared type, range and null rate is not seen.</li><li>The two unit_cents misses are both on txn_total_30d_usd, whose declared maximum (10,000,000) is wide enough to hold the values multiplied by 100. A range that can hold the wrong scale cannot see it. Zero tolerance stops one more batch (22 against 21 in step_03), a cents change in which a single value left the range, and costs the 5 harmless batches with isolated bad rows.</li><li>The test set and the checker share an author. I planted the changes and wrote the contracts, and I chose the hard cases on purpose, so 37 of 47 shows the rules cover what I planted. Treat it as a ceiling for these rules, not a rate on real feeds, which I have not tested.</li><li>The 2.0% tolerance for isolated bad rows and the 5.0% null allowance on four fields are my assumptions, not taken from any rule. The five harmless batches with one or two bad rows are harmless only under that tolerance; a stricter team would label them differently.</li><li>That a real feed changes in these ways, at these shares, is hypothetical. The eleven kinds of change are ones I think a feed can make; I have no log of real ones.</li><li>No distribution check: a shift inside the range is the job of a monitor such as 02, and I make no claim about how many of the ten it would catch.</li><li>A null is an empty cell or a JSON null. &quot;NA&quot; or &quot;null&quot; in a numeric column is reported as a type mismatch. There is no row-count check, so a clean delivery of one row passes. Not supported: dates, patterns, cross-field rules, uniqueness, freshness.</li><li>The contract is written by hand. There is no command that drafts one from a reference batch.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Builds on</h3><ul class="rel"><li><a href="15-schemawatch-tool-schema-drift.html"><span class="pid">15</span> SchemaWatch</a> <span class="muted">case study</span></li><li><a href="28-tool-schema-drift.html"><span class="pid">28</span> Tool Schema Drift</a> <span class="muted">check</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="02-driftsentinel-model-drift-monitoring.html"><span class="pid">02</span> DriftSentinel</a> <span class="muted">case study</span></li><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li></ul><h3>Same category: Data</h3><ul class="rel"><li><a href="74-report-trace.html"><span class="pid">74</span> report-trace</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="52-prompt-diff-risk.html">← 52 prompt-diff-risk (PR check)</a><a rel="next" href="54-runbook-dryrun.html">54 runbook-dryrun →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
+  No project is deployed or used in production.</p>
+</footer>
+</body>
+</html>

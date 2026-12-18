@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>73 ISO 20022 Map Check: AI PM Portfolio</title>
+<meta name="description" content="I wanted to know what a legacy-to-ISO 20022 conversion loses without anyone noticing, and how much of that a mapping review can catch before a payment goes out. This is a command-line check: it reads the field mapping, and optionally the pairs of legacy and ISO messages your converter produced, and reports fields with no home, values that cannot fit, and values that arrived cut short, dropped or changed.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-payments">Payments</a> / 73</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">73</span> check · Command line</p>
+  <h1>ISO 20022 Map Check: gaps and truncation in a legacy-to-ISO field mapping</h1>
+  <p class="lede">I wanted to know what a legacy-to-ISO 20022 conversion loses without anyone noticing, and how much of that a mapping review can catch before a payment goes out. This is a command-line check: it reads the field mapping, and optionally the pairs of legacy and ISO messages your converter produced, and reports fields with no home, values that cannot fit, and values that arrived cut short, dropped or changed.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../73-iso20022-map-check/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/73-iso20022-map-check">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>A payments analyst or engineer owns the mapping from a legacy message format to ISO 20022, and a reviewer signs it off. The converter&#x27;s output is then validated against the ISO element rules, and those rules accept a name cut short, a field never written and an amount that was rounded, because each is still a valid ISO value. [measured] On 230 synthetic message pairs from 10 converter builds, schema validation passes 214 of 230, and 113 of the 129 pairs that carry a planted defect still pass it. Of the 8 builds with a planted defect, 1 fails schema validation even once (step_01_schema_check_only.py). The loss surfaces later, in a repair queue or a return, with nothing pointing back to the mapping row that caused it.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+  <p>Map Check is a command that reads the mapping (the legacy field list, the ISO element list, the mapping rows and the code tables) and, optionally, pairs of a legacy message and the ISO message the converter produced from it. On the mapping alone it reports a legacy field with no row (legacy_unmapped), a mandatory ISO element nothing fills (iso_mandatory_unsourced), a legacy code missing from its table (code_not_covered) and a field that cannot fit its element (capacity_overflow), plus a warning where the element takes more than the legacy field holds (reverse_exposure). On each pair it rebuilds the ISO value the mapping implies and reports a value dropped, cut short or changed, a populated legacy field no row carries (unmapped_lost) and an ISO value with no source (untraced), then adds the schema basics. It lists the code values and code combinations no message exercised, and probe prints legacy messages with every field at its limit so an early cut shows itself. It prints PASS or FAIL, exits 1 on any error and 2 on malformed input, and never prints a payment value. There is no model call; the rules are plain code you can read.</p>
+  <p class='muted'>Repository index summary: Gaps and truncation in a legacy-to-ISO field mapping</p>
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+  <p>Inputs are the synthetic files in <code>73-iso20022-map-check/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's first docstring line, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_schema_check_only.py</code><span class="step-doc">Step 1 - Status quo: the only gate is validation against the ISO 20022 element rules.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_exact_compare.py</code><span class="step-doc">Step 2 - The common basic approach: compare the legacy value with the ISO value, field by field.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where each part of the check fails when used alone.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_check.py</code><span class="step-doc">Step 4 - The fix: mapping checks, transform-aware pair checks and boundary probes together.</span></li></ol>
+  <figure><img src="../../73-iso20022-map-check/assets/map-check-flow.svg" alt="Flow diagram for ISO 20022 Map Check, drawn by the author"><figcaption>Flow diagram from <code>73-iso20022-map-check/assets/map-check-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> Schema validation alone leaves 113 of 129 defective pairs passing. It passes 214 of 230 pairs and takes no mapping as input (step_01_schema_check_only.py).</li><li><span class="ev-tag ev-measured">Measured</span> Exact comparison catches 78 of 129 defective pairs, flags 154 of 162 harmless variations (padding, trailing zeros) and cannot see 99 of 212 planted defects, which sit on rows that change the value on the way (step_02_exact_compare.py).</li><li><span class="ev-tag ev-measured">Measured</span> Each part alone leaves a hole: the mapping checks find 5 of 5 planted mapping defects and no converter defect; typical messages alone find a defect in 5 of 8 defective builds; boundary probes alone find 6 of 8 (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> Together: 5 of 5 mapping defects and 212 of 212 planted converter defects found, 0 of 3 harmless rows and 0 of 162 harmless variations flagged (step_04_with_check.py).</li><li><span class="ev-tag ev-measured">Measured</span> Builds: 7 of 8 defective builds found with the probes, 5 of 8 on typical messages alone (step_04_with_check.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known miss: build B10 is not found. It drops the beneficiary account only when TYP is 16 and CHGS is S, the defect fired 0 times in the data, and 2 of 9 code combinations are in no message; the coverage line prints the gap (step_04_with_check.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: 99/212 × 40 = 18.7 converter defects a year that the check sees and an exact comparison cannot, assuming 40 converter defects reach review each year.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: findings on a mapping change within 5 minutes of the pull request. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call; the rules are plain code you can read&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 73-iso20022-map-check/src &amp;&amp; python3 iso20022_map_check.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/73-iso20022-map-check/src
+python3 step_01_schema_check_only.py
+python3 step_02_exact_compare.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_check.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>43 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Evidence log</dt><dd><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/73-iso20022-map-check/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/73-iso20022-map-check/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/73-iso20022-map-check/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Build B10 drops the beneficiary account only when TYP is 16 and CHGS is S, and it is not found (step_04 prints it, with the defect firing 0 times). No message carries that pair of codes: 2 of 9 code combinations are absent (15/S, 16/S), and the probes cycle the code values together instead of crossing them. Crossing every coded field fixes this here and grows as the product of the code counts; the coverage line prints the gap so it is not silent.</li><li>Event-level results are complete by construction. 212 of 212 with no false alarm looks better than it is: the generator and the check agree that padding is not a change and that amounts compare as numbers. I wrote both, so these numbers are a ceiling for these rules, not a rate on real converters. The build-level numbers (5 of 8 on ordinary messages, 7 of 8 with probes) carry the information: a defect is found only if some message reaches it.</li><li>The check shows that a converter follows the mapping on the messages it sees. It cannot show that the mapping is right. If the spreadsheet sends the debtor name to the creditor element and the converter obeys it, every pair passes. The mapping checks look at lengths, coverage and codes, not meaning.</li><li>The ISO side is a flat path-to-value view, not XML. Namespaces, repeated elements beyond indexed address lines, structured addresses and the real schemas are out of scope. The reverse direction (ISO to legacy) is checked by arithmetic only; no down-converted messages are tested.</li><li>The join_lines transform, which joins several legacy lines into one ISO element, assumes one fixed separator. How a long ISO text is split back into legacy lines (word wrap or hard cut) is not modeled.</li><li>Values are never printed, so a finding says &quot;differs from character 12&quot;, not what the two values were. That is deliberate and slower to debug.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Linked from its README</h3><ul class="rel"><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li><li><a href="28-tool-schema-drift.html"><span class="pid">28</span> Tool Schema Drift</a> <span class="muted">check</span></li><li><a href="36-payment-repair.html"><span class="pid">36</span> payment-repair (AgentKit extension)</a> <span class="muted">check</span></li><li><a href="53-feature-contract.html"><span class="pid">53</span> feature-contract (schema check)</a> <span class="muted">check</span></li></ul><h3>Same category: Payments</h3><ul class="rel"><li><a href="30-payment-mandate-check.html"><span class="pid">30</span> Payment Mandate Check</a> <span class="muted">check</span></li><li><a href="57-recon-agent.html"><span class="pid">57</span> recon-agent (match with evidence)</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="72-scam-friction-sim.html">← 72 ⏳ scam-friction-sim (real-time payments)</a><a rel="next" href="74-report-trace.html">74 report-trace →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
+  No project is deployed or used in production.</p>
+</footer>
+</body>
+</html>

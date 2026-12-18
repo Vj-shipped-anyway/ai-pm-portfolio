@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>57 recon-agent (match with evidence): AI PM Portfolio</title>
+<meta name="description" content="I wanted to know whether an agent that reconciles two ledgers can be made to show its work, and what that costs. This is a command-line tool that matches a bank statement to a cash book with five plain rules, cites the lines and the facts behind every match, re-runs the rule on those lines before anything posts, and holds the riskier matches for a person&#x27;s approval.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-payments">Payments</a> / 57</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">57</span> check · Project folder</p>
+  <h1>recon-agent (match with evidence): a ledger reconciler that has to show why two lines are one</h1>
+  <p class="lede">I wanted to know whether an agent that reconciles two ledgers can be made to show its work, and what that costs. This is a command-line tool that matches a bank statement to a cash book with five plain rules, cites the lines and the facts behind every match, re-runs the rule on those lines before anything posts, and holds the riskier matches for a person&#x27;s approval.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../57-recon-agent/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/57-recon-agent">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>The operations analyst who closes the month holds two ledgers for the same cash, the bank&#x27;s and the company&#x27;s, and the totals do not agree. [measured] In the synthetic month that is 383 bank lines and 438 book lines, 821 to read side by side, and the USD totals differ by 139980.34 (step_01_two_ledgers_unmatched.py). The total does not say which lines are out. The usual first build is a lookup on amount and date. [measured] It posts 316 matches, 291 right and 25 wrong, and records a reason beyond amount and date for 0 of 316 (step_02_amount_and_date_lookup.py). The ledgers look closer to agreeing, and nobody can tell which 25 are the wrong ones.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+  <p>recon-agent is a command that matches a bank statement to a cash book with five rules in a fixed order: ref_exact, ref_fee, batch_sum, ref_near and name_amount. Every match prints the rule, the lines and the facts it rests on: reference, amount, date gap and counterparty. A check re-runs the rule on exactly those lines before anything posts. A gate then decides who may post it: only ref_exact, at or below 10000.00 and with the names agreeing, posts on its own. Every other match waits for a recorded approval from someone other than the agent, bound to that exact proposal. When two book lines fit equally well, the bank line is parked, not guessed. Every line that is not posted is listed with a reason. There is no model call; the proposer is a rule ladder you can read.</p>
+  <p class='muted'>Repository index summary: A ledger reconciler that has to show why two lines are one</p>
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+  <p>Inputs are the synthetic files in <code>57-recon-agent/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's first docstring line, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_two_ledgers_unmatched.py</code><span class="step-doc">Step 1 - Status quo: two ledgers, nothing matched.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_amount_and_date_lookup.py</code><span class="step-doc">Step 2 - The common basic approach: look up each bank line by amount and date.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where each version fails.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_gate.py</code><span class="step-doc">Step 4 - The fix: a proposer that shows evidence, a check that re-runs the rules, and an approval gate.</span></li></ol>
+  <figure><img src="../../57-recon-agent/assets/recon-agent-flow.svg" alt="Flow diagram for recon-agent (match with evidence), drawn by the author"><figcaption>Flow diagram from <code>57-recon-agent/assets/recon-agent-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> A lookup on amount and date posts 316 matches, 25 of them wrong, and records a checkable reason for 0 of 316. Its wrong matches are currency_clash 5, lookalike_conflict 10, near_ref_distinct 6 and twin_payments 4 (step_02_amount_and_date_lookup.py, step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> The five-rule ladder alone, with every proposal posted at once, posts 319 matches, 6 wrong, and 101 of them are matches the policy says a person must see (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> With the check and the gate, 218 matches post on their own and 0 are wrong; 101 wait for a person, 93 post on approval and 8 are rejected (step_04_with_gate.py).</li><li><span class="ev-tag ev-measured">Measured</span> The gate and the check refuse tampering. Posted where the policy needs an approval and none is on record: 0. Self-approval by the agent is refused 101 of 101 times. A hand-edited finished list is caught: one book line swapped for another 299 of 299, an approved match relabelled as posted on its own 93 of 93, a match copied under a second id 311 of 311 (step_04_with_gate.py).</li><li><span class="ev-tag ev-measured">Measured</span> A person looks at 385 of 821 lines instead of 821, and the 169 open lines each carry a reason (step_04_with_gate.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known miss, two parts. 18 true matches never get a proposal and sit in the open list. The scripted approver approved all 21 ref_near proposals, and 6 of them are distinct invoices one edit away from a real one, so 6 wrong matches posted with a name on them (step_04_with_gate.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (25 − 6) × 12 = 228 wrong matches a year not posted compared with the amount-and-date lookup, assuming 12 month-end closes of this size a year.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a month-end run within 10 minutes of both exports landing, with an approval queue that shows the cited lines. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call; the proposer is a rule ladder you can read&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 57-recon-agent/src &amp;&amp; python3 recon_agent.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/57-recon-agent/src
+python3 step_01_two_ledgers_unmatched.py
+python3 step_02_amount_and_date_lookup.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_gate.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>91 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Evidence log</dt><dd><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/57-recon-agent/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/57-recon-agent/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/57-recon-agent/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>18 true matches never get a proposal: no_ref_abbrev 4, out_of_window 6, ref_garbled 4 and split_no_batch 4. A split deposit with no batch id on the book lines is the one I left in on purpose (BK-000029, BK-000217, BK-000254 and BK-000279; step_03 prints each). They sit in the open list with a reason, so nobody is told they matched (step_03, step_04)</li><li>The gate records who approved. It does not make the approver careful. The scripted approver approved all 21 ref_near proposals, and 6 of them are distinct invoices one edit away from a real one, so 6 wrong matches posted with a name on them. The same script rejected 8 right matches because the payer name differed. The 15 real typos and the 6 look-alikes need the invoice to tell apart, and the script never opens it (step_04)</li><li>The approver here is a script I wrote, not a person. It reads what is printed with each proposal and approves unless the counterparty names differ. Its blind spots are my choice. How a real reviewer behaves is hypothetical: I have not tested one.</li><li>The data and the rules share an author. I planted the cases and wrote the five rules, so 0 wrong among 218 matches posted on their own shows the rules cover what I planted. The first draft of the data was easier. I then added the hard cases: look-alike invoices, a currency clash, twin payments, and four kinds of true match the rules cannot reach. Treat the numbers as a ceiling for these rules, not a rate on a real bank. The date lag on the ordinary pairs is 0 to 3 days and the window is 3 days, so the window covers them by construction; only the out_of_window kind falls outside it.</li><li>Amounts must match to the cent. There is no tolerance for rounding and no currency conversion. A fee is netted only from a credit, and only if it is on the fee schedule I gave the tool. The name table knows three abbreviations; the generator uses four.</li><li>The window (3 days), the approval limit (10000.00), the fee schedule (1.50, 2.50 and 15.00) and the rule that only ref_exact may post on its own are assumptions, not taken from any rule or bank. They are parameters at the top of src/recon_agent.py.</li><li>There is no model in this folder. The proposer is a rule ladder. If a model were to propose matches, the check and the gate are the part I would keep; I have not tested that.</li><li>I ran it on about 800 lines. I have not measured it on thousands.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Linked from its README</h3><ul class="rel"><li><a href="05-agentwatch-agent-observability.html"><span class="pid">05</span> AgentWatch</a> <span class="muted">case study</span></li><li><a href="08-oversightops-hitl-workflow.html"><span class="pid">08</span> OversightOps</a> <span class="muted">case study</span></li><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li><li><a href="27-agentkit-reference-agent-and-playbook.html"><span class="pid">27</span> AgentKit</a> <span class="muted">case study</span></li></ul><h3>Same category: Payments</h3><ul class="rel"><li><a href="30-payment-mandate-check.html"><span class="pid">30</span> Payment Mandate Check</a> <span class="muted">check</span></li><li><a href="36-payment-repair.html"><span class="pid">36</span> payment-repair (AgentKit extension)</a> <span class="muted">check</span></li><li><a href="73-iso20022-map-check.html"><span class="pid">73</span> ISO 20022 Map Check</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="56-aigf-checks.html">← 56 aigf-checks</a><a rel="next" href="58-plant.html">58 plant (synthetic data with answer keys) →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
+  No project is deployed or used in production.</p>
+</footer>
+</body>
+</html>

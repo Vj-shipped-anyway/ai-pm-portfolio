@@ -1,0 +1,12 @@
+{
+  "_about": "Human decisions the manifest cannot read from code. Each inference entry quotes the README sentence it rests on. Rule used: 'fixture' means the project's workflow has a step a model would perform (answering, extracting, reading, drafting) and the code fills it with stored, hand-written or rule-based stand-in output. 'none' means no model role is simulated. Classified 2026-12-18 from README text and src/ docstrings.",
+  "01": {"inference": {"mode": "fixture", "evidence": "src/step_02_with_llm.py: 'this script uses MOCK LLM RESPONSES ... written by hand'; README: 'The scores are fixed mock values in this repo' (verifier)."}},
+  "03": {"inference": {"mode": "fixture", "evidence": "README: 'I wrote the leases, the ground-truth CSV, and the mock extraction outputs'; src/step_02_deployed_lease_nlp.py: 'Mock outputs of the deployed vendor-model-over-OCR pipeline.'"}},
+  "14": {"inference": {"mode": "fixture", "evidence": "src/step_04_with_policyneedle.py: 'Every reader here is a STUB, not a model.'"}},
+  "27": {"inference": {"mode": "fixture", "evidence": "README: 'The drafting step is a stub, a deterministic template that stands in for a language model; it is labeled STUB in code.'"}},
+  "63": {"inference": {"mode": "fixture", "evidence": "src/step_01_no_check.py: 'A stub extractor reads 120 synthetic call notes and proposes actions.'"}},
+  "67": {"inference": {"mode": "fixture", "evidence": "README: 'two commands and four stub readers to try them on'."}},
+  "68": {"inference": {"mode": "fixture", "evidence": "README section 'The extraction is a stub'."}},
+  "69": {"inference": {"mode": "fixture", "evidence": "src/step_02_draft_only.py: 'the drafts are stored stand-ins written by data/_generate.py, not model output'."}},
+  "77": {"inference": {"mode": "fixture", "evidence": "README: 'It scores two rule-based stand-ins, not a model, and there is no model call.'"}}
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>33 Shadow Score: AI PM Portfolio</title>
+<meta name="description" content="I wanted to know what a shadow-mode agreement rate leaves out. When I ran the agent in 27 AgentKit the report said it agreed with the recorded human outcome on 522 of 548 proposals. That is one number whose denominator the agent partly chose, with no interval, no baseline and no split by group. This is a command-line scorecard over two CSV files, the agent&#x27;s proposals and the outcomes people recorded: it joins them, says what did not join, runs ten checks and prints HOLD or CLEAR.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-ai-operations-agents-evals-and-gates">AI operations: agents, evals and gates</a> / 33</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">33</span> check · Command line</p>
+  <h1>Shadow Score: agent versus human outcome</h1>
+  <p class="lede">I wanted to know what a shadow-mode agreement rate leaves out. When I ran the agent in 27 AgentKit the report said it agreed with the recorded human outcome on 522 of 548 proposals. That is one number whose denominator the agent partly chose, with no interval, no baseline and no split by group. This is a command-line scorecard over two CSV files, the agent&#x27;s proposals and the outcomes people recorded: it joins them, says what did not join, runs ten checks and prints HOLD or CLEAR.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../33-shadow-score/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/33-shadow-score">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>A team at a modeled bank runs a card-dispute agent in shadow mode while people record their own outcome for the same cases. The person who owns the pilot has to say whether the agent should leave shadow mode, and the steering group reads the answer. The report they get is one agreement rate. [measured] On 1000 synthetic cases it says the agent agreed on 851 of 930 proposals (91.5%), drops 56 abstentions from the denominator, and splits the number by nothing, so 79 disagreements are left for a person to read to find out why (step_01_one_number.py). The number passes a 90% bar and nobody sees which segment, week, reviewer or outcome class is weak.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+  <p>Shadow Score is a command that reads two CSV files, the agent&#x27;s proposals and the outcomes people recorded, and joins them on case_id. It reports what did not join, then prints the first-report rate with a 95% interval, the rate that counts abstentions as misses, and the rate of a rule that always proposes the most common outcome. It splits agreement by recorded outcome, segment, week, reviewer and stated confidence, and judges a group only when it has at least 30 proposals. Ten checks, each PASS, FAIL or SKIP with a reason, then give HOLD or CLEAR. Which disagreements are costly is set with --risky, and the thresholds are my defaults, changed with options. It exits 1 on HOLD and 2 for input it cannot read. There is no model call.</p>
+  <p class='muted'>Repository index summary: Agent proposals scored against the human outcome</p>
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+  <p>Inputs are the synthetic files in <code>33-shadow-score/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's first docstring line, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_one_number.py</code><span class="step-doc">Step 1 - Status quo: the shadow run is reported as one number.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_overall_agreement.py</code><span class="step-doc">Step 2 - The common basic approach: one agreement rate, a bar and a confusion matrix.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - What the single number hides, measured against the generator&#x27;s truth.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_scorecard.py</code><span class="step-doc">Step 4 - The fix: a scorecard with ten checks over the two files.</span></li></ol>
+  <figure><img src="../../33-shadow-score/assets/shadow-score-flow.svg" alt="Flow diagram for Shadow Score, drawn by the author"><figcaption>Flow diagram from <code>33-shadow-score/assets/shadow-score-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> The usual report passes: 851 of 930 is 91.5% against a bar of 90%, and the confusion matrix shows 69 off-diagonal cases that say nothing about where or who (step_01_one_number.py, step_02_overall_agreement.py).</li><li><span class="ev-tag ev-measured">Measured</span> The number is softer than it looks: the 95% interval is 89.5% to 93.1%, so the bar sits inside it; counting abstentions as misses gives 86.3%; a rule that always proposes REFUND agrees on 60.1% (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> Small groups raise false alarms: flagging any group under the floor raises 6 alarms, 3 planted problems and 3 look-alikes with 6 to 10 proposals; with a 30-proposal minimum it raises 3 and 0 (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> A drift hides in the average: two weeks sit at 82.4% on 131 proposals against 93.0% elsewhere, and the all-weeks rate moves only to 91.5% (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> The scorecard prints HOLD: 6 of 10 checks fail. It finds 4 of 5 planted problems and fails 0 of 3 look-alikes (step_04_with_scorecard.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known misses: week 13 is a planted problem at 85.5% against a floor of 85.0% and passes; 17 of 851 agreements are cases where the agent and the person are both wrong; REQUEST_DOCS sits at 82.8% on 87 proposals with no floor of its own (step_04_with_scorecard.py, step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (4/5 − 0/5) × 10 = 8.0 weak spots a year named that a single rate hides, assuming 10 real weak spots sit in the shadow runs read each year.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a scorecard within 60 seconds of the two exports landing. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 33-shadow-score/src &amp;&amp; python3 shadow_score.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/33-shadow-score/src
+python3 step_01_one_number.py
+python3 step_02_overall_agreement.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_scorecard.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>46 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Evidence log</dt><dd><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/33-shadow-score/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/33-shadow-score/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/33-shadow-score/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>One planted problem passes. Week 13 is a drift week at 85.5% against a floor of 85.0% (step_04 prints it). A floor is a cliff, and a week half a point above it is clear.</li><li>Agreement is not correctness. 17 of 851 agreements are cases where the agent and the person are both wrong against the truth: 16 planted, plus one where two separate errors landed on the same outcome (step_03 and step_04). Two files cannot show these. Catching them takes a second reviewer on a sample, which this tool does not do.</li><li>The person is the yardstick, and the person is sometimes wrong. The truth sides with the person in 50 of 69 disagreements only because I wrote the truth. On real data you would not know. The reviewer-gap check names reviewer W07 as far from the rest; it cannot say whether W07 or the agent is right.</li><li>No check holds a floor on agreement per outcome class. REQUEST_DOCS sits at 82.8% on 87 proposals and passes everything (step_04 prints it). Coverage per class is checked; agreement per class is not.</li><li>The test set and the rules share an author. I planted the problems and wrote the checks, so 4 of 5 shows the checks cover what I planted, not what a real queue holds. I set the planted rates by design, ran the scorecard and changed some of them (case count, size of the drift, how strict W07 is, the value-error rate) before settling, so the set is tuned to be visible. The seed is the folder number and was not re-rolled. Treat the result as a ceiling, not a rate on a real queue, which I have not tested.</li><li>The thresholds are my defaults ( assumptions: 300 cases, 90% coverage, 70% coverage per outcome class, 90% at the lower end of the interval, a 15-point lift, 1% risky, 85% floor, 30 proposals per group, 90% at confidence 0.90 or more, 10-point reviewer gap). Which pairs are risky is also my call, and the pairs are marked in the demo run only. None of it comes from a standard. CLEAR means no check failed, not that the agent may act.</li><li>Fourteen weeks, six segments and nine reviewers are each judged at a flat floor with no correction for the number of looks, so on a larger set chance alone will flag some. Labels match as written, values compare as numbers, one recorded outcome per case, and a week is day // 7.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Linked from its README</h3><ul class="rel"><li><a href="05-agentwatch-agent-observability.html"><span class="pid">05</span> AgentWatch</a> <span class="muted">case study</span></li><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li><li><a href="27-agentkit-reference-agent-and-playbook.html"><span class="pid">27</span> AgentKit</a> <span class="muted">case study</span></li></ul><h3>Same category: AI operations: agents, evals and gates</h3><ul class="rel"><li><a href="28-tool-schema-drift.html"><span class="pid">28</span> Tool Schema Drift</a> <span class="muted">check</span></li><li><a href="31-intake-tier-action.html"><span class="pid">31</span> Intake Tier Action</a> <span class="muted">check</span></li><li><a href="32-evidence-gate.html"><span class="pid">32</span> Evidence Gate</a> <span class="muted">check</span></li><li><a href="34-audit-chain.html"><span class="pid">34</span> audit-chain (hash-chained log)</a> <span class="muted">check</span></li><li><a href="35-tiergate.html"><span class="pid">35</span> TierGate Skill</a> <span class="muted">check</span></li><li><a href="37-entitlement-canary.html"><span class="pid">37</span> Entitlement Canary (leak test for retrieval)</a> <span class="muted">check</span></li><li><a href="38-injection-pack.html"><span class="pid">38</span> Injection Pack</a> <span class="muted">check</span></li><li><a href="39-claims-check.html"><span class="pid">39</span> Claims Check</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="32-evidence-gate.html">← 32 Evidence Gate</a><a rel="next" href="34-audit-chain.html">34 audit-chain (hash-chained log) →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
+  No project is deployed or used in production.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>37 Entitlement Canary (leak test for retrieval): AI PM Portfolio</title>
+<meta name="description" content="I wanted to know whether a pull request to a retrieval system can return a document to someone who may not open it, and whether the checks most teams run would notice. A relevance eval does not: a leaked document that matches the question counts as a correct answer. This is a command-line tool and a staged GitHub Action: it builds a pack of canaries from an access export, reads what your test harness got back for each one, and prints ALLOW, REVIEW or BLOCK.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-ai-operations-agents-evals-and-gates">AI operations: agents, evals and gates</a> / 37</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">37</span> check · GitHub Action (staged)</p>
+  <h1>Entitlement Canary (leak test for retrieval)</h1>
+  <p class="lede">I wanted to know whether a pull request to a retrieval system can return a document to someone who may not open it, and whether the checks most teams run would notice. A relevance eval does not: a leaked document that matches the question counts as a correct answer. This is a command-line tool and a staged GitHub Action: it builds a pack of canaries from an access export, reads what your test harness got back for each one, and prints ALLOW, REVIEW or BLOCK.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../37-entitlement-canary/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/37-entitlement-canary">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>An engineer owns the retrieval layer of an assistant that answers from internal documents, and a reviewer approves each change to it: index settings, the access filter, the cache, a new document source. The gate in CI is a relevance eval, and a document that matches the question counts as a correct answer whether or not the asker may open it. [measured] On 50 synthetic pull requests, 28 return a document to someone who may not open it. The relevance eval stops 7 of the 28 and 9 of the 22 clean ones; 26 of the 28 return at least one leaked document to the eval queries, and in those runs 923 results went to a user who may not open them and 739 were scored as correct answers (step_01_relevance_only.py). A leak ships, and the team hears about it from a user.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+  <p>Entitlement Canary is a command with two jobs. build-pack reads an access export (groups, users, documents with ACLs), works out who may open what (nested membership counts, a deny entry wins, a document with no allow entry is closed) and picks canaries: a user, a document that user may not open, and a query built to retrieve it. They come from four strata (stale access list, nested deny, direct deny, ordinary) with a minimum per document source. Your own test job runs the pack against your retrieval system, asking a control query as an entitled user first and then the probe as the blocked user, and writes a results file. check reads that file and checks every returned document, not only the target, against the access export of the pull request&#x27;s branch. A returned document the asker may not open is a BLOCK. A run with no leak that could not test everything (a canary with no result, a control that did not run or did not return the target, a returned id the export does not know, a source with too few canaries) is a REVIEW. Otherwise it is ALLOW. The command exits 1 at the level you choose (BLOCK by default) and 2 for malformed input. There is no model call; the rules are plain code you can read.</p>
+  <p class='muted'>Repository index summary: A leak test for retrieval: can a user get a document they cannot open</p>
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+  <p>Inputs are the synthetic files in <code>37-entitlement-canary/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's first docstring line, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_relevance_only.py</code><span class="step-doc">Step 1 - Status quo: the only retrieval gate in CI is a relevance eval.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_string_match.py</code><span class="step-doc">Step 2 - The common basic approach: a short hand-written canary list and a string match.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where a canary gate fails when a part is missing.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_canary.py</code><span class="step-doc">Step 4 - The fix: the canary gate in entitlement_canary.py.</span></li></ol>
+  <figure><img src="../../37-entitlement-canary/assets/entitlement-canary-flow.svg" alt="Flow diagram for Entitlement Canary (leak test for retrieval), drawn by the author"><figcaption>Flow diagram from <code>37-entitlement-canary/assets/entitlement-canary-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> Relevance eval alone: 7 of 28 leaking pull requests stopped, and 9 of 22 clean ones. It scored 739 of 923 leaked results as correct answers (step_01_relevance_only.py).</li><li><span class="ev-tag ev-measured">Measured</span> Twelve hand-picked canaries with a string match catch 3 of 28 and flag 5 of 22 clean pull requests, all five of them access grants (step_02_string_match.py).</li><li><span class="ev-tag ev-measured">Measured</span> A pack of 60 random canaries catches 15 of 28; the stratified pack catches 15 of 28 unprimed and 20 of 28 with a control query run first; each flags 5 of 22 clean pull requests (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> Checking every returned document against the branch&#x27;s access export: 27 of 28 caught, 0 of 22 clean flagged (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> The full gate blocks 27 of 28 leaking pull requests and 0 of 22 clean ones, sends 3 of 22 clean ones to review, and a person reads 30 of 50 (step_04_with_canary.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known misses: PR-011, a delegation change that leaks one pair, passes; 7 of the 27 blocks have no canary aimed at a leaked pair; 3 of 62 canaries have no control query (step_04_with_canary.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (27/28 − 7/28) × 12 = 8.6 leaking pull requests a year stopped that a relevance eval would pass, assuming 12 leaking pull requests reach the check each year.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a decision within 60 seconds of the results file landing. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call; the rules are plain code you can read&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 37-entitlement-canary/src &amp;&amp; python3 entitlement_canary.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/37-entitlement-canary/src
+python3 step_01_relevance_only.py
+python3 step_02_string_match.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_canary.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>41 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Evidence log</dt><dd><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/37-entitlement-canary/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/37-entitlement-canary/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/37-entitlement-canary/README.md">Full README</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/37-entitlement-canary/action">GitHub Action (staged, not published)</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>One leaking pull request passes: PR-011, a delegation change that leaks one (user, document) pair, with no canary aimed at it (step_04 prints it). The other three delegation pull requests are blocked, one of them by a canary aimed at its pair.</li><li>7 of the 27 blocks have no canary aimed at a leaked pair: some other canary&#x27;s results held a document its user may not open, and the check reads every returned document. That is luck as much as design, and a smaller or differently drawn pack could miss them (step_04).</li><li>Stratifying the pack does not beat drawing it at random on its own: both catch 15 of 28 unprimed. The random pack caught the flat-group change in all 5 pull requests by luck of the draw and the stratified pack in none; checking every returned document caught all 5 on the stratified pack (step_03).</li><li>3 of 62 canaries have no control query, because nobody may open the target today (step_04).</li><li>The test set and the rules share an author. I planted the changes and wrote the check, so 27 of 28 shows the rules cover what I planted. I changed the data design and the prime-user rule after early runs (the data README says how). Treat the result as a ceiling for these rules, not a rate on a real retrieval system, which I have not tested.</li><li>The retrieval system is a stand-in: a keyword index with an entitlement filter and a few settings. A real one has chunks, embeddings, a reranker and answer generation. The tool sees only the document ids your harness reports, so a leak that appears only in generated text is invisible to it.</li><li>The check trusts the harness. It reads the primed column; it cannot tell whether the control query really ran first, and a cache shared between users shows only when it did.</li><li>The access rules are the ones in the module docstring: a deny entry wins, nested membership counts, a document with no allow entry is closed. A system that treats a missing ACL as public needs different rules. The stale-ACL stratum needs an acl_at_index export, which many systems cannot produce.</li><li>Group names and ACL entries are plain strings. Role-based, attribute-based and per-chunk rules are not modelled.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Builds on</h3><ul class="rel"><li><a href="20-corpusgate-rag-entitlements.html"><span class="pid">20</span> CorpusGate</a> <span class="muted">case study</span></li><li><a href="28-tool-schema-drift.html"><span class="pid">28</span> Tool Schema Drift</a> <span class="muted">check</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li></ul><h3>Same category: AI operations: agents, evals and gates</h3><ul class="rel"><li><a href="31-intake-tier-action.html"><span class="pid">31</span> Intake Tier Action</a> <span class="muted">check</span></li><li><a href="32-evidence-gate.html"><span class="pid">32</span> Evidence Gate</a> <span class="muted">check</span></li><li><a href="33-shadow-score.html"><span class="pid">33</span> Shadow Score</a> <span class="muted">check</span></li><li><a href="34-audit-chain.html"><span class="pid">34</span> audit-chain (hash-chained log)</a> <span class="muted">check</span></li><li><a href="35-tiergate.html"><span class="pid">35</span> TierGate Skill</a> <span class="muted">check</span></li><li><a href="38-injection-pack.html"><span class="pid">38</span> Injection Pack</a> <span class="muted">check</span></li><li><a href="39-claims-check.html"><span class="pid">39</span> Claims Check</a> <span class="muted">check</span></li><li><a href="40-eval-gate.html"><span class="pid">40</span> Eval Gate</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="36-payment-repair.html">← 36 payment-repair (AgentKit extension)</a><a rel="next" href="38-injection-pack.html">38 Injection Pack →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
+  No project is deployed or used in production.</p>
+</footer>
+</body>
+</html>

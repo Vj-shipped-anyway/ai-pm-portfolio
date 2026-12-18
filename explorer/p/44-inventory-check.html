@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>44 Inventory Check: AI PM Portfolio</title>
+<meta name="description" content="I wanted to know whether the inventory of a bank&#x27;s generative and agentic systems can be tested the way code is tested, because the current federal model risk guidance places those systems outside its scope. This is a command-line tool and a staged agent skill: it reads an inventory file and, if you have one, a model-gateway usage export, and prints PASS, REVIEW or FAIL with the finding behind each.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-model-risk-and-governance">Model risk and governance</a> / 44</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">44</span> check · Agent Skill (staged)</p>
+  <h1>Inventory Check: completeness, staleness and coverage tests for an inventory of generative and agentic systems</h1>
+  <p class="lede">I wanted to know whether the inventory of a bank&#x27;s generative and agentic systems can be tested the way code is tested, because the current federal model risk guidance places those systems outside its scope. This is a command-line tool and a staged agent skill: it reads an inventory file and, if you have one, a model-gateway usage export, and prints PASS, REVIEW or FAIL with the finding behind each.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../44-inventory-check/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/44-inventory-check">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>The person who owns the inventory of AI systems at a modeled bank, and the model risk reviewer who relies on it, keep records of generative and agentic systems by hand, because the current federal model risk guidance places those systems outside its scope. A record can be blank, stale or missing, a system can run for months with no record, and nobody tests the file. [measured] In 100 synthetic records, 57 are defective, 21 of the 35 production records at tier 3 or 4 among them, and with no tests 0 of 100 are flagged for a reviewer (step_01_no_test.py). [measured] Seven shadow systems carry 85916 of 4167034 calls in the usage export, 2.1% of the traffic (step_01_no_test.py). The cost is a reviewer who finds a gap by reading the row, or when an incident forces the question.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+  <p>Inventory Check is a command, with a staged agent skill around it, that reads an inventory file and, if you have one, a model-gateway usage export, and prints PASS, REVIEW or FAIL with the finding behind each. Completeness: every required field is present and legal, no placeholder word stands for a value, an agentic system lists its tools, permission scope and human approval, and a production system carries the evidence its tier requires. Staleness: the last review and evaluation are inside the cadence for the tier (365, 270, 180 and 90 days), and the recorded model id matches recent traffic. Coverage: traffic from a system with no record is a FAIL, a retired system still running or a production system with no traffic is a finding. The decision is the worst finding. It exits 1 at the level you choose (FAIL by default) and 2 for input it cannot read, and without a usage file it says which tests did not run. There is no model call; every test is a plain rule, and the field list and every number are my assumptions.</p>
+  <p class='muted'>Repository index summary: Completeness, staleness and coverage tests for an inventory of generative and agentic systems</p>
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+  <p>Inputs are the synthetic files in <code>44-inventory-check/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's first docstring line, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_no_test.py</code><span class="step-doc">Step 1 - Status quo: the inventory is a file that people maintain and nobody tests.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_blank_cells.py</code><span class="step-doc">Step 2 - The common check: no blank cell, and reviewed within the last year.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where each part fails alone, and what a stricter sheet costs.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_checks.py</code><span class="step-doc">Step 4 - The fix: three tests run together over the inventory and the usage export.</span></li></ol>
+  <figure><img src="../../44-inventory-check/assets/inventory-check-flow.svg" alt="Flow diagram for Inventory Check, drawn by the author"><figcaption>Flow diagram from <code>44-inventory-check/assets/inventory-check-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> No tests: 57 of 100 records are defective and 0 of 100 are flagged. 21 of the 35 production records at tier 3 or 4 are defective (step_01_no_test.py).</li><li><span class="ev-tag ev-measured">Measured</span> The common check, a blank-cell filter plus one 365-day review limit, flags 10 of 100 records, finds 8 of 57 defects, and 2 of its flags are harmless (step_02_blank_cells.py).</li><li><span class="ev-tag ev-measured">Measured</span> Each part fails alone: completeness tests find 29 of 57 defective records, staleness and coverage 22 of 57, and without the usage file the tool finds 39 of 57; requiring all 20 columns on every row flags 41 of 43 clean records (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> Together: 51 of 57 defective records flagged and 2 of 43 clean ones, 25 of 27 look-alike clean records left alone, and a person opens 53 of 100 records instead of all 100 (step_04_with_checks.py).</li><li><span class="ev-tag ev-measured">Measured</span> The usage export names 4 of the 7 shadow systems, and reports the traffic with no system id without attributing it (step_04_with_checks.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known misses: 6 of 57 defective records pass, 3 with a placeholder the word list does not hold and 3 with a bulk-refreshed review date; 2 of 43 clean records are flagged; 3 of 7 shadow systems stay unnamed (step_04_with_checks.py, step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (51/57 − 8/57) × 114 = 86 defective records found that a blank-cell check would miss, assuming 114 defective records in the inventory.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a result within 5 minutes of an inventory change or a usage export landing. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call; every test is a plain rule, and the field list and every number are my assumptions&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 44-inventory-check/src &amp;&amp; python3 inventory_check.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/44-inventory-check/src
+python3 step_01_no_test.py
+python3 step_02_blank_cells.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_checks.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>81 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Evidence log</dt><dd><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/44-inventory-check/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/44-inventory-check/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/44-inventory-check/README.md">Full README</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/44-inventory-check/skill">Agent Skill (staged, not published)</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Six of the 57 defective records pass (step_04 prints each one). Three carry a placeholder the word list does not hold, such as &quot;see wiki&quot;. Three carry a review date refreshed in bulk, which looks current and is not.</li><li>Two of the 43 clean records are flagged: production processes that run once a quarter look idle. Nothing in the record says so, so the idle test cannot know (step_03, step_04).</li><li>Three of the 7 shadow systems stay unnamed: one sends calls with no system id and two send theirs under a listed system&#x27;s id on the same model (step_03).</li><li>The test set and the rules share an author. I planted the changes and wrote the tests, so 51 of 57 shows the rules cover what I planted. The set includes cases built to be missed and cases built to look wrong, and I kept the quarterly false alarm in on purpose. Treat the result as a ceiling for these rules, not a rate on a real inventory, which I have not tested.</li><li>A PASS means the record passed these rules. It does not mean the inventory is right. The tool cannot tell whether a named owner still works at the bank, whether a purpose statement is true, or whether a model id in the export is the one the vendor actually served.</li><li>The usage tests need a gateway that logs a system id and a model id on every call, and the same ids in the inventory. When no usage row matches an inventory id, the tool says so.</li><li>The inventory is read as JSON, and enum values are case-sensitive. The field list is mine.</li><li>Hypothetical: a real inventory has messier fields than this set, and the share of defects the tests find there will be lower. I have not run it on one.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Builds on</h3><ul class="rel"><li><a href="11-tiergate-ai-usecase-intake.html"><span class="pid">11</span> TierGate</a> <span class="muted">case study</span></li><li><a href="16-controlmap-ai-obligation-crosswalk.html"><span class="pid">16</span> ControlMap</a> <span class="muted">case study</span></li><li><a href="28-tool-schema-drift.html"><span class="pid">28</span> Tool Schema Drift</a> <span class="muted">check</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="22-shadowscan-unsanctioned-ai-discovery.html"><span class="pid">22</span> ShadowScan</a> <span class="muted">case study</span></li></ul><h3>Same category: Model risk and governance</h3><ul class="rel"><li><a href="29-tprm-gap-map.html"><span class="pid">29</span> TPRM Gap Map</a> <span class="muted">check</span></li><li><a href="48-controlmap.html"><span class="pid">48</span> ControlMap CLI</a> <span class="muted">check</span></li><li><a href="55-challenge-pack.html"><span class="pid">55</span> challenge-pack</a> <span class="muted">check</span></li><li><a href="56-aigf-checks.html"><span class="pid">56</span> aigf-checks</a> <span class="muted">check</span></li><li><a href="70-fairlens.html"><span class="pid">70</span> FairLens CLI</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="43-agent-breaker.html">← 43 agent-breaker</a><a rel="next" href="45-concentration-register.html">45 Concentration Register (VendorLens extension) →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
+  No project is deployed or used in production.</p>
+</footer>
+</body>
+</html>

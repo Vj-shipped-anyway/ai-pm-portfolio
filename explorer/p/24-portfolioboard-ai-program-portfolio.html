@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 PortfolioBoard: AI PM Portfolio</title>
+<meta name="description" content="A portfolio prototype for running a bank&#x27;s AI programs on gate evidence instead of owner-picked colors: an evidence status per program, a capacity grid for scarce reviewers, dependency propagation, a pull rule that suggests what to pause, and a benefit-at-risk rollup. Aligned to the NIST AI RMF &#x27;Govern&#x27; function and compared with SR 26-2, the model risk guidance that replaced its 2011 predecessor (SR 11-7) in April 2026.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-govern-the-intake">Govern the intake</a> / 24</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">24</span> case study · Four-step walkthrough + Streamlit app</p>
+  <h1>PortfolioBoard — An AI Program Portfolio Run on Gate Evidence, Capacity and Dependencies</h1>
+  <p class="lede">A portfolio prototype for running a bank&#x27;s AI programs on gate evidence instead of owner-picked colors: an evidence status per program, a capacity grid for scarce reviewers, dependency propagation, a pull rule that suggests what to pause, and a benefit-at-risk rollup. Aligned to the NIST AI RMF &#x27;Govern&#x27; function and compared with SR 26-2, the model risk guidance that replaced its 2011 predecessor (SR 11-7) in April 2026.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../24-portfolioboard-ai-program-portfolio/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/24-portfolioboard-ai-program-portfolio">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>A modeled bank runs 30 AI programs. Once a month each owner picks a red, amber or green status and sends it to the head of the AI program office with a benefit estimate. [measured] 19 of 30 programs (63.3%) report green, and the report carries no evidence behind any of them. Against what each program&#x27;s evidence says, [measured] 4 of those 19 green programs fail a gate criterion, [measured] 6 sit behind a red or slipped upstream program, [measured] 6 of 16 team-quarters have demand above supply, and [measured] 2 of 5 stages hold more programs than their limit.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+  <p>PortfolioBoard, a status layer for the program office: an evidence status per program from the gate criteria and their freshness; a capacity grid of planned demand against supply for four teams over four quarters; dependency propagation that names the red or slipped upstream programs behind each program; a pull rule that suggests which programs to pause when a stage is above its work-in-progress limit and how to spend the scarce review team; and a benefit-at-risk rollup, labeled modeled.</p>
+  <p class='muted'>Repository index summary: Evidence-based status per program, capacity grid for scarce reviewers, dependency propagation, work-in-progress pull rule, benefit-at-risk rollup over 30 synthetic programs</p>
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+  <p>Inputs are the synthetic files in <code>24-portfolioboard-ai-program-portfolio/data/</code>; outputs are what each script prints
+  . Each step's first docstring line, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_rag_status_report.py</code><span class="step-doc">Step 1 - Before PortfolioBoard: the monthly red-amber-green report.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_rag_attention_list.py</code><span class="step-doc">Step 2 - With the basic approach: read the red-amber-green report as sent.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where the red-amber-green report breaks: six named deficiencies, each with a count.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_portfolioboard.py</code><span class="step-doc">Step 4 - The fix: PortfolioBoard.</span></li></ol>
+  <figure><img src="../../24-portfolioboard-ai-program-portfolio/assets/portfolioboard-flow.svg" alt="Flow diagram for PortfolioBoard, drawn by the author"><figcaption>Flow diagram from <code>24-portfolioboard-ai-program-portfolio/assets/portfolioboard-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> 23 of 30 statuses change once evidence is applied (20 worse than reported, 3 better; step_04). 16 of 19 green reports are not green on the board.</li><li><span class="ev-tag ev-measured">Measured</span> The board shows the true status for 27 of 30 programs; the report does for 7 of 30 (step_04). This agreement is by construction apart from the 3 false attestations the generator planted, which the board cannot see.</li><li><span class="ev-tag ev-measured">Measured</span> Reviewers: 6 of 16 team-quarters are over; model risk review is over in 4 of 4 quarters, 161.9% of supply at worst (step_03).</li><li><span class="ev-tag ev-measured">Measured</span> Work in progress: build holds 8 against a limit of 6 and pilot 6 against 5 (step_03).</li><li><span class="ev-tag ev-measured">Measured</span> Review queue: 12.7 weeks waiting at the gates after build and pilot against 3.1 weeks after idea and discovery (step_03).</li><li><span class="ev-tag ev-modeled">Modeled</span> Benefit at risk: $20.25M of $60.35M (33.6%) sits on programs that are red by evidence; the report shows $2.15M as red. Owner estimates, never measured benefit.</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (27 − 7) ÷ 30 × 35 = about 23.3 owners and sponsors who see a true status for their program, assuming one sponsor per 3 programs and that the board is read and acted on.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a nightly status run on a gate-evidence feed from the systems that hold reviews and approvals. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>yes, <code>src/app.py</code>, importing pandas, plotly, streamlit</dd>
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;The programs, owners and teams are invented, and no model is used anywhere in this repo&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/24-portfolioboard-ai-program-portfolio/src
+python3 step_01_rag_status_report.py
+python3 step_02_rag_attention_list.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_portfolioboard.py</code></pre><p>The step scripts use the Python standard library only; the Streamlit app needs <code>src/requirements.txt</code> (streamlit&gt;=1.32,&lt;1.40, pandas&gt;=2.0, numpy&gt;=1.24, plotly&gt;=5.18).</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>none</dd>
+    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Evidence log</dt><dd><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/24-portfolioboard-ai-program-portfolio/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/24-portfolioboard-ai-program-portfolio/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/24-portfolioboard-ai-program-portfolio/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>known limit: 3 programs show AMBER but are truly RED, 10 of 30 carry stale evidence</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Built on by</h3><ul class="rel"><li><a href="32-evidence-gate.html"><span class="pid">32</span> Evidence Gate</a> <span class="muted">check</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="11-tiergate-ai-usecase-intake.html"><span class="pid">11</span> TierGate</a> <span class="muted">case study</span></li><li><a href="12-valueledger-ai-benefit-tracking.html"><span class="pid">12</span> ValueLedger</a> <span class="muted">case study</span></li><li><a href="16-controlmap-ai-obligation-crosswalk.html"><span class="pid">16</span> ControlMap</a> <span class="muted">case study</span></li><li><a href="19-incidentledger-ai-incident-response.html"><span class="pid">19</span> IncidentLedger</a> <span class="muted">case study</span></li><li><a href="21-adoptionpulse-ai-enablement-funnel.html"><span class="pid">21</span> AdoptionPulse</a> <span class="muted">case study</span></li></ul><h3>Same category: Govern the intake</h3><ul class="rel"><li><a href="18-vendorlens-ai-vendor-due-diligence.html"><span class="pid">18</span> VendorLens</a> <span class="muted">case study</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="23-scopekeeper-agent-permission-review.html">← 23 ScopeKeeper</a><a rel="next" href="25-killswitch-ai-fallback-drills.html">25 KillSwitch →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
+  No project is deployed or used in production.</p>
+</footer>
+</body>
+</html>

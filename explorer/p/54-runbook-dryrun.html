@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>54 runbook-dryrun: AI PM Portfolio</title>
+<meta name="description" content="I wanted to know how much of an incident runbook can be checked before anyone is paged, and what a dry run has to hold to be worth reading. This is a command-line tool. It reads a runbook written in a small YAML subset, walks it against a snapshot of system state without running anything, and holds at every approval gate until a record is on file that was given by a different person, in the right role, for the exact command that is about to run, inside its time limit. It prints READY, WAITING or BLOCKED.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-ai-operations-agents-evals-and-gates">AI operations: agents, evals and gates</a> / 54</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">54</span> check · Command line</p>
+  <h1>runbook-dryrun: an incident runbook you can dry-run, with the approval gate held</h1>
+  <p class="lede">I wanted to know how much of an incident runbook can be checked before anyone is paged, and what a dry run has to hold to be worth reading. This is a command-line tool. It reads a runbook written in a small YAML subset, walks it against a snapshot of system state without running anything, and holds at every approval gate until a record is on file that was given by a different person, in the right role, for the exact command that is about to run, inside its time limit. It prints READY, WAITING or BLOCKED.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../54-runbook-dryrun/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/54-runbook-dryrun">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>The owner of an AI-operations runbook (a model rollback, a fallback route, a tool switch-off) writes it as a page, and its first real test is the incident. The person on call finds an unfilled parameter, a precondition that is not true, or an approval that covers a different target while the system is already degraded. [measured] On 94 synthetic drill cases, 53 of 94 go wrong only while someone follows the runbook; in 25 of them a high-risk change goes ahead with no valid approval, and 12 of the 53 stop or send a bad command after a write step has already gone through (step_01_prose_runbook.py). A dry run that prints the commands does not help with any of those.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+  <p>runbook-dryrun is a command that reads a runbook in a small YAML subset and walks it without running anything. It applies three checks in order. Lint reads the runbook alone: a duplicate step id, a {{name}} that params does not define, a precondition on a state key nobody declares, and a high-risk write with no approval gate are errors; a medium or high write with no rollback is a warning. The state walk renders each command against a copy of the snapshot, applies the sets each step declares, and stops at the first precondition that fails, a key the snapshot lacks or a value of the wrong type. The gate holds at each approval step until a record exists from a different person than the requester, in the gate&#x27;s role, for the digest of the exact rendered command, inside its time limit (30 minutes unless the gate says otherwise). The verdict is BLOCKED on any error, WAITING when a gate has no record yet, otherwise READY. dryrun exits 1 at the level you choose (BLOCKED by default) and 2 for input it cannot read. Nothing is ever executed and there is no model call; the rules are plain code you can read.</p>
+  <p class='muted'>Repository index summary: An incident runbook you can dry-run, with the approval gate held</p>
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+  <p>Inputs are the synthetic files in <code>54-runbook-dryrun/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's first docstring line, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_prose_runbook.py</code><span class="step-doc">Step 1 - Status quo: the runbook is a page, and the first test of it is the incident.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_echo_dry_run.py</code><span class="step-doc">Step 2 - The common basic approach: a dry-run flag that prints every command.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where each part fails when used alone.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_dryrun.py</code><span class="step-doc">Step 4 - The fix: lint, state and gate together, with a hold at every approval gate.</span></li></ol>
+  <figure><img src="../../54-runbook-dryrun/assets/runbook-dryrun-flow.svg" alt="Flow diagram for runbook-dryrun, drawn by the author"><figcaption>Flow diagram from <code>54-runbook-dryrun/assets/runbook-dryrun-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> Nothing checked first: 53 of 94 cases go wrong in the run. 25 send a high-risk change ahead with no valid approval, and 12 of the 53 stop or garble after a write has gone through (step_01_prose_runbook.py).</li><li><span class="ev-tag ev-measured">Measured</span> A dry run that prints every command shows 5 of those 53 problems, calls 48 of 53 fine, and notices 0 of 16 invalid approvals (step_02_echo_dry_run.py).</li><li><span class="ev-tag ev-measured">Measured</span> Each part fails alone: lint catches 17 of 53 and blocks 0 of 41 clean or waiting cases; the state check catches 17 of 53 and blocks 3 of 41 wrongly; the gate catches 16 of 53 (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> Together: 46 of 53 blocked cases caught, 8 of 8 waiting cases held at the gate, the missing rollback warned in 4 of 4, 14 of 17 hard negatives pass; the verdict matches the planted truth in 84 of 94 (step_04_with_dryrun.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known miss: 7 of 53 pass as READY. mislabeled_effect 4 and world_drift 3; the tool trusts what a step says about itself and what the snapshot says about the world (step_03_deficiencies_exposed.py, step_04_with_dryrun.py).</li><li><span class="ev-tag ev-measured">Measured</span> False alarm: 3 of 41 clean or waiting cases are blocked, a snapshot that holds a number as text (step_04_with_dryrun.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (46/53 − 5/53) × 12 = 9.3 defective runbook runs a year caught before anyone follows them that a printed dry run would miss, assuming 12 such runs reach the tool each year.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a verdict within 30 seconds of the request, on a snapshot read no more than 5 minutes earlier. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;Nothing is ever executed and there is no model call; the rules are plain code you can read&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 54-runbook-dryrun/src &amp;&amp; python3 runbook_dryrun.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/54-runbook-dryrun/src
+python3 step_01_prose_runbook.py
+python3 step_02_echo_dry_run.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_dryrun.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>73 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Evidence log</dt><dd><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/54-runbook-dryrun/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/54-runbook-dryrun/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/54-runbook-dryrun/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>7 of the 53 blocked cases pass as READY (step_04 prints each one). Four are a step that changes production but is declared effect: read, risk: low, so nothing gates it (mislabeled_effect). Three are a snapshot that went stale between the dry run and the real one (world_drift). The tool trusts what the runbook says about itself and what the snapshot says about the world. It does not read a command to see what it does.</li><li>3 of 41 clean or waiting cases are blocked. The snapshot holds a number as text (&quot;12&quot; against &gt;= 5), and the tool refuses to guess and says so. That is a false alarm by design: a stricter tool, not a smarter one.</li><li>The test set and the rules share an author. I planted the defects and wrote the checks, so 46 of 53 shows the checks cover what I planted. I added hard negatives that could trip a rule (a placeholder in a note, a low-risk write with no gate, a second valid approval beside the requester&#x27;s own, an approval exactly at its time limit) and the two kinds a dry run cannot see. Treat the numbers as a ceiling for these rules, not a rate on real runbooks, which I have not tested.</li><li>The sets a step declares are the author&#x27;s claim, and the tool applies them as written.</li><li>An approval is bound to the rendered text of one command. It does not prove the approver read it, and role names are taken as written, with no directory lookup.</li><li>Runbooks are linear: no branches, loops or parallel steps. The YAML is a subset (data/README.md lists it); a value that contains : must be quoted.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Builds on</h3><ul class="rel"><li><a href="19-incidentledger-ai-incident-response.html"><span class="pid">19</span> IncidentLedger</a> <span class="muted">case study</span></li><li><a href="27-agentkit-reference-agent-and-playbook.html"><span class="pid">27</span> AgentKit</a> <span class="muted">case study</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li><li><a href="25-killswitch-ai-fallback-drills.html"><span class="pid">25</span> KillSwitch</a> <span class="muted">case study</span></li></ul><h3>Same category: AI operations: agents, evals and gates</h3><ul class="rel"><li><a href="28-tool-schema-drift.html"><span class="pid">28</span> Tool Schema Drift</a> <span class="muted">check</span></li><li><a href="31-intake-tier-action.html"><span class="pid">31</span> Intake Tier Action</a> <span class="muted">check</span></li><li><a href="32-evidence-gate.html"><span class="pid">32</span> Evidence Gate</a> <span class="muted">check</span></li><li><a href="33-shadow-score.html"><span class="pid">33</span> Shadow Score</a> <span class="muted">check</span></li><li><a href="34-audit-chain.html"><span class="pid">34</span> audit-chain (hash-chained log)</a> <span class="muted">check</span></li><li><a href="35-tiergate.html"><span class="pid">35</span> TierGate Skill</a> <span class="muted">check</span></li><li><a href="37-entitlement-canary.html"><span class="pid">37</span> Entitlement Canary (leak test for retrieval)</a> <span class="muted">check</span></li><li><a href="38-injection-pack.html"><span class="pid">38</span> Injection Pack</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="53-feature-contract.html">← 53 feature-contract (schema check)</a><a rel="next" href="55-challenge-pack.html">55 challenge-pack →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
+  No project is deployed or used in production.</p>
+</footer>
+</body>
+</html>

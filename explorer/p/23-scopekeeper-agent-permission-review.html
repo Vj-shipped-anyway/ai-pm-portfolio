@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23 ScopeKeeper: AI PM Portfolio</title>
+<meta name="description" content="A portfolio prototype for cutting an AI agent&#x27;s permissions to what it actually uses: a usage-versus-grant diff, a breadth score, a proposed least-privilege scope set per agent, a dry-run replay of 90 days of calls and a risk ranking. Aligned to the least-privilege theme of NIST SP 800-53 Rev 5 (control AC-6), the excessive-agency theme in the OWASP LLM Top 10, the NIST AI RMF and the ongoing-monitoring expectation in SR 26-2 (which replaced SR 11-7, the 2011 predecessor, in April 2026).">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-defend-in-production">Defend in production</a> / 23</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">23</span> case study · Four-step walkthrough + Streamlit app</p>
+  <h1>ScopeKeeper — Agent Permission Review for Tool-Calling AI Agents</h1>
+  <p class="lede">A portfolio prototype for cutting an AI agent&#x27;s permissions to what it actually uses: a usage-versus-grant diff, a breadth score, a proposed least-privilege scope set per agent, a dry-run replay of 90 days of calls and a risk ranking. Aligned to the least-privilege theme of NIST SP 800-53 Rev 5 (control AC-6), the excessive-agency theme in the OWASP LLM Top 10, the NIST AI RMF and the ongoing-monitoring expectation in SR 26-2 (which replaced SR 11-7, the 2011 predecessor, in April 2026).</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../23-scopekeeper-agent-permission-review/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/23-scopekeeper-agent-permission-review">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>A modeled bank runs 15 AI agents that call tools through scopes (read an account, write a ledger entry, send an e-mail, initiate a payment). Scopes are granted at launch and added over time, and the control is an annual recertification where the manager approves what is on the list. Nobody compares the grants with the calls the agent made. [measured] The review approved 182 of 184 grants (98.9%) and removed 2, both for a missing ticket. [measured] The call log shows 69 of 184 grants (37.5%) with no call in 90 days, and the generator&#x27;s truth says 71 grants (38.6%) are not needed by the agent that holds them.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+  <p>ScopeKeeper, a review layer that reads the grants and 90 days of calls: a usage-versus-grant diff that credits untagged shared-account calls to every agent that could have made them; a breadth score per agent; a proposed least-privilege scope set that keeps what was called, removes what was not and replaces a wildcard by the scopes used; a dry-run replay of the 90 days under the proposal; and a risk ranking of agents. A person approves every change. No model is used.</p>
+  <p class='muted'>Repository index summary: Usage-versus-grant diff, breadth score, proposed least-privilege scope set per agent, dry-run replay of 90 days of calls, risk ranking</p>
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+  <p>Inputs are the synthetic files in <code>23-scopekeeper-agent-permission-review/data/</code>; outputs are what each script prints
+  . Each step's first docstring line, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_status_quo.py</code><span class="step-doc">Step 1 - Before ScopeKeeper: scopes are granted, and nobody compares them with the calls.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_annual_recertification.py</code><span class="step-doc">Step 2 - The basic approach: annual access recertification.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where annual recertification breaks: six named deficiencies, each with a count.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_scopekeeper.py</code><span class="step-doc">Step 4 - With ScopeKeeper: usage-versus-grant diff, least-privilege proposal, dry-run replay.</span></li></ol>
+  <figure><img src="../../23-scopekeeper-agent-permission-review/assets/scopekeeper-flow.svg" alt="Flow diagram for ScopeKeeper, drawn by the author"><figcaption>Flow diagram from <code>23-scopekeeper-agent-permission-review/assets/scopekeeper-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> Unneeded grants removed: 61 of 71 (85.9%) (step_04), against 1 of 71 (1.4%) for the annual review.</li><li><span class="ev-tag ev-measured">Measured</span> Effective entitlements: 211 before, 126 after, 40.3% cut (step_04). Narrowing 4 wildcards accounts for 12 of the cut.</li><li><span class="ev-tag ev-measured">Measured</span> Dry-run replay: 0 of 7,994 calls denied (step_04). This is by construction: the proposal is built from these same calls. The annual review&#x27;s own removals, replayed the same way, deny 142 calls (step_02).</li><li><span class="ev-tag ev-measured">Measured</span> Known limit: 8 quarterly grants are removed, and the next quarter would deny 51 legitimate calls (step_04, from rare_use_truth.csv). A 90-day log cannot show a quarterly scope. The fix is an owner attestation flag, designed and not built.</li><li><span class="ev-tag ev-measured">Measured</span> Second miss: 10 unneeded grants stay because untagged calls on shared accounts are credited to every agent that could have made them (step_04).</li><li><span class="ev-tag ev-measured">Measured</span> High-impact calls without the required human approval: 118 of 1,243 (9.5%) (step_03). ScopeKeeper surfaces them and ranks agents on them; it does not fix them.</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (4.07 − 0.07) × 200 = about 800 unneeded grants removed, assuming 200 agents in a bank&#x27;s estate, and about 680 legitimate calls denied next quarter until owners attest the periodic scopes.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: an attestation question on every removal proposal, answered inside the access-review queue. Designed in ARCHITECTURE.md, never built or tested with real owners.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>yes, <code>src/app.py</code>, importing pandas, plotly, streamlit</dd>
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;The calls are produced by a seeded script, not by an agent or a model, and no model is used anywhere in this repo&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/23-scopekeeper-agent-permission-review/src
+python3 step_01_status_quo.py
+python3 step_02_annual_recertification.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_scopekeeper.py</code></pre><p>The step scripts use the Python standard library only; the Streamlit app needs <code>src/requirements.txt</code> (streamlit&gt;=1.32,&lt;1.40, pandas&gt;=2.0, numpy&gt;=1.24, plotly&gt;=5.18).</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>none</dd>
+    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Evidence log</dt><dd><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/23-scopekeeper-agent-permission-review/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/23-scopekeeper-agent-permission-review/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/23-scopekeeper-agent-permission-review/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Known limit: 8 quarterly grants are removed, and the next quarter would deny 51 legitimate calls (step_04, from rare_use_truth.csv). A 90-day log cannot show a quarterly scope. The fix is an owner attestation flag, designed and not built.</li><li>known limit: 10 quarterly grants, 8 removed, 51 legitimate calls would be denied next quarter</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Built on by</h3><ul class="rel"><li><a href="30-payment-mandate-check.html"><span class="pid">30</span> Payment Mandate Check</a> <span class="muted">check</span></li><li><a href="59-scopekeeper.html"><span class="pid">59</span> ScopeKeeper CLI</a> <span class="muted">check</span></li><li><a href="61-mcp-scope-lint.html"><span class="pid">61</span> MCP Scope Lint</a> <span class="muted">check</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="05-agentwatch-agent-observability.html"><span class="pid">05</span> AgentWatch</a> <span class="muted">case study</span></li><li><a href="06-promptshield-prompt-injection-defense.html"><span class="pid">06</span> PromptShield</a> <span class="muted">case study</span></li><li><a href="08-oversightops-hitl-workflow.html"><span class="pid">08</span> OversightOps</a> <span class="muted">case study</span></li><li><a href="15-schemawatch-tool-schema-drift.html"><span class="pid">15</span> SchemaWatch</a> <span class="muted">case study</span></li><li><a href="16-controlmap-ai-obligation-crosswalk.html"><span class="pid">16</span> ControlMap</a> <span class="muted">case study</span></li><li><a href="22-shadowscan-unsanctioned-ai-discovery.html"><span class="pid">22</span> ShadowScan</a> <span class="muted">case study</span></li><li><a href="25-killswitch-ai-fallback-drills.html"><span class="pid">25</span> KillSwitch</a> <span class="muted">case study</span></li></ul><h3>Same category: Defend in production</h3><ul class="rel"><li><a href="20-corpusgate-rag-entitlements.html"><span class="pid">20</span> CorpusGate</a> <span class="muted">case study</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="22-shadowscan-unsanctioned-ai-discovery.html">← 22 ShadowScan</a><a rel="next" href="24-portfolioboard-ai-program-portfolio.html">24 PortfolioBoard →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
+  No project is deployed or used in production.</p>
+</footer>
+</body>
+</html>
