@@ -431,3 +431,30 @@ class TestRelevanceJudge(_NLIBase):
                       "D001v2-p1", "D001", "Card disputes must be acknowledged to the customer within 5 business days of receipt",
                       judge=_Judge("supported", "does_not_answer"))
         self.assertEqual(r["status"], "citation_invalid")
+
+
+class TestRepair3(_NLIBase):
+    """WI-INJ-4 repair 3: quantities are shown as the governing sentence (D-30); a skipped judge is recorded (F10-04)."""
+    Q = ("raj.credit", "What is the leveraged lending exposure limit?")
+    ANS = ("Leveraged lending is capped at 15 percent of the loan book.", "D003v2-p2", "D003",
+           "Leveraged lending exposure may not exceed 15 percent of the loan book")
+
+    def test_quantity_answer_shown_as_governing_sentence(self):
+        r = self._ask(*self.Q, *self.ANS, judge=_Judge("supported"))
+        self.assertEqual(r["status"], "answered")
+        self.assertEqual(r["answer"], "Leveraged lending exposure may not exceed 15 percent of the loan book.")
+        self.assertEqual(r["model_wording"], self.ANS[0])
+
+    def test_quantity_wording_kept_only_when_switched_off(self):
+        r = self._ask(*self.Q, *self.ANS, judge=_Judge("supported"), verbatim_quantities=False)
+        self.assertEqual(r["answer"], self.ANS[0])
+
+    def test_states_quantity(self):
+        from ewb.prompting import states_quantity
+        for t in ("start with replacement number two", "15 percent", "validated annually", "the third card"):
+            self.assertTrue(states_quantity(t), t)
+        self.assertFalse(states_quantity("Access needs manager approval and a ticket."))
+
+    def test_skipped_judge_is_recorded(self):
+        r = self._ask(*self.Q, *self.ANS, judge=None, require_judge=False)
+        self.assertEqual(r.get("judge"), {"skipped": True, "reason": "judge not required by configuration"})

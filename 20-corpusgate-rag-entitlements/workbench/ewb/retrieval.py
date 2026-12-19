@@ -72,6 +72,12 @@ def missing_topic_terms(question: str, text: str) -> list:
     return sorted(missing)
 
 
+def missing_question_words(question: str, text: str) -> list:
+    """The question's own words whose topic stem is missing from `text` (D-31): a hint for the judge, not a gate."""
+    miss = set(missing_topic_terms(question, text))
+    return list(dict.fromkeys(w for w in tokens(question) if w not in QUESTION_FRAME and _topic_stem(w) in miss))
+
+
 class Corpus:
     def __init__(self, raw: dict):
         self.version = raw.get("corpus_version", "unknown")

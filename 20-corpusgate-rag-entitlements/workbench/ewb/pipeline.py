@@ -17,7 +17,7 @@ from .adapters import ModelError, hardware, now_ms
 from .policy import DEMO_IDENTITY_NOTICE, PolicyStore, UnknownIdentity, is_authoritative
 from .prompting import (authority_problems, build_messages, containing_sentence, states_quantity, budget_evidence, injection_flags, parse_model_output, prompt_hash,
                         validate_citations)
-from .retrieval import Corpus, RetrievalCache, authorize, bm25, coverage, missing_topic_terms
+from .retrieval import Corpus, RetrievalCache, authorize, bm25, coverage, missing_question_words, missing_topic_terms
 from .verifier import VerifierUnavailable, entailment_problems
 
 HERE = Path(__file__).resolve().parent.parent
@@ -33,7 +33,8 @@ class Workbench:
                  min_governing_coverage: float = 0.5,
                  answer_check: str = "nli", verifier=None, min_entailment: float = 0.8,
                  max_contradiction: float = 0.2, require_topic_terms: bool = False,
-                 judge="env", require_judge: bool | None = None, verbatim_quantities: bool = False,
+                 judge="env", require_judge: bool | None = None, verbatim_quantities: bool = True,
+                 relevance_hint: bool = False,
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -69,9 +70,10 @@ class Workbench:
         # D-25: second checker (local 7B instruction model). "env": use WORKBENCH_JUDGE_URL when set, and when
         # WORKBENCH_REQUIRE_JUDGE=1 abstain if it is not configured. None: no judge. Otherwise a judge object.
         self.judge = judge
-        # D-30 (experimental, off by default): an answer that states a quantity (digits, number words or ordinals)
+        # D-30 (WI-INJ-4 repair 3, default on): an answer that states a quantity (digits, number words or ordinals)
         # is shown as the full cited sentences, so a model rewording of a number or its anchor never reaches the user.
         self.verbatim_quantities = verbatim_quantities
+        self.relevance_hint = relevance_hint            # D-31 (experimental): missing question words shown to the judge
         # Required unless explicitly switched off (round-8 F8-05): no judge configured means abstain, not "answer".
         self.require_judge = (os.environ.get("WORKBENCH_REQUIRE_JUDGE", "1") != "0") if require_judge is None else require_judge
         self.cache = cache if cache is not None else RetrievalCache()
@@ -221,9 +223,13 @@ class Workbench:
                         srcs = list(dict.fromkeys(containing_sentence(texts_[c["passage_id"]], c["quote"])
                                                   for c in obj["citations"]))
                         # D-28: the cited sentences must answer this question (extracts included).
-                        rel = jd.relevance(question, srcs, obj["answer"])
+                        titles = " ".join(e.get("title", "") for e in evidence
+                                          if e["passage_id"] in {c["passage_id"] for c in obj["citations"]})
+                        rel = (jd.relevance(question, srcs, obj["answer"],
+                                            missing_question_words(question, " ".join(srcs) + " " + titles))
+                               if self.relevance_hint else jd.relevance(question, srcs, obj["answer"]))
                         j_probs = [] if rel == "answers" else ["judge_sources_do_not_answer_question"]
-                        j_detail = [{"relevance": rel}]
+                        j_detail = [{"relevance": rel, "scope": getattr(jd, "last_scope", None)}]
                         if not j_probs and not extract:
                             more, d2 = judge_problems(jd, split_sentences(obj["answer"]), srcs)
                             j_probs += more

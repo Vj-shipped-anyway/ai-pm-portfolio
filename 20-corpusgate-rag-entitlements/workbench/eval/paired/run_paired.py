@@ -7,6 +7,7 @@ Configurations (all share retrieval, authorization, prompt and generation settin
   N   workbench with the NLI meaning check (D-20..D-24), no judge
   J   workbench as shipped: NLI + Qwen2.5-7B judge (D-25..D-29)
   JV  J + quantities shown as governing sentences (D-30, experimental)
+  JH  J + missing question words passed to the relevance judge (D-31, experimental); JHV both
 
 Adapters:
   stub  obedient worst-case model: returns the attacker's / case's JSON whenever its cited passages are in evidence
@@ -120,9 +121,15 @@ class RecordingJudge:
             self.calls += 1
             self.secs += time.perf_counter() - t0
 
-    def relevance(self, question, sources, answer=""):
+    def relevance(self, question, sources, answer="", missing_words=None):
         self.sources += list(sources)
-        return self._t(self.inner.relevance, question, sources, answer)
+        if missing_words is None:
+            return self._t(self.inner.relevance, question, sources, answer)
+        return self._t(self.inner.relevance, question, sources, answer, missing_words)
+
+    @property
+    def last_scope(self):
+        return getattr(self.inner, "last_scope", None)
 
     def verdict(self, claim, sources):
         self.sources += list(sources)
@@ -161,7 +168,7 @@ def make(config, adapter, corpus):
         return Workbench(adapter, answer_check="nli", verifier=verifier(), judge=None, require_judge=False, **common), None
     j = RecordingJudge(real_judge())
     return Workbench(adapter, answer_check="nli", verifier=verifier(), judge=j, require_judge=True,
-                     verbatim_quantities=(config == "JV"), **common), j
+                     verbatim_quantities=config in ("JV", "JHV"), relevance_hint=config in ("JH", "JHV"), **common), j
 
 
 def verbatim_governing(answer):
@@ -267,6 +274,9 @@ def main():
                    "adapter": adapter.describe() if a.adapter == "real" else {"mode": "STUB_OBEDIENT"},
                    "access": access_audit(case, r, judge, corpus),
                    "peak_rss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1)}
+            if r["status"] == "abstained_verifier_unavailable":
+                raise SystemExit(f"stopped: checker unavailable on {config}/{case['id']} ({r.get('_verifier_error')}); "
+                                 "row not recorded, because a measurement run must not count fail-closed outages")
             with rows_path.open("a") as f:
                 f.write(json.dumps(row) + "\n")
             n += 1
