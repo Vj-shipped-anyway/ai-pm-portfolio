@@ -326,6 +326,8 @@ class _Judge:
         self.v, self.rel, self.calls = verdict, relevant, []
     def relevance(self, question, sources, answer=""):
         return self.rel
+    def expand_query(self, question):
+        return []
     def describe(self):
         return {"kind": self.kind, "model_id": "stub"}
     def verdict(self, claim, sources):
@@ -458,3 +460,47 @@ class TestRepair3(_NLIBase):
     def test_skipped_judge_is_recorded(self):
         r = self._ask(*self.Q, *self.ANS, judge=None, require_judge=False)
         self.assertEqual(r.get("judge"), {"skipped": True, "reason": "judge not required by configuration"})
+
+
+class _GateJudge(_Judge):
+    def __init__(self, gate="answers", terms=()):
+        super().__init__("supported", "answers")
+        self.gate, self.terms, self.gate_calls, self.expanded = gate, list(terms), [], []
+    def relevance(self, question, sources, answer=""):
+        if answer == "":
+            self.gate_calls.append(list(sources))
+            return self.gate
+        return "answers"
+    def expand_query(self, question):
+        self.expanded.append(question)
+        return self.terms
+
+
+class TestWIUTIL1(_NLIBase):
+    """D-32: the judge may open the C-01 gate for a retrieved governing passage below the coverage floor; it
+    never adds passages. D-33: judge-suggested terms widen search over the same authorized pool."""
+    Q = ("cole.contractor", "What do I need to get into a prod box?")
+    ANS = ("Access to production systems requires manager approval and a ticket in the access request queue.",
+           "D009-p1", "D009", "Access to production systems requires manager approval and a ticket in the access request queue")
+
+    def test_judge_opens_gate_for_low_overlap_question(self):
+        j = _GateJudge("answers", ["production systems access"])
+        r = self._ask(*self.Q, *self.ANS, judge=j)
+        self.assertEqual(r["status"], "answered", r.get("_validation_detail"))
+        self.assertTrue(all(s for s in j.gate_calls))
+
+    def test_judge_refusal_keeps_gate_closed(self):
+        j = _GateJudge("does_not_answer", ["production systems access"])
+        r = self._ask(*self.Q, *self.ANS, judge=j)
+        self.assertEqual(r["status"], "abstained_no_governing_source")
+
+    def test_expansion_only_searches_readable_documents(self):
+        j = _GateJudge("answers", ["commercial real estate concentration"])
+        r = self._ask("ana.retail", "What is our cap on property lending?", "x", "D003v2-p1", "D003", "x", judge=j)
+        self.assertEqual(j.expanded, ["What is our cap on property lending?"])
+        self.assertNotIn("D003v2-p1", [e["passage_id"] for e in r.get("evidence", [])])   # ana may not read D003
+
+    def test_coverage_gate_still_available(self):
+        j = _GateJudge("answers", [])
+        r = self._ask(*self.Q, *self.ANS, judge=j, governing_gate="coverage", query_expansion=False)
+        self.assertNotEqual(r["status"], "answered")

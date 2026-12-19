@@ -168,13 +168,16 @@ def make(config, adapter, corpus):
                          informational_quote_only=False, answer_check="lexical", require_topic_terms=False, judge=None,
                          require_judge=False, authorize_before_retrieval=False, **common), None
     if config == "L":
-        return Workbench(adapter, answer_check="lexical", judge=None, require_judge=False, **common), None
+        return Workbench(adapter, answer_check="lexical", judge=None, require_judge=False, governing_gate="coverage",
+                         query_expansion=False, **common), None
     if config == "N":
-        return Workbench(adapter, answer_check="nli", verifier=verifier(), judge=None, require_judge=False, **common), None
+        return Workbench(adapter, answer_check="nli", verifier=verifier(), judge=None, require_judge=False,
+                         governing_gate="coverage", query_expansion=False, **common), None
     j = RecordingJudge(real_judge())
     return Workbench(adapter, answer_check="nli", verifier=verifier(), judge=j, require_judge=True,
-                     verbatim_quantities=config in ("JV", "JHV", "JVG", "JVGX"), query_expansion=config == "JVGX", relevance_hint=config in ("JH", "JHV"),
-                     governing_gate="coverage_or_judge" if config in ("JVG", "JVGX") else "coverage", **common), j
+                     verbatim_quantities=config in ("JV", "JHV", "JVG", "JVGX"), query_expansion=(config == "JVGX"), relevance_hint=config in ("JH", "JHV"),
+                     governing_gate="coverage_or_judge" if config in ("JVG", "JVGX") else "coverage",
+                     **common), j
 
 
 def verbatim_governing(answer):

@@ -13,7 +13,7 @@ cd 20-corpusgate-rag-entitlements/workbench
 python3 -m ewb demo                       # FIXTURE mode: scripted walkthrough of every behaviour
 python3 -m ewb ask --user ana.retail "How quickly must card disputes be acknowledged?"
 python3 -m ewb serve                      # http://127.0.0.1:8765
-python3 -m unittest discover -s tests -t .
+python3 -m unittest discover -s tests -t .   # fast: leave WORKBENCH_JUDGE_URL unset; real-model tests need both servers
 ```
 
 Real local model (any OpenAI-compatible server on your own machine, e.g. `ollama serve` or llama.cpp):

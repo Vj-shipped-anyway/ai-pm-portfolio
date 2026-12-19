@@ -34,8 +34,8 @@ class Workbench:
                  answer_check: str = "nli", verifier=None, min_entailment: float = 0.8,
                  max_contradiction: float = 0.2, require_topic_terms: bool = False,
                  judge="env", require_judge: bool | None = None, verbatim_quantities: bool = True,
-                 relevance_hint: bool = False, governing_gate: str = "coverage",
-                 query_expansion: bool = False,
+                 relevance_hint: bool = False, governing_gate: str = "coverage_or_judge",
+                 query_expansion: bool = True,
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -156,7 +156,8 @@ class Workbench:
         if (self.query_expansion and self.require_authoritative
                 and not self._governing_covers(question, [h for h in hits if h["authority"] == "authoritative"])):
             try:
-                terms = self._get_judge().expand_query(question)
+                jd = self._get_judge()
+                terms = jd.expand_query(question) if jd is not None else []
             except VerifierUnavailable as e:
                 trace.append({"step": "query_expansion", "ok": False, "error": "verifier_unavailable"})
                 result.update(status="abstained_verifier_unavailable", _verifier_error=str(e),

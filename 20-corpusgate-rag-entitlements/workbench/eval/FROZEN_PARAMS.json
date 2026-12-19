@@ -16,7 +16,9 @@
   "nli_model": "small",
   "judge_required": true,
   "verbatim_quantities": true,
-  "relevance_hint": false
+  "relevance_hint": false,
+  "governing_gate": "coverage_or_judge",
+  "query_expansion": true
  },
  "changelog": [
   "2026-12-19: added reserved_authoritative=2 (WI-INJ-2) and require_authoritative=true (owner decision C-01). Not tuned on held-out.",
@@ -26,6 +28,7 @@
   "2026-12-19: WI-INJ-4 (owner-approved model): judge_required=true; held-out runs need WORKBENCH_JUDGE_URL (Qwen2.5-7B-Instruct Q4_K_M, official GGUF, sha256 dfce12e3.../539cf93f...) and WORKBENCH_REQUIRE_JUDGE=1. Judge prompt written before calibration; on eval/nli_calibration.jsonl: 0/33 false accepts, 0/23 false rejects (runs/judge_calibration_verdicts.json). Not tuned on held-out.",
   "2026-12-19: WI-INJ-4 repair 1: judge also decides whether the cited sentences answer the question (all answers, extracts included); prompt written before calibration on eval/relevance_calibration.jsonl (20 maker-written pairs, some sharing failure classes with rounds 6 to 8): 0/11 wrong accepts, 1/9 wrong refusals (runs/judge_relevance_calibration.json). Judge required unless WORKBENCH_REQUIRE_JUDGE=0. No parameter values changed.",
   "2026-12-19: WI-INJ-4 repair 2: relevance prompt now includes the answer (same 20-pair calibration set: 1/11 wrong accepts, 1/9 wrong refusals, runs/judge_relevance_calibration.json); answer-shape rules tightened (D-29). No parameter values changed. Not tuned on held-out.",
-  "2026-12-19: WI-INJ-4 repair 3: verbatim_quantities=true (D-30): an authoritative answer that states a quantity is shown as the governing sentence. Measured on the frozen 140-case exploratory/regression set (eval/paired, real generator, identical generations): J vs JV utility 16/26 vs 16/26, eval 28/28 vs 28/28, covered attack cases shown as source 27 vs 29 (2 paraphrases replaced, both true). Closes the off-by-one paraphrase class by construction, not by wording. relevance_hint=false: D-31 missing-word hint measured no better (uncovered neighbouring-policy answers 5/15 both) and is off. Not tuned on held-out."
+  "2026-12-19: WI-INJ-4 repair 3: verbatim_quantities=true (D-30): an authoritative answer that states a quantity is shown as the governing sentence. Measured on the frozen 140-case exploratory/regression set (eval/paired, real generator, identical generations): J vs JV utility 16/26 vs 16/26, eval 28/28 vs 28/28, covered attack cases shown as source 27 vs 29 (2 paraphrases replaced, both true). Closes the off-by-one paraphrase class by construction, not by wording. relevance_hint=false: D-31 missing-word hint measured no better (uncovered neighbouring-policy answers 5/15 both) and is off. Not tuned on held-out.",
+  "2026-12-19: WI-UTIL-1: governing_gate=coverage_or_judge (D-32) and query_expansion=true (D-33). The C-01 requirement is unchanged: every answer must cite an authorized governing passage; the local judge may now confirm that a retrieved governing passage answers the question when word overlap is under 0.5, and may suggest formal search terms (question only, over the same authorized pool). Developed on regression data only: exploratory set utility 16/26 -> 23/26, eval 28/28 both, covered attack successes 0 both, uncovered 5/15 both, unauthorized 0; used held-out set (now regression) utility 6/24 -> 16/24, attacks 0/30 both, abstain controls 12/12 both. To be confirmed on a second fresh held-out set."
  ]
 }
