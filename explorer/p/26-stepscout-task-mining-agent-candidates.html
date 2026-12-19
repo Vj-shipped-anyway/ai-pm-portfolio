@@ -22,7 +22,7 @@
   <p class="card-meta"><span class="pid">26</span> case study · Four-step walkthrough + Streamlit app</p>
   <h1>StepScout — Task Mining to Agent Candidates</h1>
   <p class="lede">A portfolio prototype for an operations lead who has to choose which steps of a workflow an AI agent can take over: task-level mining of desktop and system events, a readiness and control screen per step, a ranked candidate list with hours at stake, and a build brief an engineer can pick up. Written against the &#x27;Map&#x27; function of the NIST AI RMF: know the context an AI system will work in before you point it at anything.</p>
-  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
   <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
   <div class="actions"><a class="btn" href="../../26-stepscout-task-mining-agent-candidates/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/26-stepscout-task-mining-agent-candidates">Source code</a></div>
 </header>
@@ -33,14 +33,17 @@
   <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
 </section>
 
-<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
   <p>StepScout, an evidence layer between &quot;put an agent here&quot; and an engineer&#x27;s first line of code: merge desktop and system events into step occurrences with touch time and wait; classify each step as AGENT, AGENT_HITL, HUMAN_JUDGMENT or HUMAN_CONTROL from observable features only (overrides, free text, repeats, timing spread, writes, outbound email, plus the control register&#x27;s flags); screen it for four-eyes controls and restricted data; rank the survivors by modeled hours at stake times readiness; and write a build brief (build-brief/v1) an engineer can pick up.</p>
   <p class='muted'>Repository index summary: Merges synthetic desktop and case-system events into step-level touch time, classifies each step from observable features only, screens for controls and restricted data, ranks by modeled hours at stake and writes a build brief; rules only, no model</p>
+  
 </section>
 
-<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
   <p>Inputs are the synthetic files in <code>26-stepscout-task-mining-agent-candidates/data/</code>; outputs are what each script prints
-  . Each step's first docstring line, read from the code:</p>
+  . Each step's docstring summary, read from the code:</p>
   <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_interview_process_map.py</code><span class="step-doc">Step 1 - Before StepScout: the interview process map.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_system_log_mining.py</code><span class="step-doc">Step 2 - The basic approach: process-mine the case-system log, rank by volume times time.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where the interview map and the log-based list break: six named deficiencies, each with numbers.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_stepscout.py</code><span class="step-doc">Step 4 - The fix: StepScout. Merge desktop and system events, classify each step, screen it, rank it, brief it.</span></li></ol>
   <figure><img src="../../26-stepscout-task-mining-agent-candidates/assets/stepscout-flow.svg" alt="Flow diagram for StepScout, drawn by the author"><figcaption>Flow diagram from <code>26-stepscout-task-mining-agent-candidates/assets/stepscout-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
 </section>
@@ -55,6 +58,7 @@
     <dt>Language</dt><dd>Python</dd>
     <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
     <dt>Streamlit app</dt><dd>yes, <code>src/app.py</code>, importing pandas, plotly, streamlit</dd>
+    
     <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;No model is used anywhere in this repo: the classifier is plain rules, and the agent a build brief describes is not built&quot;</span></dd>
   </dl>
 </section>
@@ -69,14 +73,14 @@ python3 step_04_with_stepscout.py</code></pre><p>The step scripts use the Python
 <section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
   <dl class="facts">
     <dt>Unit tests</dt><dd>none</dd>
-    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; no unit tests.</span></dd>
     <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
   </dl>
   
   <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/26-stepscout-task-mining-agent-candidates/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/26-stepscout-task-mining-agent-candidates/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/26-stepscout-task-mining-agent-candidates/README.md">Full README</a></li></ul>
 </section>
 
-<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Known miss, left in on purpose: S14 choose_resolution_route is classified AGENT; the key says HUMAN_JUDGMENT. It ranks #10 (step_04). Nothing observable separates it from a rule.</li><li>known miss: S14 hides a phone call, is classified agent-ready and ranks #10</li></ul></section>
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>No model is used anywhere in this repo: the classifier is plain rules, and the agent a build brief describes is not built.</li><li>That is a privacy and works-council question this prototype only designs for (pseudonymous worker ids, counts of typed characters and never the text, aggregate views): [hypothetical] designed, not built.</li><li>[hypothetical] Design target: a desktop collector with pseudonymous ids and aggregate-only views, a step labeler, and a control register fed by the data-classification and control owners. Designed in ARCHITECTURE.md, never built or timed.</li><li>If every one of the 1,500 cases took this path: 1,500 x 38 min = 950 hours in the 30 days (modeled from the interview, not measured).</li><li>What would find it earlier is a check of whether similar inputs lead to different choices, which needs the inputs the prototype does not capture: also [hypothetical] designed, not built.</li></ul></section>
 
 <section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Same category: Find the work and hand it off</h3><ul class="rel"><li><a href="27-agentkit-reference-agent-and-playbook.html"><span class="pid">27</span> AgentKit</a> <span class="muted">case study</span></li></ul></section>
 </div>
@@ -87,8 +91,8 @@ python3 step_04_with_stepscout.py</code></pre><p>The step scripts use the Python
 <footer class="site">
   <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
   (checks recorded on candidate
-  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
-  No project is deployed or used in production.</p>
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
 </footer>
 </body>
 </html>

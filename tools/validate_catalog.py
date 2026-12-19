@@ -39,7 +39,7 @@ ALLOWED = {
     "inference": {"none", "fixture", "real self-hosted model", "hosted model API", "unclassified"},
     "demo": {"unavailable", "recorded", "interactive"},
 }
-REQUIRED = ["id", "slug", "name", "kind", "category", "tagline", "problem", "what_the_code_does",
+REQUIRED = ["id", "slug", "name", "kind", "category", "tagline", "problem", "product_as_designed",
             "results", "workflow", "technology", "inference", "inference_evidence", "artifacts",
             "links", "status", "related"]
 
@@ -101,6 +101,8 @@ def main() -> int:
             fail("inference", f"{pid}: {p['inference']} without evidence")
         if p["inference"] in ("real self-hosted model", "hosted model API") and "run:" not in p["inference_evidence"]:
             fail("inference", f"{pid}: real inference claimed without a recorded run")
+        if p.get("inference_review_needed"):
+            fail("inference", f"{pid}: README or src/ mentions a stand-in model component; add a reviewed label to catalog/overrides.json")
         if p["inference"] == "unclassified":
             fail("inference", f"{pid}: model client found in code; classify by hand")
 

@@ -22,7 +22,7 @@
   <p class="card-meta"><span class="pid">58</span> check · Command line</p>
   <h1>plant (synthetic data with answer keys): plant the failure, keep the key</h1>
   <p class="lede">I could not say how good a checker was, because the test data never recorded what was wrong with it. plant is a command-line tool: you give it a seed and a list of behaviors to plant, and it writes the data, a separate answer key and a manifest, then scores whatever a checker flags against the key, behavior by behavior.</p>
-  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
   <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
   <div class="actions"><a class="btn" href="../../58-plant/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/58-plant">Source code</a></div>
 </header>
@@ -33,14 +33,17 @@
   <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
 </section>
 
-<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
   <p>plant is a command that writes test data and keeps the answer. You give it a spec: a seed, columns, and named behaviors. Each behavior has a role, positive for a failure the checker should flag or negative for a look-alike it should leave alone, an exact count and the change to make (scale, shift, set, append or duplicate). It writes the data with no label column, a separate key with one line per planted row and the exact change, and a manifest with the seed and hashes. Planted rows never overlap, and a row that is not in the key is clean by construction. Then score reads the row ids a checker flagged and reports, behavior by behavior, failures found, look-alikes flagged and clean rows flagged. It exits 1 when a failure behavior is found less often than the minimum recall you set, and 2 for input it cannot use. There is no model call.</p>
   <p class='muted'>Repository index summary: Synthetic data with a planted failure and its answer key</p>
+  
 </section>
 
-<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
   <p>Inputs are the synthetic files in <code>58-plant/data/</code>; outputs are what each script prints
-  and what the tool writes. Each step's first docstring line, read from the code:</p>
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
   <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_no_key.py</code><span class="step-doc">Step 1 - Status quo: bad data is added by hand and nothing records what was added.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_is_bad_column.py</code><span class="step-doc">Step 2 - The common basic approach: random corruption and one is_bad column.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_what_it_hides.py</code><span class="step-doc">Step 3 - What the is_bad column hides.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_a_key.py</code><span class="step-doc">Step 4 - The fix: plant. A seed, planted behaviors, and a separate answer key.</span></li></ol>
   <figure><img src="../../58-plant/assets/plant-flow.svg" alt="Flow diagram for plant (synthetic data with answer keys), drawn by the author"><figcaption>Flow diagram from <code>58-plant/assets/plant-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
 </section>
@@ -55,6 +58,7 @@
     <dt>Language</dt><dd>Python</dd>
     <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
     <dt>Streamlit app</dt><dd>no</dd>
+    
     <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call&quot;</span></dd>
   </dl>
 </section>
@@ -69,7 +73,7 @@ python3 step_04_with_a_key.py</code></pre><p>The step scripts use the Python sta
 <section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
   <dl class="facts">
     <dt>Unit tests</dt><dd>65 test functions in <code>tests/</code></dd>
-    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 65 unit tests pass.</span></dd>
     <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
   </dl>
   
@@ -87,8 +91,8 @@ python3 step_04_with_a_key.py</code></pre><p>The step scripts use the Python sta
 <footer class="site">
   <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
   (checks recorded on candidate
-  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
-  No project is deployed or used in production.</p>
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
 </footer>
 </body>
 </html>

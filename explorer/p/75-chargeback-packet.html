@@ -22,7 +22,7 @@
   <p class="card-meta"><span class="pid">75</span> check · Project folder</p>
   <h1>chargeback-packet (merchant dispute evidence): the packet checked against the list before the clock runs out</h1>
   <p class="lede">I wanted to know how many dispute response packets go out with a fault that a person could have caught while the window was still open, and what it takes to catch them. This is a command-line tool that takes a dispute case and its packet, looks up the evidence list for the reason code, runs the response clock, checks that the documents agree with the case, and prints READY, FIX or LATE.</p>
-  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
   <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
   <div class="actions"><a class="btn" href="../../75-chargeback-packet/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/75-chargeback-packet">Source code</a></div>
 </header>
@@ -33,14 +33,17 @@
   <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
 </section>
 
-<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
   <p>chargeback-packet is a command that takes a dispute case and its packet and applies three checks, all plain rules read from a list. Completeness: the evidence list for the reason code has required items, some either-or, and a missing one is reported with its alternatives. Clock: the window runs in calendar days from the day the dispute was received, the last day counts, a draft is judged on the check date and a sent packet on its own sent date. Consistency: every document names this order, post-purchase documents are not dated before the purchase, none is dated after the check date, the order record covers the disputed amount, and the packet stays inside the page limit. It prints READY, FIX or LATE for each packet, LATE winning over FIX, and exits 1 when any packet is not READY and 2 when the input cannot be read. It reads labels, dates, references, amounts and page counts, and never opens a document. There is no model call. The reason codes, lists and windows are invented, so READY means nothing the checker can see is wrong, not that a dispute will be won.</p>
   <p class='muted'>Repository index summary: The packet checked against the list before the clock runs out</p>
+  
 </section>
 
-<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
   <p>Inputs are the synthetic files in <code>75-chargeback-packet/data/</code>; outputs are what each script prints
-  and what the tool writes. Each step's first docstring line, read from the code:</p>
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
   <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_no_check.py</code><span class="step-doc">Step 1 - Status quo: nobody checks the packet before it goes out.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_count_the_documents.py</code><span class="step-doc">Step 2 - The common basic approach: does the packet look thick enough?</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where each check fails when used alone.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_check.py</code><span class="step-doc">Step 4 - The fix: one check with three parts.</span></li></ol>
   <figure><img src="../../75-chargeback-packet/assets/chargeback-packet-flow.svg" alt="Flow diagram for chargeback-packet (merchant dispute evidence), drawn by the author"><figcaption>Flow diagram from <code>75-chargeback-packet/assets/chargeback-packet-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
 </section>
@@ -55,6 +58,7 @@
     <dt>Language</dt><dd>Python</dd>
     <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
     <dt>Streamlit app</dt><dd>no</dd>
+    
     <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call&quot;</span></dd>
   </dl>
 </section>
@@ -69,7 +73,7 @@ python3 step_04_with_check.py</code></pre><p>The step scripts use the Python sta
 <section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
   <dl class="facts">
     <dt>Unit tests</dt><dd>61 test functions in <code>tests/</code></dd>
-    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 61 unit tests pass.</span></dd>
     <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
   </dl>
   
@@ -78,7 +82,7 @@ python3 step_04_with_check.py</code></pre><p>The step scripts use the Python sta
 
 <section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Nine of the 43 defective packets pass: 6 carry a document that belongs to another case and 3 carry an unreadable scan, and every one has the right label, reference, date and page count (step_04 prints each one). The checker never opens a file.</li><li>The data and the rules share an author. I wrote the recipe for a good packet and the rules, in separate tables so that a mistake in one shows up as a false alarm, but I wrote both. 0 of 43 ready packets flagged shows they agree with each other. It does not show that they match any real network, and the numbers are a ceiling for these rules, not a rate on real disputes.</li><li>The evidence lists, the windows (14 to 30 days), the last-day-counts rule and the page limit are invented. The window is counted in calendar days. There is no weekend, holiday, time-zone or extension rule. Real lists differ by network and change over time; load the one your acquirer publishes into data/rules.json before relying on any output.</li><li>Document types are a fixed vocabulary. A misspelled type shows up as a missing item and a note that the type is on no list; the checker does not guess what was meant.</li><li>One reason code per case. No second presentment, no pre-arbitration stage, no partial evidence value: a packet with one weak document and a packet with a strong one are both READY.</li><li>It checks page counts, not file size or format.</li></ul></section>
 
-<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Builds on</h3><ul class="rel"><li><a href="49-dispute-clock.html"><span class="pid">49</span> dispute-clock (Reg E style clocks)</a> <span class="muted">check</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li><li><a href="68-kyb-packet-check.html"><span class="pid">68</span> KYB Packet Check</a> <span class="muted">check</span></li></ul><h3>Same category: Commercial and business banking</h3><ul class="rel"><li><a href="51-memo-tieout.html"><span class="pid">51</span> Memo Tieout</a> <span class="muted">check</span></li><li><a href="63-call-notes-actions.html"><span class="pid">63</span> call-notes-actions (grounding check)</a> <span class="muted">check</span></li><li><a href="67-credit-policy-needle.html"><span class="pid">67</span> Credit Policy Needle</a> <span class="muted">check</span></li><li><a href="69-smb-faq-abstain.html"><span class="pid">69</span> smb-faq-abstain (HalluGuard re-skin)</a> <span class="muted">check</span></li><li><a href="77-spread-extraction-eval.html"><span class="pid">77</span> spread-extraction-eval (synthetic statements)</a> <span class="muted">check</span></li></ul></section>
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Linked from its README</h3><ul class="rel"><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li><li><a href="49-dispute-clock.html"><span class="pid">49</span> dispute-clock (Reg E style clocks)</a> <span class="muted">check</span></li><li><a href="68-kyb-packet-check.html"><span class="pid">68</span> KYB Packet Check</a> <span class="muted">check</span></li></ul><h3>Same category: Commercial and business banking</h3><ul class="rel"><li><a href="51-memo-tieout.html"><span class="pid">51</span> Memo Tieout</a> <span class="muted">check</span></li><li><a href="63-call-notes-actions.html"><span class="pid">63</span> call-notes-actions (grounding check)</a> <span class="muted">check</span></li><li><a href="67-credit-policy-needle.html"><span class="pid">67</span> Credit Policy Needle</a> <span class="muted">check</span></li><li><a href="69-smb-faq-abstain.html"><span class="pid">69</span> smb-faq-abstain (HalluGuard re-skin)</a> <span class="muted">check</span></li><li><a href="77-spread-extraction-eval.html"><span class="pid">77</span> spread-extraction-eval (synthetic statements)</a> <span class="muted">check</span></li></ul></section>
 </div>
 </article>
 <nav class="pager" aria-label="Previous and next project"><a rel="prev" href="74-report-trace.html">← 74 report-trace</a><a rel="next" href="76-name-match-eval.html">76 name-match-eval →</a></nav>
@@ -87,8 +91,8 @@ python3 step_04_with_check.py</code></pre><p>The step scripts use the Python sta
 <footer class="site">
   <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
   (checks recorded on candidate
-  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
-  No project is deployed or used in production.</p>
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
 </footer>
 </body>
 </html>

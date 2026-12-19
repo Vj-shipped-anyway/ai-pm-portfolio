@@ -22,7 +22,7 @@
   <p class="card-meta"><span class="pid">19</span> case study · Four-step walkthrough + Streamlit app</p>
   <h1>IncidentLedger — AI Incident Response with the Notification Clock Running</h1>
   <p class="lede">A portfolio prototype for AI incident response in a modeled bank: a rule-based classifier, a severity rubric, a notification-clock engine, a follow-up tracker and linking by root cause. Written against the &#x27;Manage&#x27; function of the NIST AI RMF, the ongoing-monitoring expectation in SR 26-2 (the current model-risk guidance, which replaced its 2011 predecessor in April 2026), the incident-notification theme of SR 22-4 and the serious-incident reporting article of the EU AI Act (Article 73).</p>
-  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
   <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
   <div class="actions"><a class="btn" href="../../19-incidentledger-ai-incident-response/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/19-incidentledger-ai-incident-response">Source code</a></div>
 </header>
@@ -33,14 +33,17 @@
   <h3>Intended user</h3><p>Built for the AI incident manager who has to know which notices are owed and how many hours are left.</p>
 </section>
 
-<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
   <p>IncidentLedger, an incident layer on top of the queue: a classifier (fields first, keywords second, and &#x27;needs a person&#x27; when it cannot tell), a severity rubric (S1 to S4 from five fields), a clock engine (the policy file, the determination time, hours left or breached at the read date), a follow-up tracker (overdue, or closed with no evidence) and a linker (same system and change id, else same category inside a week).</p>
   <p class='muted'>Repository index summary: Rule-based classifier, severity rubric, notification-clock engine, follow-up tracker and root-cause linking over 120 synthetic incidents; clock lengths are assumptions of a modeled bank</p>
+  
 </section>
 
-<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
   <p>Inputs are the synthetic files in <code>19-incidentledger-ai-incident-response/data/</code>; outputs are what each script prints
-  . Each step's first docstring line, read from the code:</p>
+  . Each step's docstring summary, read from the code:</p>
   <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_ticket_queue_status_quo.py</code><span class="step-doc">Step 1 - Before IncidentLedger: AI incidents live in a ticket queue.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_priority_fifo_baseline.py</code><span class="step-doc">Step 2 - The basic approach: work the ticket queue by reporter priority, oldest first.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where the ticket queue breaks: six named deficiencies, each with a count.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_incidentledger.py</code><span class="step-doc">Step 4 - With IncidentLedger: classify, rate, run the clocks, track the follow-ups, link.</span></li></ol>
   <figure><img src="../../19-incidentledger-ai-incident-response/assets/incidentledger-flow.svg" alt="Flow diagram for IncidentLedger, drawn by the author"><figcaption>Flow diagram from <code>19-incidentledger-ai-incident-response/assets/incidentledger-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
 </section>
@@ -55,6 +58,7 @@
     <dt>Language</dt><dd>Python</dd>
     <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
     <dt>Streamlit app</dt><dd>yes, <code>src/app.py</code>, importing pandas, plotly, streamlit</dd>
+    
     <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;The titles and descriptions are filled-in templates, not model output, and no model is used anywhere in this repo&quot;</span></dd>
   </dl>
 </section>
@@ -69,14 +73,14 @@ python3 step_04_with_incidentledger.py</code></pre><p>The step scripts use the P
 <section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
   <dl class="facts">
     <dt>Unit tests</dt><dd>none</dd>
-    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; no unit tests.</span></dd>
     <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
   </dl>
   
   <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/19-incidentledger-ai-incident-response/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/19-incidentledger-ai-incident-response/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/19-incidentledger-ai-incident-response/README.md">Full README</a></li></ul>
 </section>
 
-<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>known limit: 10 categories wrong and determination time is a human call</li></ul></section>
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Other limits, stated plainly: the policy hours are assumptions that counsel would have to confirm; severity and clock agreement hold by construction; the engine trusts the five rubric fields as reported; and notification is only as good as the person who sends it.</li><li>Three limits, all printed above:</li></ul></section>
 
 <section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Built on by</h3><ul class="rel"><li><a href="49-dispute-clock.html"><span class="pid">49</span> dispute-clock (Reg E style clocks)</a> <span class="muted">check</span></li><li><a href="54-runbook-dryrun.html"><span class="pid">54</span> runbook-dryrun</a> <span class="muted">check</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="05-agentwatch-agent-observability.html"><span class="pid">05</span> AgentWatch</a> <span class="muted">case study</span></li><li><a href="08-oversightops-hitl-workflow.html"><span class="pid">08</span> OversightOps</a> <span class="muted">case study</span></li><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li><li><a href="13-swapbrief-model-migration.html"><span class="pid">13</span> SwapBrief</a> <span class="muted">case study</span></li><li><a href="15-schemawatch-tool-schema-drift.html"><span class="pid">15</span> SchemaWatch</a> <span class="muted">case study</span></li><li><a href="16-controlmap-ai-obligation-crosswalk.html"><span class="pid">16</span> ControlMap</a> <span class="muted">case study</span></li><li><a href="25-killswitch-ai-fallback-drills.html"><span class="pid">25</span> KillSwitch</a> <span class="muted">case study</span></li></ul><h3>Same category: Watch and respond</h3><ul class="rel"><li><a href="02-driftsentinel-model-drift-monitoring.html"><span class="pid">02</span> DriftSentinel</a> <span class="muted">case study</span></li></ul></section>
 </div>
@@ -87,8 +91,8 @@ python3 step_04_with_incidentledger.py</code></pre><p>The step scripts use the P
 <footer class="site">
   <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
   (checks recorded on candidate
-  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
-  No project is deployed or used in production.</p>
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
 </footer>
 </body>
 </html>

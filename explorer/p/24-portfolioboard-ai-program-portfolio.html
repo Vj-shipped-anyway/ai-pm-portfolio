@@ -22,7 +22,7 @@
   <p class="card-meta"><span class="pid">24</span> case study · Four-step walkthrough + Streamlit app</p>
   <h1>PortfolioBoard — An AI Program Portfolio Run on Gate Evidence, Capacity and Dependencies</h1>
   <p class="lede">A portfolio prototype for running a bank&#x27;s AI programs on gate evidence instead of owner-picked colors: an evidence status per program, a capacity grid for scarce reviewers, dependency propagation, a pull rule that suggests what to pause, and a benefit-at-risk rollup. Aligned to the NIST AI RMF &#x27;Govern&#x27; function and compared with SR 26-2, the model risk guidance that replaced its 2011 predecessor (SR 11-7) in April 2026.</p>
-  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
   <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
   <div class="actions"><a class="btn" href="../../24-portfolioboard-ai-program-portfolio/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/24-portfolioboard-ai-program-portfolio">Source code</a></div>
 </header>
@@ -33,14 +33,17 @@
   <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
 </section>
 
-<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
   <p>PortfolioBoard, a status layer for the program office: an evidence status per program from the gate criteria and their freshness; a capacity grid of planned demand against supply for four teams over four quarters; dependency propagation that names the red or slipped upstream programs behind each program; a pull rule that suggests which programs to pause when a stage is above its work-in-progress limit and how to spend the scarce review team; and a benefit-at-risk rollup, labeled modeled.</p>
   <p class='muted'>Repository index summary: Evidence-based status per program, capacity grid for scarce reviewers, dependency propagation, work-in-progress pull rule, benefit-at-risk rollup over 30 synthetic programs</p>
+  
 </section>
 
-<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
   <p>Inputs are the synthetic files in <code>24-portfolioboard-ai-program-portfolio/data/</code>; outputs are what each script prints
-  . Each step's first docstring line, read from the code:</p>
+  . Each step's docstring summary, read from the code:</p>
   <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_rag_status_report.py</code><span class="step-doc">Step 1 - Before PortfolioBoard: the monthly red-amber-green report.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_rag_attention_list.py</code><span class="step-doc">Step 2 - With the basic approach: read the red-amber-green report as sent.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where the red-amber-green report breaks: six named deficiencies, each with a count.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_portfolioboard.py</code><span class="step-doc">Step 4 - The fix: PortfolioBoard.</span></li></ol>
   <figure><img src="../../24-portfolioboard-ai-program-portfolio/assets/portfolioboard-flow.svg" alt="Flow diagram for PortfolioBoard, drawn by the author"><figcaption>Flow diagram from <code>24-portfolioboard-ai-program-portfolio/assets/portfolioboard-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
 </section>
@@ -55,6 +58,7 @@
     <dt>Language</dt><dd>Python</dd>
     <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
     <dt>Streamlit app</dt><dd>yes, <code>src/app.py</code>, importing pandas, plotly, streamlit</dd>
+    
     <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;The programs, owners and teams are invented, and no model is used anywhere in this repo&quot;</span></dd>
   </dl>
 </section>
@@ -69,16 +73,16 @@ python3 step_04_with_portfolioboard.py</code></pre><p>The step scripts use the P
 <section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
   <dl class="facts">
     <dt>Unit tests</dt><dd>none</dd>
-    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; no unit tests.</span></dd>
     <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
   </dl>
   
   <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/24-portfolioboard-ai-program-portfolio/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/24-portfolioboard-ai-program-portfolio/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/24-portfolioboard-ai-program-portfolio/README.md">Full README</a></li></ul>
 </section>
 
-<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>known limit: 3 programs show AMBER but are truly RED, 10 of 30 carry stale evidence</li></ul></section>
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>10 of 30 programs have a criterion marked met whose evidence is older than its freshness rule (14 criteria). The board marks them stale; it cannot tell whether the criterion still holds.</li><li>Benefit figures are owner estimates. A measured benefit, against a holdout, is what 12 ValueLedger is for. That link is designed, none built here.</li><li>The mitigation is in the process, not the code: a sample audit of &quot;met&quot; flags against the documents, with the audit result feeding the status. It is designed in the PRD, never tested with real reviewers.</li><li>Other limits, stated plainly: demand figures are what owners plan, not what they will use; the pause and fund order uses owner-estimated value, which an owner can inflate; a pause suggestion is a suggestion, and the pause only holds if someone with authority agrees to it.</li><li>Status is only as good as the self-attested evidence. The board reads &quot;met&quot; and an age; it cannot read the document.</li></ul></section>
 
-<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Built on by</h3><ul class="rel"><li><a href="32-evidence-gate.html"><span class="pid">32</span> Evidence Gate</a> <span class="muted">check</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="11-tiergate-ai-usecase-intake.html"><span class="pid">11</span> TierGate</a> <span class="muted">case study</span></li><li><a href="12-valueledger-ai-benefit-tracking.html"><span class="pid">12</span> ValueLedger</a> <span class="muted">case study</span></li><li><a href="16-controlmap-ai-obligation-crosswalk.html"><span class="pid">16</span> ControlMap</a> <span class="muted">case study</span></li><li><a href="19-incidentledger-ai-incident-response.html"><span class="pid">19</span> IncidentLedger</a> <span class="muted">case study</span></li><li><a href="21-adoptionpulse-ai-enablement-funnel.html"><span class="pid">21</span> AdoptionPulse</a> <span class="muted">case study</span></li></ul><h3>Same category: Govern the intake</h3><ul class="rel"><li><a href="18-vendorlens-ai-vendor-due-diligence.html"><span class="pid">18</span> VendorLens</a> <span class="muted">case study</span></li></ul></section>
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Built on by</h3><ul class="rel"><li><a href="32-evidence-gate.html"><span class="pid">32</span> Evidence Gate</a> <span class="muted">check</span></li><li><a href="50-review-capacity.html"><span class="pid">50</span> Review Capacity</a> <span class="muted">check</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="11-tiergate-ai-usecase-intake.html"><span class="pid">11</span> TierGate</a> <span class="muted">case study</span></li><li><a href="12-valueledger-ai-benefit-tracking.html"><span class="pid">12</span> ValueLedger</a> <span class="muted">case study</span></li><li><a href="16-controlmap-ai-obligation-crosswalk.html"><span class="pid">16</span> ControlMap</a> <span class="muted">case study</span></li><li><a href="19-incidentledger-ai-incident-response.html"><span class="pid">19</span> IncidentLedger</a> <span class="muted">case study</span></li><li><a href="21-adoptionpulse-ai-enablement-funnel.html"><span class="pid">21</span> AdoptionPulse</a> <span class="muted">case study</span></li></ul><h3>Same category: Govern the intake</h3><ul class="rel"><li><a href="18-vendorlens-ai-vendor-due-diligence.html"><span class="pid">18</span> VendorLens</a> <span class="muted">case study</span></li></ul></section>
 </div>
 </article>
 <nav class="pager" aria-label="Previous and next project"><a rel="prev" href="23-scopekeeper-agent-permission-review.html">← 23 ScopeKeeper</a><a rel="next" href="25-killswitch-ai-fallback-drills.html">25 KillSwitch →</a></nav>
@@ -87,8 +91,8 @@ python3 step_04_with_portfolioboard.py</code></pre><p>The step scripts use the P
 <footer class="site">
   <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
   (checks recorded on candidate
-  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
-  No project is deployed or used in production.</p>
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
 </footer>
 </body>
 </html>

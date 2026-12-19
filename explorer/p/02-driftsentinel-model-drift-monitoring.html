@@ -22,7 +22,7 @@
   <p class="card-meta"><span class="pid">02</span> case study · Four-step walkthrough + Streamlit app</p>
   <h1>DriftSentinel — Production Model Drift, Diagnosed and Routed</h1>
   <p class="lede">A portfolio prototype for catching production AI decay 69 days earlier — modeled against SR 11-7 ongoing-monitoring expectations.</p>
-  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
   <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: committed files; generator not found in data/.</p>
   <div class="actions"><a class="btn" href="../../02-driftsentinel-model-drift-monitoring/demo.html">Open the static demo</a><a class="btn ghost" href="https://driftsentinel-bfsi.streamlit.app">Live demo <span class="muted">(external, link not checked)</span></a><a class="btn ghost" href="https://app.arcade.software/share/mHOnNZCi66FsK0IFyiLs">60-sec walkthrough <span class="muted">(external, link not checked)</span></a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/02-driftsentinel-model-drift-monitoring">Source code</a></div>
 </header>
@@ -33,21 +33,24 @@
   <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
 </section>
 
-<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
   <p>DriftSentinel — a three-loop monitoring layer that sits on top of the existing model registry and feature store. Detect (PSI/KS plus GenAI proxy metrics plus vendor-snapshot diff) → Diagnose (feature bisect, segment slicer, upstream lineage, root-cause attribution) → Decide (RETAIN / SHADOW / RETRAIN / ROLLBACK with bounded risk envelope and auto-assembled MRM evidence bundle).</p>
   <p class='muted'>Repository index summary: Three loops, Detect, Diagnose and Decide, over an 8-model synthetic credit, fraud, AML and GenAI fleet; writes a sample evidence bundle for one model</p>
+  
 </section>
 
-<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
   <p>Inputs are the synthetic files in <code>02-driftsentinel-model-drift-monitoring/data/</code>; outputs are what each script prints
-  . Each step's first docstring line, read from the code:</p>
+  . Each step's docstring summary, read from the code:</p>
   <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_quarterly_attestation.py</code><span class="step-doc">Step 1 — Before continuous monitoring: the quarterly Word-doc attestation.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_basic_drift_detection.py</code><span class="step-doc">Step 2 — With basic drift detection: PSI/KS pipeline (the SOTA).</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 — Where this still breaks: the five named deficiencies in the SOTA.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_drift_sentinel.py</code><span class="step-doc">Step 4 — The fix: Drift Sentinel three-loop (Detect / Diagnose / Decide).</span></li></ol>
   <figure><img src="../../02-driftsentinel-model-drift-monitoring/assets/drift-flow.svg" alt="Flow diagram for DriftSentinel, drawn by the author"><figcaption>Flow diagram from <code>02-driftsentinel-model-drift-monitoring/assets/drift-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
 </section>
 
 <section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
   <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
-  <ul class="results"><li><span class="ev-tag ev-modeled">Modeled</span> MTTD: 78 days → 9 days (-88%) on Tier-1-style models (modeled — assumes the synthetic 90-day shipped data and a Tier-1-shaped fleet)</li><li><span class="ev-tag ev-measured">Measured</span> Alert volume (Step 2 → Step 4): 11 alerts (6 YELLOW, 5 RED) from 26 feature-level checks across the 8-model synthetic fleet become 3 non-RETAIN decisions (SHADOW, RETRAIN, ROLLBACK). No script prints a false-positive rate; the PRD&#x27;s 8% is a target</li><li><span class="ev-tag ev-measured">Measured</span> MRM evidence bundle: Step 4 writes a sample bundle for credit_pd_v3 (src/out/step_04_evidence_bundle_credit_pd_v3.json); no script times the assembly, and human edit before sign-off is part of the design</li><li><span class="ev-tag ev-modeled">Modeled</span> Modeled validator capacity reclaimed: ~2 days/week per validator = ~16 person-days/week at fleet scale (implies 8 validators; assumes a 1,200-model Tier-1 fleet and the SR 11-7 attestation cadence)</li><li><span class="ev-tag ev-measured">Measured</span> Vendor silent update caught: Step 4 flags the synthetic Feb-14 snapshot change on support_qa_v2 (vendor-balanced-4-20251101 to vendor-balanced-4-20260214) as a silent minor update and recommends ROLLBACK; no script measures detection latency</li><li><span class="ev-tag ev-modeled">Modeled</span> Modeled prevented loss: $14M/yr at the $50B-asset retail-bank shape; ~$45-90M/yr at Tier-1 fleet scale (assumes ~1,200 production models, 78d→9d MTTD compression, published average loss per quarter of decay)</li></ul>
+  <ul class="results"><li><span class="ev-tag ev-modeled">Modeled</span> MTTD: 78 days → 9 days (-88%) on Tier-1-style models (modeled — assumes the synthetic 90-day shipped data and a Tier-1-shaped fleet)</li><li><span class="ev-tag ev-measured">Measured</span> Alert volume (Step 2 → Step 4): 11 alerts (6 YELLOW, 5 RED) from 26 feature-level checks across the 8-model synthetic fleet become 3 non-RETAIN decisions (SHADOW, RETRAIN, ROLLBACK). No script prints a false-positive rate; the PRD&#x27;s 8% is a target</li><li><span class="ev-tag ev-measured">Measured</span> MRM evidence bundle: Step 4 writes a sample bundle for credit_pd_v3 (src/out/step_04_evidence_bundle_credit_pd_v3.json); no script times the assembly, and human edit before sign-off is part of the design</li><li><span class="ev-tag ev-modeled">Modeled</span> Modeled validator capacity reclaimed: ~2 days/week per validator = ~16 person-days/week at fleet scale (implies 8 validators; assumes a 1,200-model Tier-1 fleet and the SR 11-7 attestation cadence)</li><li><span class="ev-tag ev-measured">Measured</span> Vendor silent update caught: Step 4 flags the synthetic Feb-14 snapshot change on support_qa_v2 (vendor-balanced-4-20251101 to vendor-balanced-4-20260214) as a silent minor update and recommends ROLLBACK; no script measures detection latency</li><li><span class="ev-tag ev-modeled">Modeled</span> Modeled prevented loss: $14M/yr at the $50B-asset retail-bank shape; ~$45-90M/yr at Tier-1 fleet scale (assumes ~1,200 production models, 78d→9d MTTD compression, published average loss per quarter of decay)</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Hypothetical cost. ~$280k for a 90-day pilot in a real engagement (compute + 1 PM + 0.5 FTE engineer + line-2 partner time) — designed, not yet executed. Per dollar of modeled prevented loss at $14M/yr: about two cents.</li></ul>
 </section>
 
 <section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
@@ -55,6 +58,7 @@
     <dt>Language</dt><dd>Python</dd>
     <dt>Third-party imports, scripts and tool</dt><dd>numpy, pandas, scipy</dd>
     <dt>Streamlit app</dt><dd>yes, <code>src/app.py</code>, importing pandas, streamlit</dd>
+    <dt>Not declared in requirements.txt</dt><dd>scipy (install by hand)</dd>
     <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/ (README has no explicit statement)</span></dd>
   </dl>
 </section>
@@ -69,14 +73,14 @@ python3 step_04_with_drift_sentinel.py</code></pre><p>The scripts need third-par
 <section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
   <dl class="facts">
     <dt>Unit tests</dt><dd>none</dd>
-    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; no data generator, so committed data is not regenerated; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; no unit tests.</span></dd>
     <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
   </dl>
-  
+  <p>Notes from the check log:</p><ul><li><code>failed on the first full run; passed on re-run: First full run: 76 ok, 02 FAIL (scipy not installed). Installed numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, re-ran &#x27;check_repo.py 02&#x27;: ok.</code></li></ul>
   <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/02-driftsentinel-model-drift-monitoring/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/02-driftsentinel-model-drift-monitoring/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/02-driftsentinel-model-drift-monitoring/README.md">Full README</a></li></ul>
 </section>
 
-<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><p class="undoc">No limitations section found in the README. The README's Step 3 lists the deficiencies of the baseline approach, which is not the same thing. Treat limits of this prototype as undocumented.</p></section>
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>What Step 4 computes from the data: the segment PSIs, the GenAI proxy deltas, and the decision, which comes from a short set of threshold rules. The upstream-lineage line (feature_pipeline.dti_v2025_11 deployed Day 58) is a stored note in diagnose_upstream_lineage(). Step 4 does not bisect features or learn the cause.</li><li>[hypothetical] Hypothetical cost. ~$280k for a 90-day pilot in a real engagement (compute + 1 PM + 0.5 FTE engineer + line-2 partner time) — designed, not yet executed.</li></ul></section>
 
 <section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Same category: Watch and respond</h3><ul class="rel"><li><a href="05-agentwatch-agent-observability.html"><span class="pid">05</span> AgentWatch</a> <span class="muted">case study</span></li><li><a href="19-incidentledger-ai-incident-response.html"><span class="pid">19</span> IncidentLedger</a> <span class="muted">case study</span></li><li><a href="25-killswitch-ai-fallback-drills.html"><span class="pid">25</span> KillSwitch</a> <span class="muted">case study</span></li></ul></section>
 </div>
@@ -87,8 +91,8 @@ python3 step_04_with_drift_sentinel.py</code></pre><p>The scripts need third-par
 <footer class="site">
   <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
   (checks recorded on candidate
-  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
-  No project is deployed or used in production.</p>
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
 </footer>
 </body>
 </html>

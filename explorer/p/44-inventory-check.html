@@ -22,7 +22,7 @@
   <p class="card-meta"><span class="pid">44</span> check · Agent Skill (staged)</p>
   <h1>Inventory Check: completeness, staleness and coverage tests for an inventory of generative and agentic systems</h1>
   <p class="lede">I wanted to know whether the inventory of a bank&#x27;s generative and agentic systems can be tested the way code is tested, because the current federal model risk guidance places those systems outside its scope. This is a command-line tool and a staged agent skill: it reads an inventory file and, if you have one, a model-gateway usage export, and prints PASS, REVIEW or FAIL with the finding behind each.</p>
-  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
   <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
   <div class="actions"><a class="btn" href="../../44-inventory-check/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/44-inventory-check">Source code</a></div>
 </header>
@@ -33,14 +33,17 @@
   <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
 </section>
 
-<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
   <p>Inventory Check is a command, with a staged agent skill around it, that reads an inventory file and, if you have one, a model-gateway usage export, and prints PASS, REVIEW or FAIL with the finding behind each. Completeness: every required field is present and legal, no placeholder word stands for a value, an agentic system lists its tools, permission scope and human approval, and a production system carries the evidence its tier requires. Staleness: the last review and evaluation are inside the cadence for the tier (365, 270, 180 and 90 days), and the recorded model id matches recent traffic. Coverage: traffic from a system with no record is a FAIL, a retired system still running or a production system with no traffic is a finding. The decision is the worst finding. It exits 1 at the level you choose (FAIL by default) and 2 for input it cannot read, and without a usage file it says which tests did not run. There is no model call; every test is a plain rule, and the field list and every number are my assumptions.</p>
   <p class='muted'>Repository index summary: Completeness, staleness and coverage tests for an inventory of generative and agentic systems</p>
+  
 </section>
 
-<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
   <p>Inputs are the synthetic files in <code>44-inventory-check/data/</code>; outputs are what each script prints
-  and what the tool writes. Each step's first docstring line, read from the code:</p>
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
   <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_no_test.py</code><span class="step-doc">Step 1 - Status quo: the inventory is a file that people maintain and nobody tests.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_blank_cells.py</code><span class="step-doc">Step 2 - The common check: no blank cell, and reviewed within the last year.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where each part fails alone, and what a stricter sheet costs.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_checks.py</code><span class="step-doc">Step 4 - The fix: three tests run together over the inventory and the usage export.</span></li></ol>
   <figure><img src="../../44-inventory-check/assets/inventory-check-flow.svg" alt="Flow diagram for Inventory Check, drawn by the author"><figcaption>Flow diagram from <code>44-inventory-check/assets/inventory-check-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
 </section>
@@ -55,6 +58,7 @@
     <dt>Language</dt><dd>Python</dd>
     <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
     <dt>Streamlit app</dt><dd>no</dd>
+    
     <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call; every test is a plain rule, and the field list and every number are my assumptions&quot;</span></dd>
   </dl>
 </section>
@@ -69,7 +73,7 @@ python3 step_04_with_checks.py</code></pre><p>The step scripts use the Python st
 <section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
   <dl class="facts">
     <dt>Unit tests</dt><dd>81 test functions in <code>tests/</code></dd>
-    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 81 unit tests pass.</span></dd>
     <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
   </dl>
   
@@ -87,8 +91,8 @@ python3 step_04_with_checks.py</code></pre><p>The step scripts use the Python st
 <footer class="site">
   <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
   (checks recorded on candidate
-  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
-  No project is deployed or used in production.</p>
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
 </footer>
 </body>
 </html>

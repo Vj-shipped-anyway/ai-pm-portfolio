@@ -22,7 +22,7 @@
   <p class="card-meta"><span class="pid">16</span> case study · Four-step walkthrough + Streamlit app</p>
   <h1>ControlMap — AI Obligation to Control Crosswalk</h1>
   <p class="lede">A portfolio prototype for mapping AI-related obligations (EU AI Act, model risk guidance, NIST AI RMF, ECOA / Regulation B) to the controls that meet them and to evidence that is still current: a theme dictionary, a scope check, an evidence-freshness check, an orphan-control list and one consolidated evidence request per theme. Aligned to the govern, map, measure and manage themes in the NIST AI RMF and to the inventory, validation and monitoring themes in SR 26-2 (the April 2026 model-risk guidance; SR 11-7 was its 2011 predecessor).</p>
-  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
   <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
   <div class="actions"><a class="btn" href="../../16-controlmap-ai-obligation-crosswalk/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/16-controlmap-ai-obligation-crosswalk">Source code</a></div>
 </header>
@@ -33,14 +33,17 @@
   <h3>Intended user</h3><p>Built for the head of AI governance and the second-line reviewer who prepare for an exam from a keyword spreadsheet.</p>
 </section>
 
-<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
   <p>ControlMap, a crosswalk with four rules: a theme dictionary (synonym groups) that finds the controls that meet an obligation; a scope check that labels a match full or partial; an evidence-freshness check (latest item no older than 1.5 times the control&#x27;s test cycle); and a status per obligation: COVERED, STALE, PARTIAL or UNCOVERED, with a reason on every row. It also lists the orphan controls and consolidates evidence requests to one per theme.</p>
   <p class='muted'>Repository index summary: Maps AI obligations (EU AI Act, model-risk guidance, NIST AI RMF, ECOA / Regulation B) to controls and evidence: theme dictionary, scope check, evidence-freshness check, orphan-control list, one consolidated evidence request per theme</p>
+  
 </section>
 
-<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
   <p>Inputs are the synthetic files in <code>16-controlmap-ai-obligation-crosswalk/data/</code>; outputs are what each script prints
-  . Each step's first docstring line, read from the code:</p>
+  . Each step's docstring summary, read from the code:</p>
   <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_status_quo.py</code><span class="step-doc">Step 1 - Before ControlMap: one obligation list per framework.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_keyword_crosswalk.py</code><span class="step-doc">Step 2 - The basic approach: a keyword crosswalk spreadsheet.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where the keyword sheet breaks: six named deficiencies, each with a count.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_controlmap.py</code><span class="step-doc">Step 4 - With ControlMap: a theme dictionary, a scope check and an evidence-freshness check.</span></li></ol>
   <figure><img src="../../16-controlmap-ai-obligation-crosswalk/assets/controlmap-flow.svg" alt="Flow diagram for ControlMap, drawn by the author"><figcaption>Flow diagram from <code>16-controlmap-ai-obligation-crosswalk/assets/controlmap-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
 </section>
@@ -55,6 +58,7 @@
     <dt>Language</dt><dd>Python</dd>
     <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
     <dt>Streamlit app</dt><dd>yes, <code>src/app.py</code>, importing pandas, plotly, streamlit</dd>
+    
     <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;No model is used anywhere in this repo&quot;</span></dd>
   </dl>
 </section>
@@ -69,14 +73,14 @@ python3 step_04_with_controlmap.py</code></pre><p>The step scripts use the Pytho
 <section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
   <dl class="facts">
     <dt>Unit tests</dt><dd>none</dd>
-    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed (scripts run, data regenerates, README numbers match output); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; no unit tests.</span></dd>
     <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
   </dl>
   
   <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/16-controlmap-ai-obligation-crosswalk/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/16-controlmap-ai-obligation-crosswalk/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/16-controlmap-ai-obligation-crosswalk/README.md">Full README</a></li></ul>
 </section>
 
-<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>known limit: 6 true control links missed because their wording is outside the dictionary</li></ul></section>
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Other limits, stated plainly: truth is judged at the theme level and one control at a time, so two partial controls that together span a scope are not counted as full (the generator avoids the case); the dictionary was written by the author of the data, so the scores are an upper bound; and with real libraries the first job is a reviewer&#x27;s sample of true pairs to measure precision and recall.</li><li>ControlMap misses true mappings whose wording is outside the dictionary, links one control it should not, and does not test whether any control works.</li></ul></section>
 
 <section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Built on by</h3><ul class="rel"><li><a href="44-inventory-check.html"><span class="pid">44</span> Inventory Check</a> <span class="muted">check</span></li><li><a href="48-controlmap.html"><span class="pid">48</span> ControlMap CLI</a> <span class="muted">check</span></li><li><a href="55-challenge-pack.html"><span class="pid">55</span> challenge-pack</a> <span class="muted">check</span></li><li><a href="56-aigf-checks.html"><span class="pid">56</span> aigf-checks</a> <span class="muted">check</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="04-evalforge-llm-eval-platform.html"><span class="pid">04</span> EvalForge</a> <span class="muted">case study</span></li><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li><li><a href="11-tiergate-ai-usecase-intake.html"><span class="pid">11</span> TierGate</a> <span class="muted">case study</span></li><li><a href="17-fairlens-credit-model-fairness.html"><span class="pid">17</span> FairLens</a> <span class="muted">case study</span></li><li><a href="19-incidentledger-ai-incident-response.html"><span class="pid">19</span> IncidentLedger</a> <span class="muted">case study</span></li></ul><h3>Same category: Govern the intake</h3><ul class="rel"><li><a href="18-vendorlens-ai-vendor-due-diligence.html"><span class="pid">18</span> VendorLens</a> <span class="muted">case study</span></li><li><a href="24-portfolioboard-ai-program-portfolio.html"><span class="pid">24</span> PortfolioBoard</a> <span class="muted">case study</span></li></ul></section>
 </div>
@@ -87,8 +91,8 @@ python3 step_04_with_controlmap.py</code></pre><p>The step scripts use the Pytho
 <footer class="site">
   <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
   (checks recorded on candidate
-  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
-  No project is deployed or used in production.</p>
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
 </footer>
 </body>
 </html>

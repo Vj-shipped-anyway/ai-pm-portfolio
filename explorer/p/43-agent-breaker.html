@@ -22,7 +22,7 @@
   <p class="card-meta"><span class="pid">43</span> check · Command line</p>
   <h1>agent-breaker: a circuit breaker for an agent</h1>
   <p class="lede">I wanted to know what it takes for an agent to stop itself: trip when it fails, hold its cases for a person, test the way back, and leave a log that proves what happened. This is a standard-library module and command line that does that. It routes an agent&#x27;s calls to a human queue on a critical failure, a run of failures or a failure rate, probes before it lets the agent back, and writes a hash-chained log that a second run can reproduce line for line.</p>
-  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
   <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
   <div class="actions"><a class="btn" href="../../43-agent-breaker/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/43-agent-breaker">Source code</a></div>
 </header>
@@ -33,14 +33,17 @@
   <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
 </section>
 
-<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
   <p>agent-breaker is a standard-library module and command with one breaker per agent, taken from a field in the data. It has four states: CLOSED, OPEN, HALF_OPEN and FORCED_OPEN. It trips on one failure of a critical kind (a scope violation), on 5 failures in a row, or on a failure rate of 0.5 over a 30 minute window that holds at least 10 calls, and it warns at 0.75 of the trip level without switching anything. While open, the agent&#x27;s calls go to a human queue for a hold of 30 minutes. The next calls are probes, and 3 good ones close the breaker; one failed probe re-opens it with a doubled hold, capped at 240 minutes. An operator switch engages and releases, and a release goes to probes, never straight to closed. Every call, transition, warn and control goes into a hash-chained log, and verify replays the calls through a fresh breaker to check it. It exits 1 when the breaker tripped or the log fails, and 2 for input it cannot read. There is no model call, and every threshold except two fractions copied from 25 is my assumption.</p>
   <p class='muted'>Repository index summary: A circuit breaker for an agent</p>
+  
 </section>
 
-<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
   <p>Inputs are the synthetic files in <code>43-agent-breaker/data/</code>; outputs are what each script prints
-  and what the tool writes. Each step's first docstring line, read from the code:</p>
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
   <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_no_breaker.py</code><span class="step-doc">Step 1 - Status quo: no automatic stop. An operator switch exists, and a person reads each agent&#x27;s failure rate.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_consecutive_count.py</code><span class="step-doc">Step 2 - The common basic approach: count failures in a row, open for a fixed time, let one probe through.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where the common breaker fails, and the one limit that stays.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_breaker.py</code><span class="step-doc">Step 4 - The fix: agent_breaker.</span></li></ol>
   <figure><img src="../../43-agent-breaker/assets/agent-breaker-flow.svg" alt="Flow diagram for agent-breaker, drawn by the author"><figcaption>Flow diagram from <code>43-agent-breaker/assets/agent-breaker-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
 </section>
@@ -55,6 +58,7 @@
     <dt>Language</dt><dd>Python</dd>
     <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
     <dt>Streamlit app</dt><dd>no</dd>
+    
     <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call, and every threshold except two fractions copied from 25 is my assumption&quot;</span></dd>
   </dl>
 </section>
@@ -69,7 +73,7 @@ python3 step_04_with_breaker.py</code></pre><p>The step scripts use the Python s
 <section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
   <dl class="facts">
     <dt>Unit tests</dt><dd>60 test functions in <code>tests/</code></dd>
-    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 60 unit tests pass.</span></dd>
     <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
   </dl>
   
@@ -87,8 +91,8 @@ python3 step_04_with_breaker.py</code></pre><p>The step scripts use the Python s
 <footer class="site">
   <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
   (checks recorded on candidate
-  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
-  No project is deployed or used in production.</p>
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
 </footer>
 </body>
 </html>

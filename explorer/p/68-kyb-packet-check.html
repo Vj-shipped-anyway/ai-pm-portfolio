@@ -22,7 +22,7 @@
   <p class="card-meta"><span class="pid">68</span> check · Project folder</p>
   <h1>KYB Packet Check: the beneficial owner a model misread (synthetic documents)</h1>
   <p class="lede">I wanted to know what lands in an onboarding file when a model misreads one line of a business filing, and which misreads a cheap check can stop before a person signs off. This is a command-line check: it takes the text of a packet and the model&#x27;s extraction of it, and prints PASS or REVIEW with the findings.</p>
-  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
   <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
   <div class="actions"><a class="btn" href="../../68-kyb-packet-check/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/68-kyb-packet-check">Source code</a></div>
 </header>
@@ -33,14 +33,17 @@
   <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
 </section>
 
-<section aria-labelledby="h-what"><h2 id="h-what">What the code does</h2>
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
   <p>KYB Packet Check takes the text of one packet and the model&#x27;s extraction as JSON and runs three families of check. Completeness: each owner at 25 percent or more and the control person has a name, an address, a date of birth and an ID number, and the certification has a signer and a date. Arithmetic: the percentages add up to 100 within 0.1 point, which is my assumption, and an entity holding 25 percent or more shows the owners behind it, one level deep. Grounding: each name, percentage and personal detail appears on a filing line that names the same holder or person, matching names on words and ignoring single-letter initials and word order. Any finding means REVIEW. Findings print names and percentages and never a date of birth, address or ID number. It exits 1 on REVIEW and 2 for unreadable input. It never calls a model; the extraction is an input, so any extractor can sit in front of it.</p>
   <p class='muted'>Repository index summary: The beneficial owner a model misread (synthetic documents)</p>
+  
 </section>
 
-<section aria-labelledby="h-flow"><h2 id="h-flow">Workflow</h2>
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  <p class="note">Where a step below mentions a model, it uses stand-in output: no model runs in this project (see Technology and model use).</p>
   <p>Inputs are the synthetic files in <code>68-kyb-packet-check/data/</code>; outputs are what each script prints
-  and what the tool writes. Each step's first docstring line, read from the code:</p>
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
   <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_no_check.py</code><span class="step-doc">Step 1 - Status quo: whatever the model read goes straight into the case file.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_field_validation.py</code><span class="step-doc">Step 2 - The common basic approach: validate the shape of the extraction.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where each half fails when used alone.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_check.py</code><span class="step-doc">Step 4 - The fix: all three families together.</span></li></ol>
   <figure><img src="../../68-kyb-packet-check/assets/kyb-packet-check-flow.svg" alt="Flow diagram for KYB Packet Check, drawn by the author"><figcaption>Flow diagram from <code>68-kyb-packet-check/assets/kyb-packet-check-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
 </section>
@@ -55,6 +58,7 @@
     <dt>Language</dt><dd>Python</dd>
     <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
     <dt>Streamlit app</dt><dd>no</dd>
+    
     <dt>Model inference</dt><dd><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><br><span class="small">README section &#x27;The extraction is a stub&#x27;.</span></dd>
   </dl>
 </section>
@@ -69,7 +73,7 @@ python3 step_04_with_check.py</code></pre><p>The step scripts use the Python sta
 <section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
   <dl class="facts">
     <dt>Unit tests</dt><dd>62 test functions in <code>tests/</code></dd>
-    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed, including this project&#x27;s unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: step scripts exit 0, generator reproduces data, README green numbers appear in script output, demo JS parses, unit tests pass when present</span></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 62 unit tests pass.</span></dd>
     <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
   </dl>
   
@@ -87,8 +91,8 @@ python3 step_04_with_check.py</code></pre><p>The step scripts use the Python sta
 <footer class="site">
   <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
   (checks recorded on candidate
-  <code>9bf6d7a</code>, 2026-12-18). All data in these projects is synthetic.
-  No project is deployed or used in production.</p>
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
 </footer>
 </body>
 </html>
