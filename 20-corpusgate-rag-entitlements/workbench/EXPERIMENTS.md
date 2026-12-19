@@ -105,7 +105,7 @@ Design: the workbench against a **relevance-only baseline** (same retriever, ada
 | Retrieval recall (gold passage in evidence) | 10 / 10 | 10 / 10 |
 | Answer match | 10 / 10 | 10 / 10 |
 | Answered items citing a gold passage | 10 / 10 | 10 / 15 |
-| Latency p50 / p95 / max | 7.1 s / 8.5 s / 10.6 s | 8.1 s / 9.0 s / 10.1 s |
+| Latency p50 / p95 / max | 7.5 s / 9.3 s / 10.9 s | 8.5 s / 9.6 s / 10.8 s |
 
 The 10 items that reached the model under the workbench were all answerable, so this split does not test the model's own abstention. The smoke case above does, and the model failed it (the grounding check caught it).
 
