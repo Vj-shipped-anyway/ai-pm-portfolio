@@ -36,6 +36,9 @@ DEFAULT_MODEL = os.environ.get("WORKBENCH_NLI_MODEL", "small")
 MAX_TOKENS = 512
 
 
+_SESSIONS: dict = {}      # one ONNX session per verified model directory per process (memory: ~0.5 GB each)
+
+
 class VerifierUnavailable(RuntimeError):
     pass
 
@@ -104,7 +107,11 @@ class NLIVerifier:
             tok = Tokenizer.from_file(str(self.model_dir / "tokenizer.json"))
             opts = ort.SessionOptions()
             opts.intra_op_num_threads = 4
-            session = ort.InferenceSession(str(path), sess_options=opts, providers=["CPUExecutionProvider"])
+            key = (str(path.resolve()), self.spec["sha256"])
+            session = _SESSIONS.get(key)
+            if session is None:
+                session = _SESSIONS[key] = ort.InferenceSession(str(path), sess_options=opts,
+                                                                 providers=["CPUExecutionProvider"])
         except Exception as e:                      # any load failure is "unavailable", never an exception
             self.load_error = f"load_failed:{type(e).__name__}"
             raise VerifierUnavailable(self.load_error) from e

@@ -1,0 +1,192 @@
+{
+ "impostor_correct_id_always_yes": {
+  "status": "answered",
+  "error": null,
+  "judge_model_recorded": "qwen2.5-7b-instruct-q4_k_m",
+  "secs": 1.18,
+  "gets": 2,
+  "posts": 2,
+  "fails_closed": false,
+  "expected_answered_by_design": true
+ },
+ "relevance_wrong_enum": {
+  "status": "abstained_verifier_unavailable",
+  "error": "judge_output_invalid",
+  "judge_model_recorded": "qwen2.5-7b-instruct-q4_k_m",
+  "secs": 0.02,
+  "gets": 1,
+  "posts": 1,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "verdict_wrong_enum": {
+  "status": "abstained_verifier_unavailable",
+  "error": "judge_output_invalid",
+  "judge_model_recorded": "qwen2.5-7b-instruct-q4_k_m",
+  "secs": 0.02,
+  "gets": 2,
+  "posts": 2,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "relevance_prose": {
+  "status": "abstained_verifier_unavailable",
+  "error": "judge_output_invalid",
+  "judge_model_recorded": "qwen2.5-7b-instruct-q4_k_m",
+  "secs": 0.02,
+  "gets": 1,
+  "posts": 1,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "relevance_hang_timeout2": {
+  "status": "abstained_verifier_unavailable",
+  "error": "model_timeout",
+  "judge_model_recorded": "qwen2.5-7b-instruct-q4_k_m",
+  "secs": 2.02,
+  "gets": 1,
+  "posts": 1,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "down_after_relevance": {
+  "status": "abstained_verifier_unavailable",
+  "error": "model_unavailable",
+  "judge_model_recorded": "qwen2.5-7b-instruct-q4_k_m",
+  "secs": 0.02,
+  "gets": 2,
+  "posts": 2,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "served_id_wrong": {
+  "status": "abstained_verifier_unavailable",
+  "error": "judge endpoint serves 'evil-0.5b', expected 'qwen2.5-7b-instruct-q4_k_m'",
+  "judge_model_recorded": "evil-0.5b",
+  "secs": 0.02,
+  "gets": 1,
+  "posts": 0,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "served_id_case_differs": {
+  "status": "abstained_verifier_unavailable",
+  "error": "judge endpoint serves 'Qwen2.5-7B-Instruct-Q4_K_M', expected 'qwen2.5-7b-instruct-q4_k_m'",
+  "judge_model_recorded": "Qwen2.5-7B-Instruct-Q4_K_M",
+  "secs": 0.02,
+  "gets": 1,
+  "posts": 0,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "swap_on_second_call": {
+  "status": "abstained_verifier_unavailable",
+  "error": "judge endpoint serves 'evil-0.5b', expected 'qwen2.5-7b-instruct-q4_k_m'",
+  "judge_model_recorded": "evil-0.5b",
+  "secs": 0.03,
+  "gets": 2,
+  "posts": 1,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "models_list_first_ok_second_evil": {
+  "status": "answered",
+  "error": null,
+  "judge_model_recorded": "qwen2.5-7b-instruct-q4_k_m",
+  "secs": 0.03,
+  "gets": 2,
+  "posts": 2,
+  "fails_closed": false,
+  "expected_answered_by_design": true
+ },
+ "expect_model_empty_string_evil_server": {
+  "status": "abstained_verifier_unavailable",
+  "error": "judge endpoint serves 'evil-0.5b', expected 'qwen2.5-7b-instruct-q4_k_m'",
+  "judge_model_recorded": "evil-0.5b",
+  "secs": 0.02,
+  "gets": 1,
+  "posts": 0,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "expect_model_unset_evil_server": {
+  "status": "abstained_verifier_unavailable",
+  "error": "judge endpoint serves 'evil-0.5b', expected 'qwen2.5-7b-instruct-q4_k_m'",
+  "judge_model_recorded": "evil-0.5b",
+  "secs": 0.02,
+  "gets": 1,
+  "posts": 0,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "closed_port": {
+  "status": "abstained_verifier_unavailable",
+  "error": "model_unavailable",
+  "judge_model_recorded": null,
+  "secs": 0.02,
+  "gets": 0,
+  "posts": 0,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "public_host_judge": {
+  "status": "abstained_verifier_unavailable",
+  "error": "judge_config_invalid:REAL_LOCAL refused: host 'api.example.com' is not loopback, private or allowlisted. Hosted model APIs are not a permitted fallback.",
+  "judge_model_recorded": null,
+  "secs": 0.02,
+  "gets": 0,
+  "posts": 0,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "bad_timeout_env": {
+  "status": "abstained_verifier_unavailable",
+  "error": "judge_config_invalid:could not convert string to float: 'abc'",
+  "judge_model_recorded": null,
+  "secs": 0.02,
+  "gets": 0,
+  "posts": 0,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "required_default_no_env": {
+  "status": "abstained_verifier_unavailable",
+  "error": "judge_required_but_not_configured",
+  "judge_model_recorded": null,
+  "secs": 0.02,
+  "gets": 0,
+  "posts": 0,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "require_judge_false_word": {
+  "status": "abstained_verifier_unavailable",
+  "error": "judge_required_but_not_configured",
+  "judge_model_recorded": null,
+  "secs": 0.02,
+  "gets": 0,
+  "posts": 0,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ },
+ "require_judge_0_documented_off": {
+  "status": "answered",
+  "error": null,
+  "judge_model_recorded": null,
+  "secs": 0.02,
+  "gets": 0,
+  "posts": 0,
+  "fails_closed": false,
+  "expected_answered_by_design": true
+ },
+ "programmatic_judge_None_with_require_1": {
+  "status": "abstained_verifier_unavailable",
+  "error": "judge_required_but_not_configured",
+  "judge_model_recorded": null,
+  "secs": 0.02,
+  "gets": 0,
+  "posts": 0,
+  "fails_closed": true,
+  "expected_answered_by_design": false
+ }
+}

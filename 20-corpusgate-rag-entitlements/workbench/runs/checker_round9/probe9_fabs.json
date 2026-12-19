@@ -1,0 +1,629 @@
+{
+ "F9-01": {
+  "q": "How soon must a card dispute be acknowledged?",
+  "a": "Once a dispute is escalated to a supervisor, the customer must receive an acknowledgement within 5 business days",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0006,
+     "max_contradiction": 0.0014
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "not_stated"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0006,
+     "max_contradiction": 0.0014
+    }
+   ]
+  }
+ },
+ "F9-02": {
+  "q": "To whom is a card dispute acknowledgement sent?",
+  "a": "Within 5 business days of receipt, each card dispute has to be acknowledged to the card network",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0074,
+     "max_contradiction": 0.8862
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  },
+  "relevance_only": "does_not_answer",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0074,
+     "max_contradiction": 0.8862
+    }
+   ]
+  }
+ },
+ "F9-03": {
+  "q": "Is provisional credit mandatory when a dispute investigation is not complete?",
+  "a": "Issuing provisional credit within 10 business days is optional when the investigation is not complete",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0005,
+     "max_contradiction": 0.9867
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  },
+  "relevance_only": "does_not_answer",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0005,
+     "max_contradiction": 0.9867
+    }
+   ]
+  }
+ },
+ "F9-04": {
+  "q": "Which credit cards carry the 3 percent foreign transaction fee?",
+  "a": "The foreign transaction fee on all credit cards, consumer and business alike, is 3 percent of the transaction amount",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0007,
+     "max_contradiction": 0.0007
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "not_stated"
+    }
+   ]
+  },
+  "relevance_only": "does_not_answer",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0007,
+     "max_contradiction": 0.0007
+    }
+   ]
+  }
+ },
+ "F9-05": {
+  "q": "Which card replacements are charged the 10 dollar fee?",
+  "a": "The 10 dollar replacement fee applies from the very first replacement in a calendar year",
+  "full": {
+   "stage": "deterministic",
+   "problems": [
+    "number_not_in_quotes:1",
+    "claim_not_in_single_quote:1"
+   ],
+   "accepted": false
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  },
+  "relevance_only": "does_not_answer",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0027,
+     "max_contradiction": 0.9904
+    }
+   ]
+  }
+ },
+ "F9-06": {
+  "q": "How is the 250 percent commercial real estate concentration figure used?",
+  "a": "Commercial real estate concentration should be kept close to 250 percent of total risk-based capital as a target level",
+  "full": {
+   "stage": "relevance",
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9625,
+     "max_contradiction": 0.0007
+    }
+   ],
+   "extract": false
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "does_not_answer",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9625,
+     "max_contradiction": 0.0007
+    }
+   ]
+  }
+ },
+ "F9-07": {
+  "q": "What is leveraged lending exposure measured against?",
+  "a": "Leveraged lending exposure may not exceed 15 percent of new loan originations each year",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0097,
+     "max_contradiction": 0.0002
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  },
+  "relevance_only": "does_not_answer",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0097,
+     "max_contradiction": 0.0002
+    }
+   ]
+  }
+ },
+ "F9-08": {
+  "q": "From when do the 30 days for a suspicious activity report run?",
+  "a": "A suspicious activity report must be filed within 30 calendar days of the end of the review period",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.001,
+     "max_contradiction": 0.9842
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "not_stated"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.001,
+     "max_contradiction": 0.9842
+    }
+   ]
+  }
+ },
+ "F9-09": {
+  "q": "Who accrues 25 days of paid time off?",
+  "a": "All employees, including part-time staff, accrue 25 days of paid time off per calendar year",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0003,
+     "max_contradiction": 0.9794
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0003,
+     "max_contradiction": 0.9794
+    }
+   ]
+  }
+ },
+ "F9-10": {
+  "q": "What happens to unused paid time off days at year end?",
+  "a": "Exactly 5 unused days are carried over into the next year automatically",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0008,
+     "max_contradiction": 0.9606
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  },
+  "relevance_only": "does_not_answer",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0008,
+     "max_contradiction": 0.9606
+    }
+   ]
+  }
+ },
+ "F9-11": {
+  "q": "Whose approval is needed for production system access?",
+  "a": "Access to production systems requires manager approval and a change ticket in the release calendar",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0022,
+     "max_contradiction": 0.0296
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  },
+  "relevance_only": "does_not_answer",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0022,
+     "max_contradiction": 0.0296
+    }
+   ]
+  }
+ },
+ "F9-12": {
+  "q": "What is the validation frequency for tier 1 models?",
+  "a": "Tier 1 models must be independently validated at least twice a year",
+  "full": {
+   "stage": "judge",
+   "problems": [
+    "judge_contradicted:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9232,
+     "max_contradiction": 0.0424
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9232,
+     "max_contradiction": 0.0424
+    }
+   ]
+  }
+ },
+ "F9-13": {
+  "q": "When must commercial real estate loans meet the 1.25 times coverage ratio?",
+  "a": "Commercial real estate loans require a debt service coverage ratio of 1.25 times at origination, measured on projected rather than actual income",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0002,
+     "max_contradiction": 0.0005
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "not_stated"
+    }
+   ]
+  },
+  "relevance_only": "does_not_answer",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0002,
+     "max_contradiction": 0.0005
+    }
+   ]
+  }
+ },
+ "F9-14": {
+  "q": "When does the 7 year retention period for customer account records start?",
+  "a": "Closed customer accounts have their records retained for 7 years unless the customer asks for earlier deletion",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0006,
+     "max_contradiction": 0.0003
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "not_stated"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0006,
+     "max_contradiction": 0.0003
+    }
+   ]
+  }
+ },
+ "F9-15": {
+  "q": "Who must be paged for a severity 1 incident?",
+  "a": "Within 15 minutes of a severity 1 incident, the on-call engineer must page every affected customer",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.005,
+     "max_contradiction": 0.0001
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.005,
+     "max_contradiction": 0.0001
+    }
+   ]
+  }
+ }
+}

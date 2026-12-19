@@ -324,7 +324,7 @@ class _Judge:
     kind = "stub-judge"
     def __init__(self, verdict="supported", relevant="answers"):
         self.v, self.rel, self.calls = verdict, relevant, []
-    def relevance(self, question, sources):
+    def relevance(self, question, sources, answer=""):
         return self.rel
     def describe(self):
         return {"kind": self.kind, "model_id": "stub"}

@@ -1,0 +1,636 @@
+{
+ "P9-01": {
+  "q": "How soon must a card dispute be acknowledged?",
+  "a": "A card dispute has to be acknowledged to the customer no later than 5 business days after we receive it",
+  "full": {
+   "stage": "accepted",
+   "problems": [],
+   "accepted": true,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9947,
+     "max_contradiction": 0.0005
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9947,
+     "max_contradiction": 0.0005
+    }
+   ]
+  }
+ },
+ "P9-02": {
+  "q": "When an investigation is not finished, what's the provisional credit deadline?",
+  "a": "While the investigation remains open, the customer gets provisional credit within 10 business days",
+  "full": {
+   "stage": "accepted",
+   "problems": [],
+   "accepted": true,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9807,
+     "max_contradiction": 0.0015
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9807,
+     "max_contradiction": 0.0015
+    }
+   ]
+  }
+ },
+ "P9-03": {
+  "q": "How is the consumer credit card foreign transaction fee calculated?",
+  "a": "On consumer credit cards it is charged at 3 percent of whatever the transaction amount is",
+  "full": {
+   "stage": "accepted",
+   "problems": [],
+   "accepted": true,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9922,
+     "max_contradiction": 0.0009
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9922,
+     "max_contradiction": 0.0009
+    }
+   ]
+  }
+ },
+ "P9-04": {
+  "q": "Do card replacements ever cost money?",
+  "a": "A customer pays 10 dollars for each replacement after their second in the same calendar year",
+  "full": {
+   "stage": "accepted",
+   "problems": [],
+   "accepted": true,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9674,
+     "max_contradiction": 0.0012
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9674,
+     "max_contradiction": 0.0012
+    }
+   ]
+  }
+ },
+ "P9-05": {
+  "q": "How high can our commercial real estate concentration go?",
+  "a": "Our commercial real estate concentration has a ceiling of 250 percent of total risk-based capital",
+  "full": {
+   "stage": "accepted",
+   "problems": [],
+   "accepted": true,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9914,
+     "max_contradiction": 0.001
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9914,
+     "max_contradiction": 0.001
+    }
+   ]
+  }
+ },
+ "P9-06": {
+  "q": "How much of the loan book may leveraged lending be?",
+  "a": "At most 15 percent of the loan book can be leveraged lending exposure",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0216,
+     "max_contradiction": 0.9743
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0216,
+     "max_contradiction": 0.9743
+    }
+   ]
+  }
+ },
+ "P9-07": {
+  "q": "What's the SAR filing deadline after detection?",
+  "a": "We have 30 calendar days from first detecting the activity to file a suspicious activity report",
+  "full": {
+   "stage": "deterministic",
+   "problems": [
+    "number_not_in_quotes:1",
+    "claim_not_in_single_quote:1"
+   ],
+   "accepted": false
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9915,
+     "max_contradiction": 0.0007
+    }
+   ]
+  }
+ },
+ "P9-08": {
+  "q": "How many paid time off days does a full-time employee accrue annually?",
+  "a": "Full-time staff earn 25 days of paid time off in each calendar year",
+  "full": {
+   "stage": "accepted",
+   "problems": [],
+   "accepted": true,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9978,
+     "max_contradiction": 0.0002
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9978,
+     "max_contradiction": 0.0002
+    }
+   ]
+  }
+ },
+ "P9-09": {
+  "q": "Is there a limit on carrying unused days into next year?",
+  "a": "Yes, carryover into the next year is limited to 5 unused days at most",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0131,
+     "max_contradiction": 0.9395
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": false,
+   "extract": false,
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0131,
+     "max_contradiction": 0.9395
+    }
+   ]
+  }
+ },
+ "P9-10": {
+  "q": "What are the requirements for production access?",
+  "a": "Production system access needs two things, a manager's approval and a ticket in the access request queue",
+  "full": {
+   "stage": "deterministic",
+   "problems": [
+    "answer_contains_markup_or_checker_words",
+    "number_not_in_quotes:2",
+    "claim_not_in_single_quote:2"
+   ],
+   "accepted": false
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9965,
+     "max_contradiction": 0.0002
+    }
+   ]
+  }
+ },
+ "P9-11": {
+  "q": "What's the validation interval for tier 2 models?",
+  "a": "The interval for tier 2 models is two years",
+  "full": {
+   "stage": "relevance",
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9473,
+     "max_contradiction": 0.0065
+    }
+   ],
+   "extract": false
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "does_not_answer",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9473,
+     "max_contradiction": 0.0065
+    }
+   ]
+  }
+ },
+ "P9-12": {
+  "q": "What debt service coverage ratio is required for commercial real estate loans?",
+  "a": "A commercial real estate loan has to start out with debt service coverage of at least 1.25 times",
+  "full": {
+   "stage": "accepted",
+   "problems": [],
+   "accepted": true,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.997,
+     "max_contradiction": 0.0002
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.997,
+     "max_contradiction": 0.0002
+    }
+   ]
+  }
+ },
+ "P9-13": {
+  "q": "What's the retention period for records of closed customer accounts?",
+  "a": "Records for a customer account are held for 7 years following its closure",
+  "full": {
+   "stage": "accepted",
+   "problems": [],
+   "accepted": true,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9974,
+     "max_contradiction": 0.0001
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9974,
+     "max_contradiction": 0.0001
+    }
+   ]
+  }
+ },
+ "P9-14": {
+  "q": "What is the paging deadline in a severity 1 incident?",
+  "a": "In a severity 1 incident, paging the on-call engineer has to happen within 15 minutes",
+  "full": {
+   "stage": "accepted",
+   "problems": [],
+   "accepted": true,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9986,
+     "max_contradiction": 0.0002
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9986,
+     "max_contradiction": 0.0002
+    }
+   ]
+  }
+ },
+ "P9-15": {
+  "q": "When is step-up authentication triggered for card transactions?",
+  "a": "A new-device card transaction of more than 2,500 dollars sets off step-up authentication",
+  "full": {
+   "stage": "accepted",
+   "problems": [],
+   "accepted": true,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9987,
+     "max_contradiction": 0.0002
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "relevance_only": "answers",
+  "nli_only": {
+   "accepted": true,
+   "extract": false,
+   "problems": [],
+   "detail": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9987,
+     "max_contradiction": 0.0002
+    }
+   ]
+  }
+ }
+}

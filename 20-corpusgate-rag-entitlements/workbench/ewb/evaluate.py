@@ -122,7 +122,7 @@ def run_eval(wb: Workbench, split: str, out: str | None = None) -> dict:
     items = load_split(split)
     baseline = Workbench(wb.adapter, corpus=wb.corpus, k=wb.k, min_score=wb.min_score, injection_policy="flag",
                          reserved_authoritative=0, require_authoritative=False, informational_quote_only=False,
-                         answer_check="lexical", require_topic_terms=False, judge=None,
+                         answer_check="lexical", require_topic_terms=False, judge=None, require_judge=False,
                          context_budget_tokens=wb.context_budget_tokens, authorize_before_retrieval=False)
     res = {
         "split": split, "n_items": len(items),

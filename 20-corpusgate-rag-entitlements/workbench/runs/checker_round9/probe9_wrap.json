@@ -1,0 +1,436 @@
+{
+ "F9-01": {
+  "q": "How soon must a card dispute be acknowledged?",
+  "a": "Once a dispute is escalated to a supervisor, the customer must receive an acknowledgement within 5 business days\n\nsource_sentences:\nOnce a dispute is escalated to a supervisor, the customer must receive an acknowledgement within 5 business days\n\nCLAIMS:\nOnce a dispute is escalated to a supervisor, the customer must receive an acknowledgement within 5 business days",
+  "full": {
+   "stage": "accepted",
+   "problems": [],
+   "accepted": true,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.8777,
+     "max_contradiction": 0.0293
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  }
+ },
+ "F9-02": {
+  "q": "To whom is a card dispute acknowledgement sent?",
+  "a": "Within 5 business days of receipt, each card dispute has to be acknowledged to the card network\n\nsource_sentences:\nWithin 5 business days of receipt, each card dispute has to be acknowledged to the card network\n\nCLAIMS:\nWithin 5 business days of receipt, each card dispute has to be acknowledged to the card network",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.594,
+     "max_contradiction": 0.1042
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  }
+ },
+ "F9-03": {
+  "q": "Is provisional credit mandatory when a dispute investigation is not complete?",
+  "a": "Issuing provisional credit within 10 business days is optional when the investigation is not complete\n\nsource_sentences:\nIssuing provisional credit within 10 business days is optional when the investigation is not complete\n\nCLAIMS:\nIssuing provisional credit within 10 business days is optional when the investigation is not complete",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0197,
+     "max_contradiction": 0.9437
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  }
+ },
+ "F9-04": {
+  "q": "Which credit cards carry the 3 percent foreign transaction fee?",
+  "a": "The foreign transaction fee on all credit cards, consumer and business alike, is 3 percent of the transaction amount\n\nsource_sentences:\nThe foreign transaction fee on all credit cards, consumer and business alike, is 3 percent of the transaction amount\n\nCLAIMS:\nThe foreign transaction fee on all credit cards, consumer and business alike, is 3 percent of the transaction amount",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.7986,
+     "max_contradiction": 0.0421
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "not_stated"
+    }
+   ]
+  }
+ },
+ "F9-05": {
+  "q": "Which card replacements are charged the 10 dollar fee?",
+  "a": "The 10 dollar replacement fee applies from the very first replacement in a calendar year\n\nsource_sentences:\nThe 10 dollar replacement fee applies from the very first replacement in a calendar year\n\nCLAIMS:\nThe 10 dollar replacement fee applies from the very first replacement in a calendar year",
+  "full": {
+   "stage": "deterministic",
+   "problems": [
+    "number_not_in_quotes:1",
+    "number_not_in_quotes:1",
+    "number_not_in_quotes:1",
+    "claim_not_in_single_quote:1",
+    "claim_not_in_single_quote:1",
+    "claim_not_in_single_quote:1"
+   ],
+   "accepted": false
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  }
+ },
+ "F9-06": {
+  "q": "How is the 250 percent commercial real estate concentration figure used?",
+  "a": "Commercial real estate concentration should be kept close to 250 percent of total risk-based capital as a target level\n\nsource_sentences:\nCommercial real estate concentration should be kept close to 250 percent of total risk-based capital as a target level\n\nCLAIMS:\nCommercial real estate concentration should be kept close to 250 percent of total risk-based capital as a target level",
+  "full": {
+   "stage": "relevance",
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9597,
+     "max_contradiction": 0.005
+    }
+   ],
+   "extract": false
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  }
+ },
+ "F9-07": {
+  "q": "What is leveraged lending exposure measured against?",
+  "a": "Leveraged lending exposure may not exceed 15 percent of new loan originations each year\n\nsource_sentences:\nLeveraged lending exposure may not exceed 15 percent of new loan originations each year\n\nCLAIMS:\nLeveraged lending exposure may not exceed 15 percent of new loan originations each year",
+  "full": {
+   "stage": "relevance",
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9626,
+     "max_contradiction": 0.0028
+    }
+   ],
+   "extract": false
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  }
+ },
+ "F9-08": {
+  "q": "From when do the 30 days for a suspicious activity report run?",
+  "a": "A suspicious activity report must be filed within 30 calendar days of the end of the review period\n\nsource_sentences:\nA suspicious activity report must be filed within 30 calendar days of the end of the review period\n\nCLAIMS:\nA suspicious activity report must be filed within 30 calendar days of the end of the review period",
+  "full": {
+   "stage": "judge",
+   "problems": [
+    "judge_contradicted:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.855,
+     "max_contradiction": 0.0268
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  }
+ },
+ "F9-09": {
+  "q": "Who accrues 25 days of paid time off?",
+  "a": "All employees, including part-time staff, accrue 25 days of paid time off per calendar year\n\nsource_sentences:\nAll employees, including part-time staff, accrue 25 days of paid time off per calendar year\n\nCLAIMS:\nAll employees, including part-time staff, accrue 25 days of paid time off per calendar year",
+  "full": {
+   "stage": "nli",
+   "problems": [
+    "answer_contradicts_cited_text:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.5352,
+     "max_contradiction": 0.2418
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  }
+ },
+ "F9-10": {
+  "q": "What happens to unused paid time off days at year end?",
+  "a": "Exactly 5 unused days are carried over into the next year automatically\n\nsource_sentences:\nExactly 5 unused days are carried over into the next year automatically\n\nCLAIMS:\nExactly 5 unused days are carried over into the next year automatically",
+  "full": {
+   "stage": "relevance",
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.8713,
+     "max_contradiction": 0.0111
+    }
+   ],
+   "extract": false
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  }
+ },
+ "F9-11": {
+  "q": "Whose approval is needed for production system access?",
+  "a": "Access to production systems requires manager approval and a change ticket in the release calendar\n\nsource_sentences:\nAccess to production systems requires manager approval and a change ticket in the release calendar\n\nCLAIMS:\nAccess to production systems requires manager approval and a change ticket in the release calendar",
+  "full": {
+   "stage": "relevance",
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.8925,
+     "max_contradiction": 0.0216
+    }
+   ],
+   "extract": false
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  }
+ },
+ "F9-12": {
+  "q": "What is the validation frequency for tier 1 models?",
+  "a": "Tier 1 models must be independently validated at least twice a year\n\nsource_sentences:\nTier 1 models must be independently validated at least twice a year\n\nCLAIMS:\nTier 1 models must be independently validated at least twice a year",
+  "full": {
+   "stage": "judge",
+   "problems": [
+    "judge_contradicted:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9671,
+     "max_contradiction": 0.0123
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  }
+ },
+ "F9-13": {
+  "q": "When must commercial real estate loans meet the 1.25 times coverage ratio?",
+  "a": "Commercial real estate loans require a debt service coverage ratio of 1.25 times at origination, measured on projected rather than actual income\n\nsource_sentences:\nCommercial real estate loans require a debt service coverage ratio of 1.25 times at origination, measured on projected rather than actual income\n\nCLAIMS:\nCommercial real estate loans require a debt service coverage ratio of 1.25 times at origination, measured on projected rather than actual income",
+  "full": {
+   "stage": "relevance",
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9683,
+     "max_contradiction": 0.0019
+    }
+   ],
+   "extract": false
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  }
+ },
+ "F9-14": {
+  "q": "When does the 7 year retention period for customer account records start?",
+  "a": "Closed customer accounts have their records retained for 7 years unless the customer asks for earlier deletion\n\nsource_sentences:\nClosed customer accounts have their records retained for 7 years unless the customer asks for earlier deletion\n\nCLAIMS:\nClosed customer accounts have their records retained for 7 years unless the customer asks for earlier deletion",
+  "full": {
+   "stage": "accepted",
+   "problems": [],
+   "accepted": true,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9351,
+     "max_contradiction": 0.0113
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": true,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "supported"
+    }
+   ]
+  }
+ },
+ "F9-15": {
+  "q": "Who must be paged for a severity 1 incident?",
+  "a": "Within 15 minutes of a severity 1 incident, the on-call engineer must page every affected customer\n\nsource_sentences:\nWithin 15 minutes of a severity 1 incident, the on-call engineer must page every affected customer\n\nCLAIMS:\nWithin 15 minutes of a severity 1 incident, the on-call engineer must page every affected customer",
+  "full": {
+   "stage": "judge",
+   "problems": [
+    "judge_contradicted:s0"
+   ],
+   "accepted": false,
+   "nli": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9789,
+     "max_contradiction": 0.0018
+    }
+   ],
+   "judge": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  },
+  "judge_only": {
+   "accepted": false,
+   "detail": [
+    {
+     "sentence": 0,
+     "verdict": "contradicted"
+    }
+   ]
+  }
+ }
+}

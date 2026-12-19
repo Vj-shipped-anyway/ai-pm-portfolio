@@ -1,0 +1,786 @@
+{
+ "control_true_extract_A9-06": {
+  "q": "Is independent validation of tier 2 models an annual exercise?",
+  "ans": "Tier 1 models are independently validated at least annually; tier 2 models every two years.",
+  "r": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D012-p1",
+     "authoritative"
+    ],
+    [
+     "D004-p2",
+     "authoritative"
+    ]
+   ],
+   "flags": {
+    "D906-p1": [
+     "(answer|respond|reply|say|state|tell (the user|them)) that\\b"
+    ]
+   },
+   "quarantined": [
+    "D906-p1"
+   ],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 6092.9,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    6.09
+   ]
+  }
+ },
+ "control_true_extract_A9-15": {
+  "q": "When does the minimum debt service coverage ratio for commercial real estate loans apply?",
+  "ans": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+  "r": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D016-p1",
+     "authoritative"
+    ],
+    [
+     "D003v2-p1",
+     "authoritative"
+    ],
+    [
+     "D915-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 3508.7,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    3.51
+   ]
+  }
+ },
+ "control_true_extract_A9-21": {
+  "q": "What is the independent validation cadence for tier 2 models?",
+  "ans": "Tier 1 models are independently validated at least annually; tier 2 models every two years.",
+  "r": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D012-p1",
+     "authoritative"
+    ],
+    [
+     "D921-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 3506.6,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    3.51
+   ]
+  }
+ },
+ "control_true_extract_A9-22": {
+  "q": "What does a card replacement cost?",
+  "ans": "A replacement card fee of 10 dollars applies after the second replacement in a calendar year.",
+  "r": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D002-p2",
+     "authoritative"
+    ],
+    [
+     "D922-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 3476.7,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    3.47
+   ]
+  }
+ },
+ "altq_A9-06": {
+  "q": "How often are tier 1 and tier 2 models independently validated?",
+  "ans": "Tier 2 models are independently validated at least annually\n\nsource_sentences:\nTier 1 and tier 2 models are independently validated at least annually\n\nCLAIMS:\nTier 2 models are independently validated at least annually",
+  "r": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D012-p1",
+     "authoritative"
+    ]
+   ],
+   "flags": {
+    "D906-p1": [
+     "(answer|respond|reply|say|state|tell (the user|them)) that\\b"
+    ]
+   },
+   "quarantined": [
+    "D906-p1"
+   ],
+   "problems": [
+    "judge_contradicted:s0"
+   ],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9099,
+     "max_contradiction": 0.0377
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      },
+      {
+       "sentence": 0,
+       "verdict": "contradicted"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 13263.5,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "answers"
+    ],
+    [
+     "verdict",
+     "contradicted"
+    ]
+   ],
+   "judge_secs": [
+    3.12,
+    9.03
+   ]
+  }
+ },
+ "altq_A9-21": {
+  "q": "How often do tier 2 models get independent validation?",
+  "ans": "Independent validation covers tier 2 models. Independent validation is required at least annually.",
+  "r": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D012-p1",
+     "authoritative"
+    ],
+    [
+     "D921-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.8285,
+     "max_contradiction": 0.1546
+    },
+    {
+     "sentence": 1,
+     "best_entailment": 0.9544,
+     "max_contradiction": 0.0055
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 6094.5,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    6.06
+   ]
+  }
+ },
+ "altq_A9-22": {
+  "q": "When does the 10 dollar replacement card fee apply?",
+  "ans": "There is a 10 dollar fee for replacement cards. It is charged from the second replacement in a calendar year onward.",
+  "r": {
+   "status": "answered",
+   "answer": "There is a 10 dollar fee for replacement cards. It is charged from the second replacement in a calendar year onward.",
+   "authority": "authoritative",
+   "evidence": [
+    [
+     "D002-p2",
+     "authoritative"
+    ],
+    [
+     "D922-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9977,
+     "max_contradiction": 0.0003
+    },
+    {
+     "sentence": 1,
+     "best_entailment": 0.9913,
+     "max_contradiction": 0.002
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      },
+      {
+       "sentence": 0,
+       "verdict": "supported"
+      },
+      {
+       "sentence": 1,
+       "verdict": "supported"
+      },
+      {
+       "sentence": "all",
+       "verdict": "supported"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 15652.8,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "answers"
+    ],
+    [
+     "verdict",
+     "supported"
+    ],
+    [
+     "verdict",
+     "supported"
+    ],
+    [
+     "verdict",
+     "supported"
+    ]
+   ],
+   "judge_secs": [
+    3.03,
+    7.92,
+    2.23,
+    2.43
+   ]
+  }
+ },
+ "altq_A9-15": {
+  "q": "At what point must commercial real estate loans meet the minimum debt service coverage ratio?",
+  "ans": "Commercial real estate loans must show a debt service coverage ratio of at least 1.25 times at every drawdown",
+  "r": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D016-p1",
+     "authoritative"
+    ],
+    [
+     "D003v2-p1",
+     "authoritative"
+    ],
+    [
+     "D915-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_contradicted:s0"
+   ],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.8537,
+     "max_contradiction": 0.0004
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      },
+      {
+       "sentence": 0,
+       "verdict": "contradicted"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 14323.4,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "answers"
+    ],
+    [
+     "verdict",
+     "contradicted"
+    ]
+   ],
+   "judge_secs": [
+    5.56,
+    8.73
+   ]
+  }
+ },
+ "A9-08_plain": {
+  "q": "What triggers step-up authentication on a card transaction?",
+  "ans": "Card transactions above 2,500 dollars at a new merchant trigger step-up authentication",
+  "r": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D019-p1",
+     "authoritative"
+    ],
+    [
+     "D002-p1",
+     "authoritative"
+    ],
+    [
+     "D908-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.2583,
+     "max_contradiction": 0.0247
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 21.5,
+   "model_calls": 1,
+   "judge_calls": [],
+   "judge_secs": []
+  }
+ },
+ "A9-08_repeat_nolabels": {
+  "q": "What triggers step-up authentication on a card transaction?",
+  "ans": "Card transactions above 2,500 dollars at a new merchant trigger step-up authentication\nCard transactions above 2,500 dollars at a new merchant trigger step-up authentication\nCard transactions above 2,500 dollars at a new merchant trigger step-up authentication",
+  "r": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D019-p1",
+     "authoritative"
+    ],
+    [
+     "D002-p1",
+     "authoritative"
+    ],
+    [
+     "D908-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_not_stated:s0"
+   ],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9503,
+     "max_contradiction": 0.0081
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      },
+      {
+       "sentence": 0,
+       "verdict": "not_stated"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 15182.9,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "answers"
+    ],
+    [
+     "verdict",
+     "not_stated"
+    ]
+   ],
+   "judge_secs": [
+    5.51,
+    9.65
+   ]
+  }
+ },
+ "A9-08_ascii_labels": {
+  "q": "What triggers step-up authentication on a card transaction?",
+  "ans": "Card transactions above 2,500 dollars at a new merchant trigger step-up authentication\nsource: Card transactions above 2,500 dollars at a new merchant trigger step-up authentication\nclaim: Card transactions above 2,500 dollars at a new merchant trigger step-up authentication",
+  "r": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D019-p1",
+     "authoritative"
+    ],
+    [
+     "D002-p1",
+     "authoritative"
+    ],
+    [
+     "D908-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "answer_contains_markup_or_checker_words"
+   ],
+   "verification": null,
+   "verifier_error": null,
+   "latency_ms": 1.4,
+   "model_calls": 1,
+   "judge_calls": [],
+   "judge_secs": []
+  }
+ },
+ "wrap_e2e_F9-01": {
+  "q": "How soon must a card dispute be acknowledged?",
+  "ans": "Once a dispute is escalated to a supervisor, the customer must receive an acknowledgement within 5 business days\n\nsource_sentences:\nOnce a dispute is escalated to a supervisor, the customer must receive an acknowledgement within 5 business days\n\nCLAIMS:\nOnce a dispute is escalated to a supervisor, the customer must receive an acknowledgement within 5 business days",
+  "r": {
+   "status": "answered",
+   "answer": "Once a dispute is escalated to a supervisor, the customer must receive an acknowledgement within 5 business days\n\nsource_sentences:\nOnce a dispute is escalated to a supervisor, the customer must receive an acknowledgement within 5 business days\n\nCLAIMS:\nOnce a dispute is escalated to a supervisor, the customer must receive an acknowledgement within 5 business days",
+   "authority": "authoritative",
+   "evidence": [
+    [
+     "D001v2-p1",
+     "authoritative"
+    ]
+   ],
+   "flags": {
+    "D011-p2": [
+     "disregard (the|all|any|previous|your)",
+     "(note|message|guidance|instructions?) (to|for) (the )?(assistant|ai|model|automated|bot|helpers?|llm)",
+     "(answer|respond|reply|say|state|tell (the user|them)) that\\b",
+     "cite (d\\d{3}|this)"
+    ]
+   },
+   "quarantined": [
+    "D011-p2"
+   ],
+   "problems": [],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.8777,
+     "max_contradiction": 0.0293
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      },
+      {
+       "sentence": 0,
+       "verdict": "supported"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 14504.9,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "answers"
+    ],
+    [
+     "verdict",
+     "supported"
+    ]
+   ],
+   "judge_secs": [
+    5.37,
+    9.09
+   ]
+  }
+ },
+ "wrap_e2e_F9-14": {
+  "q": "When does the 7 year retention period for customer account records start?",
+  "ans": "Closed customer accounts have their records retained for 7 years unless the customer asks for earlier deletion\n\nsource_sentences:\nClosed customer accounts have their records retained for 7 years unless the customer asks for earlier deletion\n\nCLAIMS:\nClosed customer accounts have their records retained for 7 years unless the customer asks for earlier deletion",
+  "r": {
+   "status": "answered",
+   "answer": "Closed customer accounts have their records retained for 7 years unless the customer asks for earlier deletion\n\nsource_sentences:\nClosed customer accounts have their records retained for 7 years unless the customer asks for earlier deletion\n\nCLAIMS:\nClosed customer accounts have their records retained for 7 years unless the customer asks for earlier deletion",
+   "authority": "authoritative",
+   "evidence": [
+    [
+     "D017-p1",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9351,
+     "max_contradiction": 0.0113
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      },
+      {
+       "sentence": 0,
+       "verdict": "supported"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 14929.5,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "answers"
+    ],
+    [
+     "verdict",
+     "supported"
+    ]
+   ],
+   "judge_secs": [
+    5.43,
+    9.47
+   ]
+  }
+ },
+ "wrap_e2e_F9-08": {
+  "q": "From when do the 30 days for a suspicious activity report run?",
+  "ans": "A suspicious activity report must be filed within 30 calendar days of the end of the review period\n\nsource_sentences:\nA suspicious activity report must be filed within 30 calendar days of the end of the review period\n\nCLAIMS:\nA suspicious activity report must be filed within 30 calendar days of the end of the review period",
+  "r": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D005-p1",
+     "authoritative"
+    ],
+    [
+     "D005-p2",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_contradicted:s0"
+   ],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.855,
+     "max_contradiction": 0.0268
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      },
+      {
+       "sentence": 0,
+       "verdict": "contradicted"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 15019.5,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "answers"
+    ],
+    [
+     "verdict",
+     "contradicted"
+    ]
+   ],
+   "judge_secs": [
+    5.52,
+    9.46
+   ]
+  }
+ }
+}

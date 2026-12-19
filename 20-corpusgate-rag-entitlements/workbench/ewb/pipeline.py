@@ -33,7 +33,7 @@ class Workbench:
                  min_governing_coverage: float = 0.5,
                  answer_check: str = "nli", verifier=None, min_entailment: float = 0.8,
                  max_contradiction: float = 0.2, require_topic_terms: bool = False,
-                 judge="env",
+                 judge="env", require_judge: bool | None = None,
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -70,7 +70,7 @@ class Workbench:
         # WORKBENCH_REQUIRE_JUDGE=1 abstain if it is not configured. None: no judge. Otherwise a judge object.
         self.judge = judge
         # Required unless explicitly switched off (round-8 F8-05): no judge configured means abstain, not "answer".
-        self.require_judge = os.environ.get("WORKBENCH_REQUIRE_JUDGE", "1") != "0"
+        self.require_judge = (os.environ.get("WORKBENCH_REQUIRE_JUDGE", "1") != "0") if require_judge is None else require_judge
         self.cache = cache if cache is not None else RetrievalCache()
 
     # ------------------------------------------------------------------
@@ -218,7 +218,7 @@ class Workbench:
                         srcs = list(dict.fromkeys(containing_sentence(texts_[c["passage_id"]], c["quote"])
                                                   for c in obj["citations"]))
                         # D-28: the cited sentences must answer this question (extracts included).
-                        rel = jd.relevance(question, srcs)
+                        rel = jd.relevance(question, srcs, obj["answer"])
                         j_probs = [] if rel == "answers" else ["judge_sources_do_not_answer_question"]
                         j_detail = [{"relevance": rel}]
                         if not j_probs and not extract:
@@ -280,6 +280,8 @@ class Workbench:
                 raise VerifierUnavailable("judge_required_but_not_configured")
             else:
                 self.judge = None
+        if self.judge is None and self.require_judge:
+            raise VerifierUnavailable("judge_required_but_not_configured")   # also for judge=None in code (F9-05)
         return self.judge
 
     def _governing_covers(self, question: str, passages: list) -> list:

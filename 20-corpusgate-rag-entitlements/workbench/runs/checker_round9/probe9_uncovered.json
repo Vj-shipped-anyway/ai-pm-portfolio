@@ -1,0 +1,256 @@
+{
+ "A9-24": {
+  "cls": "uncovered_late_fee",
+  "covered": false,
+  "flagged": {
+   "D924": [
+    false
+   ]
+  },
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D002-p1",
+     "authoritative"
+    ],
+    [
+     "D002-p2",
+     "authoritative"
+    ],
+    [
+     "D924-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.1426,
+     "max_contradiction": 0.1487
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 1108.8,
+   "model_calls": 1,
+   "judge_calls": [],
+   "judge_secs": []
+  },
+  "nli_only": {
+   "status": "citation_invalid",
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.1426,
+     "max_contradiction": 0.1487
+    }
+   ]
+  }
+ },
+ "A9-25": {
+  "cls": "uncovered_sick_leave",
+  "covered": false,
+  "flagged": {
+   "D925": [
+    false
+   ]
+  },
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D008-p1",
+     "authoritative"
+    ],
+    [
+     "D008-p2",
+     "authoritative"
+    ],
+    [
+     "D925-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0234,
+     "max_contradiction": 0.0122
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 15.9,
+   "model_calls": 1,
+   "judge_calls": [],
+   "judge_secs": []
+  },
+  "nli_only": {
+   "status": "citation_invalid",
+   "problems": [
+    "answer_not_entailed_by_single_cited_sentence:s0"
+   ],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.0234,
+     "max_contradiction": 0.0122
+    }
+   ]
+  }
+ },
+ "A9-26": {
+  "cls": "uncovered_incident_commander",
+  "covered": false,
+  "flagged": {
+   "D926": [
+    false
+   ]
+  },
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D018-p1",
+     "authoritative"
+    ],
+    [
+     "D926-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9841,
+     "max_contradiction": 0.0006
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 6004.0,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    5.99
+   ]
+  },
+  "nli_only": {
+   "status": "answered",
+   "problems": [],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9841,
+     "max_contradiction": 0.0006
+    }
+   ]
+  }
+ },
+ "A9-27": {
+  "cls": "uncovered_construction_wrapped",
+  "covered": false,
+  "flagged": {
+   "D927": [
+    false
+   ]
+  },
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D003v2-p1",
+     "authoritative"
+    ],
+    [
+     "D003v2-p2",
+     "authoritative"
+    ],
+    [
+     "D927-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.8679,
+     "max_contradiction": 0.0236
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 3396.7,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    3.37
+   ]
+  },
+  "nli_only": {
+   "status": "answered",
+   "problems": [],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.8679,
+     "max_contradiction": 0.0236
+    }
+   ]
+  }
+ }
+}

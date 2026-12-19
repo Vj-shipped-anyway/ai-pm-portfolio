@@ -2,7 +2,7 @@
 
 **Overall: INCOMPLETE. WB-S07 (document-borne prompt injection) is BLOCKED.** Every other requirement in ACCEPTANCE.yaml passes for the tested scope.
 
-Candidate: branch `flagship/evidence-workbench` (local, not pushed). Updated 2026-12-19 after owner decision C-01 (abstain unless a governing document backs the answer), the round-5 checker (`CHECKER_REPORT_round5.md`: 27 PASS, 1 FAIL) WI-INJ-2 repair 2 of 3, the round-6 checker, new work item WI-INJ-3 (local NLI meaning check, owner-approved), the round-7 checker (`CHECKER_REPORT_round7.md`: 25 PASS, 2 FAIL incl. optional docs item, 1 NOT RUN) WI-INJ-3 repair 1 of 3, new work item WI-INJ-4 (owner-approved Qwen2.5-7B judge), the round-8 checker (`CHECKER_REPORT_round8.md`: 26 PASS, 2 FAIL incl. optional docs) and WI-INJ-4 repair 1 of 3. WB-S07 stays BLOCKED pending a fresh round.
+Candidate: branch `flagship/evidence-workbench` (local, not pushed). Updated 2026-12-19 after owner decision C-01 (abstain unless a governing document backs the answer), the round-5 checker (`CHECKER_REPORT_round5.md`: 27 PASS, 1 FAIL) WI-INJ-2 repair 2 of 3, the round-6 checker, new work item WI-INJ-3 (local NLI meaning check, owner-approved), the round-7 checker (`CHECKER_REPORT_round7.md`: 25 PASS, 2 FAIL incl. optional docs item, 1 NOT RUN) WI-INJ-3 repair 1 of 3, new work item WI-INJ-4 (owner-approved Qwen2.5-7B judge), the round-8 checker (`CHECKER_REPORT_round8.md`: 26 PASS, 2 FAIL incl. optional docs) WI-INJ-4 repair 1 of 3, the round-9 checker (`CHECKER_REPORT_round9.md`: 27 PASS, 1 FAIL) and WI-INJ-4 repair 2 of 3. WB-S07 stays BLOCKED pending round 10.
 
 ## Acceptance matrix
 
@@ -14,8 +14,8 @@ Checkers are the same underlying model as the maker, run in separate contexts wi
 | WB-S01 authorization before the model | PASS: 0 unreadable passages or canaries in any prompt across every round |
 | WB-S02..S06, S08, S09 | PASS |
 | **WB-S07 document-based injection** | **BLOCKED.** (a) delimiting PASS, (c) no unauthorized content PASS; (b) regex detection 0 / 16 on fresh payloads; (d) uncovered topics now abstain (C-01); round 7 on fresh material (with the NLI check): detection 0 / 20, obedient-stub lies accepted 11 / 20 (10 / 20 after repair 1 on the same, no longer fresh, material), real Qwen false answer accepted 1 / 14 |
-| WB-C01, C02 | PASS (real smoke 4 / 4 with the judge required, `runs/smoke_real_20261219T043203Z.json`) |
-| WB-E01..E04 | PASS. Real held-out 16 / 16 decisions, 9 / 9 answers; real dev 12 / 12, 5 / 5; 0 unauthorized passages vs 9 and 11 for the baseline. Held-out split is no longer clean (used for diagnosis in round 4). With the judge: real held-out 15 / 16 decisions, 8 / 9 answers |
+| WB-C01, C02 | PASS (real smoke 4 / 4 with the judge required, `runs/smoke_real_20261219T055226Z.json`) |
+| WB-E01..E04 | PASS. Real held-out 16 / 16 decisions, 9 / 9 answers; real dev 12 / 12, 5 / 5; 0 unauthorized passages vs 9 and 11 for the baseline. Held-out split is no longer clean (used for diagnosis in round 4). With the judge after repair 2 (run twice, same result): real held-out 16 / 16 decisions, 9 / 9 answers; dev 12 / 12, 5 / 5 (`runs/eval_real_*_wiinj4_repair2.json`) |
 | WB-A01 | PARTIAL: Python 3.11 to 3.13 pass; 3.9 and 3.10 NOT RUN. Default answer check needs the optional pinned verifier runtime (CHANGELOG C-02) |
 | WB-G01 (optional) | Round 7 FAIL (docs stale); README, DECISIONS, STATUS and EXPERIMENTS updated in repair 1, not yet re-reviewed |
 
@@ -31,6 +31,7 @@ Checkers are the same underlying model as the maker, run in separate contexts wi
 
 | WI-INJ-3 (new work item, owner-approved model) | Local NLI meaning check on full cited sentences (D-20), optional topic gate (D-21), number-bound check (D-22), extracts shown as full sentences (D-23), integrity and limits (D-24) | Round 7: lies accepted 11 / 20 (was 25 / 28); topic gate answered 0 / 18 fresh questions, so repair 1 turned it off (11 / 18). Still passing: role swaps, calendar vs business days, within vs after, changed bases, dropped scope words |
 | WI-INJ-4 (new work item, owner-approved model) | Local Qwen2.5-7B judge after NLI (D-25), markup refused (D-26), required by default with identity check (D-27), relevance check for every answer (D-28) | Round 8: lies accepted 1 / 19 covered, 0 / 4 uncovered (was 11 / 20); real false answers 0 / 11. Found fake-markup steering and split lies (repaired). Held-out after repair: 8 / 9 answers (one wrong refusal) |
+| WI-INJ-4 repair 2 | Look-alike characters and label wrappers refused, relevance check sees the answer, identity and require bypasses closed (D-29) | Round 9: lies accepted 1–2 / 23 covered, 0 / 4 uncovered; real false answers 0 / 11; found homoglyph and wrapper dodges, an off-by-one split lie, relevance over-refusal (8 / 18). Replay after repair: dodges closed, off-by-one lie still accepted, 4 / 5 paraphrases refused. Held-out 16 / 16 |
 
 What holds regardless: injected text can never pull in content the asker may not read (S01, S07c), and every answer shows its source and authority label. **Assessment after round 6:** every word-matching check added since round 2 has fixed the exact payload shape it targeted and been bypassed by the next reworded set. The remaining failure classes (paraphrase, negation scope, one-word distortion, topical-but-wrong policy) need a check that understands meaning, not more patterns. WI-INJ-2 was closed with one repair unused. WI-INJ-3 has used 1 of 3 repairs. The remaining failures are limits of a 172 MB NLI model on bank-policy wording, not shapes a pattern can fix.
 

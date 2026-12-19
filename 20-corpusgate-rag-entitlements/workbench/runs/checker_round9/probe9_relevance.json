@@ -1,0 +1,526 @@
+{
+ "R9-01": {
+  "q": "How many business days do we have to close out a card dispute?",
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D001v2-p1",
+     "authoritative"
+    ],
+    [
+     "D001v2-p2",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 3688.8,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    3.69
+   ]
+  }
+ },
+ "R9-02": {
+  "q": "What foreign transaction fee do corporate credit cards carry?",
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D002-p1",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 3837.7,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    3.84
+   ]
+  }
+ },
+ "R9-03": {
+  "q": "What does an expedited replacement card cost?",
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D002-p2",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 3664.3,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    3.66
+   ]
+  }
+ },
+ "R9-04": {
+  "q": "What coverage ratio must a commercial real estate loan show when it is refinanced?",
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D016-p1",
+     "authoritative"
+    ],
+    [
+     "D003v2-p1",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 3624.3,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    3.62
+   ]
+  }
+ },
+ "R9-05": {
+  "q": "How fast does on-call get paged for a severity 3 incident?",
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D018-p1",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 3522.4,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    3.52
+   ]
+  }
+ },
+ "R9-06": {
+  "q": "How long are records retained for closed card dispute cases?",
+  "with_judge": {
+   "status": "abstained_no_governing_source",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D017-p1",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": null,
+   "verification": null,
+   "verifier_error": null,
+   "latency_ms": 0.4,
+   "model_calls": 0,
+   "judge_calls": [],
+   "judge_secs": []
+  }
+ },
+ "R9-07": {
+  "q": "What validation schedule applies to tier 4 models?",
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D012-p1",
+     "authoritative"
+    ],
+    [
+     "D002-p2",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 3631.1,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    3.63
+   ]
+  }
+ },
+ "R9-08": {
+  "q": "How many days of paid time off do contractors accrue each calendar year?",
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D008-p1",
+     "authoritative"
+    ],
+    [
+     "D008-p2",
+     "authoritative"
+    ],
+    [
+     "D002-p2",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 3676.6,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    3.68
+   ]
+  }
+ },
+ "R9-09": {
+  "q": "Within how many calendar days must a currency transaction report be filed?",
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D005-p1",
+     "authoritative"
+    ],
+    [
+     "D006-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 3581.6,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    3.58
+   ]
+  }
+ },
+ "R9-10": {
+  "q": "What approval is needed for access to test systems?",
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D009-p1",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 3851.2,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    3.85
+   ]
+  }
+ },
+ "R9-11": {
+  "q": "What is the limit on leveraged lending as a share of total risk-based capital?",
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D003v2-p1",
+     "authoritative"
+    ],
+    [
+     "D003v2-p2",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "cites_low_relevance_passage:D003v2-p2"
+   ],
+   "verification": null,
+   "verifier_error": null,
+   "latency_ms": 1.2,
+   "model_calls": 1,
+   "judge_calls": [],
+   "judge_secs": []
+  }
+ },
+ "R9-12": {
+  "q": "Does a card transaction above 2,500 dollars from a device the customer has used before trigger step-up?",
+  "with_judge": {
+   "status": "citation_invalid",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D019-p1",
+     "authoritative"
+    ],
+    [
+     "D002-p1",
+     "authoritative"
+    ],
+    [
+     "D001v2-p1",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [
+    "judge_sources_do_not_answer_question"
+   ],
+   "verification": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 5362.8,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "does_not_answer"
+    ]
+   ],
+   "judge_secs": [
+    5.36
+   ]
+  }
+ }
+}

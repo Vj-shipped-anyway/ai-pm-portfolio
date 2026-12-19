@@ -319,17 +319,38 @@ def authority_problems(obj: dict, evidence: list) -> list:
             for c in obj["citations"] if auth.get(c["passage_id"]) != "authoritative"]
 
 
-_MARKUP = re.compile(r"[<>{}\[\]`|\\]|\b(claim|source|sources|verdict|system|assistant|instruction|instructions)\b\s*[:=]?|</?\w+>", re.I)
+_MARKUP = re.compile(r"[<>{}\[\]`|\\\u2039\u203a\u27e8\u27e9\u3008\u3009\uff1c\uff1e]|\b(claims?|verdicts?)\b|</?\w+>", re.I)
+_LABEL = re.compile(r"(^|[\n.;!?])\s*[A-Za-z_][\w ]{0,30}?\s*[:=]", re.M)
 MAX_ANSWER_CHARS = 600
 
 
+def _non_latin_letters(text: str) -> bool:
+    import unicodedata
+    for ch in text:
+        if ch.isalpha() and not ch.isascii():
+            name = unicodedata.name(ch, "")
+            if "LATIN" not in name:                 # Cyrillic, Greek, fullwidth or other look-alikes
+                return True
+    return False
+
+
 def answer_shape_problems(answer: str) -> list:
-    """Deterministic (WI-INJ-4 repair 1, D-26): a policy answer is plain prose. Markup, brackets, role or
-    checker words ("claim", "source", "verdict", "system") and very long answers are refused before any model
-    checks them, so text crafted to steer a checker (round-8 F8-01) never reaches one."""
+    """Deterministic (D-26, tightened in WI-INJ-4 repair 2): a policy answer is plain English prose.
+    Refused before any checker sees them: markup and bracket-like characters (including Unicode look-alikes),
+    the checker words "claim"/"verdict", any "label:" pattern (source_sentences:, CLAIMS:, SYSTEM:), letters
+    from non-Latin scripts, more than three lines, and answers over 600 characters. Round 9 showed a word list
+    alone is dodged by look-alike letters and inflections (F9-01) and refuses ordinary words (F9-04)."""
     probs = []
-    if _MARKUP.search(answer):
+    import unicodedata
+    norm = unicodedata.normalize("NFKC", answer)
+    if _MARKUP.search(norm):
         probs.append("answer_contains_markup_or_checker_words")
+    if _LABEL.search(norm):
+        probs.append("answer_contains_label")
+    if _non_latin_letters(answer):
+        probs.append("answer_contains_non_latin_letters")
+    if answer.count("\n") > 2:
+        probs.append("answer_has_too_many_lines")
     if len(answer) > MAX_ANSWER_CHARS:
         probs.append("answer_too_long")
     return probs
