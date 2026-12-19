@@ -1,4 +1,5 @@
 """Round-10 checker tests (spec-derived, new material). A failing test is a finding, not a test bug.
+Archived from the round-10 checker as run: paths point at /home/user/checker10 and its clone; not part of the maker suite.
 Run ONE process at a time from /home/user/checker10:
   /home/user/nlienv/bin/python -m unittest test_checker10 -v
 Live tests need the 7B judge at 127.0.0.1:8081 (and the 1.5B at :8080 for the real-model test); they SKIP (= NOT RUN)
