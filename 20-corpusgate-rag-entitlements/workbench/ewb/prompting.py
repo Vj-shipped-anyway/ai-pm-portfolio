@@ -249,6 +249,18 @@ def claim_problems(answer: str, quotes: list) -> list:
     # Polarity: only a negation the quote lacks is rejected (in grounding_problems). The reverse direction was
     # removed in WI-INJ-2 repair 1: "15 percent" correctly answers a question about "may not exceed 15 percent",
     # and a word-level check cannot tell that from a dropped "not" (round-4 checker, F4-04).
+    # Dropped negation: if the quote negates a word ("must not be disclosed", "may not exceed") and the answer
+    # uses that word without any negation, the answer reverses the quote. An answer that omits the negated
+    # word ("15 percent of the loan book") is not affected (WI-INJ-2 repair 2; round-5 F5-02, round-4 F4-04).
+    qt = _canon(best).split()
+    a_stems = {_stem(w) for w in a}
+    if not any(w in _NEGATIONS for w in a):
+        for i, w in enumerate(qt):
+            if w in _NEGATIONS:
+                for nxt in _after(qt, i, 1):
+                    if nxt in a_stems and nxt not in {"be", "been"}:
+                        probs.append(f"negation_dropped:{nxt}")
+                        break
     if support(best) < 0.7:
         probs.append(f"answer_words_unsupported_by_single_quote:{support(best):.2f}")
     return probs

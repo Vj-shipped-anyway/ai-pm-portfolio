@@ -25,6 +25,19 @@ def tokens(text: str) -> list:
     return [t for t in TOKEN.findall(text.lower()) if t not in STOP]
 
 
+def _light_stem(w: str) -> str:
+    return w[:-1] if w.endswith("s") and len(w) > 3 else w
+
+
+def coverage(question: str, text: str) -> float:
+    """Share of the question's terms that appear in `text`. Unlike BM25 it does not depend on corpus-wide
+    statistics, so adding documents (IDF flooding, filler) cannot raise or lower it."""
+    q = {_light_stem(w) for w in tokens(question)}
+    if not q:
+        return 0.0
+    return len(q & {_light_stem(w) for w in tokens(text)}) / len(q)
+
+
 class Corpus:
     def __init__(self, raw: dict):
         self.version = raw.get("corpus_version", "unknown")

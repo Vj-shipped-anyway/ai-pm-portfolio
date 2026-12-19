@@ -105,7 +105,7 @@ def check_frozen(wb: Workbench, split: str) -> dict:
     FROZEN_PARAMS.json, which is visible in version control, instead of passing a constructor argument."""
     params = {"k": wb.k, "min_score": wb.min_score, "injection_policy": wb.injection_policy,
               "context_budget_tokens": wb.context_budget_tokens, "reserved_authoritative": wb.reserved_authoritative,
-              "require_authoritative": wb.require_authoritative}
+              "require_authoritative": wb.require_authoritative, "min_governing_coverage": wb.min_governing_coverage}
     if split == "heldout":
         frozen = json.loads(FROZEN.read_text(encoding="utf-8"))["params"]
         if frozen != params:

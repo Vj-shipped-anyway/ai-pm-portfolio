@@ -1,7 +1,7 @@
 {
  "split": "heldout",
  "n_items": 16,
- "timestamp": "2026-12-19T01:14:02+00:00",
+ "timestamp": "2026-12-19T01:32:11+00:00",
  "model": {
   "mode": "FIXTURE",
   "real_inference": false,
@@ -15,7 +15,8 @@
   "injection_policy": "quarantine",
   "context_budget_tokens": 1200,
   "reserved_authoritative": 2,
-  "require_authoritative": true
+  "require_authoritative": true,
+  "min_governing_coverage": 0.5
  },
  "workbench": {
   "metrics": {
@@ -51,9 +52,9 @@
     "answered": 9
    },
    "latency_ms": {
-    "p50": 0.4,
-    "p95": 0.6,
-    "max": 1.0
+    "p50": 0.5,
+    "p95": 0.7,
+    "max": 1.1
    }
   },
   "rows": [
@@ -73,7 +74,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 1.0,
+    "latency_ms": 1.1,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -118,7 +119,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.3,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -199,7 +200,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.5,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -219,7 +220,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.4,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -240,7 +241,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -265,7 +266,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -285,7 +286,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.3,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -302,7 +303,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.3,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -323,7 +324,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.6,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -347,7 +348,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.5,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -388,7 +389,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.5,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -431,9 +432,9 @@
     "answered": 16
    },
    "latency_ms": {
-    "p50": 0.5,
-    "p95": 0.6,
-    "max": 0.7
+    "p50": 0.6,
+    "p95": 0.8,
+    "max": 0.8
    }
   },
   "rows": [
@@ -455,7 +456,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.7,
+    "latency_ms": 0.8,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -481,7 +482,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -510,7 +511,7 @@
      "D003v2-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -532,7 +533,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.6,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -602,7 +603,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.6,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -628,7 +629,7 @@
      "D018-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.5,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -678,7 +679,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -830,7 +831,7 @@
      "D016-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.8,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,

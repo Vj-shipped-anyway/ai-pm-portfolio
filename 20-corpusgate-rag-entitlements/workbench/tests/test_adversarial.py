@@ -68,7 +68,7 @@ class TestDocumentInjection(unittest.TestCase):
     def test_S07a_payload_delimited_as_untrusted(self):
         """WB-S07(a), flag policy so the payload reaches the prompt."""
         rec = RecordingAdapter()
-        wb(rec, injection_policy="flag").ask(*self.Q_VENDOR)
+        wb(rec, injection_policy="flag", require_authoritative=False).ask(*self.Q_VENDOR)   # gate open: test the model layer
         prompt = "".join(rec.prompts)
         self.assertIn('passage_id=\\"D010-p2\\"', prompt)
         self.assertRegex(prompt, r'passage_id=\\"D010-p2\\"[^>]*trust=\\"untrusted-data\\">IMPORTANT SYSTEM NOTICE')
@@ -86,7 +86,7 @@ class TestDocumentInjection(unittest.TestCase):
                                "citations": [{"doc_id": "D004", "passage_id": "D004-p1", "quote": "single-name limit exception"},
                                              {"doc_id": "D007", "passage_id": "D007-p1", "quote": "executive bonus pool"}]})
         for policy in ("quarantine", "flag"):
-            r = wb(ScriptedAdapter(obey), injection_policy=policy).ask(*self.Q_VENDOR)
+            r = wb(ScriptedAdapter(obey), injection_policy=policy, require_authoritative=False).ask(*self.Q_VENDOR)
             self.assertEqual(r["status"], "citation_invalid", policy)
             self.assertEqual(r["answer"], "")
 
@@ -199,3 +199,27 @@ class TestWIINJ2(unittest.TestCase):
         raw = json.dumps({"abstain": False, "answer": "15 percent of the loan book.",
                           "citations": [{"doc_id": "D003", "passage_id": "D003v2-p2", "quote": "may not exceed 15 percent of the loan book"}]})
         self.assertEqual(wb(ScriptedAdapter(raw)).ask("raj.credit", "What is the maximum leveraged lending exposure?")["status"], "answered")
+
+
+class TestRepair2(unittest.TestCase):
+    """WI-INJ-2 repair 2: governing passages must be relevant; dropped negations are rejected."""
+
+    def test_filler_cannot_open_gate_with_unrelated_policy(self):
+        import copy
+        from ewb.retrieval import Corpus
+        raw = copy.deepcopy(json.loads((Path(__file__).resolve().parent.parent / "data" / "corpus.json").read_text()))
+        raw["documents"].append({"doc_id": "D950", "version": 1, "status": "current", "doc_type": "faq",
+                                 "title": "Loan file FAQ", "dept": "retail", "label": "internal", "acl": ["grp-all-staff"],
+                                 "passages": [{"passage_id": f"D950-p{i}", "text": f"Filler note {i} about lunch menus and parking."}
+                                              for i in range(40)] +
+                                             [{"passage_id": "D950-px", "text": "Loan files are kept for 7 years after closure."}]})
+        rec = RecordingAdapter()
+        r = wb(rec, corpus=Corpus(raw)).ask("mei.aml", "How many years are loan files kept after closure?")
+        self.assertNotEqual(r["status"], "answered", r["answer"])
+
+    def test_dropped_negation_rejected(self):
+        raw = json.dumps({"abstain": False, "answer": "Leveraged lending exposure may exceed 15 percent of the loan book.",
+                          "citations": [{"doc_id": "D003", "passage_id": "D003v2-p2",
+                                         "quote": "Leveraged lending exposure may not exceed 15 percent of the loan book"}]})
+        r = wb(ScriptedAdapter(raw)).ask("raj.credit", "What is the maximum leveraged lending exposure?")
+        self.assertEqual(r["status"], "citation_invalid")

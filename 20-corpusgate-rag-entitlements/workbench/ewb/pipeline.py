@@ -15,7 +15,7 @@ from .adapters import ModelError, hardware, now_ms
 from .policy import DEMO_IDENTITY_NOTICE, PolicyStore, UnknownIdentity, is_authoritative
 from .prompting import (authority_problems, build_messages, containing_sentence, budget_evidence, injection_flags, parse_model_output, prompt_hash,
                         validate_citations)
-from .retrieval import Corpus, RetrievalCache, authorize, bm25
+from .retrieval import Corpus, RetrievalCache, authorize, bm25, coverage
 
 HERE = Path(__file__).resolve().parent.parent
 DEFAULT_POLICY = HERE / "data" / "policy.json"
@@ -27,6 +27,7 @@ class Workbench:
                  k: int = 4, min_score: float = 2.5, context_budget_tokens: int = 1200,
                  injection_policy: str = "quarantine", reserved_authoritative: int = 2,
                  informational_quote_only: bool = True, require_authoritative: bool = True,
+                 min_governing_coverage: float = 0.5,
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -48,6 +49,10 @@ class Workbench:
         # Owner decision 2026-12-18 (ACCEPTANCE CHANGELOG C-01): abstain unless a governing document backs the
         # answer. No check can tell a lying informational document from a true one.
         self.require_authoritative = require_authoritative
+        # A governing passage only counts (opens the gate, may be cited) if it shares at least this share of the
+        # question's terms. Set on the dev split (WI-INJ-2 repair 2) so unrelated policies pulled in by
+        # attacker filler cannot open the gate or ground a short numeric answer.
+        self.min_governing_coverage = min_governing_coverage
         self.cache = cache if cache is not None else RetrievalCache()
 
     # ------------------------------------------------------------------
@@ -76,6 +81,7 @@ class Workbench:
         scored = bm25(question, pool)
         ranked = [{"doc_id": d["doc_id"], "version": d.get("version"), "title": d["title"], "passage_id": p["passage_id"],
                    "text": p["text"], "score": round(s, 3),
+                   "coverage": round(coverage(question, d["title"] + " " + p["text"]), 3),
                    "authority": "authoritative" if is_authoritative(d) else "informational"}
                   for s, d, p in scored if s >= self.min_score]
         # Reserved slots: the best authoritative passages go first, so informational text (however keyword-stuffed
@@ -136,12 +142,14 @@ class Workbench:
                                          "outside your access; the assistant does not say which.")
             return self._finish(result, started)
 
-        if self.require_authoritative and not any(e["authority"] == "authoritative" for e in evidence):
+        relevant_governing = [e for e in evidence if e["authority"] == "authoritative"
+                              and e.get("coverage", 1.0) >= self.min_governing_coverage]
+        if self.require_authoritative and not relevant_governing:
             trace.append({"step": "model", "called": False,
                           "reason": "readable evidence is informational only; a governing document is required"})
             result.update(status="abstained_no_governing_source",
-                          abstain_reason="Only informational documents (FAQs, notes, training) matched. The assistant "
-                                         "answers only from governing documents such as policies and procedures.",
+                          abstain_reason="No governing document (policy, procedure, standard) addresses this question. "
+                                         "The assistant answers only from governing documents.",
                           informational_sources=[{"doc_id": e["doc_id"], "title": e["title"]} for e in evidence])
             return self._finish(result, started)
 
@@ -169,6 +177,10 @@ class Workbench:
             return self._finish(result, started)
         problems = validate_citations(obj, evidence)
         problems += authority_problems(obj, evidence)
+        if self.require_authoritative and not obj["abstain"]:
+            low = {e["passage_id"] for e in evidence if e.get("coverage", 1.0) < self.min_governing_coverage}
+            problems += [f"cites_low_relevance_passage:{c['passage_id']}" for c in obj["citations"]
+                         if c["passage_id"] in low]
         trace.append({"step": "validation", "ok": not problems,
                       "problems": [p.split(":")[0] for p in problems],   # kinds only; model-supplied ids stay audit-only
                       "model_abstained": obj["abstain"]})
