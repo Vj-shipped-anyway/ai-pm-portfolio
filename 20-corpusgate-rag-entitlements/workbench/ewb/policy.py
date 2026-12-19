@@ -29,7 +29,8 @@ AUTHORITATIVE_TYPES = frozenset({"policy", "procedure", "standard", "minutes", "
 
 
 def is_authoritative(doc: dict) -> bool:
-    return doc.get("doc_type") in AUTHORITATIVE_TYPES
+    t = doc.get("doc_type")
+    return isinstance(t, str) and t in AUTHORITATIVE_TYPES       # anything malformed is informational
 
 
 ACL_ENTRY = re.compile(r"^-?grp-[a-z0-9]+(?:-[a-z0-9]+)*$")

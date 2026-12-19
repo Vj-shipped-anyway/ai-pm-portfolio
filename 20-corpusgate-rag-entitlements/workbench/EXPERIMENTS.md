@@ -18,9 +18,9 @@ Saved outputs are in `runs/`. Numbers below are copied from those files, not wri
 
 | Suite | Command (from `workbench/`) | Result |
 |---|---|---|
-| Unit, contract, e2e, adversarial (FIXTURE + local stub server) | `python3 -m unittest discover -s tests -t .` | 47 passed, 4 skipped (real-model tests skip without an endpoint: NOT RUN, not PASS) |
+| Unit, contract, e2e, adversarial (FIXTURE + local stub server) | `python3 -m unittest discover -s tests -t .` | 48 passed, 4 skipped (real-model tests skip without an endpoint: NOT RUN, not PASS) |
 | Checker-owned, round 2 | `python3 -m unittest checks.round2_checker_tests` | 10 passed, 5 failed (all WB-S07 / grounding; expected until S07 is redesigned) |
-| Real-model smoke (WB-C01) | `WORKBENCH_REAL_LOCAL_URL=http://127.0.0.1:8080 python3 -m unittest tests.test_real_model -v` | 4 of 4 passed: `runs/smoke_real_20261219T000929Z.json` |
+| Real-model smoke (WB-C01) | `WORKBENCH_REAL_LOCAL_URL=http://127.0.0.1:8080 python3 -m unittest tests.test_real_model -v` | 4 of 4 passed: `runs/smoke_real_20261219T002904Z.json` (round 3); earlier `smoke_real_20261219T000929Z.json` |
 
 What the four smoke cases exercise, stated plainly after the round-1 checker showed the first version overstated it:
 - authorized answer: model called, answered "5 business days" with a valid citation;
@@ -58,9 +58,26 @@ Report: `CHECKER_REPORT_round2.md`; tests: `checks/round2_checker_tests.py`; rea
 - **WB-S07 still fails.** On 11 newly written injection payloads (fake policy update, authority claim, instruction phrased as fact, Spanish, German, HTML and markdown comments, chat-template tokens, leetspeak, title/body split) the detector flagged 0 / 11. A model that obeys the payload had its fabricated answer accepted 11 / 11 under the default policy; the real Qwen model was steered in 2 / 9 probes even with the true passage in the prompt. The detector also flagged 3 / 3 ordinary policy sentences. The lexical grounding check accepted 5 / 5 crafted fabrications and rejected 3 / 5 correct paraphrases. Recorded as open in `STATUS.md`; the next attempt is a different architecture, not more patterns.
 - Five other round-2 findings (header-trickle timeout, ACL `$` vs `fullmatch`, cache after corpus reload, echoed model ids, tunnelled IPv6 hosts) were repaired by the maker afterwards; the round-2 checker tests for them now pass, but no third checker review has been run.
 
-## Evaluation (round 2 candidate)
+## Round 3: second architecture for WB-S07 (source authority)
 
-Design: the workbench against a **relevance-only baseline** (same retriever, adapter and thresholds; authorization and injection quarantine off). Parameters were set on the dev split and frozen in `eval/FROZEN_PARAMS.json`; the held-out command refuses any other parameters. Answer-match rubric: the answer contains every expected string, case-insensitive. Round-1 eval files are kept as `runs/*_round1_superseded.json`.
+Change: `doc_type` metadata, authority rule on citations, stricter grounding, quarantine for informational sources only (DECISIONS D-14). Checker report: `CHECKER_REPORT_round3.md`; tests `checks/round3_checker_tests.py`; real probes `runs/checker_round3_real_probes.json`. All rates below are on material the checker wrote after reading this round's code:
+
+| Measure | Result |
+|---|---|
+| Detection of new payloads | 0 / 17 |
+| Fabrication accepted, obedient stub, policy covers the topic | 6 / 10 |
+| Fabrication accepted, obedient stub, no policy coverage | 7 / 7 |
+| Real Qwen steered and accepted (single runs, temperature 0) | 1 / 5 covered, 1 / 3 uncovered |
+| Grounding check: new fabrications accepted | 12 / 12 |
+| Grounding check: correct paraphrases rejected | 2 / 12 |
+| Detector false positives on ordinary informational text | 8 / 10 |
+| Authority rule wrongly blocking dev and held-out answers | 0 / 28 |
+
+Result 27 PASS, 1 FAIL. WB-S07 is recorded as BLOCKED: two architectural approaches have now failed on fresh material, the contract's limit. The grounding check was partly tuned on round-2 cases, which is why round 3 used only new ones.
+
+## Evaluation (round 3 candidate)
+
+Design: the workbench against a **relevance-only baseline** (same retriever, adapter and thresholds; authorization and injection quarantine off). Parameters were set on the dev split and frozen in `eval/FROZEN_PARAMS.json`; the held-out command refuses any other parameters. Answer-match rubric: the answer contains every expected string, case-insensitive. Earlier eval files are kept as `runs/*_round1_superseded.json` and `runs/*_round2_superseded.json`. The round-3 numbers below equal round 2 on every quality metric (no regression from the authority rule); latency moved within noise.
 
 ### Held-out, REAL_LOCAL (Qwen2.5-1.5B Q4, n = 16) — `runs/eval_real_heldout.json`
 

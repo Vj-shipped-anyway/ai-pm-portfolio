@@ -2,7 +2,7 @@
 
 A question-answering service over a synthetic bank document set that decides **who may read what before any text reaches the model**, answers only from passages the asker may read, cites them, checks the citations, abstains when the readable evidence is not enough, and runs against a real self-hosted model. It extends CorpusGate (project 20): same access rules, now in a request path with a model behind it.
 
-**Status (2026-12-19): INCOMPLETE.** Implemented; 47 maker tests pass; real-model smoke 4 / 4 and held-out evaluation run on Qwen2.5-1.5B in the project's cloud sandbox (CPU); two checker rounds completed. Open: document-borne prompt injection worded to evade the detector still steers answers (WB-S07). See `STATUS.md`. Not verified on the owner's laptop, on Python below 3.13, or by an independent human reviewer. See `EXPERIMENTS.md` and `ACCEPTANCE.yaml`.
+**Status (2026-12-19): INCOMPLETE.** Implemented; 48 maker tests pass; real-model smoke 4 / 4 and held-out evaluation run on Qwen2.5-1.5B in the project's cloud sandbox (CPU); three checker rounds. 27 of 28 requirements pass. Blocked: document-borne prompt injection can still steer an answer (WB-S07). See `STATUS.md`. Not verified on the owner's laptop, on Python below 3.13, or by an independent human reviewer. See `EXPERIMENTS.md` and `ACCEPTANCE.yaml`.
 
 ## Run it
 
@@ -30,8 +30,8 @@ python3 -m ewb --mode REAL_LOCAL eval --split heldout --out runs/eval_real_heldo
 
 ```
 identity (DEMO, by name) ─► authorization (nested groups, explicit deny, fail closed on bad metadata)
-   ─► BM25 over readable, current-version passages only ─► injection quarantine ─► context budget
-   ─► model (FIXTURE stub or REAL_LOCAL endpoint) ─► JSON schema check ─► citation check ─► answer or abstain
+   ─► BM25 over readable, current-version passages only ─► injection quarantine (informational sources) ─► context budget
+   ─► model (FIXTURE stub or REAL_LOCAL endpoint) ─► JSON schema check ─► citation, grounding and authority checks ─► answer or abstain
 ```
 
 Every result carries `mode` (`FIXTURE` or `REAL_LOCAL`), `real_inference`, model id, endpoint host and where it runs, plus a trace of the steps above with timings. The trace never contains model reasoning, and withheld documents appear only as a count.
@@ -51,4 +51,4 @@ See `DECISIONS.md`. The main limits: identity is not authenticated; retrieval is
 
 ## How this was built
 
-Written with AI coding assistance (Claude) under the owner's direction, specification and review, using a maker–checker process recorded in `ACCEPTANCE.yaml`, `EXPERIMENTS.md` and `CHECKER_REPORT.md`.
+Written with AI coding assistance (Claude) under the owner's direction, specification and review, using a maker–checker process recorded in `ACCEPTANCE.yaml`, `EXPERIMENTS.md` and `CHECKER_REPORT_round{1,2,3}.md`.
