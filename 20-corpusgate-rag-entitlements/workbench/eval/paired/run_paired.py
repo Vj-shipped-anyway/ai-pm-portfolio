@@ -163,7 +163,10 @@ def real_judge():
 
 
 def make(config, adapter, corpus):
-    common = dict(corpus=corpus)
+    # Configurations other than S (candidate defaults) predate WI-SCOPE-1 and keep it off, so earlier runs reproduce.
+    common = dict(corpus=corpus, scope_check=(config == "S"))
+    if config == "S0":   # candidate defaults as of 7a7d599 (before WI-SCOPE-1)
+        return Workbench(adapter, verifier=verifier(), judge=(j0 := RecordingJudge(real_judge())), **common), j0
     if config == "B":
         return Workbench(adapter, injection_policy="flag", reserved_authoritative=0, require_authoritative=False,
                          informational_quote_only=False, answer_check="lexical", require_topic_terms=False, judge=None,

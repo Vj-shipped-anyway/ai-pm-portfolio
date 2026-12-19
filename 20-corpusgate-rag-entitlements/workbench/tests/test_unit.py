@@ -145,14 +145,14 @@ class TestTrace(unittest.TestCase):
         r = wb().ask("ana.retail", "How quickly must card disputes be acknowledged?")
         steps = [t["step"] for t in r["trace"]]
         self.assertEqual([x for x in steps if x != "presentation"],
-                         ["identity", "authorization", "retrieval", "evidence", "model", "verification", "validation"])
+                         ["identity", "authorization", "retrieval", "evidence", "applicability", "model", "verification", "validation"])
         az = r["trace"][1]
         self.assertIn("withheld_count", az)
         self.assertIsInstance(az["withheld_count"], int)
         blob = json.dumps(r["trace"]).lower()
         for banned in ("reasoning", "chain_of_thought", "thinking"):
             self.assertNotIn(banned, blob)
-        self.assertRegex(r["trace"][4]["prompt_sha256"], r"^[0-9a-f]{64}$")
+        self.assertRegex(next(t for t in r["trace"] if t["step"] == "model")["prompt_sha256"], r"^[0-9a-f]{64}$")
 
     def test_F10_withheld_docs_not_named(self):
         r = wb().ask("ana.retail", "What single-name limit exception did the credit committee approve?")

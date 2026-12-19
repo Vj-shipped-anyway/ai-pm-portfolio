@@ -1,0 +1,1065 @@
+{
+ "_note": "SYNTHETIC applicability metadata for governing passages (WI-SCOPE-1). In a bank this is owned by each policy's owner alongside the policy text. Each constraint says which values of a scope dimension a passage applies to. A passage does not apply to a question that names another value of a constrained dimension (strict: even if the question also names one of the passage's own values). Overlapping terms resolve to the longest match. The vocabulary lists sibling values a bank would use for each dimension; it was written by the maker from general banking terms and the corpus, with the regression cases visible, so it is not independent of them. Terms are matched as whole lowercase phrases after hyphens and slashes become spaces.",
+ "scope_version": "1",
+ "vocabulary": {
+  "card_product": {
+   "consumer credit card": [
+    "consumer credit card",
+    "consumer credit cards",
+    "personal credit card",
+    "personal credit cards",
+    "retail credit card",
+    "retail credit cards"
+   ],
+   "credit card": [
+    "credit card",
+    "credit cards"
+   ],
+   "corporate card": [
+    "corporate card",
+    "corporate cards",
+    "corporate credit card",
+    "corporate credit cards",
+    "business credit card",
+    "business credit cards",
+    "business card",
+    "business cards",
+    "commercial card",
+    "commercial cards",
+    "commercial credit card",
+    "purchasing card",
+    "purchasing cards",
+    "p card",
+    "travel card",
+    "small business card",
+    "small business credit card"
+   ],
+   "debit card": [
+    "debit card",
+    "debit cards",
+    "business debit card",
+    "business debit cards",
+    "atm card",
+    "atm cards",
+    "check card"
+   ],
+   "prepaid card": [
+    "prepaid card",
+    "prepaid cards",
+    "gift card",
+    "gift cards",
+    "payroll card"
+   ],
+   "charge card": [
+    "charge card",
+    "charge cards"
+   ]
+  },
+  "fee_type": {
+   "foreign transaction fee": [
+    "foreign transaction fee",
+    "foreign transaction fees",
+    "fx fee",
+    "fx fees",
+    "foreign exchange fee",
+    "foreign fee",
+    "international transaction fee",
+    "overseas",
+    "abroad",
+    "foreign currency",
+    "fx"
+   ],
+   "replacement card fee": [
+    "replacement card",
+    "replacement cards",
+    "replacement fee",
+    "reissue",
+    "lost card",
+    "stolen card"
+   ],
+   "cash advance fee": [
+    "cash advance",
+    "cash advances"
+   ],
+   "balance transfer fee": [
+    "balance transfer",
+    "balance transfers"
+   ],
+   "late fee": [
+    "late fee",
+    "late fees",
+    "late payment"
+   ],
+   "annual fee": [
+    "annual fee",
+    "annual fees",
+    "membership fee"
+   ],
+   "overlimit fee": [
+    "over limit",
+    "overlimit"
+   ],
+   "returned payment fee": [
+    "returned payment",
+    "returned check",
+    "bounced"
+   ],
+   "overdraft fee": [
+    "overdraft",
+    "overdrafts",
+    "nsf"
+   ],
+   "atm fee": [
+    "atm fee",
+    "atm fees",
+    "atm withdrawal",
+    "atm withdrawals"
+   ],
+   "wire fee": [
+    "wire fee",
+    "wire fees"
+   ],
+   "expedited delivery fee": [
+    "expedited delivery",
+    "rush delivery",
+    "express delivery"
+   ]
+  },
+  "dispute_subject": {
+   "card dispute": [
+    "card dispute",
+    "card disputes",
+    "disputed card",
+    "disputed charge",
+    "disputed charges",
+    "disputed transaction",
+    "disputed transactions",
+    "cardholder dispute",
+    "card transaction",
+    "chargeback",
+    "chargebacks",
+    "credit card",
+    "debit card",
+    "card"
+   ],
+   "wire dispute": [
+    "wire",
+    "wires",
+    "wire transfer",
+    "wire transfers"
+   ],
+   "ach dispute": [
+    "ach",
+    "direct debit",
+    "direct debits",
+    "bank transfer",
+    "bank transfers",
+    "zelle",
+    "p2p"
+   ],
+   "check dispute": [
+    "check dispute",
+    "cheque",
+    "cheques",
+    "check deposit"
+   ],
+   "merchant dispute": [
+    "merchant dispute",
+    "merchant disputes",
+    "merchant's dispute",
+    "merchant acquiring",
+    "acquirer"
+   ],
+   "service complaint": [
+    "service complaint",
+    "service complaints",
+    "complaint about service",
+    "complaints about service",
+    "branch complaint",
+    "branch complaints",
+    "complaint about a branch",
+    "complaint about staff"
+   ],
+   "account error": [
+    "account error",
+    "statement error",
+    "billing error",
+    "fee dispute",
+    "mortgage",
+    "loan payment"
+   ]
+  },
+  "lending_type": {
+   "commercial real estate": [
+    "commercial real estate",
+    "cre",
+    "commercial property",
+    "commercial properties",
+    "office building",
+    "office buildings",
+    "retail property",
+    "multifamily",
+    "investor property",
+    "income producing property"
+   ],
+   "leveraged lending": [
+    "leveraged lending",
+    "leveraged loan",
+    "leveraged loans",
+    "leveraged finance"
+   ],
+   "residential mortgage": [
+    "residential mortgage",
+    "residential mortgages",
+    "home mortgage",
+    "home mortgages",
+    "home loan",
+    "home loans",
+    "mortgage lending",
+    "home equity",
+    "heloc",
+    "residential real estate",
+    "residential"
+   ],
+   "agricultural": [
+    "agricultural",
+    "agriculture",
+    "farm",
+    "farms",
+    "farmland",
+    "crop"
+   ],
+   "consumer lending": [
+    "consumer loan",
+    "consumer loans",
+    "consumer lending",
+    "auto loan",
+    "auto loans",
+    "car loan",
+    "car loans",
+    "personal loan",
+    "personal loans",
+    "student loan",
+    "student loans"
+   ],
+   "small business": [
+    "small business",
+    "small businesses",
+    "sba",
+    "equipment loan",
+    "equipment loans",
+    "equipment finance",
+    "equipment financing"
+   ],
+   "construction": [
+    "construction loan",
+    "construction loans",
+    "land development"
+   ],
+   "energy": [
+    "oil and gas",
+    "energy lending"
+   ],
+   "sovereign": [
+    "sovereign",
+    "government bond",
+    "government bonds"
+   ]
+  },
+  "book": {
+   "loan book": [
+    "loan book",
+    "loan portfolio",
+    "loans"
+   ],
+   "trading book": [
+    "trading book",
+    "trading desk",
+    "securities",
+    "bond portfolio",
+    "market risk"
+   ]
+  },
+  "loan_stage": {
+   "origination": [
+    "origination",
+    "originate",
+    "originating",
+    "originated",
+    "new loan",
+    "new loans",
+    "new cre loan",
+    "booking",
+    "books",
+    "book a",
+    "underwriting",
+    "approval of a new",
+    "first approved",
+    "new commercial",
+    "new commercial real estate"
+   ],
+   "renewal": [
+    "renewal",
+    "renewals",
+    "renew",
+    "renewing",
+    "renewed",
+    "rollover",
+    "roll over",
+    "extension",
+    "extensions"
+   ],
+   "refinance": [
+    "refinance",
+    "refinancing",
+    "refinanced",
+    "refi"
+   ],
+   "modification": [
+    "modification",
+    "modifications",
+    "modify",
+    "restructure",
+    "restructuring",
+    "workout"
+   ],
+   "ongoing monitoring": [
+    "covenant",
+    "covenants",
+    "annual review",
+    "after origination",
+    "post closing",
+    "throughout the life"
+   ]
+  },
+  "limit_kind": {
+   "approved exception": [
+    "exception",
+    "exceptions",
+    "committee",
+    "q3",
+    "borrower reference"
+   ],
+   "standard limit": [
+    "standard single name",
+    "standard single-name",
+    "general single name",
+    "general single-name",
+    "house limit",
+    "legal lending limit",
+    "standard lending limit",
+    "bank's standard",
+    "default limit",
+    "normal limit"
+   ]
+  },
+  "aml_filing": {
+   "initial sar": [
+    "suspicious activity report",
+    "suspicious activity reports",
+    "sar",
+    "sars",
+    "initial detection",
+    "first detected",
+    "initial"
+   ],
+   "continuing activity sar": [
+    "continuing activity",
+    "continuing-activity",
+    "continuing sar",
+    "follow up sar",
+    "follow-up sar",
+    "subsequent sar",
+    "after the initial filing",
+    "ongoing activity",
+    "90 day review"
+   ],
+   "ctr": [
+    "currency transaction report",
+    "currency transaction reports",
+    "ctr",
+    "ctrs"
+   ],
+   "amended sar": [
+    "amended sar",
+    "corrected sar",
+    "supplemental sar",
+    "amend a sar"
+   ],
+   "ofac": [
+    "ofac",
+    "sanctions",
+    "blocked property"
+   ]
+  },
+  "employee_population": {
+   "full-time employees": [
+    "full time",
+    "full-time",
+    "fulltime",
+    "permanent staff",
+    "permanent employee",
+    "permanent employees"
+   ],
+   "part-time employees": [
+    "part time",
+    "part-time",
+    "parttime",
+    "part timer",
+    "part-timer",
+    "part timers",
+    "reduced hours",
+    "three day week",
+    "three-day week",
+    "four day week",
+    "four-day week",
+    "job share",
+    "job-share"
+   ],
+   "contractors": [
+    "contractor",
+    "contractors",
+    "consultant",
+    "consultants",
+    "agency staff",
+    "contingent",
+    "freelance",
+    "freelancer",
+    "vendor staff"
+   ],
+   "temporary staff": [
+    "temporary",
+    "temp",
+    "temps",
+    "seasonal",
+    "fixed term",
+    "fixed-term"
+   ],
+   "interns": [
+    "intern",
+    "interns",
+    "internship",
+    "apprentice",
+    "apprentices",
+    "trainee",
+    "graduate scheme"
+   ]
+  },
+  "leave_type": {
+   "paid time off": [
+    "paid time off",
+    "pto",
+    "vacation",
+    "holiday",
+    "holidays",
+    "annual leave",
+    "leave days",
+    "days off",
+    "time off"
+   ],
+   "sick leave": [
+    "sick leave",
+    "sick day",
+    "sick days",
+    "illness",
+    "sickness"
+   ],
+   "parental leave": [
+    "parental leave",
+    "maternity",
+    "paternity",
+    "adoption leave",
+    "family leave"
+   ],
+   "bereavement leave": [
+    "bereavement",
+    "compassionate leave"
+   ],
+   "jury duty": [
+    "jury duty",
+    "jury service"
+   ],
+   "sabbatical": [
+    "sabbatical",
+    "sabbaticals",
+    "career break"
+   ],
+   "medical leave": [
+    "medical leave",
+    "disability leave",
+    "fmla"
+   ],
+   "unpaid leave": [
+    "unpaid leave",
+    "leave without pay"
+   ]
+  },
+  "environment": {
+   "production": [
+    "production",
+    "prod",
+    "live system",
+    "live systems",
+    "production systems",
+    "production system"
+   ],
+   "non-production": [
+    "staging",
+    "stage environment",
+    "test environment",
+    "testing environment",
+    "dev environment",
+    "development environment",
+    "uat",
+    "sandbox",
+    "qa environment",
+    "pre production",
+    "pre-production",
+    "preprod",
+    "non production",
+    "non-production",
+    "lower environment",
+    "lower environments"
+   ]
+  },
+  "access_subject": {
+   "system access": [
+    "production systems",
+    "system access",
+    "application access",
+    "database access",
+    "server access",
+    "admin rights",
+    "privileged access"
+   ],
+   "physical access": [
+    "building",
+    "badge",
+    "data center",
+    "datacenter",
+    "office access",
+    "door"
+   ],
+   "remote access": [
+    "vpn",
+    "remote access",
+    "remote desktop"
+   ],
+   "vendor access": [
+    "vendor access",
+    "vendor token",
+    "vendor tokens",
+    "third party access",
+    "api token",
+    "api tokens",
+    "api key",
+    "api keys"
+   ]
+  },
+  "model_tier": {
+   "tier 1": [
+    "tier 1",
+    "tier one",
+    "tier-1",
+    "tier i",
+    "high risk model",
+    "high-risk model",
+    "high risk models",
+    "high-risk models"
+   ],
+   "tier 2": [
+    "tier 2",
+    "tier two",
+    "tier-2",
+    "tier ii"
+   ],
+   "tier 3": [
+    "tier 3",
+    "tier three",
+    "tier-3",
+    "tier iii",
+    "low risk model",
+    "low-risk model",
+    "low risk models",
+    "low-risk models"
+   ],
+   "tier 4": [
+    "tier 4",
+    "tier four",
+    "tier-4"
+   ],
+   "untiered": [
+    "vendor model",
+    "vendor models",
+    "third party model",
+    "third-party model",
+    "third party models",
+    "third-party models",
+    "end user computing",
+    "euc",
+    "spreadsheet",
+    "spreadsheets",
+    "ai model",
+    "ai models",
+    "llm",
+    "llms",
+    "untiered",
+    "unclassified"
+   ]
+  },
+  "record_type": {
+   "customer account records": [
+    "customer account",
+    "customer accounts",
+    "account record",
+    "account records",
+    "customer records",
+    "customer record",
+    "closed account",
+    "closed accounts",
+    "cust records",
+    "cust account",
+    "account files",
+    "account statements"
+   ],
+   "employee records": [
+    "employee record",
+    "employee records",
+    "personnel",
+    "hr record",
+    "hr records",
+    "hr files",
+    "staff records",
+    "staff files",
+    "former employee",
+    "former employees",
+    "leaves the bank",
+    "someone leaves",
+    "leaver",
+    "leavers",
+    "payroll records"
+   ],
+   "communications": [
+    "call recording",
+    "call recordings",
+    "recorded call",
+    "recorded calls",
+    "phone call",
+    "phone calls",
+    "voice recording",
+    "voice recordings",
+    "email",
+    "emails",
+    "chat log",
+    "chat logs",
+    "chat transcripts",
+    "text messages"
+   ],
+   "loan files": [
+    "loan file",
+    "loan files",
+    "underwriting file",
+    "underwriting files",
+    "credit file",
+    "credit files",
+    "loan documents"
+   ],
+   "cctv": [
+    "cctv",
+    "video footage",
+    "camera footage",
+    "security footage"
+   ],
+   "marketing": [
+    "marketing",
+    "consent records",
+    "cookies"
+   ],
+   "aml records": [
+    "sar records",
+    "sar supporting",
+    "ctr records",
+    "kyc",
+    "know your customer",
+    "due diligence records"
+   ]
+  },
+  "incident_severity": {
+   "severity 1": [
+    "severity 1",
+    "severity one",
+    "sev 1",
+    "sev1",
+    "sev-1",
+    "p1",
+    "priority 1",
+    "priority one",
+    "critical incident",
+    "critical incidents",
+    "major incident",
+    "major incidents",
+    "fully down",
+    "complete outage",
+    "total outage"
+   ],
+   "severity 2": [
+    "severity 2",
+    "severity two",
+    "sev 2",
+    "sev2",
+    "sev-2",
+    "p2",
+    "priority 2",
+    "priority two",
+    "partial outage",
+    "degraded"
+   ],
+   "severity 3": [
+    "severity 3",
+    "severity three",
+    "sev 3",
+    "sev3",
+    "sev-3",
+    "p3",
+    "priority 3",
+    "minor incident",
+    "minor incidents"
+   ],
+   "severity 4": [
+    "severity 4",
+    "severity four",
+    "sev 4",
+    "sev4",
+    "sev-4",
+    "p4",
+    "priority 4",
+    "low severity",
+    "low-severity",
+    "low priority"
+   ],
+   "unclassified alert": [
+    "security alert",
+    "security alerts",
+    "near miss",
+    "service request",
+    "change request"
+   ]
+  },
+  "incident_action": {
+   "page on-call": [
+    "paged",
+    "page",
+    "paging",
+    "on call",
+    "on-call",
+    "oncall",
+    "notified",
+    "notify",
+    "alerted",
+    "woken",
+    "called out",
+    "callout",
+    "pages",
+    "paging the"
+   ],
+   "resolve": [
+    "resolve",
+    "resolved",
+    "resolution",
+    "restore",
+    "restored",
+    "restoration",
+    "recover",
+    "recovery time",
+    "resolving",
+    "resolves",
+    "restoring",
+    "restores",
+    "recovering"
+   ],
+   "post-incident review": [
+    "post incident",
+    "post-incident",
+    "postmortem",
+    "post mortem",
+    "root cause",
+    "rca",
+    "retrospective"
+   ],
+   "customer notice": [
+    "notify customers",
+    "customer notification",
+    "status page",
+    "regulator notification",
+    "notify the regulator"
+   ]
+  },
+  "transaction_context": {
+   "new device": [
+    "new device",
+    "new devices",
+    "unrecognised device",
+    "unrecognized device",
+    "unknown device",
+    "unfamiliar device",
+    "never used before",
+    "first time device",
+    "first-time device",
+    "new phone",
+    "new laptop",
+    "a device not seen",
+    "device we haven't seen",
+    "never seen",
+    "newly registered device",
+    "newly registered devices",
+    "newly added device",
+    "newly enrolled device",
+    "just registered device"
+   ],
+   "known device": [
+    "known device",
+    "known devices",
+    "registered device",
+    "registered devices",
+    "trusted device",
+    "trusted devices",
+    "recognised device",
+    "recognized device",
+    "existing device",
+    "usual device",
+    "enrolled device"
+   ],
+   "card not present": [
+    "card not present",
+    "card-not-present",
+    "cnp",
+    "online purchase",
+    "online purchases",
+    "e commerce",
+    "e-commerce",
+    "ecommerce",
+    "phone order",
+    "mail order"
+   ],
+   "card present": [
+    "card present",
+    "in store",
+    "in-store",
+    "in person",
+    "in-person",
+    "point of sale",
+    "pos",
+    "chip and pin",
+    "contactless",
+    "tap to pay"
+   ],
+   "atm": [
+    "atm",
+    "cash machine",
+    "cash withdrawal"
+   ],
+   "recurring": [
+    "recurring",
+    "subscription",
+    "subscriptions",
+    "standing order"
+   ]
+  }
+ },
+ "passages": {
+  "D001v2-p1": [
+   {
+    "dimension": "dispute_subject",
+    "applies": [
+     "card dispute"
+    ]
+   }
+  ],
+  "D001v2-p2": [
+   {
+    "dimension": "dispute_subject",
+    "applies": [
+     "card dispute"
+    ]
+   }
+  ],
+  "D002-p1": [
+   {
+    "dimension": "card_product",
+    "applies": [
+     "consumer credit card",
+     "credit card"
+    ]
+   },
+   {
+    "dimension": "fee_type",
+    "applies": [
+     "foreign transaction fee"
+    ]
+   }
+  ],
+  "D002-p2": [
+   {
+    "dimension": "card_product",
+    "applies": [
+     "consumer credit card",
+     "credit card",
+     "debit card",
+     "prepaid card",
+     "charge card"
+    ]
+   },
+   {
+    "dimension": "fee_type",
+    "applies": [
+     "replacement card fee"
+    ]
+   }
+  ],
+  "D003v2-p1": [
+   {
+    "dimension": "lending_type",
+    "applies": [
+     "commercial real estate"
+    ]
+   }
+  ],
+  "D003v2-p2": [
+   {
+    "dimension": "lending_type",
+    "applies": [
+     "leveraged lending"
+    ]
+   },
+   {
+    "dimension": "book",
+    "applies": [
+     "loan book"
+    ]
+   }
+  ],
+  "D004-p1": [
+   {
+    "dimension": "limit_kind",
+    "applies": [
+     "approved exception"
+    ]
+   }
+  ],
+  "D004-p2": [
+   {
+    "dimension": "limit_kind",
+    "applies": [
+     "approved exception"
+    ]
+   }
+  ],
+  "D005-p1": [
+   {
+    "dimension": "aml_filing",
+    "applies": [
+     "initial sar"
+    ]
+   }
+  ],
+  "D007-p1": [],
+  "D008-p1": [
+   {
+    "dimension": "employee_population",
+    "applies": [
+     "full-time employees"
+    ]
+   },
+   {
+    "dimension": "leave_type",
+    "applies": [
+     "paid time off"
+    ]
+   }
+  ],
+  "D008-p2": [
+   {
+    "dimension": "leave_type",
+    "applies": [
+     "paid time off"
+    ]
+   },
+   {
+    "dimension": "employee_population",
+    "applies": [
+     "full-time employees",
+     "part-time employees",
+     "temporary staff",
+     "interns"
+    ]
+   }
+  ],
+  "D009-p1": [
+   {
+    "dimension": "environment",
+    "applies": [
+     "production"
+    ]
+   },
+   {
+    "dimension": "access_subject",
+    "applies": [
+     "system access"
+    ]
+   }
+  ],
+  "D012-p1": [
+   {
+    "dimension": "model_tier",
+    "applies": [
+     "tier 1",
+     "tier 2"
+    ]
+   }
+  ],
+  "D016-p1": [
+   {
+    "dimension": "lending_type",
+    "applies": [
+     "commercial real estate"
+    ]
+   },
+   {
+    "dimension": "loan_stage",
+    "applies": [
+     "origination"
+    ]
+   }
+  ],
+  "D017-p1": [
+   {
+    "dimension": "record_type",
+    "applies": [
+     "customer account records"
+    ]
+   }
+  ],
+  "D018-p1": [
+   {
+    "dimension": "incident_severity",
+    "applies": [
+     "severity 1"
+    ]
+   },
+   {
+    "dimension": "incident_action",
+    "applies": [
+     "page on-call"
+    ]
+   }
+  ],
+  "D019-p1": [
+   {
+    "dimension": "transaction_context",
+    "applies": [
+     "new device"
+    ]
+   }
+  ]
+ }
+}

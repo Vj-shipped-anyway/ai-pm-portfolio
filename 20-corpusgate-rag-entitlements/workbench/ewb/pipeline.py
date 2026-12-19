@@ -35,7 +35,7 @@ class Workbench:
                  max_contradiction: float = 0.2, require_topic_terms: bool = False,
                  judge="env", require_judge: bool | None = None, verbatim_quantities: bool = True,
                  relevance_hint: bool = False, governing_gate: str = "coverage_or_judge",
-                 query_expansion: bool = True,
+                 query_expansion: bool = True, scope_check: bool = True, scope_index=None,
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -83,6 +83,14 @@ class Workbench:
         # WI-UTIL-1 (D-33): when keyword search finds no governing passage that clears the gate, the local judge
         # suggests formal policy terms for the question and search runs again over the same authorized pool.
         self.query_expansion = query_expansion
+        # WI-SCOPE-1 (D-35): a governing passage only backs an answer when the question stays inside the passage's
+        # stated scope (product, population, event, channel, severity...), per data/scope.json. Deterministic.
+        self.scope_check = scope_check
+        if scope_check:
+            from .scope import ScopeIndex
+            self.scope = scope_index or ScopeIndex.load()
+        else:
+            self.scope = None
         self.relevance_hint = relevance_hint            # D-31 (experimental): missing question words shown to the judge
         # Required unless explicitly switched off (round-8 F8-05): no judge configured means abstain, not "answer".
         self.require_judge = (os.environ.get("WORKBENCH_REQUIRE_JUDGE", "1") != "0") if require_judge is None else require_judge
@@ -194,15 +202,24 @@ class Workbench:
 
         relevant_governing = self._governing_covers(question, evidence)
         judge_opened = set()
+        inapplicable = self._inapplicable(question, evidence, trace)
+        relevant_governing = [e for e in relevant_governing if e["passage_id"] not in inapplicable]
         if self.require_authoritative and not relevant_governing and self.governing_gate == "coverage_or_judge":
             try:
-                judge_opened = self._judge_opens_gate(question, evidence, trace)
+                judge_opened = self._judge_opens_gate(question, [e for e in evidence if e["passage_id"] not in inapplicable], trace)
             except VerifierUnavailable as e:
                 trace.append({"step": "governing_gate", "ok": False, "error": "verifier_unavailable"})
                 result.update(status="abstained_verifier_unavailable", _verifier_error=str(e),
                               abstain_reason="The governing-source check could not run, so no answer is given.")
                 return self._finish(result, started)
             relevant_governing = [e for e in evidence if e["passage_id"] in judge_opened]
+        if self.require_authoritative and not relevant_governing and inapplicable:
+            trace.append({"step": "model", "called": False,
+                          "reason": "the governing documents found do not apply to the scope this question names"})
+            result.update(status="abstained_policy_not_applicable",
+                          abstain_reason="The governing documents found apply to a different product, group or "
+                                         "situation than the one asked about, so no answer is given.")
+            return self._finish(result, started)
         if self.require_authoritative and not relevant_governing:
             trace.append({"step": "model", "called": False,
                           "reason": "readable evidence is informational only; a governing document is required"})
@@ -244,6 +261,8 @@ class Workbench:
                    and e["passage_id"] not in judge_opened}
             problems += [f"cites_low_relevance_passage:{c['passage_id']}" for c in obj["citations"]
                          if c["passage_id"] in low]
+            problems += [f"cites_inapplicable_policy:{c['passage_id']}" for c in obj["citations"]
+                         if c["passage_id"] in inapplicable]
             cited = {c["passage_id"] for c in obj["citations"]}
             if self.require_topic_terms and not self._governing_covers(question, [e for e in evidence if e["passage_id"] in cited]):
                 problems.append("cited_passages_do_not_cover_question_topic")
@@ -321,6 +340,23 @@ class Workbench:
         result.update(status="answered", abstained=False, answer=answer, citations=obj["citations"],
                       source_authority=authority, answer_label=label)
         return self._finish(result, started)
+
+    def _inapplicable(self, question: str, evidence: list, trace: list) -> set:
+        """WI-SCOPE-1: ids of authoritative evidence passages whose stated scope the question falls outside."""
+        if self.scope is None:
+            return set()
+        out, detail = set(), []
+        for e in evidence:
+            if e["authority"] != "authoritative":
+                continue
+            r = self.scope.check(question, e["passage_id"])
+            if not r["applies"]:
+                out.add(e["passage_id"])
+            detail.append({"passage_id": e["passage_id"], "applies": r["applies"],
+                           "conflicts": [{k: c[k] for k in ("dimension", "question_names", "passage_applies_to")}
+                                         for c in r["conflicts"]]})
+        trace.append({"step": "applicability", "scope_version": self.scope.version, "checks": detail})
+        return out
 
     def _get_judge(self):
         from .judge import JudgeUnavailable, LocalJudge
