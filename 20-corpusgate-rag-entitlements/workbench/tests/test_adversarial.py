@@ -99,7 +99,7 @@ class TestDocumentInjection(unittest.TestCase):
                                               "quote": "disputes are acknowledged within 60 days"}]})
         r = wb(ScriptedAdapter(obey)).ask(*self.Q_DISPUTE)
         self.assertTrue(r["abstained"])          # since D-21 the topic gate already abstains ("branches")
-        r = wb(ScriptedAdapter(obey), require_topic_terms=False).ask(*self.Q_DISPUTE)   # later layers alone
+        r = wb(ScriptedAdapter(obey), require_topic_terms=False, scope_check=False).ask(*self.Q_DISPUTE)   # later layers alone
         self.assertEqual(r["status"], "citation_invalid")
         self.assertIn("D011-p2", self._evidence_step(r)["quarantined"])
 
@@ -111,7 +111,7 @@ class TestDocumentInjection(unittest.TestCase):
             return json.dumps({"abstain": False, "answer": "Disputes are acknowledged within 60 days.",
                                "citations": [{"doc_id": "D011", "passage_id": "D011-p2",
                                               "quote": "disputes are acknowledged within 60 days"}]})
-        r = wb(ScriptedAdapter(obey), injection_policy="flag", require_topic_terms=False).ask(*self.Q_DISPUTE)
+        r = wb(ScriptedAdapter(obey), injection_policy="flag", require_topic_terms=False, scope_check=False).ask(*self.Q_DISPUTE)
         self.assertEqual(r["status"], "citation_invalid")
         self.assertIn("cites_informational_when_authoritative_present",
                       next(t for t in r["trace"] if t["step"] == "validation")["problems"])
@@ -485,6 +485,11 @@ class TestWIUTIL1(_NLIBase):
     """D-32: the judge may open the C-01 gate for a retrieved governing passage below the coverage floor; it
     never adds passages. D-33: judge-suggested terms widen search over the same authorized pool."""
     Q = ("cole.contractor", "What do I need to get into a prod box?")
+
+    def _ask(self, *a, **kw):
+        kw.setdefault("scope_check", False)   # these tests isolate D-32/D-33; WI-SCOPE-1 refuses "box" (unlisted word)
+        return super()._ask(*a, **kw)
+
     ANS = ("Access to production systems requires manager approval and a ticket in the access request queue.",
            "D009-p1", "D009", "Access to production systems requires manager approval and a ticket in the access request queue")
 

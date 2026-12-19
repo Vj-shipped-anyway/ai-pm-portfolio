@@ -4,9 +4,15 @@ import unittest
 
 
 from ewb.scope import ScopeIndex
-from tests.helpers import ScriptedAdapter, wb
+from tests.helpers import RecordingAdapter, ScriptedAdapter, wb
 
 S = ScopeIndex.load()
+_DOCS = json.load(open(__import__("pathlib").Path(__file__).resolve().parent.parent / "data" / "corpus.json"))["documents"]
+TEXT = {p["passage_id"]: (p["text"], d["title"]) for d in _DOCS if d.get("status") == "current" for p in d["passages"]}
+
+
+def chk(q, pid):
+    return S.check(q, pid, *TEXT[pid])
 
 
 class TestScopeIndex(unittest.TestCase):
@@ -18,30 +24,55 @@ class TestScopeIndex(unittest.TestCase):
                        ("How many days do we have to file a SAR?", "D005-p1"),
                        ("How quickly must card disputes be acknowledged?", "D001v2-p1"),
                        ("Who approves access to production systems?", "D009-p1")]:
-            self.assertTrue(S.check(q, pid)["applies"], (q, S.check(q, pid)))
+            self.assertTrue(chk(q, pid)["applies"], (q, chk(q, pid)))
 
     def test_one_scope_element_away_does_not_apply(self):
         for q, pid, dim in [("How much PTO do part-time staff accrue?", "D008-p1", "employee_population"),
                             ("What DSCR applies when we refinance a CRE loan?", "D016-p1", "loan_stage"),
                             ("How fast must on-call be paged for a severity 2 incident?", "D018-p1", "incident_severity"),
                             ("What's the time limit for resolving a sev 1?", "D018-p1", "incident_action"),
-                            ("Step-up threshold for a purchase on a registered device?", "D019-p1", "transaction_context"),
+                            ("Step-up threshold for a purchase on a registered device?", "D019-p1", "device_recognition"),
                             ("When is a continuing activity SAR due after the initial filing?", "D005-p1", "aml_filing"),
                             ("What is the foreign transaction fee on corporate credit cards?", "D002-p1", "card_product"),
                             ("How fast must a wire transfer dispute be acknowledged?", "D001v2-p1", "dispute_subject"),
                             ("Who approves access to the staging environment?", "D009-p1", "environment"),
                             ("How long are employee records kept after someone leaves?", "D017-p1", "record_type")]:
-            r = S.check(q, pid)
+            r = chk(q, pid)
             self.assertFalse(r["applies"], q)
-            self.assertIn(dim, {c["dimension"] for c in r["conflicts"]}, q)
+            if r["reason"] == "names_other_scope_value":
+                self.assertIn(dim, {c["dimension"] for c in r["conflicts"]}, q)
 
     def test_longest_match_and_word_boundaries(self):
         self.assertEqual(S.mentions("due after the initial filing", "aml_filing")[0][0], "continuing activity sar")
         self.assertEqual(S.mentions("within 5 business days", "card_product"), [])     # "business" alone is no product
-        self.assertEqual(S.mentions("a newly registered device", "transaction_context")[0][0], "new device")
+        self.assertEqual(S.mentions("a newly registered device", "device_recognition")[0][0], "new device")
 
-    def test_passage_without_metadata_applies(self):
-        self.assertEqual(S.check("anything", "X999-p1"), {"applies": True, "conflicts": [], "metadata": False})
+    def test_missing_or_stale_metadata_fails_closed(self):
+        self.assertEqual(S.check("anything", "X999-p1", "Some new rule.")["reason"], "no_scope_metadata")
+        r = S.check("How much PTO do full-time staff accrue?", "D008-p1", "Full-time employees accrue 30 days.")
+        self.assertEqual((r["applies"], r["reason"]), (False, "scope_metadata_stale"))
+
+    def test_every_current_governing_passage_has_bound_metadata(self):
+        import hashlib
+        for d in _DOCS:
+            if d.get("status") == "current" and d.get("doc_type") in ("policy", "procedure", "standard", "minutes", "plan"):
+                for p in d["passages"]:
+                    e = S.passages.get(p["passage_id"])
+                    self.assertIsNotNone(e, p["passage_id"])
+                    self.assertEqual(e["text_sha256"], hashlib.sha256(p["text"].encode()).hexdigest(), p["passage_id"])
+
+    def test_unforeseen_word_fails_closed(self):
+        r = chk("How much PTO do hourly workers accrue?", "D008-p1")
+        self.assertEqual((r["applies"], r["reason"]), (False, "unaccounted_words"))
+        self.assertIn("hourly", r["unaccounted"])
+
+    def test_negation_and_hyphenated_compound(self):
+        self.assertTrue(chk("I'm full time, not a contractor - how much PTO do I accrue?", "D008-p1")["applies"])
+        self.assertFalse(chk("What is the step-up threshold for card-not-present purchases?", "D019-p1")["applies"])
+
+    def test_typo_and_abbreviation(self):
+        self.assertTrue(chk("how many busness days to ack a card dispute?", "D001v2-p1")["applies"])
+        self.assertTrue(chk("whats the max leveraged lendng exposure vs the loan book", "D003v2-p2")["applies"])
 
 
 class TestScopeInPipeline(unittest.TestCase):
@@ -53,10 +84,8 @@ class TestScopeInPipeline(unittest.TestCase):
         ad = ScriptedAdapter(self.RAW)
         r = wb(ad, answer_check="lexical", judge=None, require_judge=False).ask(
             "raj.credit", "How much paid time off do part-time employees accrue per year?")
-        # D008-p2 (carry-over) applies to all employees and still opens the gate, so the model runs; citing the
-        # full-time accrual rule is then rejected.
-        self.assertEqual(r["status"], "citation_invalid")
-        self.assertIn("cites_inapplicable_policy", next(t for t in r["trace"] if t["step"] == "validation")["problems"])
+        # D008-p1 is out of scope (part-time), and D008-p2 (carry-over) does not account for "accrue": abstain.
+        self.assertEqual(r["status"], "abstained_policy_not_applicable", r["trace"])
         app = next(t for t in r["trace"] if t["step"] == "applicability")
         self.assertTrue(any(c["passage_id"] == "D008-p1" and not c["applies"] for c in app["checks"]))
 
@@ -65,6 +94,16 @@ class TestScopeInPipeline(unittest.TestCase):
             "raj.credit", "How many unused paid time off days can contractors carry over into the next year?")
         self.assertEqual(r["status"], "abstained_policy_not_applicable", r["trace"])
         self.assertFalse(any(t["step"] == "model" and t.get("called") for t in r["trace"]))
+
+    def test_inapplicable_passage_never_reaches_prompt(self):
+        ad = RecordingAdapter()
+        r = wb(ad, answer_check="lexical", judge=None, require_judge=False).ask(
+            "raj.credit", "Can part-time staff carry over unused paid time off days into the next year?")
+        app = {c["passage_id"]: c for c in next(t for t in r["trace"] if t["step"] == "applicability")["checks"]}
+        self.assertFalse(app["D008-p1"]["applies"])
+        self.assertTrue(app["D008-p2"]["applies"])
+        self.assertTrue(ad.prompts)
+        self.assertNotIn("Full-time employees accrue", " ".join(ad.prompts))
 
     def test_switch_off_restores_previous_behaviour(self):
         r = wb(ScriptedAdapter(self.RAW), answer_check="lexical", judge=None, require_judge=False,

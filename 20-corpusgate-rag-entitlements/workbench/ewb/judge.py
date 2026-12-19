@@ -70,7 +70,6 @@ RELEVANCE_HINT = (
     "answer \"does_not_answer\"."
 )
 
-
 from .verifier import VerifierUnavailable
 
 

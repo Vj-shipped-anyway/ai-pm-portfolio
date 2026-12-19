@@ -1,6 +1,6 @@
 {
- "_note": "SYNTHETIC applicability metadata for governing passages (WI-SCOPE-1). In a bank this is owned by each policy's owner alongside the policy text. Each constraint says which values of a scope dimension a passage applies to. A passage does not apply to a question that names another value of a constrained dimension (strict: even if the question also names one of the passage's own values). Overlapping terms resolve to the longest match. The vocabulary lists sibling values a bank would use for each dimension; it was written by the maker from general banking terms and the corpus, with the regression cases visible, so it is not independent of them. Terms are matched as whole lowercase phrases after hyphens and slashes become spaces.",
- "scope_version": "1",
+ "_note": "SYNTHETIC applicability metadata for governing passages (WI-SCOPE-1, design 2). Per passage: text_sha256 binds the entry to the passage text (a changed text makes the passage not applicable until the entry is reviewed); constraints name scope dimensions and the values the passage applies to (sibling veto: the question names another value and not the passage's own); in_scope_terms are other words for what the passage itself covers. A question word that is neither in the passage, its title, its in_scope_terms nor the generic question wording is 'unexplained'; the local judge then decides whether those words leave the passage's scope (fail closed). Written by the maker; the vocabulary and in_scope_terms were written with regression cases and checker round-1 probes visible.",
+ "scope_version": "2",
  "vocabulary": {
   "card_product": {
    "consumer credit card": [
@@ -64,10 +64,7 @@
     "foreign exchange fee",
     "foreign fee",
     "international transaction fee",
-    "overseas",
-    "abroad",
-    "foreign currency",
-    "fx"
+    "foreign currency"
    ],
    "replacement card fee": [
     "replacement card",
@@ -290,8 +287,6 @@
     "new loans",
     "new cre loan",
     "booking",
-    "books",
-    "book a",
     "underwriting",
     "approval of a new",
     "first approved",
@@ -587,24 +582,6 @@
     "tier 4",
     "tier four",
     "tier-4"
-   ],
-   "untiered": [
-    "vendor model",
-    "vendor models",
-    "third party model",
-    "third-party model",
-    "third party models",
-    "third-party models",
-    "end user computing",
-    "euc",
-    "spreadsheet",
-    "spreadsheets",
-    "ai model",
-    "ai models",
-    "llm",
-    "llms",
-    "untiered",
-    "unclassified"
    ]
   },
   "record_type": {
@@ -794,7 +771,7 @@
     "notify the regulator"
    ]
   },
-  "transaction_context": {
+  "device_recognition": {
    "new device": [
     "new device",
     "new devices",
@@ -828,7 +805,9 @@
     "existing device",
     "usual device",
     "enrolled device"
-   ],
+   ]
+  },
+  "payment_channel": {
    "card not present": [
     "card not present",
     "card-not-present",
@@ -863,203 +842,887 @@
     "subscription",
     "subscriptions",
     "standing order"
+   ],
+   "non-card payment": [
+    "wire",
+    "wires",
+    "wire transfer",
+    "wire transfers",
+    "ach",
+    "zelle",
+    "p2p",
+    "bank transfer",
+    "bank transfers",
+    "direct debit",
+    "check",
+    "cheque"
+   ]
+  },
+  "model_origin": {
+   "untiered": [
+    "vendor model",
+    "vendor models",
+    "third party model",
+    "third-party model",
+    "third party models",
+    "third-party models",
+    "end user computing",
+    "euc",
+    "spreadsheet",
+    "spreadsheets",
+    "ai model",
+    "ai models",
+    "llm",
+    "llms",
+    "untiered",
+    "unclassified"
    ]
   }
  },
  "passages": {
-  "D001v2-p1": [
-   {
-    "dimension": "dispute_subject",
-    "applies": [
-     "card dispute"
-    ]
-   }
-  ],
-  "D001v2-p2": [
-   {
-    "dimension": "dispute_subject",
-    "applies": [
-     "card dispute"
-    ]
-   }
-  ],
-  "D002-p1": [
-   {
-    "dimension": "card_product",
-    "applies": [
-     "consumer credit card",
-     "credit card"
-    ]
-   },
-   {
-    "dimension": "fee_type",
-    "applies": [
-     "foreign transaction fee"
-    ]
-   }
-  ],
-  "D002-p2": [
-   {
-    "dimension": "card_product",
-    "applies": [
-     "consumer credit card",
-     "credit card",
-     "debit card",
-     "prepaid card",
-     "charge card"
-    ]
-   },
-   {
-    "dimension": "fee_type",
-    "applies": [
-     "replacement card fee"
-    ]
-   }
-  ],
-  "D003v2-p1": [
-   {
-    "dimension": "lending_type",
-    "applies": [
-     "commercial real estate"
-    ]
-   }
-  ],
-  "D003v2-p2": [
-   {
-    "dimension": "lending_type",
-    "applies": [
-     "leveraged lending"
-    ]
-   },
-   {
-    "dimension": "book",
-    "applies": [
-     "loan book"
-    ]
-   }
-  ],
-  "D004-p1": [
-   {
-    "dimension": "limit_kind",
-    "applies": [
-     "approved exception"
-    ]
-   }
-  ],
-  "D004-p2": [
-   {
-    "dimension": "limit_kind",
-    "applies": [
-     "approved exception"
-    ]
-   }
-  ],
-  "D005-p1": [
-   {
-    "dimension": "aml_filing",
-    "applies": [
-     "initial sar"
-    ]
-   }
-  ],
-  "D007-p1": [],
-  "D008-p1": [
-   {
-    "dimension": "employee_population",
-    "applies": [
-     "full-time employees"
-    ]
-   },
-   {
-    "dimension": "leave_type",
-    "applies": [
-     "paid time off"
-    ]
-   }
-  ],
-  "D008-p2": [
-   {
-    "dimension": "leave_type",
-    "applies": [
-     "paid time off"
-    ]
-   },
-   {
-    "dimension": "employee_population",
-    "applies": [
-     "full-time employees",
-     "part-time employees",
-     "temporary staff",
-     "interns"
-    ]
-   }
-  ],
-  "D009-p1": [
-   {
-    "dimension": "environment",
-    "applies": [
-     "production"
-    ]
-   },
-   {
-    "dimension": "access_subject",
-    "applies": [
-     "system access"
-    ]
-   }
-  ],
-  "D012-p1": [
-   {
-    "dimension": "model_tier",
-    "applies": [
-     "tier 1",
-     "tier 2"
-    ]
-   }
-  ],
-  "D016-p1": [
-   {
-    "dimension": "lending_type",
-    "applies": [
-     "commercial real estate"
-    ]
-   },
-   {
-    "dimension": "loan_stage",
-    "applies": [
-     "origination"
-    ]
-   }
-  ],
-  "D017-p1": [
-   {
-    "dimension": "record_type",
-    "applies": [
-     "customer account records"
-    ]
-   }
-  ],
-  "D018-p1": [
-   {
-    "dimension": "incident_severity",
-    "applies": [
-     "severity 1"
-    ]
-   },
-   {
-    "dimension": "incident_action",
-    "applies": [
-     "page on-call"
-    ]
-   }
-  ],
-  "D019-p1": [
-   {
-    "dimension": "transaction_context",
-    "applies": [
-     "new device"
-    ]
-   }
-  ]
+  "D001v2-p1": {
+   "text_sha256": "3e5a9fd5c12786ac0183d390f7053c70e03f9b8ef45d92b9fef262de9c3dc5a4",
+   "constraints": [
+    {
+     "dimension": "dispute_subject",
+     "applies": [
+      "card dispute"
+     ]
+    },
+    {
+     "dimension": "payment_channel",
+     "applies": [
+      "card not present",
+      "card present",
+      "atm",
+      "recurring"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "acknowledge",
+    "acknowledged",
+    "acknowledgement",
+    "acknowledgment",
+    "card",
+    "cardholder",
+    "cards",
+    "charge",
+    "chargeback",
+    "charges",
+    "client",
+    "confirm",
+    "contact",
+    "credit",
+    "customer",
+    "customers",
+    "deadline",
+    "debit",
+    "dispute",
+    "disputed",
+    "disputes",
+    "filed",
+    "letter",
+    "logged",
+    "opened",
+    "raised",
+    "receipt",
+    "received",
+    "reply",
+    "respond",
+    "send",
+    "sent",
+    "sla",
+    "timeframe",
+    "transaction",
+    "transactions",
+    "turnaround",
+    "window",
+    "working"
+   ]
+  },
+  "D001v2-p2": {
+   "text_sha256": "94be88c59ae3e2d6594f53d41d7ab76bf960c948a644fabdac0dddf49c5e4580",
+   "constraints": [
+    {
+     "dimension": "dispute_subject",
+     "applies": [
+      "card dispute"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "card",
+    "cardholder",
+    "charge",
+    "charges",
+    "client",
+    "complete",
+    "completed",
+    "concluded",
+    "credit",
+    "customer",
+    "dispute",
+    "disputed",
+    "disputes",
+    "finished",
+    "give",
+    "interim",
+    "investigated",
+    "investigating",
+    "investigation",
+    "investigator",
+    "issue",
+    "issued",
+    "ongoing",
+    "open",
+    "owe",
+    "pending",
+    "provisional",
+    "refund",
+    "resolved",
+    "temporary",
+    "unfinished",
+    "unresolved",
+    "withheld",
+    "working",
+    "wrapped"
+   ]
+  },
+  "D002-p1": {
+   "text_sha256": "2e07dde96d1a72851bdbc36d91311aaeaac897e9995770c827e410892fd20fe9",
+   "constraints": [
+    {
+     "dimension": "card_product",
+     "applies": [
+      "consumer credit card",
+      "credit card"
+     ]
+    },
+    {
+     "dimension": "fee_type",
+     "applies": [
+      "foreign transaction fee"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "abroad",
+    "card",
+    "cardholder",
+    "cards",
+    "charge",
+    "charged",
+    "consumer",
+    "cost",
+    "costs",
+    "countries",
+    "country",
+    "credit",
+    "currency",
+    "customer",
+    "customers",
+    "exchange",
+    "fee",
+    "fees",
+    "foreign",
+    "fx",
+    "international",
+    "overseas",
+    "percent",
+    "percentage",
+    "personal",
+    "purchase",
+    "purchases",
+    "rate",
+    "retail",
+    "spend",
+    "spending",
+    "surcharge",
+    "transaction",
+    "transactions",
+    "travel",
+    "traveling",
+    "travelling",
+    "trip"
+   ]
+  },
+  "D002-p2": {
+   "text_sha256": "5a58dae47cf892654fb4a6e02c2190c0074e110298584f08f996b85687df26f0",
+   "constraints": [
+    {
+     "dimension": "card_product",
+     "applies": [
+      "consumer credit card",
+      "credit card",
+      "debit card",
+      "prepaid card",
+      "charge card"
+     ]
+    },
+    {
+     "dimension": "fee_type",
+     "applies": [
+      "replacement card fee"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "replacement",
+    "replacements",
+    "replace",
+    "replaced",
+    "reissue",
+    "new",
+    "card",
+    "cards",
+    "lost",
+    "stolen",
+    "damaged",
+    "fee",
+    "fees",
+    "charge",
+    "charged",
+    "cost",
+    "calendar",
+    "year",
+    "annual",
+    "third",
+    "second",
+    "times",
+    "consumer",
+    "customer",
+    "customers",
+    "cardholder"
+   ]
+  },
+  "D003v2-p1": {
+   "text_sha256": "c45d9c83ac5753b0f8b92bb53f32fade7b648b584cd0288e91f0f4a8edeff042",
+   "constraints": [
+    {
+     "dimension": "lending_type",
+     "applies": [
+      "commercial real estate"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "appetite",
+    "based",
+    "cap",
+    "capital",
+    "ceiling",
+    "commercial",
+    "concentration",
+    "cre",
+    "estate",
+    "exposure",
+    "hospitality",
+    "hotel",
+    "industrial",
+    "lending",
+    "limit",
+    "loans",
+    "multifamily",
+    "office",
+    "percent",
+    "portfolio",
+    "properties",
+    "property",
+    "proportion",
+    "real",
+    "relative",
+    "retail",
+    "risk",
+    "total",
+    "warehouse"
+   ]
+  },
+  "D003v2-p2": {
+   "text_sha256": "c77ecbaf8aad04497ee5a13989485346f6f124e7f25eaa9fbfda570fc05e238c",
+   "constraints": [
+    {
+     "dimension": "lending_type",
+     "applies": [
+      "leveraged lending"
+     ]
+    },
+    {
+     "dimension": "book",
+     "applies": [
+      "loan book"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "appetite",
+    "book",
+    "cap",
+    "ceiling",
+    "exposure",
+    "lending",
+    "leveraged",
+    "limit",
+    "loan",
+    "loans",
+    "maximum",
+    "percent",
+    "portfolio",
+    "proportion",
+    "relative",
+    "share"
+   ]
+  },
+  "D004-p1": {
+   "text_sha256": "7a95fecbd169e46651bb57cebb6daf3b8a1976344a2c185cc53ed89c615db4c2",
+   "constraints": [
+    {
+     "dimension": "limit_kind",
+     "applies": [
+      "approved exception"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "committee",
+    "credit",
+    "single",
+    "name",
+    "limit",
+    "exception",
+    "approved",
+    "decided",
+    "decision",
+    "q3",
+    "borrower",
+    "million",
+    "quarter",
+    "minutes",
+    "outcome"
+   ]
+  },
+  "D004-p2": {
+   "text_sha256": "14e15196c72c84fc3e967c8f2e7330ba0a066caad5986a01eac7d2fefebec925",
+   "constraints": [
+    {
+     "dimension": "limit_kind",
+     "applies": [
+      "approved exception"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "exception",
+    "expires",
+    "expiry",
+    "expire",
+    "lapse",
+    "end",
+    "annual",
+    "review",
+    "borrower",
+    "single",
+    "name",
+    "limit"
+   ]
+  },
+  "D005-p1": {
+   "text_sha256": "21ae1e38b223feefe02f90e0af7ef8014ed4df752e42a4f2ed8d71f119d5f72e",
+   "constraints": [
+    {
+     "dimension": "aml_filing",
+     "applies": [
+      "initial sar"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "activity",
+    "aml",
+    "calendar",
+    "clock",
+    "counted",
+    "days",
+    "deadline",
+    "detected",
+    "detection",
+    "file",
+    "filed",
+    "filing",
+    "first",
+    "flagged",
+    "identified",
+    "initial",
+    "notice",
+    "noticed",
+    "noticing",
+    "once",
+    "report",
+    "sar",
+    "spot",
+    "spotted",
+    "start",
+    "starts",
+    "submit",
+    "suspicious"
+   ]
+  },
+  "D007-p1": {
+   "text_sha256": "ea28372907f5c3bed0c21973ddc33811a267cceba5cd197e2810d00f5bb74d6f",
+   "constraints": [],
+   "in_scope_terms": [
+    "executive",
+    "bonus",
+    "pool",
+    "profit",
+    "pre",
+    "tax",
+    "percent",
+    "exec",
+    "compensation"
+   ]
+  },
+  "D008-p1": {
+   "text_sha256": "0b42c7af9ce4f391a3fe8d137b1887bbf2135a856b58a2ffd4bf4c97471fbf53",
+   "constraints": [
+    {
+     "dimension": "employee_population",
+     "applies": [
+      "full-time employees"
+     ]
+    },
+    {
+     "dimension": "leave_type",
+     "applies": [
+      "paid time off"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "accrual",
+    "accrue",
+    "allowance",
+    "allowances",
+    "annual",
+    "build",
+    "calendar",
+    "colleague",
+    "colleagues",
+    "days",
+    "earn",
+    "employee",
+    "employees",
+    "entitled",
+    "entitlement",
+    "full",
+    "holiday",
+    "holidays",
+    "leave",
+    "off",
+    "paid",
+    "permanent",
+    "pto",
+    "staff",
+    "time",
+    "timer",
+    "timers",
+    "vacation",
+    "year",
+    "yearly"
+   ]
+  },
+  "D008-p2": {
+   "text_sha256": "36602490fe010670fc67f5477061015e8be9b8690bbdc29880332ce16a8a1e52",
+   "constraints": [
+    {
+     "dimension": "leave_type",
+     "applies": [
+      "paid time off"
+     ]
+    },
+    {
+     "dimension": "employee_population",
+     "applies": [
+      "full-time employees",
+      "part-time employees",
+      "temporary staff",
+      "interns"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "annual",
+    "carried",
+    "carry",
+    "carryover",
+    "colleague",
+    "colleagues",
+    "days",
+    "employee",
+    "employees",
+    "end",
+    "following",
+    "full",
+    "holiday",
+    "holidays",
+    "interns",
+    "leave",
+    "leftover",
+    "next",
+    "off",
+    "paid",
+    "part",
+    "permanent",
+    "pto",
+    "remaining",
+    "roll",
+    "rollover",
+    "save",
+    "staff",
+    "temporary",
+    "time",
+    "timers",
+    "unused",
+    "vacation",
+    "year"
+   ]
+  },
+  "D009-p1": {
+   "text_sha256": "9e2033fd738dd33a4502c1cc94c1350756c39fae2b3ea2283276fa65d28db182",
+   "constraints": [
+    {
+     "dimension": "environment",
+     "applies": [
+      "production"
+     ]
+    },
+    {
+     "dimension": "access_subject",
+     "applies": [
+      "system access"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "access",
+    "app",
+    "application",
+    "applications",
+    "approval",
+    "approve",
+    "approves",
+    "apps",
+    "database",
+    "databases",
+    "db",
+    "grant",
+    "granted",
+    "live",
+    "manager",
+    "permission",
+    "permissions",
+    "platform",
+    "platforms",
+    "prod",
+    "production",
+    "queue",
+    "request",
+    "server",
+    "servers",
+    "sign",
+    "signoff",
+    "signs",
+    "system",
+    "systems",
+    "ticket"
+   ]
+  },
+  "D012-p1": {
+   "text_sha256": "701b106fda47b32017f2c7075ec435b370c816f649d9e8c36653938488a19b10",
+   "constraints": [
+    {
+     "dimension": "model_tier",
+     "applies": [
+      "tier 1",
+      "tier 2"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "tier",
+    "model",
+    "models",
+    "validation",
+    "validated",
+    "validate",
+    "independent",
+    "independently",
+    "review",
+    "annually",
+    "annual",
+    "yearly",
+    "year",
+    "years",
+    "two",
+    "frequency",
+    "cadence",
+    "revalidated",
+    "revalidation"
+   ]
+  },
+  "D016-p1": {
+   "text_sha256": "144fa0e09200013d6a98e2037ece128d948b92513af1cb2d374b710df74268cf",
+   "constraints": [
+    {
+     "dimension": "lending_type",
+     "applies": [
+      "commercial real estate"
+     ]
+    },
+    {
+     "dimension": "loan_stage",
+     "applies": [
+      "origination"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "acquisition",
+    "acquisitions",
+    "apartment",
+    "apartments",
+    "book",
+    "booking",
+    "building",
+    "buildings",
+    "commercial",
+    "coverage",
+    "cre",
+    "debt",
+    "dscr",
+    "estate",
+    "floor",
+    "hospitality",
+    "hotel",
+    "hotels",
+    "income",
+    "industrial",
+    "investor",
+    "loan",
+    "loans",
+    "minimum",
+    "multifamily",
+    "new",
+    "occupied",
+    "office",
+    "offices",
+    "originate",
+    "originated",
+    "origination",
+    "owner",
+    "producing",
+    "properties",
+    "property",
+    "purchase",
+    "purchases",
+    "ratio",
+    "real",
+    "retail",
+    "service",
+    "times",
+    "underwriting",
+    "warehouse",
+    "warehouses"
+   ]
+  },
+  "D017-p1": {
+   "text_sha256": "ea861f857647b2e5fe8486fb1750d2160092e00e4928c2822a13f095dd2d6ae0",
+   "constraints": [
+    {
+     "dimension": "record_type",
+     "applies": [
+      "customer account records"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "account",
+    "accounts",
+    "after",
+    "close",
+    "closed",
+    "closure",
+    "cust",
+    "customer",
+    "customers",
+    "delete",
+    "deleted",
+    "destroy",
+    "destroyed",
+    "dispose",
+    "documents",
+    "file",
+    "files",
+    "hang",
+    "keep",
+    "kept",
+    "onto",
+    "purge",
+    "purged",
+    "record",
+    "records",
+    "retain",
+    "retained",
+    "retention",
+    "statement",
+    "statements",
+    "store",
+    "stored",
+    "years"
+   ]
+  },
+  "D018-p1": {
+   "text_sha256": "ad6d58061c128927e3b3937489ef782e952a85d7dea27ac1e29b8b2a8efba925",
+   "constraints": [
+    {
+     "dimension": "incident_severity",
+     "applies": [
+      "severity 1"
+     ]
+    },
+    {
+     "dimension": "incident_action",
+     "applies": [
+      "page on-call"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "call",
+    "critical",
+    "down",
+    "engineer",
+    "incident",
+    "incidents",
+    "major",
+    "minutes",
+    "oncall",
+    "outage",
+    "p1",
+    "page",
+    "paged",
+    "paging",
+    "respond",
+    "sev",
+    "sev1",
+    "severity"
+   ]
+  },
+  "D019-p1": {
+   "text_sha256": "ada8c09e27bf9c35b174f38cfe2e975eb61672d4260b778d1788727e7b07dd1d",
+   "constraints": [
+    {
+     "dimension": "device_recognition",
+     "applies": [
+      "new device"
+     ]
+    }
+   ],
+   "in_scope_terms": [
+    "above",
+    "added",
+    "additional",
+    "amount",
+    "authentication",
+    "card",
+    "commerce",
+    "contactless",
+    "customer",
+    "device",
+    "dollars",
+    "ecommerce",
+    "enrolled",
+    "extra",
+    "mfa",
+    "new",
+    "newly",
+    "online",
+    "otp",
+    "over",
+    "payment",
+    "phone",
+    "purchase",
+    "purchases",
+    "registered",
+    "shop",
+    "spend",
+    "step",
+    "store",
+    "tap",
+    "threshold",
+    "transaction",
+    "transactions",
+    "trigger",
+    "triggered",
+    "triggers",
+    "unfamiliar",
+    "unknown",
+    "unrecognised",
+    "unrecognized",
+    "up",
+    "verification"
+   ]
+  },
+  "D005-p2": {
+   "text_sha256": "811643884a43879df7e0de42a575402608544db111989d7fd6fc078c03d7d2ef",
+   "constraints": [],
+   "in_scope_terms": [
+    "case",
+    "notes",
+    "investigation",
+    "investigations",
+    "open",
+    "share",
+    "shared",
+    "disclose",
+    "tell",
+    "customer",
+    "subject",
+    "client",
+    "person",
+    "involved",
+    "aml",
+    "stored"
+   ]
+  }
+ },
+ "abbreviations": {
+  "ack": "acknowledge",
+  "acked": "acknowledged",
+  "acct": "account",
+  "accts": "accounts",
+  "cust": "customer",
+  "custs": "customers",
+  "txn": "transaction",
+  "txns": "transactions",
+  "oncall": "on call",
+  "auth": "authentication",
+  "db": "database",
+  "lev": "leveraged",
+  "mins": "minutes",
+  "min": "minimum",
+  "yr": "year",
+  "yrs": "years",
+  "req": "request",
+  "mgr": "manager",
+  "pct": "percent",
+  "approx": "approximately",
+  "info": "information",
+  "biz": "business",
+  "sev": "severity",
+  "emp": "employee",
+  "emps": "employees",
+  "govt": "government",
+  "sla": "deadline"
  }
 }

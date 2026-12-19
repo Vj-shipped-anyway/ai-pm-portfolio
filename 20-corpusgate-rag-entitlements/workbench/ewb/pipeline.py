@@ -229,6 +229,11 @@ class Workbench:
                           informational_sources=[{"doc_id": e["doc_id"], "title": e["title"]} for e in evidence])
             return self._finish(result, started)
 
+        if inapplicable:
+            # Checker round S1 M3: a passage outside the question's scope never reaches the prompt, so the model
+            # cannot borrow its content while citing another passage.
+            evidence = [e for e in evidence if e["passage_id"] not in inapplicable]
+            trace.append({"step": "evidence_scoped", "removed_inapplicable": sorted(inapplicable)})
         messages = build_messages(question, evidence)
         t0 = now_ms()
         try:
@@ -349,12 +354,13 @@ class Workbench:
         for e in evidence:
             if e["authority"] != "authoritative":
                 continue
-            r = self.scope.check(question, e["passage_id"])
+            r = self.scope.check(question, e["passage_id"], e["text"], e.get("title", ""))
             if not r["applies"]:
                 out.add(e["passage_id"])
-            detail.append({"passage_id": e["passage_id"], "applies": r["applies"],
+            detail.append({"passage_id": e["passage_id"], "applies": r["applies"], "reason": r["reason"],
                            "conflicts": [{k: c[k] for k in ("dimension", "question_names", "passage_applies_to")}
-                                         for c in r["conflicts"]]})
+                                         for c in r.get("conflicts", [])],
+                           "question_words_not_covered": r.get("unaccounted", [])})
         trace.append({"step": "applicability", "scope_version": self.scope.version, "checks": detail})
         return out
 
