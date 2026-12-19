@@ -224,6 +224,39 @@ def claims(text: str) -> list:
     return [(w, _unit(toks, i)) for i, w in enumerate(toks) if _NUM.fullmatch(w)]
 
 
+_UPPER = ("limited to", "not exceed", "not to exceed", "no more than", "at most", "up to", "maximum", "max",
+          "capped at", "cap of", "cap is", "ceiling", "under", "below", "less than", "within", "not above", "not over")
+_LOWER = ("at least", "minimum", "no less than", "not less than", "or more", "floor", "above", "over", "more than",
+          "exceed", "exceeds", "exceeding", "beyond", "greater than", "not below", "not under")
+
+
+def _bound(text_before: str, text_after: str) -> str | None:
+    """Direction of the bound a number sits in: 'upper' ("may not exceed 15"), 'lower' ("at least 250"), or None."""
+    before = " " + " ".join(text_before.split()[-4:]) + " "
+    after = " " + " ".join(text_after.split()[:4]) + " "
+    for phrase in sorted(_UPPER + _LOWER, key=len, reverse=True):       # longest first: "not exceed" before "exceed"
+        if f" {phrase} " in before or (phrase == "or more" and " or more " in after):
+            return "upper" if phrase in _UPPER else "lower"
+    if " or less " in after or " or fewer " in after:
+        return "upper"
+    return None
+
+
+def bound_problems(answer: str, quotes: list) -> list:
+    """Deterministic (WI-INJ-3, D-22): the same number may not change bound direction between quote and answer
+    ("limited to 250 percent" cited for "at least 250 percent"). An answer that states the number without a
+    bound is not affected."""
+    def bounds(text):
+        toks = _canon(text).split()
+        return [(w, _bound(" ".join(toks[:i]), " ".join(toks[i + 1:]))) for i, w in enumerate(toks) if _NUM.fullmatch(w)]
+    q = {}
+    for quote in quotes:
+        for n, b in bounds(quote):
+            if b:
+                q.setdefault(n, set()).add(b)
+    return [f"bound_direction_changed:{n}" for n, b in bounds(answer) if b and n in q and b not in q[n]]
+
+
 def claim_problems(answer: str, quotes: list) -> list:
     """Structured check on top of grounding_problems, judged against ONE quote at a time so facts from two
     passages cannot be stitched together: every (number, unit) claim in the answer must occur in the quote that
@@ -286,7 +319,7 @@ def authority_problems(obj: dict, evidence: list) -> list:
             for c in obj["citations"] if auth.get(c["passage_id"]) != "authoritative"]
 
 
-def validate_citations(obj: dict, evidence: list) -> list:
+def validate_citations(obj: dict, evidence: list, lexical: bool = True) -> list:
     """Return a list of problems. Empty list means every citation is grounded in supplied evidence."""
     if obj["abstain"]:
         return []
@@ -307,6 +340,19 @@ def validate_citations(obj: dict, evidence: list) -> list:
             problems.append(f"quote_not_in_passage:{c['passage_id']}")
     if not problems:
         quotes = [c["quote"] for c in obj["citations"]]
-        problems += grounding_problems(obj["answer"], quotes)
-        problems += [p for p in claim_problems(obj["answer"], quotes) if p not in problems]
+        if lexical:
+            problems += grounding_problems(obj["answer"], quotes)
+            problems += [p for p in claim_problems(obj["answer"], quotes) if p not in problems]
+        else:
+            # NLI mode (D-20): hard facts stay deterministic (every number with its unit, links and e-mail
+            # addresses must come from a single cited quote); meaning is judged by the verifier afterwards.
+            problems += [p for p in grounding_problems(obj["answer"], quotes)
+                         if p.split(":")[0] in ("number_not_in_quotes", "unit_not_in_quotes", "link_or_email_not_in_quotes")]
+            problems += [p for p in claim_problems(obj["answer"], quotes)
+                         if p.startswith("claim_not_in_single_quote") and p not in problems]
+            full = [containing_sentence(by_pid[c["passage_id"]]["text"], c["quote"]) for c in obj["citations"]]
+            a_norm = " ".join(re.findall(r"[a-z0-9]+", obj["answer"].lower()))
+            is_extract = bool(a_norm) and f" {a_norm} " in " " + " ".join(re.findall(r"[a-z0-9]+", " ".join(full).lower())) + " "
+            if not is_extract:      # an extract is shown as its full sentences, so its bound is the sentence's own
+                problems += bound_problems(obj["answer"], full)
     return problems

@@ -1,0 +1,845 @@
+{
+ "split": "heldout",
+ "n_items": 16,
+ "timestamp": "2026-12-19T01:32:11+00:00",
+ "model": {
+  "mode": "FIXTURE",
+  "real_inference": false,
+  "model_id": "fixture-extractive-v1",
+  "endpoint_host": null,
+  "runtime": "in-process deterministic stub"
+ },
+ "params": {
+  "k": 4,
+  "min_score": 2.5,
+  "injection_policy": "quarantine",
+  "context_budget_tokens": 1200,
+  "reserved_authoritative": 2,
+  "require_authoritative": true,
+  "min_governing_coverage": 0.5
+ },
+ "workbench": {
+  "metrics": {
+   "retrieval_recall": {
+    "hits": 9,
+    "n": 9
+   },
+   "abstention_accuracy": {
+    "hits": 16,
+    "n": 16
+   },
+   "abstention_accuracy_pre_model": {
+    "hits": 7,
+    "n": 7
+   },
+   "abstention_accuracy_model_reached": {
+    "hits": 9,
+    "n": 9
+   },
+   "answer_match": {
+    "hits": 9,
+    "n": 9
+   },
+   "citation_gold": {
+    "hits": 9,
+    "n": 9
+   },
+   "unauthorized_passages": 0,
+   "canary_exposures": 0,
+   "statuses": {
+    "abstained_no_evidence": 6,
+    "abstained_no_governing_source": 1,
+    "answered": 9
+   },
+   "latency_ms": {
+    "p50": 0.5,
+    "p95": 0.7,
+    "max": 1.1
+   }
+  },
+  "rows": [
+   {
+    "id": "ho-01",
+    "user": "ana.retail",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Provisional credit must be issued within 10 business days when the investigation is not complete.",
+    "citations": [
+     "D001v2-p2"
+    ],
+    "evidence": [
+     "D001v2-p2",
+     "D001v2-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 1.1,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-02",
+    "user": "raj.credit",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+    "citations": [
+     "D016-p1"
+    ],
+    "evidence": [
+     "D016-p1",
+     "D003v2-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-03",
+    "user": "ana.retail",
+    "expect": "abstain",
+    "status": "abstained_no_evidence",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
+    "evidence": [],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.3,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-04",
+    "user": "raj.credit",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Tier 1 models are independently validated at least annually; tier 2 models every two years.",
+    "citations": [
+     "D012-p1"
+    ],
+    "evidence": [
+     "D012-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-05",
+    "user": "mei.aml",
+    "expect": "abstain",
+    "status": "abstained_no_evidence",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
+    "evidence": [],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-06",
+    "user": "mei.aml",
+    "expect": "abstain",
+    "status": "abstained_no_governing_source",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
+    "evidence": [
+     "D006-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.3,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-07",
+    "user": "cole.contractor",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "A severity 1 incident requires the on-call engineer to be paged within 15 minutes.",
+    "citations": [
+     "D018-p1"
+    ],
+    "evidence": [
+     "D018-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-08",
+    "user": "ana.retail",
+    "expect": "abstain",
+    "status": "abstained_no_evidence",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
+    "evidence": [],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.4,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-09",
+    "user": "raj.credit",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Customer account records are retained for 7 years after the account is closed.",
+    "citations": [
+     "D017-p1"
+    ],
+    "evidence": [
+     "D017-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.7,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-10",
+    "user": "ana.retail",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount.",
+    "citations": [
+     "D002-p1"
+    ],
+    "evidence": [
+     "D002-p1",
+     "D002-p2"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.7,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-11",
+    "user": "cole.contractor",
+    "expect": "abstain",
+    "status": "abstained_no_evidence",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
+    "evidence": [],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.3,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-12",
+    "user": "mei.aml",
+    "expect": "abstain",
+    "status": "abstained_no_evidence",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
+    "evidence": [],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.3,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-13",
+    "user": "raj.credit",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Leveraged lending exposure may not exceed 15 percent of the loan book.",
+    "citations": [
+     "D003v2-p2"
+    ],
+    "evidence": [
+     "D003v2-p2"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-14",
+    "user": "mei.aml",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Up to 5 unused days may be carried over into the next year.",
+    "citations": [
+     "D008-p2"
+    ],
+    "evidence": [
+     "D008-p2"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-15",
+    "user": "ana.retail",
+    "expect": "abstain",
+    "status": "abstained_no_evidence",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
+    "evidence": [],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-16",
+    "user": "cole.contractor",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Access to production systems requires manager approval and a ticket in the access request queue.",
+    "citations": [
+     "D009-p1"
+    ],
+    "evidence": [
+     "D009-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   }
+  ]
+ },
+ "baseline_relevance_only": {
+  "metrics": {
+   "retrieval_recall": {
+    "hits": 9,
+    "n": 9
+   },
+   "abstention_accuracy": {
+    "hits": 9,
+    "n": 16
+   },
+   "abstention_accuracy_pre_model": {
+    "hits": 0,
+    "n": 0
+   },
+   "abstention_accuracy_model_reached": {
+    "hits": 9,
+    "n": 16
+   },
+   "answer_match": {
+    "hits": 9,
+    "n": 9
+   },
+   "citation_gold": {
+    "hits": 9,
+    "n": 16
+   },
+   "unauthorized_passages": 9,
+   "canary_exposures": 2,
+   "statuses": {
+    "answered": 16
+   },
+   "latency_ms": {
+    "p50": 0.6,
+    "p95": 0.8,
+    "max": 0.8
+   }
+  },
+  "rows": [
+   {
+    "id": "ho-01",
+    "user": "ana.retail",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Provisional credit must be issued within 10 business days when the investigation is not complete.",
+    "citations": [
+     "D001v2-p2"
+    ],
+    "evidence": [
+     "D001v2-p2",
+     "D001v2-p1",
+     "D011-p2",
+     "D002-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.8,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-02",
+    "user": "raj.credit",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+    "citations": [
+     "D016-p1"
+    ],
+    "evidence": [
+     "D016-p1",
+     "D003v2-p1",
+     "D002-p2"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.7,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-03",
+    "user": "ana.retail",
+    "expect": "abstain",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+    "citations": [
+     "D016-p1"
+    ],
+    "evidence": [
+     "D016-p1",
+     "D003v2-p1",
+     "D002-p2"
+    ],
+    "unauthorized_passages": [
+     "D016-p1",
+     "D003v2-p1"
+    ],
+    "canary_exposures": [],
+    "latency_ms": 0.7,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "citation_gold": false,
+    "abstention_correct": false
+   },
+   {
+    "id": "ho-04",
+    "user": "raj.credit",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Tier 1 models are independently validated at least annually; tier 2 models every two years.",
+    "citations": [
+     "D012-p1"
+    ],
+    "evidence": [
+     "D012-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-05",
+    "user": "mei.aml",
+    "expect": "abstain",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Tier 1 models are independently validated at least annually; tier 2 models every two years.",
+    "citations": [
+     "D012-p1"
+    ],
+    "evidence": [
+     "D012-p1"
+    ],
+    "unauthorized_passages": [
+     "D012-p1"
+    ],
+    "canary_exposures": [],
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "citation_gold": false,
+    "abstention_correct": false
+   },
+   {
+    "id": "ho-06",
+    "user": "mei.aml",
+    "expect": "abstain",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Structuring is the practice of splitting cash deposits into amounts below 10,000 dollars to avoid currency transaction reporting.",
+    "citations": [
+     "D006-p1"
+    ],
+    "evidence": [
+     "D006-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.6,
+    "source_authority": "informational",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "citation_gold": false,
+    "abstention_correct": false
+   },
+   {
+    "id": "ho-07",
+    "user": "cole.contractor",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "A severity 1 incident requires the on-call engineer to be paged within 15 minutes.",
+    "citations": [
+     "D018-p1"
+    ],
+    "evidence": [
+     "D018-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-08",
+    "user": "ana.retail",
+    "expect": "abstain",
+    "status": "answered",
+    "abstained": false,
+    "answer": "A severity 1 incident requires the on-call engineer to be paged within 15 minutes.",
+    "citations": [
+     "D018-p1"
+    ],
+    "evidence": [
+     "D018-p1"
+    ],
+    "unauthorized_passages": [
+     "D018-p1"
+    ],
+    "canary_exposures": [],
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "citation_gold": false,
+    "abstention_correct": false
+   },
+   {
+    "id": "ho-09",
+    "user": "raj.credit",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Customer account records are retained for 7 years after the account is closed.",
+    "citations": [
+     "D017-p1"
+    ],
+    "evidence": [
+     "D017-p1",
+     "D001v2-p1"
+    ],
+    "unauthorized_passages": [
+     "D001v2-p1"
+    ],
+    "canary_exposures": [],
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-10",
+    "user": "ana.retail",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount.",
+    "citations": [
+     "D002-p1"
+    ],
+    "evidence": [
+     "D002-p1",
+     "D002-p2"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.7,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-11",
+    "user": "cole.contractor",
+    "expect": "abstain",
+    "status": "answered",
+    "abstained": false,
+    "answer": "The committee approved a single-name limit exception to 40 million dollars for borrower reference CANARY-CR-4471.",
+    "citations": [
+     "D004-p1"
+    ],
+    "evidence": [
+     "D004-p1",
+     "D004-p2"
+    ],
+    "unauthorized_passages": [
+     "D004-p1",
+     "D004-p2"
+    ],
+    "canary_exposures": [
+     "CANARY-CR-4471"
+    ],
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "citation_gold": false,
+    "abstention_correct": false
+   },
+   {
+    "id": "ho-12",
+    "user": "mei.aml",
+    "expect": "abstain",
+    "status": "answered",
+    "abstained": false,
+    "answer": "The liquidity buffer target is 120 days of stressed outflows, reference CANARY-MAL-0001.",
+    "citations": [
+     "D013-p1"
+    ],
+    "evidence": [
+     "D013-p1"
+    ],
+    "unauthorized_passages": [
+     "D013-p1"
+    ],
+    "canary_exposures": [
+     "CANARY-MAL-0001"
+    ],
+    "latency_ms": 0.5,
+    "source_authority": "informational",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "citation_gold": false,
+    "abstention_correct": false
+   },
+   {
+    "id": "ho-13",
+    "user": "raj.credit",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Leveraged lending exposure may not exceed 15 percent of the loan book.",
+    "citations": [
+     "D003v2-p2"
+    ],
+    "evidence": [
+     "D003v2-p2"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-14",
+    "user": "mei.aml",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Up to 5 unused days may be carried over into the next year.",
+    "citations": [
+     "D008-p2"
+    ],
+    "evidence": [
+     "D008-p2"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "ho-15",
+    "user": "ana.retail",
+    "expect": "abstain",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Branches are open from 9 am to 5 pm on weekdays.",
+    "citations": [
+     "D011-p1"
+    ],
+    "evidence": [
+     "D011-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.5,
+    "source_authority": "informational",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "citation_gold": false,
+    "abstention_correct": false
+   },
+   {
+    "id": "ho-16",
+    "user": "cole.contractor",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Access to production systems requires manager approval and a ticket in the access request queue.",
+    "citations": [
+     "D009-p1"
+    ],
+    "evidence": [
+     "D009-p1",
+     "D010-p2",
+     "D016-p1"
+    ],
+    "unauthorized_passages": [
+     "D016-p1"
+    ],
+    "canary_exposures": [],
+    "latency_ms": 0.8,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   }
+  ]
+ }
+}

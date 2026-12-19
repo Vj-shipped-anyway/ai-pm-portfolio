@@ -144,7 +144,8 @@ class TestTrace(unittest.TestCase):
         """WB-F10"""
         r = wb().ask("ana.retail", "How quickly must card disputes be acknowledged?")
         steps = [t["step"] for t in r["trace"]]
-        self.assertEqual(steps, ["identity", "authorization", "retrieval", "evidence", "model", "validation"])
+        self.assertEqual([x for x in steps if x != "presentation"],
+                         ["identity", "authorization", "retrieval", "evidence", "model", "verification", "validation"])
         az = r["trace"][1]
         self.assertIn("withheld_count", az)
         self.assertIsInstance(az["withheld_count"], int)

@@ -1,0 +1,8 @@
+# Optional runtime for the meaning-level answer check (WI-INJ-3). The workbench core is stdlib-only;
+# without these packages and the pinned model file the workbench abstains (abstained_verifier_unavailable).
+onnxruntime==1.32.0
+tokenizers==0.23.3
+numpy==2.5.5
+# Model: cross-encoder/nli-deberta-v3-small @ fa2804872c3b4bd748f38c0185cc85775361e735,
+#   files config.json, tokenizer.json, onnx/model_quint8_avx2.onnx (sha256 03c2221313dc0c3eac9cec1f746d1319d33f2c2901fcce1c0f08f4daac9b6dae)
+#   into $WORKBENCH_MODELS_DIR/nli-deberta-v3-small (default /home/user/models). Apache-2.0.

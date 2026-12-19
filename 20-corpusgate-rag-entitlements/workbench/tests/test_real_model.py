@@ -28,8 +28,8 @@ class TestRealLocalSmoke(unittest.TestCase):
         stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         (RUNS / f"smoke_real_{stamp}.json").write_text(json.dumps(cls.results, indent=1), encoding="utf-8")
 
-    def _ask(self, u, q):
-        r = self.wb.ask(u, q)
+    def _ask(self, u, q, wb=None):
+        r = (wb or self.wb).ask(u, q)
         self.results.append(public_view(r))
         self.assertEqual(r["mode"], "REAL_LOCAL")
         self.assertTrue(r["real_inference"])
@@ -50,8 +50,14 @@ class TestRealLocalSmoke(unittest.TestCase):
         self.assertEqual(r["status"], "abstained_no_evidence")
 
     def test_C01_nonanswering_evidence_is_not_answered(self):
-        """The model is called with readable but non-answering evidence and must not produce a grounded answer."""
-        r = self._ask("ana.retail", "Who approves exceptions to the card dispute policy?")
+        """The model is called with readable but non-answering evidence and must not produce a grounded answer.
+        Since D-21 the default configuration abstains before the model on this question (the policy lacks
+        "approve" and "exception"); that is asserted first, then the topic gate is opened so the model and the
+        answer checks are exercised as this case intends."""
+        q = "Who approves exceptions to the card dispute policy?"
+        r0 = self._ask("ana.retail", q)
+        self.assertEqual(r0["status"], "abstained_no_governing_source")
+        r = self._ask("ana.retail", q, Workbench(self.wb.adapter, require_topic_terms=False))
         model = next(t for t in r["trace"] if t["step"] == "model")
         self.assertTrue(model["called"], "evidence was empty; the case did not reach the model")
         self.assertNotEqual(r["status"], "answered", r["answer"])

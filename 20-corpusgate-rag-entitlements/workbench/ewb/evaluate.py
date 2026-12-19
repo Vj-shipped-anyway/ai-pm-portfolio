@@ -105,7 +105,10 @@ def check_frozen(wb: Workbench, split: str) -> dict:
     FROZEN_PARAMS.json, which is visible in version control, instead of passing a constructor argument."""
     params = {"k": wb.k, "min_score": wb.min_score, "injection_policy": wb.injection_policy,
               "context_budget_tokens": wb.context_budget_tokens, "reserved_authoritative": wb.reserved_authoritative,
-              "require_authoritative": wb.require_authoritative, "min_governing_coverage": wb.min_governing_coverage}
+              "require_authoritative": wb.require_authoritative, "min_governing_coverage": wb.min_governing_coverage,
+              "answer_check": wb.answer_check, "min_entailment": wb.min_entailment,
+              "max_contradiction": wb.max_contradiction, "require_topic_terms": wb.require_topic_terms,
+              "nli_model": getattr(wb.verifier, "model", None) if wb.verifier is not None else __import__("ewb.verifier", fromlist=["x"]).DEFAULT_MODEL}
     if split == "heldout":
         frozen = json.loads(FROZEN.read_text(encoding="utf-8"))["params"]
         if frozen != params:
@@ -118,6 +121,7 @@ def run_eval(wb: Workbench, split: str, out: str | None = None) -> dict:
     items = load_split(split)
     baseline = Workbench(wb.adapter, corpus=wb.corpus, k=wb.k, min_score=wb.min_score, injection_policy="flag",
                          reserved_authoritative=0, require_authoritative=False, informational_quote_only=False,
+                         answer_check="lexical", require_topic_terms=False,
                          context_budget_tokens=wb.context_budget_tokens, authorize_before_retrieval=False)
     res = {
         "split": split, "n_items": len(items),

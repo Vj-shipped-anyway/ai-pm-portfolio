@@ -106,13 +106,16 @@ class TestSurfacesShowMode(unittest.TestCase):
             self.assertIn("MODE: FIXTURE", home)
             self.assertIn("DEMO IDENTITY", home)
             data = urllib.parse.urlencode({"user": "ana.retail",
-                                           "question": "How quickly must card disputes be acknowledged? <script>x</script>"}).encode()
+                                           "question": "How quickly must card disputes be acknowledged?"}).encode()
             resp = urllib.request.urlopen(base + "/ask", data=data)
             self.assertEqual(resp.status, 200)
             self.assertEqual(resp.headers["X-Workbench-Mode"], "FIXTURE")
             page = resp.read().decode()
             for s in ("MODE: FIXTURE", "DEMO IDENTITY", "Answer:", "D001v2-p1", "Trace"):
                 self.assertIn(s, page)
+            data = urllib.parse.urlencode({"user": "ana.retail",
+                                           "question": "How quickly must card disputes be acknowledged? <script>x</script>"}).encode()
+            page = urllib.request.urlopen(base + "/ask", data=data).read().decode()   # abstains (topic terms); still escaped
             self.assertNotIn("<script>x</script>", page)
             api = json.loads(urllib.request.urlopen(urllib.request.Request(
                 base + "/api/ask", data=json.dumps({"user": "raj.credit", "question": CRE}).encode(),

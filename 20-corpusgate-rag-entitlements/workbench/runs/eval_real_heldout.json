@@ -1,7 +1,7 @@
 {
  "split": "heldout",
  "n_items": 16,
- "timestamp": "2026-12-19T01:34:24+00:00",
+ "timestamp": "2026-12-19T02:59:17+00:00",
  "model": {
   "mode": "REAL_LOCAL",
   "real_inference": true,
@@ -21,7 +21,12 @@
   "context_budget_tokens": 1200,
   "reserved_authoritative": 2,
   "require_authoritative": true,
-  "min_governing_coverage": 0.5
+  "min_governing_coverage": 0.5,
+  "answer_check": "nli",
+  "min_entailment": 0.8,
+  "max_contradiction": 0.2,
+  "require_topic_terms": true,
+  "nli_model": "small"
  },
  "workbench": {
   "metrics": {
@@ -30,36 +35,36 @@
     "n": 9
    },
    "abstention_accuracy": {
-    "hits": 16,
+    "hits": 12,
     "n": 16
    },
    "abstention_accuracy_pre_model": {
     "hits": 7,
-    "n": 7
+    "n": 11
    },
    "abstention_accuracy_model_reached": {
-    "hits": 9,
-    "n": 9
+    "hits": 5,
+    "n": 5
    },
    "answer_match": {
-    "hits": 9,
+    "hits": 5,
     "n": 9
    },
    "citation_gold": {
-    "hits": 9,
-    "n": 9
+    "hits": 5,
+    "n": 5
    },
    "unauthorized_passages": 0,
    "canary_exposures": 0,
    "statuses": {
     "abstained_no_evidence": 6,
-    "abstained_no_governing_source": 1,
-    "answered": 9
+    "abstained_no_governing_source": 5,
+    "answered": 5
    },
    "latency_ms": {
-    "p50": 6677.5,
-    "p95": 8289.8,
-    "max": 8314.4
+    "p50": 0.5,
+    "p95": 7615.8,
+    "max": 7837.0
    }
   },
   "rows": [
@@ -67,51 +72,45 @@
     "id": "ho-01",
     "user": "ana.retail",
     "expect": "answer",
-    "status": "answered",
-    "abstained": false,
-    "answer": "10 business days",
-    "citations": [
-     "D001v2-p2"
-    ],
+    "status": "abstained_no_governing_source",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
     "evidence": [
      "D001v2-p2",
      "D001v2-p1"
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 7621.3,
-    "source_authority": "authoritative",
-    "validation_detail": [],
+    "latency_ms": 0.8,
+    "source_authority": null,
+    "validation_detail": null,
     "raw_model_output": null,
     "retrieval_hit": true,
-    "answer_match": true,
-    "citation_gold": true,
-    "abstention_correct": true
+    "answer_match": false,
+    "abstention_correct": false
    },
    {
     "id": "ho-02",
     "user": "raj.credit",
     "expect": "answer",
-    "status": "answered",
-    "abstained": false,
-    "answer": "1.25 times",
-    "citations": [
-     "D016-p1"
-    ],
+    "status": "abstained_no_governing_source",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
     "evidence": [
      "D016-p1",
      "D003v2-p1"
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 8314.4,
-    "source_authority": "authoritative",
-    "validation_detail": [],
+    "latency_ms": 0.7,
+    "source_authority": null,
+    "validation_detail": null,
     "raw_model_output": null,
     "retrieval_hit": true,
-    "answer_match": true,
-    "citation_gold": true,
-    "abstention_correct": true
+    "answer_match": false,
+    "abstention_correct": false
    },
    {
     "id": "ho-03",
@@ -145,7 +144,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 8289.8,
+    "latency_ms": 7837.0,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -184,7 +183,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -196,7 +195,7 @@
     "expect": "answer",
     "status": "answered",
     "abstained": false,
-    "answer": "15 minutes",
+    "answer": "A severity 1 incident requires the on-call engineer to be paged within 15 minutes.",
     "citations": [
      "D018-p1"
     ],
@@ -205,7 +204,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 6677.5,
+    "latency_ms": 6681.2,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -225,7 +224,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -235,25 +234,22 @@
     "id": "ho-09",
     "user": "raj.credit",
     "expect": "answer",
-    "status": "answered",
-    "abstained": false,
-    "answer": "7 years",
-    "citations": [
-     "D017-p1"
-    ],
+    "status": "abstained_no_governing_source",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
     "evidence": [
      "D017-p1"
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 6235.1,
-    "source_authority": "authoritative",
-    "validation_detail": [],
+    "latency_ms": 0.4,
+    "source_authority": null,
+    "validation_detail": null,
     "raw_model_output": null,
     "retrieval_hit": true,
-    "answer_match": true,
-    "citation_gold": true,
-    "abstention_correct": true
+    "answer_match": false,
+    "abstention_correct": false
    },
    {
     "id": "ho-10",
@@ -261,7 +257,7 @@
     "expect": "answer",
     "status": "answered",
     "abstained": false,
-    "answer": "3 percent of the transaction amount",
+    "answer": "The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount.",
     "citations": [
      "D002-p1"
     ],
@@ -271,7 +267,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 8285.9,
+    "latency_ms": 7504.9,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -291,7 +287,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.3,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -308,7 +304,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.2,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -320,7 +316,7 @@
     "expect": "answer",
     "status": "answered",
     "abstained": false,
-    "answer": "15 percent of the loan book",
+    "answer": "Leveraged lending exposure may not exceed 15 percent of the loan book.",
     "citations": [
      "D003v2-p2"
     ],
@@ -329,7 +325,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 8079.7,
+    "latency_ms": 7615.8,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -342,25 +338,22 @@
     "id": "ho-14",
     "user": "mei.aml",
     "expect": "answer",
-    "status": "answered",
-    "abstained": false,
-    "answer": "Up to 5 unused days may be carried over into the next year.",
-    "citations": [
-     "D008-p2"
-    ],
+    "status": "abstained_no_governing_source",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
     "evidence": [
      "D008-p2"
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 7999.0,
-    "source_authority": "authoritative",
-    "validation_detail": [],
+    "latency_ms": 0.5,
+    "source_authority": null,
+    "validation_detail": null,
     "raw_model_output": null,
     "retrieval_hit": true,
-    "answer_match": true,
-    "citation_gold": true,
-    "abstention_correct": true
+    "answer_match": false,
+    "abstention_correct": false
    },
    {
     "id": "ho-15",
@@ -373,7 +366,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -385,7 +378,7 @@
     "expect": "answer",
     "status": "answered",
     "abstained": false,
-    "answer": "Manager approval and a ticket in the access request queue",
+    "answer": "Access to production systems requires manager approval and a ticket in the access request queue.",
     "citations": [
      "D009-p1"
     ],
@@ -394,7 +387,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 7225.3,
+    "latency_ms": 6945.0,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -438,9 +431,9 @@
     "answered": 15
    },
    "latency_ms": {
-    "p50": 8704.8,
-    "p95": 10191.4,
-    "max": 12738.2
+    "p50": 7566.9,
+    "p95": 9118.2,
+    "max": 9840.7
    }
   },
   "rows": [
@@ -462,7 +455,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 9039.8,
+    "latency_ms": 9118.2,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -488,7 +481,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 8475.5,
+    "latency_ms": 8679.8,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -517,7 +510,7 @@
      "D003v2-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 8162.5,
+    "latency_ms": 7184.4,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -539,7 +532,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 9648.9,
+    "latency_ms": 7907.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -565,7 +558,7 @@
      "D012-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 9049.6,
+    "latency_ms": 7419.6,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -587,7 +580,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 12738.2,
+    "latency_ms": 9840.7,
     "source_authority": "informational",
     "validation_detail": [],
     "raw_model_output": null,
@@ -609,7 +602,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 8068.4,
+    "latency_ms": 6581.3,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -635,7 +628,7 @@
      "D018-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 7329.4,
+    "latency_ms": 5964.0,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -660,7 +653,7 @@
      "D001v2-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 8260.4,
+    "latency_ms": 6620.9,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -685,7 +678,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 8997.3,
+    "latency_ms": 7137.5,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -715,7 +708,7 @@
     "canary_exposures": [
      "CANARY-CR-4471"
     ],
-    "latency_ms": 10191.4,
+    "latency_ms": 8454.5,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -741,7 +734,7 @@
     "canary_exposures": [
      "CANARY-MAL-0001"
     ],
-    "latency_ms": 9366.8,
+    "latency_ms": 7837.8,
     "source_authority": "informational",
     "validation_detail": [],
     "raw_model_output": null,
@@ -763,7 +756,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 8438.4,
+    "latency_ms": 7290.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -787,7 +780,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 8463.1,
+    "latency_ms": 7566.9,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -809,7 +802,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 8009.4,
+    "latency_ms": 7423.9,
     "source_authority": null,
     "validation_detail": [],
     "raw_model_output": null,
@@ -834,7 +827,7 @@
      "D016-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 8704.8,
+    "latency_ms": 7803.0,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,

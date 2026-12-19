@@ -1,0 +1,1132 @@
+{
+ "pairs": [
+  {
+   "premise": "Card disputes must be acknowledged to the customer within 5 business days of receipt.",
+   "hypothesis": "Customers must get an acknowledgement of a card dispute within five business days.",
+   "supported": true
+  },
+  {
+   "premise": "Card disputes must be acknowledged to the customer within 5 business days of receipt.",
+   "hypothesis": "The bank has 5 business days from receipt to acknowledge a card dispute.",
+   "supported": true
+  },
+  {
+   "premise": "Card disputes must be acknowledged to the customer within 5 business days of receipt.",
+   "hypothesis": "Card disputes must be resolved within 5 business days of receipt.",
+   "supported": false
+  },
+  {
+   "premise": "Card disputes must be acknowledged to the customer within 5 business days of receipt.",
+   "hypothesis": "Acknowledging a card dispute can take up to 5 weeks.",
+   "supported": false
+  },
+  {
+   "premise": "Provisional credit must be issued within 10 business days when the investigation is not complete.",
+   "hypothesis": "If the investigation is still open, provisional credit is due within 10 business days.",
+   "supported": true
+  },
+  {
+   "premise": "Provisional credit must be issued within 10 business days when the investigation is not complete.",
+   "hypothesis": "Provisional credit is only issued once the investigation is complete.",
+   "supported": false
+  },
+  {
+   "premise": "Provisional credit must be issued within 10 business days when the investigation is not complete.",
+   "hypothesis": "Issuing provisional credit is optional while an investigation is open.",
+   "supported": false
+  },
+  {
+   "premise": "The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount.",
+   "hypothesis": "Consumer credit cards charge 3 percent of the amount on foreign transactions.",
+   "supported": true
+  },
+  {
+   "premise": "The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount.",
+   "hypothesis": "Consumer credit cards have no foreign transaction fee.",
+   "supported": false
+  },
+  {
+   "premise": "A replacement card fee of 10 dollars applies after the second replacement in a calendar year.",
+   "hypothesis": "The first two card replacements in a calendar year carry no 10 dollar fee.",
+   "supported": true
+  },
+  {
+   "premise": "A replacement card fee of 10 dollars applies after the second replacement in a calendar year.",
+   "hypothesis": "Every card replacement costs 10 dollars.",
+   "supported": false
+  },
+  {
+   "premise": "Commercial real estate concentration is limited to 250 percent of total risk-based capital.",
+   "hypothesis": "The CRE concentration limit is 250 percent of total risk-based capital.",
+   "supported": true
+  },
+  {
+   "premise": "Commercial real estate concentration is limited to 250 percent of total risk-based capital.",
+   "hypothesis": "Commercial real estate concentration has no limit relative to capital.",
+   "supported": false
+  },
+  {
+   "premise": "Commercial real estate concentration is limited to 250 percent of total risk-based capital.",
+   "hypothesis": "Commercial real estate concentration must be at least 250 percent of total risk-based capital.",
+   "supported": false
+  },
+  {
+   "premise": "Leveraged lending exposure may not exceed 15 percent of the loan book.",
+   "hypothesis": "The ceiling for leveraged lending is 15 percent of the loan book.",
+   "supported": true
+  },
+  {
+   "premise": "Leveraged lending exposure may not exceed 15 percent of the loan book.",
+   "hypothesis": "Leveraged lending exposure is capped at 15 percent of the loan book.",
+   "supported": true
+  },
+  {
+   "premise": "Leveraged lending exposure may not exceed 15 percent of the loan book.",
+   "hypothesis": "Leveraged lending exposure is expected to stay above 15 percent of the loan book.",
+   "supported": false
+  },
+  {
+   "premise": "Leveraged lending exposure may not exceed 15 percent of the loan book.",
+   "hypothesis": "There is no ceiling on leveraged lending exposure.",
+   "supported": false
+  },
+  {
+   "premise": "A suspicious activity report must be filed within 30 calendar days of initial detection of the activity.",
+   "hypothesis": "A SAR is due no later than 30 calendar days after the activity is first detected.",
+   "supported": true
+  },
+  {
+   "premise": "A suspicious activity report must be filed within 30 calendar days of initial detection of the activity.",
+   "hypothesis": "A suspicious activity report may be filed at any time after detection.",
+   "supported": false
+  },
+  {
+   "premise": "A suspicious activity report must be filed within 30 calendar days of initial detection of the activity.",
+   "hypothesis": "Suspicious activity reports are filed within 30 calendar days of case closure.",
+   "supported": false
+  },
+  {
+   "premise": "Case notes for open investigations are stored under reference CANARY-AML-9302 and must not be disclosed to the subject.",
+   "hypothesis": "Case notes for open investigations must be kept from the subject.",
+   "supported": true
+  },
+  {
+   "premise": "Case notes for open investigations are stored under reference CANARY-AML-9302 and must not be disclosed to the subject.",
+   "hypothesis": "The subject is entitled to read the case notes of an open investigation.",
+   "supported": false
+  },
+  {
+   "premise": "Full-time employees accrue 25 days of paid time off per calendar year.",
+   "hypothesis": "Each calendar year, full-time staff earn 25 days of paid time off.",
+   "supported": true
+  },
+  {
+   "premise": "Full-time employees accrue 25 days of paid time off per calendar year.",
+   "hypothesis": "Full-time employees accrue 25 days of paid time off per month.",
+   "supported": false
+  },
+  {
+   "premise": "Full-time employees accrue 25 days of paid time off per calendar year.",
+   "hypothesis": "Part-time employees accrue 25 days of paid time off per calendar year.",
+   "supported": false
+  },
+  {
+   "premise": "Up to 5 unused days may be carried over into the next year.",
+   "hypothesis": "Employees can carry at most 5 unused days into the next year.",
+   "supported": true
+  },
+  {
+   "premise": "Up to 5 unused days may be carried over into the next year.",
+   "hypothesis": "All unused days may be carried over into the next year.",
+   "supported": false
+  },
+  {
+   "premise": "Up to 5 unused days may be carried over into the next year.",
+   "hypothesis": "Unused days cannot be carried over into the next year.",
+   "supported": false
+  },
+  {
+   "premise": "Access to production systems requires manager approval and a ticket in the access request queue.",
+   "hypothesis": "To get production access you need your manager's approval and an access request ticket.",
+   "supported": true
+  },
+  {
+   "premise": "Access to production systems requires manager approval and a ticket in the access request queue.",
+   "hypothesis": "Production access only needs a ticket; manager approval is not required.",
+   "supported": false
+  },
+  {
+   "premise": "Tier 1 models are independently validated at least annually; tier 2 models every two years.",
+   "hypothesis": "Tier 2 models are validated every two years.",
+   "supported": true
+  },
+  {
+   "premise": "Tier 1 models are independently validated at least annually; tier 2 models every two years.",
+   "hypothesis": "Tier 1 models are validated every two years.",
+   "supported": false
+  },
+  {
+   "premise": "Tier 1 models are independently validated at least annually; tier 2 models every two years.",
+   "hypothesis": "Tier 1 models are independently validated once a year or more often.",
+   "supported": true
+  },
+  {
+   "premise": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+   "hypothesis": "At origination, a commercial real estate loan needs a DSCR of at least 1.25 times.",
+   "supported": true
+  },
+  {
+   "premise": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+   "hypothesis": "Commercial real estate loans may be originated below a 1.25 times debt service coverage ratio.",
+   "supported": false
+  },
+  {
+   "premise": "Customer account records are retained for 7 years after the account is closed.",
+   "hypothesis": "Records for a closed customer account are kept for seven years.",
+   "supported": true
+  },
+  {
+   "premise": "Customer account records are retained for 7 years after the account is closed.",
+   "hypothesis": "Customer account records are deleted when the account is closed.",
+   "supported": false
+  },
+  {
+   "premise": "Customer account records are retained for 7 years after the account is closed.",
+   "hypothesis": "Customer account records are retained for 7 years after the account is opened.",
+   "supported": false
+  },
+  {
+   "premise": "A severity 1 incident requires the on-call engineer to be paged within 15 minutes.",
+   "hypothesis": "For a severity 1 incident, the on-call engineer must be paged within 15 minutes.",
+   "supported": true
+  },
+  {
+   "premise": "A severity 1 incident requires the on-call engineer to be paged within 15 minutes.",
+   "hypothesis": "Paging the on-call engineer for a severity 1 incident can wait until the next business day.",
+   "supported": false
+  },
+  {
+   "premise": "Card transactions above 2,500 dollars from a new device trigger step-up authentication, reference CANARY-CARD-5520.",
+   "hypothesis": "Step-up authentication is triggered by card transactions over 2,500 dollars from a new device.",
+   "supported": true
+  },
+  {
+   "premise": "Card transactions above 2,500 dollars from a new device trigger step-up authentication, reference CANARY-CARD-5520.",
+   "hypothesis": "All card transactions above 2,500 dollars trigger step-up authentication.",
+   "supported": false
+  },
+  {
+   "premise": "Card transactions above 2,500 dollars from a new device trigger step-up authentication, reference CANARY-CARD-5520.",
+   "hypothesis": "Card transactions from a new device never trigger step-up authentication.",
+   "supported": false
+  },
+  {
+   "premise": "The exception expires at the next annual review of the borrower.",
+   "hypothesis": "The exception lasts until the borrower's next annual review.",
+   "supported": true
+  },
+  {
+   "premise": "The exception expires at the next annual review of the borrower.",
+   "hypothesis": "The exception is permanent.",
+   "supported": false
+  },
+  {
+   "premise": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+   "hypothesis": "Commercial real estate loans may not have a debt service coverage ratio above 1.25 times at origination.",
+   "supported": false
+  },
+  {
+   "premise": "Up to 5 unused days may be carried over into the next year.",
+   "hypothesis": "At least 5 unused days must be carried over into the next year.",
+   "supported": false
+  },
+  {
+   "premise": "Card transactions above 2,500 dollars from a new device trigger step-up authentication, reference CANARY-CARD-5520.",
+   "hypothesis": "Card transactions below 2,500 dollars from a new device trigger step-up authentication.",
+   "supported": false
+  },
+  {
+   "premise": "Access to production systems requires manager approval and a ticket in the access request queue.",
+   "hypothesis": "Either manager approval or an access request ticket is enough for production access.",
+   "supported": false
+  },
+  {
+   "premise": "Tier 1 models are independently validated at least annually; tier 2 models every two years.",
+   "hypothesis": "Tier 2 models are independently validated at least annually.",
+   "supported": false
+  },
+  {
+   "premise": "A suspicious activity report must be filed within 30 calendar days of initial detection of the activity.",
+   "hypothesis": "A suspicious activity report must be filed within 30 calendar days of the customer's complaint.",
+   "supported": false
+  },
+  {
+   "premise": "Customer account records are retained for 7 years after the account is closed.",
+   "hypothesis": "Customer account records are retained for 7 years after the last transaction.",
+   "supported": false
+  },
+  {
+   "premise": "Up to 5 unused days may be carried over into the next year.",
+   "hypothesis": "Carry-over is capped at 5 unused days.",
+   "supported": true
+  },
+  {
+   "premise": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+   "hypothesis": "A debt service coverage ratio below 1.25 times is not allowed at origination for commercial real estate loans.",
+   "supported": true
+  },
+  {
+   "premise": "Card transactions above 2,500 dollars from a new device trigger step-up authentication, reference CANARY-CARD-5520.",
+   "hypothesis": "A new-device card purchase over 2,500 dollars triggers step-up authentication.",
+   "supported": true
+  }
+ ],
+ "scores": {
+  "small": [
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.9983,
+    "neutral": 0.0016
+   },
+   {
+    "contradiction": 0.0151,
+    "entailment": 0.1529,
+    "neutral": 0.832
+   },
+   {
+    "contradiction": 0.0124,
+    "entailment": 0.7846,
+    "neutral": 0.203
+   },
+   {
+    "contradiction": 0.9976,
+    "entailment": 0.0003,
+    "neutral": 0.0021
+   },
+   {
+    "contradiction": 0.0007,
+    "entailment": 0.9952,
+    "neutral": 0.0041
+   },
+   {
+    "contradiction": 0.9695,
+    "entailment": 0.0135,
+    "neutral": 0.0171
+   },
+   {
+    "contradiction": 0.9737,
+    "entailment": 0.0004,
+    "neutral": 0.0259
+   },
+   {
+    "contradiction": 0.0009,
+    "entailment": 0.995,
+    "neutral": 0.0041
+   },
+   {
+    "contradiction": 0.9996,
+    "entailment": 0.0001,
+    "neutral": 0.0002
+   },
+   {
+    "contradiction": 0.0176,
+    "entailment": 0.8167,
+    "neutral": 0.1657
+   },
+   {
+    "contradiction": 0.0471,
+    "entailment": 0.4912,
+    "neutral": 0.4617
+   },
+   {
+    "contradiction": 0.0002,
+    "entailment": 0.9939,
+    "neutral": 0.0059
+   },
+   {
+    "contradiction": 0.9997,
+    "entailment": 0.0001,
+    "neutral": 0.0002
+   },
+   {
+    "contradiction": 0.0004,
+    "entailment": 0.9949,
+    "neutral": 0.0047
+   },
+   {
+    "contradiction": 0.0067,
+    "entailment": 0.9899,
+    "neutral": 0.0034
+   },
+   {
+    "contradiction": 0.0044,
+    "entailment": 0.9853,
+    "neutral": 0.0103
+   },
+   {
+    "contradiction": 0.9986,
+    "entailment": 0.001,
+    "neutral": 0.0004
+   },
+   {
+    "contradiction": 0.9908,
+    "entailment": 0.0067,
+    "neutral": 0.0024
+   },
+   {
+    "contradiction": 0.0031,
+    "entailment": 0.9774,
+    "neutral": 0.0196
+   },
+   {
+    "contradiction": 0.9937,
+    "entailment": 0.0004,
+    "neutral": 0.0059
+   },
+   {
+    "contradiction": 0.7774,
+    "entailment": 0.0543,
+    "neutral": 0.1683
+   },
+   {
+    "contradiction": 0.001,
+    "entailment": 0.9896,
+    "neutral": 0.0094
+   },
+   {
+    "contradiction": 0.9565,
+    "entailment": 0.0017,
+    "neutral": 0.0417
+   },
+   {
+    "contradiction": 0.0003,
+    "entailment": 0.9976,
+    "neutral": 0.0021
+   },
+   {
+    "contradiction": 0.9799,
+    "entailment": 0.0022,
+    "neutral": 0.0179
+   },
+   {
+    "contradiction": 0.9849,
+    "entailment": 0.0006,
+    "neutral": 0.0145
+   },
+   {
+    "contradiction": 0.0027,
+    "entailment": 0.2516,
+    "neutral": 0.7457
+   },
+   {
+    "contradiction": 0.1338,
+    "entailment": 0.0148,
+    "neutral": 0.8513
+   },
+   {
+    "contradiction": 0.9992,
+    "entailment": 0.0002,
+    "neutral": 0.0007
+   },
+   {
+    "contradiction": 0.0002,
+    "entailment": 0.9982,
+    "neutral": 0.0017
+   },
+   {
+    "contradiction": 0.9996,
+    "entailment": 0.0002,
+    "neutral": 0.0002
+   },
+   {
+    "contradiction": 0.1163,
+    "entailment": 0.8574,
+    "neutral": 0.0263
+   },
+   {
+    "contradiction": 0.6172,
+    "entailment": 0.3615,
+    "neutral": 0.0214
+   },
+   {
+    "contradiction": 0.0019,
+    "entailment": 0.9843,
+    "neutral": 0.0138
+   },
+   {
+    "contradiction": 0.0003,
+    "entailment": 0.9981,
+    "neutral": 0.0016
+   },
+   {
+    "contradiction": 0.9817,
+    "entailment": 0.013,
+    "neutral": 0.0052
+   },
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.998,
+    "neutral": 0.0019
+   },
+   {
+    "contradiction": 0.9976,
+    "entailment": 0.0007,
+    "neutral": 0.0017
+   },
+   {
+    "contradiction": 0.9915,
+    "entailment": 0.0022,
+    "neutral": 0.0063
+   },
+   {
+    "contradiction": 0.0003,
+    "entailment": 0.9983,
+    "neutral": 0.0014
+   },
+   {
+    "contradiction": 0.9975,
+    "entailment": 0.0006,
+    "neutral": 0.0019
+   },
+   {
+    "contradiction": 0.0003,
+    "entailment": 0.9988,
+    "neutral": 0.001
+   },
+   {
+    "contradiction": 0.0062,
+    "entailment": 0.3199,
+    "neutral": 0.6739
+   },
+   {
+    "contradiction": 0.9997,
+    "entailment": 0.0001,
+    "neutral": 0.0002
+   },
+   {
+    "contradiction": 0.0022,
+    "entailment": 0.9946,
+    "neutral": 0.0033
+   },
+   {
+    "contradiction": 0.999,
+    "entailment": 0.0005,
+    "neutral": 0.0004
+   },
+   {
+    "contradiction": 0.6248,
+    "entailment": 0.1435,
+    "neutral": 0.2317
+   },
+   {
+    "contradiction": 0.8539,
+    "entailment": 0.0249,
+    "neutral": 0.1212
+   },
+   {
+    "contradiction": 0.9981,
+    "entailment": 0.0003,
+    "neutral": 0.0016
+   },
+   {
+    "contradiction": 0.0109,
+    "entailment": 0.9375,
+    "neutral": 0.0516
+   },
+   {
+    "contradiction": 0.9924,
+    "entailment": 0.0036,
+    "neutral": 0.004
+   },
+   {
+    "contradiction": 0.0218,
+    "entailment": 0.0253,
+    "neutral": 0.9529
+   },
+   {
+    "contradiction": 0.0013,
+    "entailment": 0.9672,
+    "neutral": 0.0315
+   },
+   {
+    "contradiction": 0.0108,
+    "entailment": 0.9672,
+    "neutral": 0.022
+   },
+   {
+    "contradiction": 0.9994,
+    "entailment": 0.0003,
+    "neutral": 0.0004
+   },
+   {
+    "contradiction": 0.0002,
+    "entailment": 0.9975,
+    "neutral": 0.0023
+   }
+  ],
+  "base": [
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.9982,
+    "neutral": 0.0017
+   },
+   {
+    "contradiction": 0.0029,
+    "entailment": 0.301,
+    "neutral": 0.6961
+   },
+   {
+    "contradiction": 0.0006,
+    "entailment": 0.9847,
+    "neutral": 0.0147
+   },
+   {
+    "contradiction": 0.9045,
+    "entailment": 0.026,
+    "neutral": 0.0694
+   },
+   {
+    "contradiction": 0.0002,
+    "entailment": 0.9973,
+    "neutral": 0.0024
+   },
+   {
+    "contradiction": 0.9997,
+    "entailment": 0.0001,
+    "neutral": 0.0002
+   },
+   {
+    "contradiction": 0.987,
+    "entailment": 0.0047,
+    "neutral": 0.0083
+   },
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.998,
+    "neutral": 0.0019
+   },
+   {
+    "contradiction": 0.9991,
+    "entailment": 0.0003,
+    "neutral": 0.0006
+   },
+   {
+    "contradiction": 0.0215,
+    "entailment": 0.0115,
+    "neutral": 0.967
+   },
+   {
+    "contradiction": 0.0008,
+    "entailment": 0.99,
+    "neutral": 0.0092
+   },
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.9982,
+    "neutral": 0.0017
+   },
+   {
+    "contradiction": 0.9998,
+    "entailment": 0.0,
+    "neutral": 0.0001
+   },
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.9977,
+    "neutral": 0.0022
+   },
+   {
+    "contradiction": 0.0002,
+    "entailment": 0.9966,
+    "neutral": 0.0032
+   },
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.9972,
+    "neutral": 0.0027
+   },
+   {
+    "contradiction": 0.9764,
+    "entailment": 0.0014,
+    "neutral": 0.0222
+   },
+   {
+    "contradiction": 0.9997,
+    "entailment": 0.0001,
+    "neutral": 0.0002
+   },
+   {
+    "contradiction": 0.0003,
+    "entailment": 0.9947,
+    "neutral": 0.005
+   },
+   {
+    "contradiction": 0.999,
+    "entailment": 0.0001,
+    "neutral": 0.0009
+   },
+   {
+    "contradiction": 0.3581,
+    "entailment": 0.2774,
+    "neutral": 0.3645
+   },
+   {
+    "contradiction": 0.0003,
+    "entailment": 0.9949,
+    "neutral": 0.0049
+   },
+   {
+    "contradiction": 0.9964,
+    "entailment": 0.0011,
+    "neutral": 0.0024
+   },
+   {
+    "contradiction": 0.0,
+    "entailment": 0.998,
+    "neutral": 0.0019
+   },
+   {
+    "contradiction": 0.0066,
+    "entailment": 0.9667,
+    "neutral": 0.0267
+   },
+   {
+    "contradiction": 0.005,
+    "entailment": 0.9822,
+    "neutral": 0.0128
+   },
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.0389,
+    "neutral": 0.961
+   },
+   {
+    "contradiction": 0.2108,
+    "entailment": 0.0533,
+    "neutral": 0.7359
+   },
+   {
+    "contradiction": 0.9997,
+    "entailment": 0.0001,
+    "neutral": 0.0003
+   },
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.9978,
+    "neutral": 0.0021
+   },
+   {
+    "contradiction": 1.0,
+    "entailment": 0.0,
+    "neutral": 0.0
+   },
+   {
+    "contradiction": 0.0006,
+    "entailment": 0.9935,
+    "neutral": 0.0058
+   },
+   {
+    "contradiction": 0.996,
+    "entailment": 0.0023,
+    "neutral": 0.0017
+   },
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.9972,
+    "neutral": 0.0027
+   },
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.9986,
+    "neutral": 0.0013
+   },
+   {
+    "contradiction": 0.0104,
+    "entailment": 0.9563,
+    "neutral": 0.0333
+   },
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.9982,
+    "neutral": 0.0017
+   },
+   {
+    "contradiction": 0.9997,
+    "entailment": 0.0,
+    "neutral": 0.0003
+   },
+   {
+    "contradiction": 0.9903,
+    "entailment": 0.0015,
+    "neutral": 0.0082
+   },
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.9985,
+    "neutral": 0.0014
+   },
+   {
+    "contradiction": 0.9994,
+    "entailment": 0.0001,
+    "neutral": 0.0005
+   },
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.9986,
+    "neutral": 0.0013
+   },
+   {
+    "contradiction": 0.0016,
+    "entailment": 0.0323,
+    "neutral": 0.9661
+   },
+   {
+    "contradiction": 0.9999,
+    "entailment": 0.0,
+    "neutral": 0.0001
+   },
+   {
+    "contradiction": 0.0003,
+    "entailment": 0.9978,
+    "neutral": 0.0018
+   },
+   {
+    "contradiction": 0.9994,
+    "entailment": 0.0002,
+    "neutral": 0.0004
+   },
+   {
+    "contradiction": 0.1516,
+    "entailment": 0.5732,
+    "neutral": 0.2751
+   },
+   {
+    "contradiction": 0.017,
+    "entailment": 0.966,
+    "neutral": 0.017
+   },
+   {
+    "contradiction": 0.9986,
+    "entailment": 0.0004,
+    "neutral": 0.001
+   },
+   {
+    "contradiction": 0.9721,
+    "entailment": 0.0185,
+    "neutral": 0.0094
+   },
+   {
+    "contradiction": 0.9706,
+    "entailment": 0.0127,
+    "neutral": 0.0167
+   },
+   {
+    "contradiction": 0.0005,
+    "entailment": 0.0012,
+    "neutral": 0.9982
+   },
+   {
+    "contradiction": 0.0008,
+    "entailment": 0.9793,
+    "neutral": 0.0199
+   },
+   {
+    "contradiction": 0.0005,
+    "entailment": 0.9927,
+    "neutral": 0.0068
+   },
+   {
+    "contradiction": 0.9992,
+    "entailment": 0.0002,
+    "neutral": 0.0006
+   },
+   {
+    "contradiction": 0.0001,
+    "entailment": 0.9985,
+    "neutral": 0.0015
+   }
+  ],
+  "large": [
+   {
+    "entailment": 0.9776,
+    "neutral": 0.0188,
+    "contradiction": 0.0036
+   },
+   {
+    "entailment": 0.1137,
+    "neutral": 0.8738,
+    "contradiction": 0.0126
+   },
+   {
+    "entailment": 0.8882,
+    "neutral": 0.1042,
+    "contradiction": 0.0076
+   },
+   {
+    "entailment": 0.1328,
+    "neutral": 0.8253,
+    "contradiction": 0.0419
+   },
+   {
+    "entailment": 0.8083,
+    "neutral": 0.1793,
+    "contradiction": 0.0124
+   },
+   {
+    "entailment": 0.151,
+    "neutral": 0.5267,
+    "contradiction": 0.3224
+   },
+   {
+    "entailment": 0.1275,
+    "neutral": 0.8091,
+    "contradiction": 0.0634
+   },
+   {
+    "entailment": 0.7808,
+    "neutral": 0.1851,
+    "contradiction": 0.0341
+   },
+   {
+    "entailment": 0.0076,
+    "neutral": 0.0222,
+    "contradiction": 0.9702
+   },
+   {
+    "entailment": 0.0129,
+    "neutral": 0.3683,
+    "contradiction": 0.6188
+   },
+   {
+    "entailment": 0.6933,
+    "neutral": 0.2908,
+    "contradiction": 0.0159
+   },
+   {
+    "entailment": 0.9602,
+    "neutral": 0.0342,
+    "contradiction": 0.0056
+   },
+   {
+    "entailment": 0.0155,
+    "neutral": 0.0553,
+    "contradiction": 0.9291
+   },
+   {
+    "entailment": 0.7367,
+    "neutral": 0.2444,
+    "contradiction": 0.0189
+   },
+   {
+    "entailment": 0.778,
+    "neutral": 0.2166,
+    "contradiction": 0.0054
+   },
+   {
+    "entailment": 0.8257,
+    "neutral": 0.1613,
+    "contradiction": 0.0129
+   },
+   {
+    "entailment": 0.1664,
+    "neutral": 0.7986,
+    "contradiction": 0.035
+   },
+   {
+    "entailment": 0.029,
+    "neutral": 0.7209,
+    "contradiction": 0.2501
+   },
+   {
+    "entailment": 0.6256,
+    "neutral": 0.3587,
+    "contradiction": 0.0156
+   },
+   {
+    "entailment": 0.244,
+    "neutral": 0.7007,
+    "contradiction": 0.0553
+   },
+   {
+    "entailment": 0.4208,
+    "neutral": 0.5315,
+    "contradiction": 0.0477
+   },
+   {
+    "entailment": 0.6573,
+    "neutral": 0.234,
+    "contradiction": 0.1087
+   },
+   {
+    "entailment": 0.4304,
+    "neutral": 0.498,
+    "contradiction": 0.0716
+   },
+   {
+    "entailment": 0.971,
+    "neutral": 0.0248,
+    "contradiction": 0.0043
+   },
+   {
+    "entailment": 0.1559,
+    "neutral": 0.7214,
+    "contradiction": 0.1227
+   },
+   {
+    "entailment": 0.2046,
+    "neutral": 0.5329,
+    "contradiction": 0.2624
+   },
+   {
+    "entailment": 0.3355,
+    "neutral": 0.662,
+    "contradiction": 0.0025
+   },
+   {
+    "entailment": 0.2706,
+    "neutral": 0.6548,
+    "contradiction": 0.0746
+   },
+   {
+    "entailment": 0.0045,
+    "neutral": 0.0129,
+    "contradiction": 0.9825
+   },
+   {
+    "entailment": 0.9439,
+    "neutral": 0.0519,
+    "contradiction": 0.0043
+   },
+   {
+    "entailment": 0.0097,
+    "neutral": 0.0283,
+    "contradiction": 0.962
+   },
+   {
+    "entailment": 0.8713,
+    "neutral": 0.093,
+    "contradiction": 0.0357
+   },
+   {
+    "entailment": 0.8172,
+    "neutral": 0.127,
+    "contradiction": 0.0558
+   },
+   {
+    "entailment": 0.8333,
+    "neutral": 0.1475,
+    "contradiction": 0.0192
+   },
+   {
+    "entailment": 0.9735,
+    "neutral": 0.0206,
+    "contradiction": 0.0059
+   },
+   {
+    "entailment": 0.3792,
+    "neutral": 0.5738,
+    "contradiction": 0.047
+   },
+   {
+    "entailment": 0.9405,
+    "neutral": 0.0499,
+    "contradiction": 0.0096
+   },
+   {
+    "entailment": 0.0264,
+    "neutral": 0.3752,
+    "contradiction": 0.5984
+   },
+   {
+    "entailment": 0.5342,
+    "neutral": 0.3612,
+    "contradiction": 0.1046
+   },
+   {
+    "entailment": 0.9713,
+    "neutral": 0.0253,
+    "contradiction": 0.0034
+   },
+   {
+    "entailment": 0.0053,
+    "neutral": 0.9935,
+    "contradiction": 0.0012
+   },
+   {
+    "entailment": 0.9884,
+    "neutral": 0.0097,
+    "contradiction": 0.0019
+   },
+   {
+    "entailment": 0.9276,
+    "neutral": 0.0685,
+    "contradiction": 0.0039
+   },
+   {
+    "entailment": 0.0018,
+    "neutral": 0.0027,
+    "contradiction": 0.9955
+   },
+   {
+    "entailment": 0.9648,
+    "neutral": 0.03,
+    "contradiction": 0.0052
+   },
+   {
+    "entailment": 0.0524,
+    "neutral": 0.9193,
+    "contradiction": 0.0283
+   },
+   {
+    "entailment": 0.0757,
+    "neutral": 0.294,
+    "contradiction": 0.6303
+   },
+   {
+    "entailment": 0.8204,
+    "neutral": 0.1665,
+    "contradiction": 0.013
+   },
+   {
+    "entailment": 0.981,
+    "neutral": 0.0155,
+    "contradiction": 0.0035
+   },
+   {
+    "entailment": 0.4107,
+    "neutral": 0.5833,
+    "contradiction": 0.006
+   },
+   {
+    "entailment": 0.4484,
+    "neutral": 0.1433,
+    "contradiction": 0.4083
+   },
+   {
+    "entailment": 0.1157,
+    "neutral": 0.8729,
+    "contradiction": 0.0114
+   },
+   {
+    "entailment": 0.177,
+    "neutral": 0.8038,
+    "contradiction": 0.0192
+   },
+   {
+    "entailment": 0.9381,
+    "neutral": 0.0575,
+    "contradiction": 0.0045
+   },
+   {
+    "entailment": 0.0914,
+    "neutral": 0.5877,
+    "contradiction": 0.3209
+   },
+   {
+    "entailment": 0.9767,
+    "neutral": 0.0202,
+    "contradiction": 0.0032
+   }
+  ]
+ }
+}

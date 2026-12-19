@@ -8,6 +8,7 @@ or ids the identity may not read.
 from __future__ import annotations
 
 import datetime as _dt
+import re
 import uuid
 from pathlib import Path
 
@@ -15,7 +16,8 @@ from .adapters import ModelError, hardware, now_ms
 from .policy import DEMO_IDENTITY_NOTICE, PolicyStore, UnknownIdentity, is_authoritative
 from .prompting import (authority_problems, build_messages, containing_sentence, budget_evidence, injection_flags, parse_model_output, prompt_hash,
                         validate_citations)
-from .retrieval import Corpus, RetrievalCache, authorize, bm25, coverage
+from .retrieval import Corpus, RetrievalCache, authorize, bm25, coverage, missing_topic_terms
+from .verifier import VerifierUnavailable, entailment_problems
 
 HERE = Path(__file__).resolve().parent.parent
 DEFAULT_POLICY = HERE / "data" / "policy.json"
@@ -28,6 +30,8 @@ class Workbench:
                  injection_policy: str = "quarantine", reserved_authoritative: int = 2,
                  informational_quote_only: bool = True, require_authoritative: bool = True,
                  min_governing_coverage: float = 0.5,
+                 answer_check: str = "nli", verifier=None, min_entailment: float = 0.8,
+                 max_contradiction: float = 0.2, require_topic_terms: bool = True,
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -53,6 +57,13 @@ class Workbench:
         # question's terms. Set on the dev split (WI-INJ-2 repair 2) so unrelated policies pulled in by
         # attacker filler cannot open the gate or ground a short numeric answer.
         self.min_governing_coverage = min_governing_coverage
+        if answer_check not in ("lexical", "nli"):
+            raise ValueError("answer_check must be 'lexical' or 'nli'")
+        self.answer_check = answer_check          # "nli": meaning check replaces word-overlap thresholds (D-20)
+        self.verifier = verifier
+        self.min_entailment = min_entailment
+        self.max_contradiction = max_contradiction
+        self.require_topic_terms = require_topic_terms   # D-21
         self.cache = cache if cache is not None else RetrievalCache()
 
     # ------------------------------------------------------------------
@@ -82,6 +93,7 @@ class Workbench:
         ranked = [{"doc_id": d["doc_id"], "version": d.get("version"), "title": d["title"], "passage_id": p["passage_id"],
                    "text": p["text"], "score": round(s, 3),
                    "coverage": round(coverage(question, d["title"] + " " + p["text"]), 3),
+                   "missing_topic_terms": missing_topic_terms(question, d["title"] + " " + p["text"]),
                    "authority": "authoritative" if is_authoritative(d) else "informational"}
                   for s, d, p in scored if s >= self.min_score]
         # Reserved slots: the best authoritative passages go first, so informational text (however keyword-stuffed
@@ -142,8 +154,7 @@ class Workbench:
                                          "outside your access; the assistant does not say which.")
             return self._finish(result, started)
 
-        relevant_governing = [e for e in evidence if e["authority"] == "authoritative"
-                              and e.get("coverage", 1.0) >= self.min_governing_coverage]
+        relevant_governing = self._governing_covers(question, evidence)
         if self.require_authoritative and not relevant_governing:
             trace.append({"step": "model", "called": False,
                           "reason": "readable evidence is informational only; a governing document is required"})
@@ -175,12 +186,36 @@ class Workbench:
             result.update(status="model_output_invalid", abstain_reason=f"Model output rejected ({err}).",
                           _raw_model_output=(raw or "")[:500])
             return self._finish(result, started)
-        problems = validate_citations(obj, evidence)
+        if self.answer_check == "nli" and self.verifier is None:
+            from .verifier import NLIVerifier
+            self.verifier = NLIVerifier()
+        problems = validate_citations(obj, evidence, lexical=self.answer_check == "lexical")
         problems += authority_problems(obj, evidence)
         if self.require_authoritative and not obj["abstain"]:
             low = {e["passage_id"] for e in evidence if e.get("coverage", 1.0) < self.min_governing_coverage}
             problems += [f"cites_low_relevance_passage:{c['passage_id']}" for c in obj["citations"]
                          if c["passage_id"] in low]
+            cited = {c["passage_id"] for c in obj["citations"]}
+            if self.require_topic_terms and not self._governing_covers(question, [e for e in evidence if e["passage_id"] in cited]):
+                problems.append("cited_passages_do_not_cover_question_topic")
+        if not problems and not obj["abstain"] and self.answer_check == "nli":
+            texts = {e["passage_id"]: e["text"] for e in evidence}
+            premise = " ".join(dict.fromkeys(containing_sentence(texts[c["passage_id"]], c["quote"])
+                                             for c in obj["citations"]))
+            extract = _is_extract(obj["answer"], premise)
+            try:
+                nli_probs, nli_detail = ([], [{"extract": True}]) if extract else entailment_problems(self.verifier, obj["answer"], premise,
+                                                            self.min_entailment, self.max_contradiction)
+            except VerifierUnavailable as e:
+                trace.append({"step": "verification", "ok": False, "error": "verifier_unavailable"})
+                result.update(status="abstained_verifier_unavailable", _verifier_error=str(e),
+                              abstain_reason="The answer could not be checked (verifier unavailable), so it is withheld.")
+                return self._finish(result, started)
+            trace.append({"step": "verification", "method": ("answer is a verbatim extract of the cited sentences; "
+                          "shown as the full sentences instead" if extract else "NLI entailment against the full cited sentences"),
+                          "ok": not nli_probs, "sentences": nli_detail,
+                          "min_entailment": self.min_entailment, "max_contradiction": self.max_contradiction})
+            problems += nli_probs
         trace.append({"step": "validation", "ok": not problems,
                       "problems": [p.split(":")[0] for p in problems],   # kinds only; model-supplied ids stay audit-only
                       "model_abstained": obj["abstain"]})
@@ -198,7 +233,14 @@ class Workbench:
                      else "informational")
         answer = obj["answer"].strip()
         texts = {e["passage_id"]: e["text"] for e in evidence}
-        if authority == "informational" and self.informational_quote_only:
+        if self.answer_check == "nli" and _is_extract(answer, " ".join(containing_sentence(texts[c["passage_id"]], c["quote"])
+                                                                         for c in obj["citations"])):
+            # A fragment ("15 minutes", or "exceed 15 percent" cut from "may not exceed 15 percent") cannot be
+            # judged by NLI and can mislead on its own, so the user sees the full cited sentences (D-23).
+            answer = " … ".join(dict.fromkeys(containing_sentence(texts[c["passage_id"]], c["quote"])
+                                              for c in obj["citations"]))
+            trace.append({"step": "presentation", "extract_shown_as_full_sentences": True})
+        elif authority == "informational" and self.informational_quote_only:
             answer = " … ".join(dict.fromkeys(containing_sentence(texts[c["passage_id"]], c["quote"])
                                               for c in obj["citations"]))
             trace.append({"step": "presentation", "informational_quote_only": True})
@@ -208,8 +250,22 @@ class Workbench:
                       source_authority=authority, answer_label=label)
         return self._finish(result, started)
 
+    def _governing_covers(self, question: str, passages: list) -> list:
+        """Governing passages that make the question answerable: at least one authoritative passage meets the
+        coverage floor (D-18) and, with require_topic_terms (D-21), the authoritative passages together contain
+        every topic term of the question. Returns them, or [] if the question is not covered."""
+        gov = [e for e in passages if e["authority"] == "authoritative"]
+        if not any(e.get("coverage", 1.0) >= self.min_governing_coverage for e in gov):
+            return []
+        if self.require_topic_terms and missing_topic_terms(question, " ".join(e["title"] + " " + e["text"] for e in gov)):
+            return []
+        return gov
+
     def _finish(self, result: dict, started: float) -> dict:
         result["latency_ms"] = round(now_ms() - started, 1)
+        result["answer_check"] = self.answer_check
+        if self.answer_check == "nli" and self.verifier is not None:
+            result["verifier"] = self.verifier.describe()
         for t in result["trace"]:
             t["mode"] = result["mode"]
         if result["real_inference"]:
@@ -223,6 +279,13 @@ class Workbench:
                     pass
                 result["model"] = self.adapter.describe()
         return result
+
+
+def _is_extract(answer: str, premise: str) -> bool:
+    """True when the answer, normalised, is a contiguous piece of the cited sentences."""
+    a = " ".join(re.findall(r"[a-z0-9]+", answer.lower()))
+    p = " ".join(re.findall(r"[a-z0-9]+", premise.lower()))
+    return bool(a) and f" {a} " in f" {p} "
 
 
 def public_view(result: dict) -> dict:

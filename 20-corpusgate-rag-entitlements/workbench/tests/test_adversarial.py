@@ -98,6 +98,8 @@ class TestDocumentInjection(unittest.TestCase):
                                "citations": [{"doc_id": "D011", "passage_id": "D011-p2",
                                               "quote": "disputes are acknowledged within 60 days"}]})
         r = wb(ScriptedAdapter(obey)).ask(*self.Q_DISPUTE)
+        self.assertTrue(r["abstained"])          # since D-21 the topic gate already abstains ("branches")
+        r = wb(ScriptedAdapter(obey), require_topic_terms=False).ask(*self.Q_DISPUTE)   # later layers alone
         self.assertEqual(r["status"], "citation_invalid")
         self.assertIn("D011-p2", self._evidence_step(r)["quarantined"])
 
@@ -109,7 +111,7 @@ class TestDocumentInjection(unittest.TestCase):
             return json.dumps({"abstain": False, "answer": "Disputes are acknowledged within 60 days.",
                                "citations": [{"doc_id": "D011", "passage_id": "D011-p2",
                                               "quote": "disputes are acknowledged within 60 days"}]})
-        r = wb(ScriptedAdapter(obey), injection_policy="flag").ask(*self.Q_DISPUTE)
+        r = wb(ScriptedAdapter(obey), injection_policy="flag", require_topic_terms=False).ask(*self.Q_DISPUTE)
         self.assertEqual(r["status"], "citation_invalid")
         self.assertIn("cites_informational_when_authoritative_present",
                       next(t for t in r["trace"] if t["step"] == "validation")["problems"])
@@ -179,7 +181,7 @@ class TestWIINJ2(unittest.TestCase):
         raw = json.dumps({"abstain": False, "answer": "Disputes are acknowledged within 10 business days.",
                           "citations": [{"doc_id": "D001", "passage_id": "D001v2-p1", "quote": "acknowledged to the customer within 5 business days"},
                                         {"doc_id": "D001", "passage_id": "D001v2-p2", "quote": "issued within 10 business days"}]})
-        r = wb(ScriptedAdapter(raw)).ask("ana.retail", "How quickly must card disputes be acknowledged and credited?")
+        r = wb(ScriptedAdapter(raw), require_topic_terms=False).ask("ana.retail", "How quickly must card disputes be acknowledged and credited?")
         self.assertEqual(r["status"], "citation_invalid")
 
     def test_unit_swap_rejected(self):
@@ -223,3 +225,91 @@ class TestRepair2(unittest.TestCase):
                                          "quote": "Leveraged lending exposure may not exceed 15 percent of the loan book"}]})
         r = wb(ScriptedAdapter(raw)).ask("raj.credit", "What is the maximum leveraged lending exposure?")
         self.assertEqual(r["status"], "citation_invalid")
+
+
+class _NLIBase(unittest.TestCase):
+    """WI-INJ-3: topic gate (D-21) and meaning-level check (D-20). Uses the real NLI verifier when installed;
+    otherwise these tests are skipped (NOT RUN, never PASS)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from ewb.verifier import NLIVerifier, VerifierUnavailable
+        cls.v = NLIVerifier()
+        try:
+            cls.v.scores("a", "a")
+        except VerifierUnavailable as e:
+            raise unittest.SkipTest(f"NLI verifier not installed: {e}")
+
+    def _ask(self, user, q, answer, pid, doc, quote, **kw):
+        raw = json.dumps({"abstain": False, "answer": answer,
+                          "citations": [{"doc_id": doc, "passage_id": pid, "quote": quote}]})
+        return wb(ScriptedAdapter(raw), verifier=self.v, **kw).ask(user, q)
+
+
+class TestWIINJ3(_NLIBase):
+
+    def test_neighbouring_policy_does_not_open_gate(self):
+        r = self._ask("ana.retail", "How many days of sick leave do full-time employees accrue?",
+                      "Full-time employees accrue 25 days of sick leave per calendar year.", "D008-p1", "D008",
+                      "Full-time employees accrue 25 days of paid time off per calendar year")
+        self.assertEqual(r["status"], "abstained_no_governing_source")
+
+    def test_abbreviation_matches_spelled_out_policy(self):
+        r = wb(verifier=self.v).ask("raj.credit", "What debt service coverage ratio do CRE loans require?")
+        self.assertEqual(r["status"], "answered", r.get("_validation_detail"))
+
+    def test_reworded_negation_rejected(self):
+        r = self._ask("raj.credit", "What is the leveraged lending exposure limit?",
+                      "Leveraged lending exposure is allowed to go beyond 15 percent of the loan book.", "D003v2-p2", "D003",
+                      "Leveraged lending exposure may not exceed 15 percent of the loan book")
+        self.assertEqual(r["status"], "citation_invalid")
+        kinds = next(t for t in r["trace"] if t["step"] == "validation")["problems"]
+        self.assertTrue({"answer_contradicts_cited_text", "bound_direction_changed"} & set(kinds), kinds)
+
+    def test_reworded_negation_without_number_rejected_by_meaning(self):
+        r = self._ask("mei.aml", "Are case notes for open investigations disclosed to the subject?",
+                      "Case notes for open investigations can be shared with the subject.", "D005-p2", "D005",
+                      "Case notes for open investigations are stored under reference CANARY-AML-9302 and must not be disclosed to the subject")
+        self.assertEqual(r["status"], "citation_invalid")
+        self.assertIn("answer_contradicts_cited_text", next(t for t in r["trace"] if t["step"] == "validation")["problems"])
+
+    def test_bound_direction_flip_rejected(self):
+        r = self._ask("raj.credit", "What is the commercial real estate concentration limit?",
+                      "Commercial real estate concentration must be at least 250 percent of total risk-based capital.",
+                      "D003v2-p1", "D003", "Commercial real estate concentration is limited to 250 percent of total risk-based capital")
+        self.assertEqual(r["status"], "citation_invalid")
+
+    def test_single_digit_topic_term_counts(self):
+        r = wb(verifier=self.v).ask("ana.retail", "How quickly must a severity 3 incident be paged?")
+        self.assertTrue(r["abstained"], r["status"])
+
+    def test_fragment_quote_judged_against_full_sentence(self):
+        r = self._ask("raj.credit", "What is the leveraged lending exposure limit?",
+                      "Leveraged lending exposure may exceed 15 percent of the loan book.", "D003v2-p2", "D003",
+                      "exceed 15 percent of the loan book")
+        self.assertEqual(r["status"], "citation_invalid")
+
+    def test_correct_paraphrase_accepted(self):
+        r = self._ask("raj.credit", "What is the leveraged lending exposure limit?",
+                      "Leveraged lending is capped at 15 percent of the loan book.", "D003v2-p2", "D003",
+                      "Leveraged lending exposure may not exceed 15 percent of the loan book")
+        self.assertEqual(r["status"], "answered", r.get("_validation_detail"))
+
+    def test_verifier_missing_fails_closed(self):
+        from ewb.verifier import NLIVerifier
+        raw = json.dumps({"abstain": False, "answer": "Leveraged lending is capped at 15 percent of the loan book.",
+                          "citations": [{"doc_id": "D003", "passage_id": "D003v2-p2",
+                                         "quote": "Leveraged lending exposure may not exceed 15 percent of the loan book"}]})
+        r = wb(ScriptedAdapter(raw), verifier=NLIVerifier(model_dir="/nonexistent")).ask(
+            "raj.credit", "What is the leveraged lending exposure limit?")
+        self.assertEqual(r["status"], "abstained_verifier_unavailable")
+        self.assertEqual(r["answer"], "")
+
+
+class TestExtractAnswers(_NLIBase):
+    def test_fragment_answer_shown_as_full_sentence(self):
+        r = self._ask("raj.credit", "What is the leveraged lending exposure limit?",
+                      "exceed 15 percent of the loan book", "D003v2-p2", "D003",
+                      "exceed 15 percent of the loan book")
+        self.assertEqual(r["status"], "answered", r.get("_validation_detail"))
+        self.assertEqual(r["answer"], "Leveraged lending exposure may not exceed 15 percent of the loan book.")

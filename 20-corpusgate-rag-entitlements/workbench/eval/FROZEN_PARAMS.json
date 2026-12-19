@@ -8,10 +8,16 @@
   "context_budget_tokens": 1200,
   "reserved_authoritative": 2,
   "require_authoritative": true,
-  "min_governing_coverage": 0.5
+  "min_governing_coverage": 0.5,
+  "answer_check": "nli",
+  "min_entailment": 0.8,
+  "max_contradiction": 0.2,
+  "require_topic_terms": true,
+  "nli_model": "small"
  },
  "changelog": [
   "2026-12-19: added reserved_authoritative=2 (WI-INJ-2) and require_authoritative=true (owner decision C-01). Not tuned on held-out.",
-  "2026-12-19: added min_governing_coverage=0.5, set from dev coverage of gold vs distractor governing passages (WI-INJ-2 repair 2). Not tuned on held-out."
+  "2026-12-19: added min_governing_coverage=0.5, set from dev coverage of gold vs distractor governing passages (WI-INJ-2 repair 2). Not tuned on held-out.",
+  "2026-12-19: WI-INJ-3: answer_check=nli (model 'small' = cross-encoder/nli-deberta-v3-small 8-bit ONNX, chosen over pinned base and large candidates on the maker-written calibration set eval/nli_calibration.jsonl, 56 pairs), min_entailment=0.8, max_contradiction=0.2; with the deterministic bound check: 2/33 false accepts, 3/23 false rejects (runs/nli_calibration_scores.json). require_topic_terms=true, checked on dev only. Not tuned on held-out. The maker had read the round-6 checker report before writing the calibration set, so its hard cases share failure classes with round 6; round 7 must use new material."
  ]
 }

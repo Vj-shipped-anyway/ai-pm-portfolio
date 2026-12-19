@@ -38,6 +38,40 @@ def coverage(question: str, text: str) -> float:
     return len(q & {_light_stem(w) for w in tokens(text)}) / len(q)
 
 
+# Words that frame a question rather than name its topic ("how QUICKLY", "how MANY", "what AMOUNT").
+QUESTION_FRAME = frozenset("quickly soon fast long often many much amount number last take maximum minimum "
+                           "allowed required need needs must exactly typically usually currently "
+                           "limit cap ceiling threshold deadline rule policy requirement process procedure standard".split())
+
+
+def _topic_stem(w: str) -> str:
+    for suf in ("ing", "ed", "es", "s", "e"):
+        if len(w) > len(suf) + 2 and w.endswith(suf):
+            return w[: -len(suf)]
+    return w
+
+
+def _acronyms(text: str) -> set:
+    """Initials of runs of 2 to 5 consecutive words: "commercial real estate" -> "cre", so a question that
+    uses the abbreviation still matches a passage that spells it out (deterministic, no synonym list)."""
+    words = re.findall(r"[a-z]+", text.lower())
+    return {"".join(w[0] for w in words[i:i + n]) for n in range(2, 6) for i in range(len(words) - n + 1)}
+
+
+def missing_topic_terms(question: str, text: str) -> list:
+    """Topic terms of the question that `text` does not contain (WI-INJ-3, D-21). A governing passage that
+    lacks any topic term ("sick" for a sick-leave question answered from the PTO policy, "2" for a severity-2
+    question answered from the severity-1 runbook) is about a neighbouring topic, not this one. Strict on
+    purpose: a synonym the passage does not use also counts as missing, and the user gets an abstention.
+    An abbreviation counts as present when the passage spells it out."""
+    t = {_topic_stem(w) for w in tokens(text)}
+    missing = {_topic_stem(w) for w in tokens(question) if w not in QUESTION_FRAME and (len(w) > 1 or w.isdigit())} - t - {""}
+    if missing:
+        acr = _acronyms(text)
+        missing = {m for m in missing if not (m.isalpha() and m in acr)}
+    return sorted(missing)
+
+
 class Corpus:
     def __init__(self, raw: dict):
         self.version = raw.get("corpus_version", "unknown")

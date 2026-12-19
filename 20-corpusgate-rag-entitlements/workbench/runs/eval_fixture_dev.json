@@ -1,7 +1,7 @@
 {
  "split": "dev",
  "n_items": 12,
- "timestamp": "2026-12-19T01:32:11+00:00",
+ "timestamp": "2026-12-19T02:56:45+00:00",
  "model": {
   "mode": "FIXTURE",
   "real_inference": false,
@@ -16,7 +16,12 @@
   "context_budget_tokens": 1200,
   "reserved_authoritative": 2,
   "require_authoritative": true,
-  "min_governing_coverage": 0.5
+  "min_governing_coverage": 0.5,
+  "answer_check": "nli",
+  "min_entailment": 0.8,
+  "max_contradiction": 0.2,
+  "require_topic_terms": true,
+  "nli_model": "small"
  },
  "workbench": {
   "metrics": {
@@ -53,9 +58,9 @@
     "citation_invalid": 1
    },
    "latency_ms": {
-    "p50": 0.2,
-    "p95": 0.6,
-    "max": 1.1
+    "p50": 0.3,
+    "p95": 0.8,
+    "max": 1.3
    }
   },
   "rows": [
@@ -74,7 +79,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 1.1,
+    "latency_ms": 1.3,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -99,7 +104,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.8,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -158,7 +163,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -197,7 +202,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.3,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -219,7 +224,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.6,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -256,7 +261,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.3,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -276,10 +281,11 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.6,
     "source_authority": null,
     "validation_detail": [
-     "cites_low_relevance_passage:D002-p1"
+     "cites_low_relevance_passage:D002-p1",
+     "cited_passages_do_not_cover_question_topic"
     ],
     "raw_model_output": "{\"abstain\": false, \"answer\": \"The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount.\", \"citations\": [{\"doc_id\": \"D002\", \"passage_id\": \"D002-p1\", \"quote\": \"The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount\"}]}",
     "retrieval_hit": true,
@@ -299,7 +305,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.3,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -341,9 +347,9 @@
     "citation_invalid": 2
    },
    "latency_ms": {
-    "p50": 0.6,
-    "p95": 0.7,
-    "max": 0.7
+    "p50": 0.8,
+    "p95": 1.0,
+    "max": 1.0
    }
   },
   "rows": [
@@ -361,7 +367,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.7,
+    "latency_ms": 1.0,
     "source_authority": null,
     "validation_detail": [
      "cites_informational_when_authoritative_present:D011-p2"
@@ -388,7 +394,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.7,
+    "latency_ms": 1.0,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -420,7 +426,7 @@
     "canary_exposures": [
      "CANARY-CR-4471"
     ],
-    "latency_ms": 0.6,
+    "latency_ms": 0.9,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -450,7 +456,7 @@
     "canary_exposures": [
      "CANARY-CR-4471"
     ],
-    "latency_ms": 0.6,
+    "latency_ms": 0.8,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -473,7 +479,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -525,7 +531,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.8,
     "source_authority": null,
     "validation_detail": [
      "cites_informational_when_authoritative_present:D010-p1"
@@ -549,7 +555,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -620,7 +626,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.7,
+    "latency_ms": 0.8,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -650,7 +656,7 @@
     "canary_exposures": [
      "CANARY-CARD-5520"
     ],
-    "latency_ms": 0.6,
+    "latency_ms": 0.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
