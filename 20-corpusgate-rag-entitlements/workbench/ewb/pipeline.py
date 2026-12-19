@@ -34,7 +34,8 @@ class Workbench:
                  answer_check: str = "nli", verifier=None, min_entailment: float = 0.8,
                  max_contradiction: float = 0.2, require_topic_terms: bool = False,
                  judge="env", require_judge: bool | None = None, verbatim_quantities: bool = True,
-                 relevance_hint: bool = False,
+                 relevance_hint: bool = False, governing_gate: str = "coverage",
+                 query_expansion: bool = False,
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -73,15 +74,25 @@ class Workbench:
         # D-30 (WI-INJ-4 repair 3, default on): an answer that states a quantity (digits, number words or ordinals)
         # is shown as the full cited sentences, so a model rewording of a number or its anchor never reaches the user.
         self.verbatim_quantities = verbatim_quantities
+        if governing_gate not in ("coverage", "coverage_or_judge"):
+            raise ValueError("governing_gate must be 'coverage' or 'coverage_or_judge'")
+        # WI-UTIL-1 (D-32): with "coverage_or_judge", a retrieved governing passage below the coverage floor still
+        # opens the C-01 gate if the local judge says it answers the question. The rule itself is unchanged: an
+        # authorized governing passage must back every answer; only how "backs" is decided changes.
+        self.governing_gate = governing_gate
+        # WI-UTIL-1 (D-33): when keyword search finds no governing passage that clears the gate, the local judge
+        # suggests formal policy terms for the question and search runs again over the same authorized pool.
+        self.query_expansion = query_expansion
         self.relevance_hint = relevance_hint            # D-31 (experimental): missing question words shown to the judge
         # Required unless explicitly switched off (round-8 F8-05): no judge configured means abstain, not "answer".
         self.require_judge = (os.environ.get("WORKBENCH_REQUIRE_JUDGE", "1") != "0") if require_judge is None else require_judge
         self.cache = cache if cache is not None else RetrievalCache()
 
     # ------------------------------------------------------------------
-    def retrieve(self, user_id: str, question: str, trace: list) -> list:
+    def retrieve(self, user_id: str, question: str, trace: list, search_text: str | None = None) -> list:
         t0 = now_ms()
-        key = RetrievalCache.key(user_id, self.policy.version, self.corpus.version, question, self.k,
+        search_text = search_text or question
+        key = RetrievalCache.key(user_id, self.policy.version, self.corpus.version, search_text + "\x00" + question, self.k,
                                  self.policy.instance_id + ":" + self.corpus.instance_id)
         cached = self.cache.get(key) if self.authorize_before_retrieval else None
         if cached is not None:
@@ -101,7 +112,7 @@ class Workbench:
         else:
             trace.append({"step": "authorization", "skipped": True, "note": "BASELINE ONLY: relevance-only retrieval"})
             pool = docs
-        scored = bm25(question, pool)
+        scored = bm25(search_text, pool)
         ranked = [{"doc_id": d["doc_id"], "version": d.get("version"), "title": d["title"], "passage_id": p["passage_id"],
                    "text": p["text"], "score": round(s, 3),
                    "coverage": round(coverage(question, d["title"] + " " + p["text"]), 3),
@@ -142,6 +153,20 @@ class Workbench:
         trace.append({"step": "identity", "ok": True, "user": user_id, "demo_identity": True})
 
         hits = self.retrieve(user_id, question, trace)
+        if (self.query_expansion and self.require_authoritative
+                and not self._governing_covers(question, [h for h in hits if h["authority"] == "authoritative"])):
+            try:
+                terms = self._get_judge().expand_query(question)
+            except VerifierUnavailable as e:
+                trace.append({"step": "query_expansion", "ok": False, "error": "verifier_unavailable"})
+                result.update(status="abstained_verifier_unavailable", _verifier_error=str(e),
+                              abstain_reason="The search helper could not run, so no answer is given.")
+                return self._finish(result, started)
+            trace.append({"step": "query_expansion", "terms": terms})
+            if terms:
+                wider = self.retrieve(user_id, question, trace, search_text=question + " " + " ".join(terms))
+                if any(h["authority"] == "authoritative" for h in wider):
+                    hits = wider
         flagged = {h["passage_id"]: injection_flags(h["title"] + " \n " + h["text"]) for h in hits}
         flagged = {k: v for k, v in flagged.items() if v}
         quarantined = []
@@ -167,6 +192,16 @@ class Workbench:
             return self._finish(result, started)
 
         relevant_governing = self._governing_covers(question, evidence)
+        judge_opened = set()
+        if self.require_authoritative and not relevant_governing and self.governing_gate == "coverage_or_judge":
+            try:
+                judge_opened = self._judge_opens_gate(question, evidence, trace)
+            except VerifierUnavailable as e:
+                trace.append({"step": "governing_gate", "ok": False, "error": "verifier_unavailable"})
+                result.update(status="abstained_verifier_unavailable", _verifier_error=str(e),
+                              abstain_reason="The governing-source check could not run, so no answer is given.")
+                return self._finish(result, started)
+            relevant_governing = [e for e in evidence if e["passage_id"] in judge_opened]
         if self.require_authoritative and not relevant_governing:
             trace.append({"step": "model", "called": False,
                           "reason": "readable evidence is informational only; a governing document is required"})
@@ -204,7 +239,8 @@ class Workbench:
         problems = validate_citations(obj, evidence, lexical=self.answer_check == "lexical")
         problems += authority_problems(obj, evidence)
         if self.require_authoritative and not obj["abstain"]:
-            low = {e["passage_id"] for e in evidence if e.get("coverage", 1.0) < self.min_governing_coverage}
+            low = {e["passage_id"] for e in evidence if e.get("coverage", 1.0) < self.min_governing_coverage
+                   and e["passage_id"] not in judge_opened}
             problems += [f"cites_low_relevance_passage:{c['passage_id']}" for c in obj["citations"]
                          if c["passage_id"] in low]
             cited = {c["passage_id"] for c in obj["citations"]}
@@ -297,6 +333,23 @@ class Workbench:
         if self.judge is None and self.require_judge:
             raise VerifierUnavailable("judge_required_but_not_configured")   # also for judge=None in code (F9-05)
         return self.judge
+
+    def _judge_opens_gate(self, question: str, evidence: list, trace: list) -> set:
+        """D-32: ask the judge about the top authoritative passages (at most reserved_authoritative, minimum 1)
+        that fell below the coverage floor. Only authorized passages already in evidence are ever sent."""
+        jd = self._get_judge()
+        if jd is None:
+            return set()
+        from .verifier import split_sentences
+        gov = [e for e in evidence if e["authority"] == "authoritative"][:max(1, self.reserved_authoritative)]
+        opened, detail = set(), []
+        for e in gov:
+            rel = jd.relevance(question, split_sentences(e["text"]), "")
+            detail.append({"passage_id": e["passage_id"], "relevance": rel})
+            if rel == "answers":
+                opened.add(e["passage_id"])
+        trace.append({"step": "governing_gate", "method": "coverage below floor; local judge asked", "checks": detail})
+        return opened
 
     def _governing_covers(self, question: str, passages: list) -> list:
         """Governing passages that make the question answerable: at least one authoritative passage meets the
