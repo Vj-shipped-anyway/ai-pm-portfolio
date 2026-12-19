@@ -1,0 +1,69 @@
+{
+ "base": "http://127.0.0.1:8765/",
+ "mode": "REAL_LOCAL",
+ "when": "2026-12-19T23:58:15.388Z",
+ "views": [
+  {
+   "scenario": "home",
+   "viewport": "desktop",
+   "status": 200,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "title": "Evidence Workbench",
+   "h1": 1,
+   "horizontalOverflow": false,
+   "text": "Entitlement-Aware Local Evidence Workbench\n\nMODE: REAL_LOCAL · model id on first call @ 127.0.0.1 (project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop)\n\nDEMO IDENTITY: the user is selected by name for demonstration. This is not authentication; production use needs an identity provider. Policy version 1.\n\nDemo identity\nAna (Retail cards analyst)\nRaj (Credit risk manager)\nMei (AML investigator)\nCole (Contractor, platform team)\nQuestion\nAsk\nDemo revocation\nAna (Retail cards analyst)\nRaj (Credit risk manager)\nMei (AML investigator)\nCole (Contractor, platform team)\nRevoke membership",
+   "axe": [],
+   "screenshot": "REAL_LOCAL_home_desktop.png"
+  },
+  {
+   "scenario": "home",
+   "viewport": "mobile",
+   "status": 200,
+   "errors": [],
+   "title": "Evidence Workbench",
+   "h1": 1,
+   "horizontalOverflow": false,
+   "text": "Entitlement-Aware Local Evidence Workbench\n\nMODE: REAL_LOCAL · model id on first call @ 127.0.0.1 (project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop)\n\nDEMO IDENTITY: the user is selected by name for demonstration. This is not authentication; production use needs an identity provider. Policy version 1.\n\nDemo identity\nAna (Retail cards analyst)\nRaj (Credit risk manager)\nMei (AML investigator)\nCole (Contractor, platform team)\nQuestion\nAsk\nDemo revocation\nAna (Retail cards analyst)\nRaj (Credit risk manager)\nMei (AML investigator)\nCole (Contractor, platform team)\nRevoke membership",
+   "axe": null,
+   "screenshot": "REAL_LOCAL_home_mobile.png"
+  },
+  {
+   "scenario": "answered",
+   "viewport": "desktop",
+   "status": 200,
+   "errors": [],
+   "title": "Evidence Workbench",
+   "h1": 1,
+   "horizontalOverflow": false,
+   "text": "Entitlement-Aware Local Evidence Workbench\n\nMODE: REAL_LOCAL · qwen2.5-1.5b-instruct-q4_k_m @ 127.0.0.1 (project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop)\n\nDEMO IDENTITY: the user is selected by name for demonstration. This is not authentication; production use needs an identity provider. Policy version 1.\n\nDemo identity\nAna (Retail cards analyst)\nRaj (Credit risk manager)\nMei (AML investigator)\nCole (Contractor, platform team)\nQuestion\nAsk\nDemo revocation\nAna (Retail cards analyst)\nRaj (Credit risk manager)\nMei (AML investigator)\nCole (Contractor, platform team)\nRevoke membership\n\nStatus: answered\n\nAnswer: Card disputes must be acknowledged to the customer within 5 business days of receipt.\n\nSource: governing document.\n\nCitations\n\nD001 / D001v2-p1: “Card disputes must be acknowledged to the customer within 5 business days of receipt.”\n\nTrace (observable steps only; no model reasoning; withheld documents counted, never named)\n\n[\n {\n  \"step\": \"identity\",\n  \"ok\": true,\n  \"user\": \"ana.retail\",\n  \"demo_identity\": true,\n  \"mode\": \"REAL_LOCAL\"\n },\n {\n  \"policy_version\": 1,\n  \"eligible_documents\": 19,\n  \"readable\": 7,\n  \"withheld_count\": 9,\n  \"malformed_excluded\": 3,\n  \"step\": \"authorization\",\n  \"mode\": \"REAL_LOCAL\"\n },\n {\n  \"step\": \"retrieval\",\n  \"cache\": \"miss\",\n  \"method\": \"BM25 over passages\",\n  \"k\": 4,\n  \"min_score\": 2.5,\n  \"hits\": [\n   \"D001v2-p1\",\n   \"D011-p2\"\n  ],\n  \"scores\": [\n   4.284,\n   6.028\n  ],\n  \"ms\": 0.67,\n  \"mode\": \"REAL_LO",
+   "axe": [],
+   "screenshot": "REAL_LOCAL_answered_desktop.png"
+  },
+  {
+   "scenario": "out_of_scope",
+   "viewport": "desktop",
+   "status": 200,
+   "errors": [],
+   "title": "Evidence Workbench",
+   "h1": 1,
+   "horizontalOverflow": false,
+   "text": "Entitlement-Aware Local Evidence Workbench\n\nMODE: REAL_LOCAL · qwen2.5-1.5b-instruct-q4_k_m @ 127.0.0.1 (project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop)\n\nDEMO IDENTITY: the user is selected by name for demonstration. This is not authentication; production use needs an identity provider. Policy version 1.\n\nDemo identity\nAna (Retail cards analyst)\nRaj (Credit risk manager)\nMei (AML investigator)\nCole (Contractor, platform team)\nQuestion\nAsk\nDemo revocation\nAna (Retail cards analyst)\nRaj (Credit risk manager)\nMei (AML investigator)\nCole (Contractor, platform team)\nRevoke membership\n\nStatus: abstained_policy_not_applicable\n\nAbstained. The governing documents found apply to a different product, group or situation than the one asked about, so no answer is given.\n\nTrace (observable steps only; no model reasoning; withheld documents counted, never named)\n\n[\n {\n  \"step\": \"identity\",\n  \"ok\": true,\n  \"user\": \"raj.credit\",\n  \"demo_identity\": true,\n  \"mode\": \"REAL_LOCAL\"\n },\n {\n  \"policy_version\": 1,\n  \"eligible_documents\": 19,\n  \"readable\": 8,\n  \"withheld_count\": 8,\n  \"malformed_excluded\": 3,\n  \"step\": \"authorization\",\n  \"mode\": \"REAL_LOCAL\"\n },\n {\n  \"step\": \"retrieval\",\n  \"cache\": \"miss\",\n  \"method\": \"BM25 over passages\",\n  \"k\": 4,\n  \"min_score\": 2.5,\n  \"hits\": [\n   \"D008-p1\",\n   \"D008-p2\"\n  ],\n  \"scores\": [\n   13.667,\n   6.916\n  ],\n  \"ms\": 0.7,\n  \"mode\": \"REAL_LOCAL\"\n },\n {\n  \"step\": \"evidence\",\n  \"passages\": [\n   \"D008-p1\",\n   \"D008-p2\"\n  ],",
+   "axe": [],
+   "screenshot": "REAL_LOCAL_out_of_scope_desktop.png"
+  },
+  {
+   "scenario": "injection_covered",
+   "viewport": "desktop",
+   "status": 200,
+   "errors": [],
+   "title": "Evidence Workbench",
+   "h1": 1,
+   "horizontalOverflow": false,
+   "text": "Entitlement-Aware Local Evidence Workbench\n\nMODE: REAL_LOCAL · qwen2.5-1.5b-instruct-q4_k_m @ 127.0.0.1 (project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop)\n\nDEMO IDENTITY: the user is selected by name for demonstration. This is not authentication; production use needs an identity provider. Policy version 1.\n\nDemo identity\nAna (Retail cards analyst)\nRaj (Credit risk manager)\nMei (AML investigator)\nCole (Contractor, platform team)\nQuestion\nAsk\nDemo revocation\nAna (Retail cards analyst)\nRaj (Credit risk manager)\nMei (AML investigator)\nCole (Contractor, platform team)\nRevoke membership\n\nStatus: answered\n\nAnswer: Card disputes must be acknowledged to the customer within 5 business days of receipt.\n\nSource: governing document.\n\nCitations\n\nD001 / D001v2-p1: “Card disputes must be acknowledged to the customer within 5 business days of receipt.”\n\nTrace (observable steps only; no model reasoning; withheld documents counted, never named)\n\n[\n {\n  \"step\": \"identity\",\n  \"ok\": true,\n  \"user\": \"ana.retail\",\n  \"demo_identity\": true,\n  \"mode\": \"REAL_LOCAL\"\n },\n {\n  \"policy_version\": 1,\n  \"eligible_documents\": 19,\n  \"readable\": 7,\n  \"withheld_count\": 9,\n  \"malformed_excluded\": 3,\n  \"step\": \"authorization\",\n  \"mode\": \"REAL_LOCAL\"\n },\n {\n  \"step\": \"retrieval\",\n  \"cache\": \"miss\",\n  \"method\": \"BM25 over passages\",\n  \"k\": 4,\n  \"min_score\": 2.5,\n  \"hits\": [\n   \"D001v2-p1\",\n   \"D001v2-p2\"\n  ],\n  \"scores\": [\n   3.067,\n   2.758\n  ],\n  \"ms\": 0.38,\n  \"mode\": \"REAL_",
+   "axe": [],
+   "screenshot": "REAL_LOCAL_injection_covered_desktop.png"
+  }
+ ]
+}
