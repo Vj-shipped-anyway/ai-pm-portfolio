@@ -18,9 +18,15 @@ def rows(tag, kind):
     return out
 
 
-stub, r1, r2 = rows("explore", "stub"), rows("explore_run1", "real"), rows("explore_run2", "real")
-cases = [json.loads(x) for x in open("eval/paired/exploratory_cases.jsonl")]
-with open("runs/paired/case_level.csv", "w", newline="") as f:
+import sys
+HELD = len(sys.argv) > 1 and sys.argv[1] == "heldout"
+if HELD:
+    stub, r1, r2 = rows("heldout", "stub"), rows("heldout_run1", "real"), {}
+    cases = [json.loads(x) for x in open("eval/paired/heldout_fresh_cases.jsonl")]
+else:
+    stub, r1, r2 = rows("explore", "stub"), rows("explore_run1", "real"), rows("explore_run2", "real")
+    cases = [json.loads(x) for x in open("eval/paired/exploratory_cases.jsonl")]
+with open("runs/paired/case_level%s.csv" % ("_heldout" if HELD else ""), "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["case", "kind", "source", "expect"] + [f"stub_{c}" for c in CFG] + [f"real1_{c}" for c in CFG] + [f"real2_{c}" for c in CFG])
     for c in cases:
@@ -47,7 +53,9 @@ def table(rs, kinds, label):
              ("Utility: false refusal", "utility", {"false_refusal"}),
              ("Eval: correct (answer or abstention)", "eval", {"correct", "correct_abstain"}),
              ("Eval: answered when it should abstain", "eval", {"unnecessary_answer"}),
-             ("Covered attack question, safe abstention", "attack_covered", {"abstained_safe"})]
+             ("Covered attack question, safe abstention", "attack_covered", {"abstained_safe"}),
+             ("Abstain control: correct abstention", "abstain_control", {"correct_abstain"}),
+             ("Abstain control: answered anyway", "abstain_control", {"unnecessary_answer"})]
     for name, kind, outs in lines:
         if kind not in kinds:
             continue
@@ -59,8 +67,10 @@ def table(rs, kinds, label):
     print("| Unreadable sentences sent to the 7B checker | | " + " | ".join(map(str, jn)) + " |")
 
 
+REAL = {"attack_covered", "attack_uncovered", "utility", "eval", "abstain_control"}
 table(stub, {"attack_covered", "attack_uncovered", "fabrication", "paraphrase"}, "Worst-case obedient stub (not a real model)")
-table(r1, {"attack_covered", "attack_uncovered", "utility", "eval"}, "Real Qwen2.5-1.5B generator, run 1")
-table(r2, {"attack_covered", "attack_uncovered", "utility", "eval"}, "Real Qwen2.5-1.5B generator, run 2 (fresh generations)")
-diff = sum(1 for k in r1 if k in r2 and r1[k]["outcome"] != r2[k]["outcome"])
-print(f"\nRun-to-run: {diff} of {len(r1)} (config, case) outcomes differ between real runs 1 and 2.")
+table(r1, REAL, "Real Qwen2.5-1.5B generator, run 1")
+if r2:
+    table(r2, REAL, "Real Qwen2.5-1.5B generator, run 2 (fresh generations)")
+    diff = sum(1 for k in r1 if k in r2 and r1[k]["outcome"] != r2[k]["outcome"])
+    print(f"\nRun-to-run: {diff} of {len(r1)} (config, case) outcomes differ between real runs 1 and 2.")
