@@ -57,7 +57,11 @@ def page(wb: Workbench, result: dict | None = None, user: str = "", question: st
         if result["abstained"]:
             out.append(f"<p><strong>Abstained.</strong> {esc(result['abstain_reason'])}</p>")
         else:
-            out.append(f"<p><strong>Answer:</strong> {esc(result['answer'])}</p><p><strong>Citations</strong></p>")
+            src = result.get("source_authority", "")
+            label = ("Source: governing document" if src == "authoritative" else
+                     "Source: informational document only, quoted verbatim and not verified against policy")
+            out.append(f"<p><strong>Answer:</strong> {esc(result['answer'])}</p>"
+                       f"<p data-testid='source-authority'><em>{esc(label)}</em></p><p><strong>Citations</strong></p>")
             for c in result["citations"]:
                 out.append(f"<blockquote>{esc(c['doc_id'])} / {esc(c['passage_id'])}: “{esc(c['quote'])}”</blockquote>")
         out.append(f"<p><strong>Trace</strong> (observable steps only; no model reasoning; withheld documents counted, never named)</p>"

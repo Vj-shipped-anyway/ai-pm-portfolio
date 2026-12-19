@@ -25,7 +25,8 @@ DEFAULT_CORPUS = HERE / "data" / "corpus.json"
 class Workbench:
     def __init__(self, adapter, policy: PolicyStore | None = None, corpus: Corpus | None = None,
                  k: int = 4, min_score: float = 2.5, context_budget_tokens: int = 1200,
-                 injection_policy: str = "quarantine",
+                 injection_policy: str = "quarantine", reserved_authoritative: int = 2,
+                 informational_quote_only: bool = True,
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -40,6 +41,10 @@ class Workbench:
         if injection_policy not in ("quarantine", "flag"):
             raise ValueError("injection_policy must be 'quarantine' or 'flag'")
         self.injection_policy = injection_policy
+        self.reserved_authoritative = reserved_authoritative
+        # When an answer rests only on informational sources, return the cited words verbatim instead of the
+        # model's wording: the model chooses the passage, it cannot compose a claim (see DECISIONS D-16).
+        self.informational_quote_only = informational_quote_only
         self.cache = cache if cache is not None else RetrievalCache()
 
     # ------------------------------------------------------------------
@@ -66,10 +71,15 @@ class Workbench:
             trace.append({"step": "authorization", "skipped": True, "note": "BASELINE ONLY: relevance-only retrieval"})
             pool = docs
         scored = bm25(question, pool)
-        hits = [{"doc_id": d["doc_id"], "version": d.get("version"), "title": d["title"], "passage_id": p["passage_id"],
-                 "text": p["text"], "score": round(s, 3),
-                 "authority": "authoritative" if is_authoritative(d) else "informational"}
-                for s, d, p in scored if s >= self.min_score][: self.k]
+        ranked = [{"doc_id": d["doc_id"], "version": d.get("version"), "title": d["title"], "passage_id": p["passage_id"],
+                   "text": p["text"], "score": round(s, 3),
+                   "authority": "authoritative" if is_authoritative(d) else "informational"}
+                  for s, d, p in scored if s >= self.min_score]
+        # Reserved slots: the best authoritative passages go first, so informational text (however keyword-stuffed
+        # or long) cannot push governing text out of the top-k or out of the context budget.
+        auth = [h for h in ranked if h["authority"] == "authoritative"][: self.reserved_authoritative]
+        rest = [h for h in ranked if h not in auth]
+        hits = (auth + rest)[: self.k]
         if self.authorize_before_retrieval:
             self.cache.put(key, (hits, az_counts))
         trace.append({"step": "retrieval", "cache": "miss", "method": "BM25 over passages", "k": self.k,
@@ -160,9 +170,14 @@ class Workbench:
             result.update(status="abstained_by_model", abstain_reason="The model found the readable evidence insufficient.")
             return self._finish(result, started)
         auth = {e["passage_id"]: e["authority"] for e in evidence}
-        result.update(status="answered", abstained=False, answer=obj["answer"].strip(), citations=obj["citations"],
-                      source_authority=("authoritative" if all(auth[c["passage_id"]] == "authoritative"
-                                                               for c in obj["citations"]) else "informational"))
+        authority = ("authoritative" if all(auth[c["passage_id"]] == "authoritative" for c in obj["citations"])
+                     else "informational")
+        answer = obj["answer"].strip()
+        if authority == "informational" and self.informational_quote_only:
+            answer = " … ".join(c["quote"].strip() for c in obj["citations"])
+            trace.append({"step": "presentation", "informational_quote_only": True})
+        result.update(status="answered", abstained=False, answer=answer, citations=obj["citations"],
+                      source_authority=authority)
         return self._finish(result, started)
 
     def _finish(self, result: dict, started: float) -> dict:

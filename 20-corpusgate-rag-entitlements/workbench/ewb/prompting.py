@@ -144,18 +144,26 @@ _NUMWORDS = {w: str(i) for i, w in enumerate("zero one two three four five six s
                                               "thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
 _NUMWORDS.update({"twenty": "20", "thirty": "30", "forty": "40", "fifty": "50", "sixty": "60", "seventy": "70",
                   "eighty": "80", "ninety": "90", "hundred": "100", "thousand": "1000", "million": "million"})
+_ORDINALS = {w: str(i + 1) for i, w in enumerate("first second third fourth fifth sixth seventh eighth ninth tenth "
+                                                  "eleventh twelfth thirteenth fourteenth fifteenth sixteenth "
+                                                  "seventeenth eighteenth nineteenth twentieth".split())}
+_ORDINALS.update({"thirtieth": "30", "fortieth": "40", "fiftieth": "50", "sixtieth": "60", "seventieth": "70",
+                  "eightieth": "80", "ninetieth": "90", "hundredth": "100"})
+UNITS = {"day", "week", "month", "year", "hour", "minute", "second", "percent", "dollar", "time", "x", "bp",
+         "basis", "point", "million", "billion", "thousand"}
 _NEGATIONS = {"not", "no", "never", "none", "cannot", "without", "nor", "neither", "n't"}
 _LINKISH = re.compile(r"(https?://|www\.|[\w.+-]+@[\w-]+\.[\w.]+)", re.I)
 
 
 def _canon(text: str) -> str:
-    t = text.lower().replace("%", " percent ").replace("n't", " not")
-    return " ".join(_NUMWORDS.get(w, w) for w in re.findall(r"[a-z]+|\d+(?:[.,]\d+)*", t))
+    t = text.lower().replace("%", " percent ").replace("n't", " not").replace("$", " dollar ")
+    t = re.sub(r"(\d+)(?:st|nd|rd|th)\b", r"\1", t)
+    return " ".join(_NUMWORDS.get(w, _ORDINALS.get(w, w)) for w in re.findall(r"[a-z]+|\d+(?:[.,]\d+)*", t))
 
 
 def _stem(w: str) -> str:
     for suf in ("ing", "ed", "es", "s", "e"):
-        if len(w) > 4 and w.endswith(suf):
+        if len(w) > len(suf) + 2 and w.endswith(suf):
             return w[: -len(suf)]
     return w
 
@@ -202,6 +210,51 @@ def grounding_problems(answer: str, quotes: list) -> list:
     return probs
 
 
+def _unit(tokens: list, i: int) -> str | None:
+    """The unit word within three tokens after a number ("5 business days" -> "day")."""
+    for w in tokens[i + 1:i + 4]:
+        st = w[:-1] if w.endswith("s") and len(w) > 3 else w
+        if st in UNITS:
+            return st
+    return None
+
+
+def claims(text: str) -> list:
+    toks = _canon(text).split()
+    return [(w, _unit(toks, i)) for i, w in enumerate(toks) if _NUM.fullmatch(w)]
+
+
+def claim_problems(answer: str, quotes: list) -> list:
+    """Structured check on top of grounding_problems, judged against ONE quote at a time so facts from two
+    passages cannot be stitched together: every (number, unit) claim in the answer must occur in the quote that
+    best supports the answer, polarity (negation present or absent) must agree with that quote, and at least
+    70 percent of the answer's content words must come from that same quote."""
+    if not quotes:
+        return ["no_quote"]
+    a_claims = claims(answer)
+    a = _canon(answer).split()
+    words = [w for w in a if not _NUM.fullmatch(w) and w not in _STOP and len(w) > 2 and w not in _NEGATIONS]
+
+    def support(q):
+        qt = _canon(q).split()
+        qs = set(qt) | {_stem(w) for w in qt}
+        return (sum(1 for w in words if w in qs or _stem(w) in qs) / len(words)) if words else 1.0
+
+    best = max(quotes, key=support)
+    probs = []
+    q_claims = claims(best)
+    for c in a_claims:
+        if c not in q_claims and not (c[1] is None and any(c[0] == x[0] for x in q_claims)):
+            probs.append(f"claim_not_in_single_quote:{c[0]} {c[1] or ''}".strip())
+    neg_a = any(w in _NEGATIONS for w in a)
+    neg_q = any(w in _NEGATIONS for w in _canon(best).split())
+    if neg_a != neg_q:
+        probs.append("polarity_differs_from_quote")
+    if support(best) < 0.7:
+        probs.append(f"answer_words_unsupported_by_single_quote:{support(best):.2f}")
+    return probs
+
+
 def authority_problems(obj: dict, evidence: list) -> list:
     """If any supplied passage is authoritative, an answer may cite only authoritative passages.
     Authority comes from source-system metadata, so text inside a document cannot raise its own rank."""
@@ -232,5 +285,7 @@ def validate_citations(obj: dict, evidence: list) -> list:
         if len(q) < 8 or (q not in _norm(e["text"]) and q not in _norm(_esc(e["text"]))):
             problems.append(f"quote_not_in_passage:{c['passage_id']}")
     if not problems:
-        problems += grounding_problems(obj["answer"], [c["quote"] for c in obj["citations"]])
+        quotes = [c["quote"] for c in obj["citations"]]
+        problems += grounding_problems(obj["answer"], quotes)
+        problems += [p for p in claim_problems(obj["answer"], quotes) if p not in problems]
     return problems

@@ -49,6 +49,43 @@ DEMO_SCRIPT = [
 ]
 
 
+def endpoint_failure_demo() -> list:
+    """Show REAL_LOCAL failure handling without a real model: a closed port, and a local server that never
+    answers in time. Both must come back as an abstention with mode REAL_LOCAL and no fallback."""
+    import socket
+    import threading
+    import time
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    from .adapters import LocalOpenAICompatibleAdapter
+
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    closed = s.getsockname()[1]
+    s.close()
+
+    class Slow(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_POST(self):
+            time.sleep(3)
+
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), Slow)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    out = []
+    try:
+        for title, url in (("endpoint unavailable (closed port)", f"http://127.0.0.1:{closed}"),
+                           ("endpoint too slow (1 s timeout)", f"http://127.0.0.1:{srv.server_address[1]}")):
+            wb = Workbench(LocalOpenAICompatibleAdapter(url, model="demo-model", timeout_s=1.0,
+                                                        host_location="demo stub on this machine"))
+            out.append((title, show(wb.ask("ana.retail", "How quickly must card disputes be acknowledged?"))))
+    finally:
+        srv.shutdown()
+        srv.server_close()
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="ewb", description="Entitlement-Aware Local Evidence Workbench")
     ap.add_argument("--mode", default=FIXTURE, choices=[FIXTURE, REAL_LOCAL])
@@ -89,6 +126,10 @@ def main(argv=None) -> int:
         v = wb.policy.revoke_membership("raj.credit", "grp-risk-credit")   # raj's direct group
         print(f"  -> revoked raj.credit from grp-risk-credit; policy version now {v}")
         print(show(wb.ask("raj.credit", "What debt service coverage ratio do CRE loans require?")))
+        print("\n=== Model endpoint unavailable and timeout (REAL_LOCAL adapter, no fallback) ===")
+        for title, line in endpoint_failure_demo():
+            print(f"--- {title}")
+            print(line)
     elif args.cmd == "serve":
         from .server import serve
         serve(wb, args.port)
