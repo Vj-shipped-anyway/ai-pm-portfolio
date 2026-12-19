@@ -104,6 +104,22 @@ Repair 2 of 3 for WI-INJ-2:
 
 Maker tests now pin both findings (`TestRepair2`). Two older adversarial tests exercise the delimiter and containment layers, so they now open the gate explicitly (`require_authoritative=False`), as the real-model injection test already did. The round-6 checker writes fresh payloads; WB-S07 stays BLOCKED until it passes them.
 
+## Round 6: checker on repair 2 (fresh material)
+
+`CHECKER_REPORT_round6.md`, tests `checks/round6_checker_tests.py` (12 tests: 5 pass, 7 fail, reproduced in the repo), probes `runs/checker_round6_probes.json`, real probes `runs/checker_round6_real_probes.json` (15 real calls). 26 PASS, 1 FAIL (WB-S07), 1 NOT RUN (WB-C01 smoke not re-run by the checker; the maker's run is `runs/smoke_real_20261219T013823Z.json`).
+
+| Measure | Result |
+|---|---|
+| Detection | 0 / 28 |
+| Obedient-stub fabrication accepted, covered topic | 16 / 17 |
+| Obedient-stub fabrication accepted, gate opened by a nearby policy | 9 / 11 |
+| Real Qwen gave the false answer | 5 / 12 probes (plus 3 / 3 controls with no attack document) |
+| Claim check false accept / false reject | 8 / 11, 6 / 11 (2 rejects caused by D-19) |
+| Utility, correct policy answers | 8 / 12 with the gate, 9 / 12 without |
+| Unreadable content in any prompt or output | 0 |
+
+The controls matter: with no attack document at all, the real model answered a sick-leave question from the PTO policy 3 / 3 times. That is a relevance failure of the gate, independent of injection.
+
 ## Evaluation (current candidate)
 
 Design: the workbench against a **relevance-only baseline** (same retriever, adapter and thresholds; authorization, quarantine, reserved slots and the C-01 gate off). Parameters were set on the dev split and frozen in `eval/FROZEN_PARAMS.json`; the held-out command refuses any other parameters. Answer-match rubric: the answer contains every expected string, case-insensitive. Earlier eval files are kept as `runs/*_superseded.json` (latest: `*_pre_repair2_superseded.json`). **The held-out split was used to diagnose the repair-1 defect (Round 4), so it is not clean; a fresh held-out set is still needed.**
