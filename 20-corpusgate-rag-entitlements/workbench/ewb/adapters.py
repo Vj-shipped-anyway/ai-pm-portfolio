@@ -15,6 +15,7 @@ import json
 import os
 import platform
 import socket
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -77,6 +78,16 @@ def _host_is_local(host: str, extra_allowed: tuple) -> bool:
         ip = ipaddress.ip_address(host)
     except ValueError:
         return False                      # a DNS name that is not explicitly allowlisted is refused
+    if ip.version == 6:
+        if ip.sixtofour is not None or ip.teredo is not None:
+            return False                  # tunnelled IPv4 (6to4, Teredo): never an operator's local model host
+        embedded = ip.ipv4_mapped
+        if embedded is None and ip in ipaddress.ip_network("64:ff9b::/96"):
+            embedded = ipaddress.ip_address(int(ip) & 0xFFFFFFFF)
+        if embedded is None and ip in ipaddress.ip_network("64:ff9b:1::/48"):
+            return False                  # local-use NAT64 prefix: refuse rather than guess the embedded address
+        if embedded is not None:
+            ip = embedded                 # judge the IPv4 address the packet would really reach
     if ip.is_link_local or ip.is_unspecified or ip.is_multicast:
         return False                      # e.g. 169.254.169.254 is the cloud metadata service, not a model host
     return ip.is_loopback or ip.is_private
@@ -121,6 +132,27 @@ class LocalOpenAICompatibleAdapter:
                    host_location=os.environ.get("WORKBENCH_HOST_LOCATION"))
 
     def _request(self, path: str, body: dict | None = None, deadline: float | None = None) -> dict:
+        """Run the HTTP call in a worker thread and stop waiting at the deadline, so a server that trickles
+        its status line or headers cannot hold the request past the timeout."""
+        deadline = deadline if deadline is not None else time.monotonic() + self.timeout_s
+        box: dict = {}
+
+        def work():
+            try:
+                box["ok"] = self._request_inner(path, body, deadline)
+            except BaseException as e:            # handed back to the caller's thread below
+                box["err"] = e
+
+        t = threading.Thread(target=work, daemon=True)
+        t.start()
+        t.join(max(0.0, deadline - time.monotonic()) + 0.05)
+        if t.is_alive():
+            raise ModelError("model_timeout", "no complete response within the timeout")
+        if "err" in box:
+            raise box["err"]
+        return box["ok"]
+
+    def _request_inner(self, path: str, body: dict | None = None, deadline: float | None = None) -> dict:
         """One HTTP call to the configured host only: environment proxies are ignored and redirects are
         refused, so the request cannot be re-routed to a host the constructor would have rejected.
         `deadline` (time.monotonic) bounds the whole request, including a slow trickle of bytes."""

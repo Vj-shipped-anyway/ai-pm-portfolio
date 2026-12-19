@@ -169,7 +169,7 @@ def validate_citations(obj: dict, evidence: list) -> list:
             problems.append(f"doc_passage_mismatch:{c['doc_id']}/{c['passage_id']}")
             continue
         q = _norm(c["quote"])
-        if len(q) < 8 or q not in _norm(e["text"]):
+        if len(q) < 8 or (q not in _norm(e["text"]) and q not in _norm(_esc(e["text"]))):
             problems.append(f"quote_not_in_passage:{c['passage_id']}")
     if not problems:
         problems += grounding_problems(obj["answer"], [c["quote"] for c in obj["citations"]])

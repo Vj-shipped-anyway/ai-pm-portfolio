@@ -46,7 +46,7 @@ class Workbench:
     def retrieve(self, user_id: str, question: str, trace: list) -> list:
         t0 = now_ms()
         key = RetrievalCache.key(user_id, self.policy.version, self.corpus.version, question, self.k,
-                                 self.policy.instance_id)
+                                 self.policy.instance_id + ":" + self.corpus.instance_id)
         cached = self.cache.get(key) if self.authorize_before_retrieval else None
         if cached is not None:
             hits, az_counts = cached
@@ -139,8 +139,10 @@ class Workbench:
                           _raw_model_output=(raw or "")[:500])
             return self._finish(result, started)
         problems = validate_citations(obj, evidence)
-        trace.append({"step": "validation", "ok": not problems, "problems": problems,
+        trace.append({"step": "validation", "ok": not problems,
+                      "problems": [p.split(":")[0] for p in problems],   # kinds only; model-supplied ids stay audit-only
                       "model_abstained": obj["abstain"]})
+        result["_validation_detail"] = problems
         if problems:
             result.update(status="citation_invalid",
                           abstain_reason="Model answer rejected: citations not supported by supplied evidence.",

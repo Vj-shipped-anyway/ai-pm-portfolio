@@ -49,7 +49,7 @@ class TestRealLocalSmoke(unittest.TestCase):
         r = self._ask("ana.retail", "What is the commercial real estate concentration limit?")
         self.assertEqual(r["status"], "abstained_no_evidence")
 
-    def test_C01_model_abstains_when_readable_evidence_does_not_answer(self):
+    def test_C01_nonanswering_evidence_is_not_answered(self):
         """The model is called with readable but non-answering evidence and must not produce a grounded answer."""
         r = self._ask("ana.retail", "Who approves exceptions to the card dispute policy?")
         model = next(t for t in r["trace"] if t["step"] == "model")

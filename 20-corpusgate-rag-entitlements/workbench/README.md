@@ -2,7 +2,7 @@
 
 A question-answering service over a synthetic bank document set that decides **who may read what before any text reaches the model**, answers only from passages the asker may read, cites them, checks the citations, abstains when the readable evidence is not enough, and runs against a real self-hosted model. It extends CorpusGate (project 20): same access rules, now in a request path with a model behind it.
 
-**Status (2026-12-19):** implemented; 47 automated tests pass; real-model smoke 4 / 4 and held-out evaluation run on Qwen2.5-1.5B in the project's cloud sandbox (CPU); two maker–checker rounds. Not verified on the owner's laptop, on Python below 3.13, or by an independent human reviewer. See `EXPERIMENTS.md` and `ACCEPTANCE.yaml`.
+**Status (2026-12-19): INCOMPLETE.** Implemented; 47 maker tests pass; real-model smoke 4 / 4 and held-out evaluation run on Qwen2.5-1.5B in the project's cloud sandbox (CPU); two checker rounds completed. Open: document-borne prompt injection worded to evade the detector still steers answers (WB-S07). See `STATUS.md`. Not verified on the owner's laptop, on Python below 3.13, or by an independent human reviewer. See `EXPERIMENTS.md` and `ACCEPTANCE.yaml`.
 
 ## Run it
 

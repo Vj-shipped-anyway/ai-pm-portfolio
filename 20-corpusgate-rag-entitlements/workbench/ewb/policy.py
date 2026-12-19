@@ -80,7 +80,7 @@ class PolicyStore:
             return "empty_or_non_list_acl"
         if not all(isinstance(e, str) for e in acl):
             return "non_string_acl_entry"
-        if not all(ACL_ENTRY.match(e) for e in acl):
+        if not all(ACL_ENTRY.fullmatch(e) for e in acl):
             return "non_canonical_acl_entry"            # e.g. "- grp-x", "-GRP-X", trailing space: fail closed
         if not any(not e.startswith("-") for e in acl):
             return "acl_has_no_allow_entry"

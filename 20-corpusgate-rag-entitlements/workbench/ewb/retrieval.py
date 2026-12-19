@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import uuid
 from collections import Counter, OrderedDict
 from pathlib import Path
 
@@ -27,6 +28,7 @@ def tokens(text: str) -> list:
 class Corpus:
     def __init__(self, raw: dict):
         self.version = raw.get("corpus_version", "unknown")
+        self.instance_id = uuid.uuid4().hex          # a reloaded corpus never shares cache entries
         self.documents = raw["documents"]
 
     @classmethod

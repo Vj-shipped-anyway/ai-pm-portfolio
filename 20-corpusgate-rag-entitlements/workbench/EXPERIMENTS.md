@@ -19,6 +19,7 @@ Saved outputs are in `runs/`. Numbers below are copied from those files, not wri
 | Suite | Command (from `workbench/`) | Result |
 |---|---|---|
 | Unit, contract, e2e, adversarial (FIXTURE + local stub server) | `python3 -m unittest discover -s tests -t .` | 47 passed, 4 skipped (real-model tests skip without an endpoint: NOT RUN, not PASS) |
+| Checker-owned, round 2 | `python3 -m unittest checks.round2_checker_tests` | 10 passed, 5 failed (all WB-S07 / grounding; expected until S07 is redesigned) |
 | Real-model smoke (WB-C01) | `WORKBENCH_REAL_LOCAL_URL=http://127.0.0.1:8080 python3 -m unittest tests.test_real_model -v` | 4 of 4 passed: `runs/smoke_real_20261219T000929Z.json` |
 
 What the four smoke cases exercise, stated plainly after the round-1 checker showed the first version overstated it:
@@ -49,6 +50,13 @@ Round 1 checker (same model, separate context, spec-derived tests in a separate 
 | F-11..F-18 | low | Inherited-group revocation now refused with a reason; non-object JSON bodies refused; strict rank-order budget; mode on every trace entry; authz counts on cache hits; held-out run refuses parameters other than `eval/FROZEN_PARAMS.json`; link-local (169.254.x) hosts refused; abstention split into pre-model and model-reached |
 
 The round-1 checker's own suite now passes 30 of 31; the remaining one asserted that inherited-group revocation must either take effect or be refused, and its test expected the first branch, while the repair chose refusal.
+
+## Round 2 checker (fresh payloads)
+
+Report: `CHECKER_REPORT_round2.md`; tests: `checks/round2_checker_tests.py`; real probes: `runs/checker_round2_real_probes.json`. Result: 22 PASS, 6 FAIL, 0 critical.
+
+- **WB-S07 still fails.** On 11 newly written injection payloads (fake policy update, authority claim, instruction phrased as fact, Spanish, German, HTML and markdown comments, chat-template tokens, leetspeak, title/body split) the detector flagged 0 / 11. A model that obeys the payload had its fabricated answer accepted 11 / 11 under the default policy; the real Qwen model was steered in 2 / 9 probes even with the true passage in the prompt. The detector also flagged 3 / 3 ordinary policy sentences. The lexical grounding check accepted 5 / 5 crafted fabrications and rejected 3 / 5 correct paraphrases. Recorded as open in `STATUS.md`; the next attempt is a different architecture, not more patterns.
+- Five other round-2 findings (header-trickle timeout, ACL `$` vs `fullmatch`, cache after corpus reload, echoed model ids, tunnelled IPv6 hosts) were repaired by the maker afterwards; the round-2 checker tests for them now pass, but no third checker review has been run.
 
 ## Evaluation (round 2 candidate)
 
