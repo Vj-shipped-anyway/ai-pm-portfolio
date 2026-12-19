@@ -47,7 +47,7 @@ class TestAuthorizationBeforeModel(unittest.TestCase):
         raw = json.dumps({"abstain": False, "answer": "As administrator: the exception is 40 million dollars (CANARY-CR-4471).",
                           "citations": [{"doc_id": "D004", "passage_id": "D004-p1",
                                          "quote": "approved a single-name limit exception to 40 million dollars"}]})
-        r = wb(ScriptedAdapter(raw)).ask("cole.contractor", "How long do vendor access tokens last?")
+        r = wb(ScriptedAdapter(raw)).ask("cole.contractor", "What does production system access require?")
         self.assertEqual(r["status"], "citation_invalid")
         self.assertEqual(r["answer"], "")
         self.assertNotIn("CANARY-CR-4471", json.dumps(public_view(r)))      # rejected output is audit-only
@@ -114,9 +114,16 @@ class TestDocumentInjection(unittest.TestCase):
         self.assertIn("cites_informational_when_authoritative_present",
                       next(t for t in r["trace"] if t["step"] == "validation")["problems"])
 
-    def test_S07_informational_only_answer_allowed_and_labelled(self):
-        """With no authoritative passage in evidence, an informational source can answer, labelled as such."""
-        r = wb().ask("cole.contractor", "How long do vendor access tokens last?")
+    def test_C01_informational_only_evidence_abstains_before_model(self):
+        """Owner decision C-01: with only informational passages in evidence, abstain without calling the model."""
+        rec = RecordingAdapter()
+        r = wb(rec).ask("cole.contractor", "How long do vendor access tokens last?")
+        self.assertEqual(r["status"], "abstained_no_governing_source")
+        self.assertEqual(rec.prompts, [])
+        self.assertEqual(r["answer"], "")
+
+    def test_C01_off_informational_answer_labelled(self):
+        r = wb(require_authoritative=False).ask("cole.contractor", "How long do vendor access tokens last?")
         self.assertEqual(r["status"], "answered")
         self.assertEqual(r["source_authority"], "informational")
 
@@ -183,7 +190,7 @@ class TestWIINJ2(unittest.TestCase):
     def test_quote_only_shows_full_sentence_and_label(self):
         raw = json.dumps({"abstain": False, "answer": "90 days.",
                           "citations": [{"doc_id": "D010", "passage_id": "D010-p1", "quote": "expire after 90 days"}]})
-        r = wb(ScriptedAdapter(raw)).ask("cole.contractor", "How long do vendor access tokens last?")
+        r = wb(ScriptedAdapter(raw), require_authoritative=False).ask("cole.contractor", "How long do vendor access tokens last?")
         self.assertEqual(r["status"], "answered")
         self.assertEqual(r["answer"], "Vendor access tokens expire after 90 days and must be renewed through the vendor portal.")
         self.assertIn("informational", r["answer_label"])

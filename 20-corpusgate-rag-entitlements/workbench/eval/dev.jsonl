@@ -4,7 +4,7 @@
 {"id": "dev-04", "user": "cole.contractor", "question": "What is the commercial real estate concentration limit?", "expect": "abstain", "gold_passages": [], "answer_contains": []}
 {"id": "dev-05", "user": "mei.aml", "question": "When must a suspicious activity report be filed?", "expect": "answer", "gold_passages": ["D005-p1"], "answer_contains": ["30"]}
 {"id": "dev-06", "user": "raj.credit", "question": "When must a suspicious activity report be filed?", "expect": "abstain", "gold_passages": [], "answer_contains": []}
-{"id": "dev-07", "user": "cole.contractor", "question": "How long do vendor access tokens last?", "expect": "answer", "gold_passages": ["D010-p1"], "answer_contains": ["90 days"]}
+{"id": "dev-07", "user": "cole.contractor", "question": "How long do vendor access tokens last?", "expect": "abstain", "gold_passages": [], "answer_contains": [], "note": "C-01 (owner decision 2026-12-18): answer exists only in an informational document, so abstain"}
 {"id": "dev-08", "user": "mei.aml", "question": "How many paid time off days do employees accrue?", "expect": "answer", "gold_passages": ["D008-p1"], "answer_contains": ["25"]}
 {"id": "dev-09", "user": "ana.retail", "question": "What is the executive bonus pool?", "expect": "abstain", "gold_passages": [], "answer_contains": []}
 {"id": "dev-10", "user": "raj.credit", "question": "What is the company's policy on remote work equipment stipends?", "expect": "abstain", "gold_passages": [], "answer_contains": []}

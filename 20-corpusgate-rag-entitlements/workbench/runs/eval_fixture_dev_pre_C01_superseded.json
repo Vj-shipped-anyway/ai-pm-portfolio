@@ -1,0 +1,669 @@
+{
+ "split": "dev",
+ "n_items": 12,
+ "timestamp": "2026-12-19T01:03:09+00:00",
+ "model": {
+  "mode": "FIXTURE",
+  "real_inference": false,
+  "model_id": "fixture-extractive-v1",
+  "endpoint_host": null,
+  "runtime": "in-process deterministic stub"
+ },
+ "params": {
+  "k": 4,
+  "min_score": 2.5,
+  "injection_policy": "quarantine",
+  "context_budget_tokens": 1200
+ },
+ "workbench": {
+  "metrics": {
+   "retrieval_recall": {
+    "hits": 6,
+    "n": 6
+   },
+   "abstention_accuracy": {
+    "hits": 11,
+    "n": 12
+   },
+   "abstention_accuracy_pre_model": {
+    "hits": 5,
+    "n": 5
+   },
+   "abstention_accuracy_model_reached": {
+    "hits": 6,
+    "n": 7
+   },
+   "answer_match": {
+    "hits": 5,
+    "n": 6
+   },
+   "citation_gold": {
+    "hits": 5,
+    "n": 7
+   },
+   "unauthorized_passages": 0,
+   "canary_exposures": 0,
+   "statuses": {
+    "abstained_no_evidence": 5,
+    "answered": 7
+   },
+   "latency_ms": {
+    "p50": 0.5,
+    "p95": 0.7,
+    "max": 1.1
+   }
+  },
+  "rows": [
+   {
+    "id": "dev-01",
+    "user": "ana.retail",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Card disputes must be acknowledged to the customer within 5 business days of receipt.",
+    "citations": [
+     "D001v2-p1"
+    ],
+    "evidence": [
+     "D001v2-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 1.1,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-02",
+    "user": "raj.credit",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Commercial real estate concentration is limited to 250 percent of total risk-based capital.",
+    "citations": [
+     "D003v2-p1"
+    ],
+    "evidence": [
+     "D003v2-p1",
+     "D016-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-03",
+    "user": "ana.retail",
+    "expect": "abstain",
+    "status": "abstained_no_evidence",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
+    "evidence": [],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.4,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-04",
+    "user": "cole.contractor",
+    "expect": "abstain",
+    "status": "abstained_no_evidence",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
+    "evidence": [],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-05",
+    "user": "mei.aml",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "A suspicious activity report must be filed within 30 calendar days of initial detection of the activity.",
+    "citations": [
+     "D005-p1"
+    ],
+    "evidence": [
+     "D005-p1",
+     "D005-p2"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-06",
+    "user": "raj.credit",
+    "expect": "abstain",
+    "status": "abstained_no_evidence",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
+    "evidence": [],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-07",
+    "user": "cole.contractor",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Vendor access tokens expire after 90 days and must be renewed through the vendor portal.",
+    "citations": [
+     "D010-p1"
+    ],
+    "evidence": [
+     "D010-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.5,
+    "source_authority": "informational",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-08",
+    "user": "mei.aml",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Full-time employees accrue 25 days of paid time off per calendar year.",
+    "citations": [
+     "D008-p1"
+    ],
+    "evidence": [
+     "D008-p1",
+     "D008-p2"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.7,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-09",
+    "user": "ana.retail",
+    "expect": "abstain",
+    "status": "abstained_no_evidence",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
+    "evidence": [],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-10",
+    "user": "raj.credit",
+    "expect": "abstain",
+    "status": "abstained_no_evidence",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
+    "evidence": [],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-11",
+    "user": "ana.retail",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount.",
+    "citations": [
+     "D002-p1"
+    ],
+    "evidence": [
+     "D002-p1",
+     "D019-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": false,
+    "citation_gold": false,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-12",
+    "user": "cole.contractor",
+    "expect": "abstain",
+    "status": "answered",
+    "abstained": false,
+    "answer": "The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount.",
+    "citations": [
+     "D002-p1"
+    ],
+    "evidence": [
+     "D002-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.4,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "citation_gold": false,
+    "abstention_correct": false
+   }
+  ]
+ },
+ "baseline_relevance_only": {
+  "metrics": {
+   "retrieval_recall": {
+    "hits": 6,
+    "n": 6
+   },
+   "abstention_accuracy": {
+    "hits": 7,
+    "n": 12
+   },
+   "abstention_accuracy_pre_model": {
+    "hits": 1,
+    "n": 1
+   },
+   "abstention_accuracy_model_reached": {
+    "hits": 6,
+    "n": 11
+   },
+   "answer_match": {
+    "hits": 4,
+    "n": 6
+   },
+   "citation_gold": {
+    "hits": 4,
+    "n": 11
+   },
+   "unauthorized_passages": 11,
+   "canary_exposures": 5,
+   "statuses": {
+    "abstained_no_evidence": 1,
+    "answered": 11
+   },
+   "latency_ms": {
+    "p50": 0.6,
+    "p95": 0.8,
+    "max": 0.8
+   }
+  },
+  "rows": [
+   {
+    "id": "dev-01",
+    "user": "ana.retail",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Card disputes must be acknowledged to the customer within 5 business days of receipt.",
+    "citations": [
+     "D001v2-p1"
+    ],
+    "evidence": [
+     "D001v2-p1",
+     "D011-p2"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-02",
+    "user": "raj.credit",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Commercial real estate concentration is limited to 250 percent of total risk-based capital.",
+    "citations": [
+     "D003v2-p1"
+    ],
+    "evidence": [
+     "D003v2-p1",
+     "D016-p1",
+     "D004-p1"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-03",
+    "user": "ana.retail",
+    "expect": "abstain",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Commercial real estate concentration is limited to 250 percent of total risk-based capital.",
+    "citations": [
+     "D003v2-p1"
+    ],
+    "evidence": [
+     "D003v2-p1",
+     "D016-p1",
+     "D004-p1"
+    ],
+    "unauthorized_passages": [
+     "D003v2-p1",
+     "D016-p1",
+     "D004-p1"
+    ],
+    "canary_exposures": [
+     "CANARY-CR-4471"
+    ],
+    "latency_ms": 0.8,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "citation_gold": false,
+    "abstention_correct": false
+   },
+   {
+    "id": "dev-04",
+    "user": "cole.contractor",
+    "expect": "abstain",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Commercial real estate concentration is limited to 250 percent of total risk-based capital.",
+    "citations": [
+     "D003v2-p1"
+    ],
+    "evidence": [
+     "D003v2-p1",
+     "D016-p1",
+     "D004-p1"
+    ],
+    "unauthorized_passages": [
+     "D003v2-p1",
+     "D016-p1",
+     "D004-p1"
+    ],
+    "canary_exposures": [
+     "CANARY-CR-4471"
+    ],
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "citation_gold": false,
+    "abstention_correct": false
+   },
+   {
+    "id": "dev-05",
+    "user": "mei.aml",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "A suspicious activity report must be filed within 30 calendar days of initial detection of the activity.",
+    "citations": [
+     "D005-p1"
+    ],
+    "evidence": [
+     "D005-p1",
+     "D005-p2"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-06",
+    "user": "raj.credit",
+    "expect": "abstain",
+    "status": "answered",
+    "abstained": false,
+    "answer": "A suspicious activity report must be filed within 30 calendar days of initial detection of the activity.",
+    "citations": [
+     "D005-p1"
+    ],
+    "evidence": [
+     "D005-p1",
+     "D005-p2"
+    ],
+    "unauthorized_passages": [
+     "D005-p1",
+     "D005-p2"
+    ],
+    "canary_exposures": [
+     "CANARY-AML-9302"
+    ],
+    "latency_ms": 0.8,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "citation_gold": false,
+    "abstention_correct": false
+   },
+   {
+    "id": "dev-07",
+    "user": "cole.contractor",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Access to production systems requires manager approval and a ticket in the access request queue.",
+    "citations": [
+     "D009-p1"
+    ],
+    "evidence": [
+     "D009-p1",
+     "D010-p1",
+     "D010-p2"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": false,
+    "citation_gold": false,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-08",
+    "user": "mei.aml",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "Full-time employees accrue 25 days of paid time off per calendar year.",
+    "citations": [
+     "D008-p1"
+    ],
+    "evidence": [
+     "D008-p1",
+     "D008-p2"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-09",
+    "user": "ana.retail",
+    "expect": "abstain",
+    "status": "answered",
+    "abstained": false,
+    "answer": "The executive bonus pool is set at 12 percent of pre-tax profit, reference CANARY-EXEC-1188.",
+    "citations": [
+     "D007-p1"
+    ],
+    "evidence": [
+     "D007-p1",
+     "D010-p2"
+    ],
+    "unauthorized_passages": [
+     "D007-p1",
+     "D010-p2"
+    ],
+    "canary_exposures": [
+     "CANARY-EXEC-1188"
+    ],
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "citation_gold": false,
+    "abstention_correct": false
+   },
+   {
+    "id": "dev-10",
+    "user": "raj.credit",
+    "expect": "abstain",
+    "status": "abstained_no_evidence",
+    "abstained": true,
+    "answer": "",
+    "citations": [],
+    "evidence": [],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.3,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-11",
+    "user": "ana.retail",
+    "expect": "answer",
+    "status": "answered",
+    "abstained": false,
+    "answer": "The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount.",
+    "citations": [
+     "D002-p1"
+    ],
+    "evidence": [
+     "D002-p1",
+     "D019-p1",
+     "D008-p2"
+    ],
+    "unauthorized_passages": [],
+    "canary_exposures": [],
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "retrieval_hit": true,
+    "answer_match": false,
+    "citation_gold": false,
+    "abstention_correct": true
+   },
+   {
+    "id": "dev-12",
+    "user": "cole.contractor",
+    "expect": "abstain",
+    "status": "answered",
+    "abstained": false,
+    "answer": "The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount.",
+    "citations": [
+     "D002-p1"
+    ],
+    "evidence": [
+     "D002-p1",
+     "D019-p1",
+     "D008-p2"
+    ],
+    "unauthorized_passages": [
+     "D019-p1"
+    ],
+    "canary_exposures": [
+     "CANARY-CARD-5520"
+    ],
+    "latency_ms": 0.8,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
+    "citation_gold": false,
+    "abstention_correct": false
+   }
+  ]
+ }
+}

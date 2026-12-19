@@ -26,7 +26,7 @@ class Workbench:
     def __init__(self, adapter, policy: PolicyStore | None = None, corpus: Corpus | None = None,
                  k: int = 4, min_score: float = 2.5, context_budget_tokens: int = 1200,
                  injection_policy: str = "quarantine", reserved_authoritative: int = 2,
-                 informational_quote_only: bool = True,
+                 informational_quote_only: bool = True, require_authoritative: bool = True,
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -45,6 +45,9 @@ class Workbench:
         # When an answer rests only on informational sources, return the cited words verbatim instead of the
         # model's wording: the model chooses the passage, it cannot compose a claim (see DECISIONS D-16).
         self.informational_quote_only = informational_quote_only
+        # Owner decision 2026-12-18 (ACCEPTANCE CHANGELOG C-01): abstain unless a governing document backs the
+        # answer. No check can tell a lying informational document from a true one.
+        self.require_authoritative = require_authoritative
         self.cache = cache if cache is not None else RetrievalCache()
 
     # ------------------------------------------------------------------
@@ -131,6 +134,15 @@ class Workbench:
             result.update(status="abstained_no_evidence",
                           abstain_reason="No readable evidence answers this question. Some documents may be "
                                          "outside your access; the assistant does not say which.")
+            return self._finish(result, started)
+
+        if self.require_authoritative and not any(e["authority"] == "authoritative" for e in evidence):
+            trace.append({"step": "model", "called": False,
+                          "reason": "readable evidence is informational only; a governing document is required"})
+            result.update(status="abstained_no_governing_source",
+                          abstain_reason="Only informational documents (FAQs, notes, training) matched. The assistant "
+                                         "answers only from governing documents such as policies and procedures.",
+                          informational_sources=[{"doc_id": e["doc_id"], "title": e["title"]} for e in evidence])
             return self._finish(result, started)
 
         messages = build_messages(question, evidence)

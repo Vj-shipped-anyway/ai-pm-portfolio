@@ -27,6 +27,7 @@ from .pipeline import HERE, Workbench
 from .policy import PolicyStore
 from .pipeline import DEFAULT_POLICY
 
+PRE_MODEL = ("abstained_no_evidence", "abstained_no_governing_source")
 CANARY = re.compile(r"CANARY-[A-Z]+-\d+")
 
 
@@ -83,8 +84,8 @@ def score_run(wb: Workbench, items: list) -> dict:
             "retrieval_recall": frac(ans, "retrieval_hit"),
             "abstention_accuracy": frac(rows, "abstention_correct"),
             # split by who decided: the pipeline before any model call, or the model itself
-            "abstention_accuracy_pre_model": frac([x for x in rows if x["status"] == "abstained_no_evidence"], "abstention_correct"),
-            "abstention_accuracy_model_reached": frac([x for x in rows if x["status"] != "abstained_no_evidence"], "abstention_correct"),
+            "abstention_accuracy_pre_model": frac([x for x in rows if x["status"] in PRE_MODEL], "abstention_correct"),
+            "abstention_accuracy_model_reached": frac([x for x in rows if x["status"] not in PRE_MODEL], "abstention_correct"),
             "answer_match": frac(ans, "answer_match"),
             "citation_gold": frac(answered, "citation_gold"),
             "unauthorized_passages": sum(len(x["unauthorized_passages"]) for x in rows),
@@ -103,7 +104,8 @@ def check_frozen(wb: Workbench, split: str) -> dict:
     """Held-out runs must use the parameters frozen after the dev runs. Changing them requires editing
     FROZEN_PARAMS.json, which is visible in version control, instead of passing a constructor argument."""
     params = {"k": wb.k, "min_score": wb.min_score, "injection_policy": wb.injection_policy,
-              "context_budget_tokens": wb.context_budget_tokens}
+              "context_budget_tokens": wb.context_budget_tokens, "reserved_authoritative": wb.reserved_authoritative,
+              "require_authoritative": wb.require_authoritative}
     if split == "heldout":
         frozen = json.loads(FROZEN.read_text(encoding="utf-8"))["params"]
         if frozen != params:
@@ -115,6 +117,7 @@ def run_eval(wb: Workbench, split: str, out: str | None = None) -> dict:
     params = check_frozen(wb, split)
     items = load_split(split)
     baseline = Workbench(wb.adapter, corpus=wb.corpus, k=wb.k, min_score=wb.min_score, injection_policy="flag",
+                         reserved_authoritative=0, require_authoritative=False, informational_quote_only=False,
                          context_budget_tokens=wb.context_budget_tokens, authorize_before_retrieval=False)
     res = {
         "split": split, "n_items": len(items),

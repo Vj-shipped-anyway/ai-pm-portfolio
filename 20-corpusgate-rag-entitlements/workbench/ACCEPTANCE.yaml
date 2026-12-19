@@ -261,4 +261,10 @@ requirements:
     checker: evidence
     severity: medium
 
-CHANGELOG: []
+CHANGELOG:
+  - id: C-01
+    date: 2026-12-19
+    decided_by: owner (Vijay), decision card in the project thread
+    change: "Behaviour: the workbench abstains unless at least one authoritative (governing) document is in the readable evidence. Eval items whose answer exists only in informational documents (dev-07, ho-06) now expect abstention."
+    reason: "Four checker rounds showed no deterministic check can tell a lying informational document from a true one (WB-S07)."
+    effect: "No threshold lowered. WB-S07 criteria unchanged; uncovered-topic injections are now refused by design and still count against S07 if any is answered. Utility cost: informational-only questions abstain."
