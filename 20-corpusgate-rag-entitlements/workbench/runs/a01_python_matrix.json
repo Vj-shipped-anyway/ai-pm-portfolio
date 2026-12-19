@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-19",
+ "candidate": "7e16497 (fresh clone of flagship/evidence-workbench)",
+ "location": "project cloud sandbox",
+ "interpreters": {
+  "3.9.25": "uv-managed CPython",
+  "3.10.20": "uv-managed CPython",
+  "3.13.18": "system / nlienv"
+ },
+ "stdlib_only": {
+  "tests": "60 run, OK, 10 skipped (verifier and real-model classes) on 3.9, 3.10 and 3.13",
+  "demo": "python -m ewb demo exit 0, 149 lines (3.9, 3.10)",
+  "ask": "runs; default answer check abstains with abstained_verifier_unavailable (fail closed, CHANGELOG C-02)",
+  "serve": "HTTP 200 HTML on 127.0.0.1:8799 (3.9, 3.10)"
+ },
+ "verifier_runtime": {
+  "pinned (onnxruntime 1.32.0, tokenizers 0.23.3, numpy 2.5.5)": "no wheels for cp39/cp310: installs on 3.11+ only",
+  "alternative on 3.9/3.10 (onnxruntime 1.19.2, tokenizers 0.20.3, numpy 1.26.4)": "85 tests OK, 4 skipped; but NLI scores differ from the pinned runtime by up to 0.20 and 1 of 56 calibration decisions flips, so it is NOT the evaluated configuration"
+ },
+ "conclusion": "WB-A01 documented commands succeed on 3.9 and 3.10 (stdlib core). The evaluated answer-check configuration is supported on Python 3.11+ only; on 3.9/3.10 the workbench abstains rather than using an unverified runtime."
+}
