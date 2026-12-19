@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 var(--sans);-w
 a{color:var(--accent);text-underline-offset:2px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 code,pre{font-family:var(--mono);font-size:.88em}
-pre{background:var(--surface);border:1px solid var(--line);padding:.9rem 1rem;overflow:auto;border-radius:6px;line-height:1.5}
+pre{max-width:100%;background:var(--surface);border:1px solid var(--line);padding:.9rem 1rem;overflow:auto;border-radius:6px;line-height:1.5}
 .skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.5rem 1rem;z-index:10}
 .skip:focus{left:1rem}
 header.site,footer.site,main{max-width:1180px;margin:0 auto;padding:0 1.25rem}
@@ -61,7 +61,7 @@ button:hover{border-color:var(--accent)}
 .pid{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--ink);background:var(--neutral-bg);padding:.05rem .35rem;border-radius:4px}
 .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
 .chip{display:inline-flex;gap:.3rem;align-items:baseline;font-size:.74rem;padding:.15rem .5rem;border-radius:99px;border:1px solid transparent;white-space:nowrap}
-.chip-k{font-weight:600;opacity:.8}
+.chip-k{font-weight:600}
 .tone-good{background:var(--good-bg);color:var(--good)}
 .tone-mid{background:var(--mid-bg);color:var(--mid)}
 .tone-bad{background:var(--bad-bg);color:var(--bad)}
@@ -93,7 +93,8 @@ button:hover{border-color:var(--accent)}
 .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;padding:.5rem .9rem;border-radius:6px;font-size:.92rem;font-weight:600}
 .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line);font-weight:500}
 .btn:hover{filter:brightness(1.08)}
-.p-body{max-width:78ch}
+.p-body{max-width:78ch;min-width:0}
+.p-body section{min-width:0;overflow-wrap:anywhere}
 .p-body p,.p-body li{color:var(--ink-2)}
 .undoc{font-style:italic;color:var(--muted)}
 .flow{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem;counter-reset:s;max-width:none}

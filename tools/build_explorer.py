@@ -70,6 +70,7 @@ def page(title: str, body: str, depth: int, desc: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
 <body>
@@ -323,7 +324,7 @@ def project_html(p: dict) -> str:
   <dl class="facts">
     <dt>Unit tests</dt><dd>{a['tests'] or 'none'}{' test functions in <code>tests/</code>' if a['tests'] else ''}</dd>
     <dt>Repository check</dt><dd>{chip('verification', s['verification'])}<br><span class="small">{e(s['verification_scope'])}</span></dd>
-    <dt>Evidence log</dt><dd><a href="{e(DATA['repository'])}/blob/main/{e(RUN.get('log', ''))}"><code>{e(RUN.get('log', 'none'))}</code></a></dd>
+    <dt>Evidence log</dt><dd><a href="{up}{e(RUN.get('log', ''))}"><code>{e(RUN.get('log', 'none'))}</code></a></dd>
   </dl>
   {f'<p>Notes from the check:</p><ul>{notes}</ul>' if notes else ''}
   {f'<h3>Documents</h3><ul>{"".join(docs)}</ul>' if docs else ''}

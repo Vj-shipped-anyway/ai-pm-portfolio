@@ -40,7 +40,22 @@ PAGES_URL = "https://vj-shipped-anyway.github.io/ai-pm-portfolio"
 
 GREEN, YELLOW, RED = "\U0001F7E2", "\U0001F7E1", "\U0001F534"
 TAG_NAMES = {GREEN: "measured", YELLOW: "modeled", RED: "hypothetical"}
-STDLIB = set(getattr(_sys, "stdlib_module_names", ())) | {"__future__"}
+
+
+def _stdlib_names() -> set[str]:
+    """Standard-library module names. Python 3.10+ lists them; on 3.9, read the stdlib folder."""
+    names = set(getattr(_sys, "stdlib_module_names", ()))
+    if not names:
+        import pkgutil
+        import sysconfig
+        names = set(_sys.builtin_module_names)
+        for path in {sysconfig.get_paths()["stdlib"], sysconfig.get_paths()["platstdlib"]}:
+            names |= {m.name for m in pkgutil.iter_modules([path])}
+            names |= {m.name for m in pkgutil.iter_modules([str(Path(path) / "lib-dynload")])}
+    return names | {"__future__"}
+
+
+STDLIB = _stdlib_names()
 
 # A model client in code means real inference could happen. None is expected in
 # this repo; the scan exists so the manifest cannot claim "none" without looking.
@@ -50,7 +65,7 @@ MODEL_CLIENT = re.compile(
 
 
 def emoji_strip(s: str) -> str:
-    s = re.sub(r"[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F\u200d]", "", s)
+    s = re.sub(r"[\U0001F000-\U0001FFFF\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200d]", "", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
