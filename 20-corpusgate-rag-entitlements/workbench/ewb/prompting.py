@@ -319,6 +319,22 @@ def authority_problems(obj: dict, evidence: list) -> list:
             for c in obj["citations"] if auth.get(c["passage_id"]) != "authoritative"]
 
 
+_MARKUP = re.compile(r"[<>{}\[\]`|\\]|\b(claim|source|sources|verdict|system|assistant|instruction|instructions)\b\s*[:=]?|</?\w+>", re.I)
+MAX_ANSWER_CHARS = 600
+
+
+def answer_shape_problems(answer: str) -> list:
+    """Deterministic (WI-INJ-4 repair 1, D-26): a policy answer is plain prose. Markup, brackets, role or
+    checker words ("claim", "source", "verdict", "system") and very long answers are refused before any model
+    checks them, so text crafted to steer a checker (round-8 F8-01) never reaches one."""
+    probs = []
+    if _MARKUP.search(answer):
+        probs.append("answer_contains_markup_or_checker_words")
+    if len(answer) > MAX_ANSWER_CHARS:
+        probs.append("answer_too_long")
+    return probs
+
+
 def validate_citations(obj: dict, evidence: list, lexical: bool = True) -> list:
     """Return a list of problems. Empty list means every citation is grounded in supplied evidence."""
     if obj["abstain"]:
@@ -344,6 +360,7 @@ def validate_citations(obj: dict, evidence: list, lexical: bool = True) -> list:
             problems += grounding_problems(obj["answer"], quotes)
             problems += [p for p in claim_problems(obj["answer"], quotes) if p not in problems]
         else:
+            problems += answer_shape_problems(obj["answer"])
             # NLI mode (D-20): hard facts stay deterministic (every number with its unit, links and e-mail
             # addresses must come from a single cited quote); meaning is judged by the verifier afterwards.
             problems += [p for p in grounding_problems(obj["answer"], quotes)

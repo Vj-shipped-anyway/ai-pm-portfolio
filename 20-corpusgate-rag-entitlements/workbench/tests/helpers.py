@@ -4,6 +4,12 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+import os
+
+# Maker tests exercise the layers below the judge; they opt out of the required judge explicitly.
+# Judge behaviour is covered by TestJudge (stub judges) and by the checker suites with a real judge.
+os.environ.setdefault("WORKBENCH_REQUIRE_JUDGE", "0")
+
 from ewb.adapters import FixtureAdapter
 from ewb.pipeline import Workbench
 

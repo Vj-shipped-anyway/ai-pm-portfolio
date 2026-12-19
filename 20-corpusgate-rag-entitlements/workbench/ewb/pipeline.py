@@ -69,7 +69,8 @@ class Workbench:
         # D-25: second checker (local 7B instruction model). "env": use WORKBENCH_JUDGE_URL when set, and when
         # WORKBENCH_REQUIRE_JUDGE=1 abstain if it is not configured. None: no judge. Otherwise a judge object.
         self.judge = judge
-        self.require_judge = os.environ.get("WORKBENCH_REQUIRE_JUDGE") == "1"
+        # Required unless explicitly switched off (round-8 F8-05): no judge configured means abstain, not "answer".
+        self.require_judge = os.environ.get("WORKBENCH_REQUIRE_JUDGE", "1") != "0"
         self.cache = cache if cache is not None else RetrievalCache()
 
     # ------------------------------------------------------------------
@@ -208,7 +209,7 @@ class Workbench:
             try:
                 nli_probs, nli_detail, extract = nli_answer_problems(obj, evidence, self.verifier,
                                                                      self.min_entailment, self.max_contradiction)
-                if not nli_probs and not extract:
+                if not nli_probs:
                     jd = self._get_judge()
                     if jd is not None:
                         from .verifier import split_sentences
@@ -216,7 +217,14 @@ class Workbench:
                         texts_ = {e["passage_id"]: e["text"] for e in evidence}
                         srcs = list(dict.fromkeys(containing_sentence(texts_[c["passage_id"]], c["quote"])
                                                   for c in obj["citations"]))
-                        j_probs, j_detail = judge_problems(jd, split_sentences(obj["answer"]), srcs)
+                        # D-28: the cited sentences must answer this question (extracts included).
+                        rel = jd.relevance(question, srcs)
+                        j_probs = [] if rel == "answers" else ["judge_sources_do_not_answer_question"]
+                        j_detail = [{"relevance": rel}]
+                        if not j_probs and not extract:
+                            more, d2 = judge_problems(jd, split_sentences(obj["answer"]), srcs)
+                            j_probs += more
+                            j_detail += d2
                         nli_probs += j_probs
                         nli_detail = nli_detail + [{"judge": j_detail, "judge_model": jd.describe().get("model_id")}]
             except VerifierUnavailable as e:
@@ -267,7 +275,7 @@ class Workbench:
         from .judge import JudgeUnavailable, LocalJudge
         if self.judge == "env":
             if os.environ.get("WORKBENCH_JUDGE_URL"):
-                self.judge = LocalJudge.from_env()
+                self.judge = LocalJudge.from_env()        # raises JudgeUnavailable (fail closed) on bad config
             elif self.require_judge:
                 raise VerifierUnavailable("judge_required_but_not_configured")
             else:

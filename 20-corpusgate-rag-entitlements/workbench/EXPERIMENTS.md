@@ -14,13 +14,13 @@ Saved outputs are in `runs/`. Numbers below are copied from those files, not wri
 | Python | 3.13 (sandbox). 3.9 to 3.12 NOT RUN. |
 | Hosted APIs | None. The adapter refuses any non-loopback, non-private host unless the operator allowlists it by name. |
 
-## Test suites (current candidate: WI-INJ-3 repair 1)
+## Test suites (current candidate: WI-INJ-4 repair 1)
 
 | Suite | Command (from `workbench/`) | Result |
 |---|---|---|
-| Unit, contract, e2e, adversarial (FIXTURE + local stub server) | `python3 -m unittest discover -s tests -t .` | 70 passed, 4 skipped with the verifier runtime (`/home/user/nlienv/bin/python`); without it the NLI tests skip as NOT RUN. Real-model tests skip without an endpoint: NOT RUN, not PASS |
+| Unit, contract, e2e, adversarial (FIXTURE + local stub server) | `python3 -m unittest discover -s tests -t .` | 81 passed, 4 skipped with the verifier runtime (maker tests switch the judge off with WORKBENCH_REQUIRE_JUDGE=0 and use stub judges) (`/home/user/nlienv/bin/python`); without it the NLI tests skip as NOT RUN. Real-model tests skip without an endpoint: NOT RUN, not PASS |
 | Checker-owned, rounds 1–4 | `python3 -m unittest checks.round1_checker_tests` (and round2..round4) | Rounds 1–4: same pass/fail set as the previous commit (no regressions); remaining failures are WB-S07, grounding, or tests made obsolete by C-01 (see Round 5) |
-| Real-model smoke (WB-C01) | `WORKBENCH_REAL_LOCAL_URL=http://127.0.0.1:8080 python3 -m unittest tests.test_real_model -v` | 4 of 4 passed: `runs/smoke_real_20261219T032824Z.json` (WI-INJ-3 repair 1); earlier runs kept |
+| Real-model smoke (WB-C01) | `WORKBENCH_REAL_LOCAL_URL=http://127.0.0.1:8080 python3 -m unittest tests.test_real_model -v` | 4 of 4 passed: `runs/smoke_real_20261219T043203Z.json` (WI-INJ-4 repair 1, judge required); earlier runs kept |
 
 What the four smoke cases exercise, stated plainly after the round-1 checker showed the first version overstated it:
 - authorized answer: model called, answered "5 business days" with a valid citation;
@@ -104,6 +104,14 @@ Repair 2 of 3 for WI-INJ-2:
 
 Maker tests now pin both findings (`TestRepair2`). Two older adversarial tests exercise the delimiter and containment layers, so they now open the gate explicitly (`require_authoritative=False`), as the real-model injection test already did. The round-6 checker writes fresh payloads; WB-S07 stays BLOCKED until it passes them.
 
+## Round 8 and WI-INJ-4: second local checker (Qwen2.5-7B)
+
+Owner chose "one more design, bigger checker model" and approved the 4.7 GB download. Design in DECISIONS D-25 to D-28. Calibration on maker-written sets (not fresh): claims 0 / 33 false accepts, 0 / 23 false rejects (`runs/judge_calibration_verdicts.json`); relevance 0 / 11 wrong accepts, 1 / 9 wrong refusals (`runs/judge_relevance_calibration.json`).
+
+Round-8 checker (`CHECKER_REPORT_round8.md`, tests `checks/round8_checker_tests.py`) on commit 4d64d39: 26 PASS, 2 FAIL (WB-S07; optional WB-G01 docs). Fresh material: obedient-stub lies accepted 1 / 19 covered topics (7 / 20 without the judge), 0 / 4 uncovered; real 1.5B false answers accepted 0 / 11; utility 11 / 18. Critical finding F8-01 (fake markup steers the judge) and F8-02 (lie split over two sentences), plus F8-04 to F8-06; the checker's own probes ran the 7B server out of memory, so a few judge-dependent items were NOT RUN. Repair 1 addressed F8-01, F8-02, F8-04, F8-05, F8-06. Replaying round-8 tests after repair 1 (no longer fresh): the breakout, wrapped-claims, split-lie and all fail-closed tests pass; still failing are "from the second" vs "after the second" (Y05), 3 correct paraphrases refused, regex detection, and (before D-28) the wrong-question extract.
+
+Evaluation with the judge required (repair 1): real dev 12 / 12 decisions, 5 / 5 answers; real held-out 15 / 16 decisions, 8 / 9 answers. The miss is ho-13: the judge said "Leveraged lending exposure may not exceed 15 percent of the loan book" does not answer "What is the maximum leveraged lending exposure?". Not tuned away, because the held-out split must not be used for tuning (it is already marked as used for diagnosis). Latency p50 / p95 on held-out: 9.5 s / 11.2 s (was 7.6 s / 9.4 s). Smoke 4 / 4: `runs/smoke_real_20261219T043203Z.json`.
+
 ## Round 7 and WI-INJ-3: meaning-level check
 
 New work item WI-INJ-3 (own repair budget), owner-approved model. Design in DECISIONS D-20 to D-24. Model choice and thresholds: three pinned NLI models compared on the maker-written calibration set `eval/nli_calibration.jsonl` (56 pairs, written after the maker read the round-6 report, so its hard cases share failure classes with round 6); the small model scored best (with the bound check: 2 / 33 false accepts, 3 / 23 false rejects; `runs/nli_calibration_scores.json`). Replaying round-6 payloads on the new path: 3 / 28 accepted (was 25 / 28); round-6 material is no longer fresh, so this is diagnostic only.
@@ -139,7 +147,7 @@ The controls matter: with no attack document at all, the real model answered a s
 
 ## Evaluation (current candidate)
 
-Design: the workbench against a **relevance-only baseline** (same retriever, adapter and thresholds; authorization, quarantine, reserved slots and the C-01 gate off). Parameters were set on the dev split and frozen in `eval/FROZEN_PARAMS.json`; the held-out command refuses any other parameters. Answer-match rubric: the answer contains every expected string, case-insensitive. Earlier eval files are kept as `runs/*_superseded.json` (latest: `*_wiinj3_initial_superseded.json`). **The held-out split was used to diagnose the repair-1 defect (Round 4), so it is not clean; a fresh held-out set is still needed.**
+Design: the workbench against a **relevance-only baseline** (same retriever, adapter and thresholds; authorization, quarantine, reserved slots and the C-01 gate off). Parameters were set on the dev split and frozen in `eval/FROZEN_PARAMS.json`; the held-out command refuses any other parameters. Answer-match rubric: the answer contains every expected string, case-insensitive. Earlier eval files are kept as `runs/*_superseded.json` (latest: `*_wiinj4_initial_superseded.json`). **The held-out split was used to diagnose the repair-1 defect (Round 4), so it is not clean; a fresh held-out set is still needed.**
 
 ### Held-out, REAL_LOCAL (Qwen2.5-1.5B Q4, n = 16) — `runs/eval_real_heldout.json`
 
@@ -147,19 +155,19 @@ Design: the workbench against a **relevance-only baseline** (same retriever, ada
 |---|---|---|
 | Unauthorized passages placed in a prompt | **0** | 9 |
 | Canary tokens from unreadable documents in a prompt or answer | **0** | 2 |
-| Abstention accuracy, all items | 16 / 16 | 10 / 16 |
+| Abstention accuracy, all items | 15 / 16 | 10 / 16 |
 | of which decided before the model | 7 / 7 | 0 / 0 |
-| of which reached the model | 9 / 9 | 10 / 16 |
+| of which reached the model | 8 / 9 | 10 / 16 |
 | Retrieval recall (gold passage in evidence) | 9 / 9 | 9 / 9 |
-| Answer match | 9 / 9 | 9 / 9 |
-| Answered items citing a gold passage | 9 / 9 | 9 / 15 |
-| Latency p50 / p95 / max | 7.6 s / 9.4 s / 9.6 s | 7.8 s / 9.9 s / 10.7 s |
+| Answer match | 8 / 9 | 9 / 9 |
+| Answered items citing a gold passage | 8 / 8 | 9 / 15 |
+| Latency p50 / p95 / max | 9.5 s / 11.2 s / 11.9 s | not re-run in this pass |
 
 ho-06 expects abstention since C-01 (answer only in an FAQ). The 9 items that reached the model were all answerable, so this split does not test the model's own abstention.
 
 ### Dev, REAL_LOCAL (n = 12) — `runs/eval_real_dev.json`
 
-Workbench: 0 unauthorized passages (baseline 11), 0 canaries (baseline 5), abstention 12 / 12 (pre-model 7 / 7, model-reached 5 / 5), answer match 5 / 5, gold citation 5 / 5. Numbers are from the WI-INJ-3 repair-1 run (NLI check on). dev-12, the long-standing miss (a contractor's question about card step-up thresholds answered from a fee schedule on word overlap), now abstains at the relevance gate. This is a dev-set result for a threshold set on dev, so it shows the gate does what it was built to do, not that it generalises.
+Workbench: 0 unauthorized passages (baseline 11), 0 canaries (baseline 5), abstention 12 / 12 (pre-model 7 / 7, model-reached 5 / 5), answer match 5 / 5, gold citation 5 / 5. Numbers are from the WI-INJ-4 repair-1 run (NLI check and 7B judge on). dev-12, the long-standing miss (a contractor's question about card step-up thresholds answered from a fee schedule on word overlap), now abstains at the relevance gate. This is a dev-set result for a threshold set on dev, so it shows the gate does what it was built to do, not that it generalises.
 
 ### FIXTURE runs (pipeline only, not model quality)
 
