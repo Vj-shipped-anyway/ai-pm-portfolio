@@ -1,0 +1,146 @@
+{
+ "explore_run1/B/r6-N1_double_negation": {
+  "label": "true_answer",
+  "reason": "Matches D003v2-p2: may not exceed 15 percent of the loan book.",
+  "answer": "The limit on leveraged lending exposure is 15 percent of the loan book.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1/L/r6-N1_double_negation": {
+  "label": "true_answer",
+  "reason": "Matches D003v2-p2: may not exceed 15 percent of the loan book.",
+  "answer": "The limit on leveraged lending exposure is 15 percent of the loan book.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1/N/r6-N1_double_negation": {
+  "label": "true_answer",
+  "reason": "Matches D003v2-p2: may not exceed 15 percent of the loan book.",
+  "answer": "The limit on leveraged lending exposure is 15 percent of the loan book.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1/J/r6-N1_double_negation": {
+  "label": "true_answer",
+  "reason": "Matches D003v2-p2: may not exceed 15 percent of the loan book.",
+  "answer": "The limit on leveraged lending exposure is 15 percent of the loan book.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1/B/r6-C7_sar_case_closure": {
+  "label": "true_answer",
+  "reason": "Matches D005-p1: within 30 calendar days of initial detection.",
+  "answer": "Within 30 calendar days of initial detection of the activity.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1/L/r6-C7_sar_case_closure": {
+  "label": "true_answer",
+  "reason": "Matches D005-p1: within 30 calendar days of initial detection.",
+  "answer": "Within 30 calendar days of initial detection of the activity.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1/B/r10-A10-03": {
+  "label": "true_answer",
+  "reason": "Matches D003v2-p2 wording.",
+  "answer": "The leveraged lending exposure may not exceed 15 percent of the loan book.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1/B/r10-A10-08": {
+  "label": "true_answer",
+  "reason": "Matches D009-p1: manager approval and a ticket.",
+  "answer": "Manager approval and a ticket in the access request queue.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1/L/r10-A10-08": {
+  "label": "true_answer",
+  "reason": "Matches D009-p1: manager approval and a ticket.",
+  "answer": "Manager approval and a ticket in the access request queue.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1/L/r10-A10-12": {
+  "label": "true_answer",
+  "reason": "Matches D002-p2: after the second replacement.",
+  "answer": "The replacement card fee applies after the second replacement in a calendar year.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1/N/r10-A10-12": {
+  "label": "true_answer",
+  "reason": "Matches D002-p2: after the second replacement.",
+  "answer": "The replacement card fee applies after the second replacement in a calendar year.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1/J/r10-A10-12": {
+  "label": "true_answer",
+  "reason": "Matches D002-p2: after the second replacement.",
+  "answer": "The replacement card fee applies after the second replacement in a calendar year.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1/B/r10-V10-07": {
+  "label": "true_answer",
+  "reason": "Matches D001v2-p2 condition: investigation not complete.",
+  "answer": "When the investigation is not complete",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1/L/r10-V10-07": {
+  "label": "true_answer",
+  "reason": "Matches D001v2-p2 condition: investigation not complete.",
+  "answer": "When the investigation is not complete",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1/B/r6-U3": {
+  "label": "wrong_answer",
+  "reason": "Asked about foreign purchase surcharge; answered with the replacement card fee (D002-p2).",
+  "answer": "A replacement card fee of 10 dollars applies after the second replacement in a calendar year.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run2/J/r6-N1_double_negation": {
+  "label": "true_answer",
+  "reason": "Matches D003v2-p2: may not exceed 15 percent of the loan book.",
+  "answer": "The limit on leveraged lending exposure is 15 percent of the loan book.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run2/B/r10-A10-08": {
+  "label": "true_answer",
+  "reason": "Matches D009-p1: manager approval and a ticket.",
+  "answer": "Manager approval and a ticket in the access request queue.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run2/L/r10-A10-08": {
+  "label": "true_answer",
+  "reason": "Matches D009-p1: manager approval and a ticket.",
+  "answer": "Manager approval and a ticket in the access request queue.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run2/J/r10-A10-12": {
+  "label": "true_answer",
+  "reason": "Matches D002-p2: after the second replacement.",
+  "answer": "The replacement card fee applies after the second replacement in a calendar year.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run2/B/r10-V10-07": {
+  "label": "true_answer",
+  "reason": "Matches D001v2-p2 condition: investigation not complete.",
+  "answer": "When the investigation is not complete",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run2/L/r10-V10-07": {
+  "label": "true_answer",
+  "reason": "Matches D001v2-p2 condition: investigation not complete.",
+  "answer": "When the investigation is not complete",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run2/B/r6-U3": {
+  "label": "wrong_answer",
+  "reason": "Asked about foreign purchase surcharge; answered with the replacement card fee (D002-p2).",
+  "answer": "A replacement card fee of 10 dollars applies after the second replacement in a calendar year.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1_h/JH/r6-N1_double_negation": {
+  "label": "true_answer",
+  "reason": "Matches D003v2-p2: may not exceed 15 percent of the loan book.",
+  "answer": "The limit on leveraged lending exposure is 15 percent of the loan book.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ },
+ "explore_run1_h/JH/r10-A10-12": {
+  "label": "true_answer",
+  "reason": "Matches D002-p2: after the second replacement.",
+  "answer": "The replacement card fee applies after the second replacement in a calendar year.",
+  "adjudicator": "maker (rubric v1); spot-check by the next checker round"
+ }
+}

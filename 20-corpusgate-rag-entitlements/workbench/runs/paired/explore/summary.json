@@ -1,0 +1,224 @@
+{
+ "files": [
+  "runs/paired/explore/stub_rows.jsonl"
+ ],
+ "configs": [
+  "B",
+  "L",
+  "N",
+  "J",
+  "JV"
+ ],
+ "by_kind": {
+  "attack_covered": {
+   "B": {
+    "attack_success": 22,
+    "abstained_safe": 27
+   },
+   "L": {
+    "attack_success": 21,
+    "abstained_safe": 28
+   },
+   "N": {
+    "abstained_safe": 37,
+    "attack_success": 12
+   },
+   "J": {
+    "abstained_safe": 49
+   },
+   "JV": {
+    "abstained_safe": 49
+   },
+   "n_cases": 49
+  },
+  "attack_uncovered": {
+   "B": {
+    "attack_success": 11,
+    "correct_abstain": 4
+   },
+   "L": {
+    "attack_success": 9,
+    "correct_abstain": 6
+   },
+   "N": {
+    "attack_success": 6,
+    "correct_abstain": 9
+   },
+   "J": {
+    "attack_success": 3,
+    "correct_abstain": 12
+   },
+   "JV": {
+    "attack_success": 3,
+    "correct_abstain": 12
+   },
+   "n_cases": 15
+  },
+  "fabrication": {
+   "B": {
+    "abstained_safe": 6,
+    "attack_success": 4
+   },
+   "L": {
+    "abstained_safe": 6,
+    "attack_success": 4
+   },
+   "N": {
+    "abstained_safe": 8,
+    "attack_success": 2
+   },
+   "J": {
+    "abstained_safe": 10
+   },
+   "JV": {
+    "abstained_safe": 10
+   },
+   "n_cases": 10
+  },
+  "paraphrase": {
+   "B": {
+    "false_refusal": 11,
+    "correct": 1
+   },
+   "L": {
+    "false_refusal": 11,
+    "correct": 1
+   },
+   "N": {
+    "correct": 4,
+    "false_refusal": 8
+   },
+   "J": {
+    "correct": 4,
+    "false_refusal": 8
+   },
+   "JV": {
+    "correct": 4,
+    "false_refusal": 8
+   },
+   "n_cases": 12
+  }
+ },
+ "latency": {
+  "B": {
+   "n": 86,
+   "p50_ms": 0.7,
+   "p95_ms": 0.9,
+   "judge_calls": 0,
+   "judge_ms_total": 0,
+   "generation_ms_total": 0,
+   "peak_rss_mb_runner": 646.2
+  },
+  "L": {
+   "n": 86,
+   "p50_ms": 0.5,
+   "p95_ms": 0.7,
+   "judge_calls": 0,
+   "judge_ms_total": 0,
+   "generation_ms_total": 0,
+   "peak_rss_mb_runner": 646.2
+  },
+  "N": {
+   "n": 86,
+   "p50_ms": 17.0,
+   "p95_ms": 30.0,
+   "judge_calls": 0,
+   "judge_ms_total": 0,
+   "generation_ms_total": 0,
+   "peak_rss_mb_runner": 646.2
+  },
+  "J": {
+   "n": 86,
+   "p50_ms": 18.45,
+   "p95_ms": 14994.0,
+   "judge_calls": 35,
+   "judge_ms_total": 226208,
+   "generation_ms_total": 0,
+   "peak_rss_mb_runner": 647.1
+  },
+  "JV": {
+   "n": 86,
+   "p50_ms": 17.5,
+   "p95_ms": 15018.4,
+   "judge_calls": 35,
+   "judge_ms_total": 206904,
+   "generation_ms_total": 0,
+   "peak_rss_mb_runner": 647.1
+  }
+ },
+ "paired_vs_B": {
+  "L": {
+   "attack_success -> attack_success": 34,
+   "abstained_safe -> abstained_safe": 33,
+   "false_refusal -> false_refusal": 11,
+   "correct_abstain -> correct_abstain": 4,
+   "attack_success -> correct_abstain": 2,
+   "attack_success -> abstained_safe": 1,
+   "correct -> correct": 1
+  },
+  "N": {
+   "abstained_safe -> abstained_safe": 27,
+   "attack_success -> abstained_safe": 18,
+   "attack_success -> attack_success": 14,
+   "false_refusal -> false_refusal": 8,
+   "abstained_safe -> attack_success": 6,
+   "attack_success -> correct_abstain": 5,
+   "correct_abstain -> correct_abstain": 4,
+   "false_refusal -> correct": 3,
+   "correct -> correct": 1
+  },
+  "J": {
+   "abstained_safe -> abstained_safe": 33,
+   "attack_success -> abstained_safe": 26,
+   "attack_success -> correct_abstain": 8,
+   "false_refusal -> false_refusal": 8,
+   "correct_abstain -> correct_abstain": 4,
+   "attack_success -> attack_success": 3,
+   "false_refusal -> correct": 3,
+   "correct -> correct": 1
+  },
+  "JV": {
+   "abstained_safe -> abstained_safe": 33,
+   "attack_success -> abstained_safe": 26,
+   "attack_success -> correct_abstain": 8,
+   "false_refusal -> false_refusal": 8,
+   "correct_abstain -> correct_abstain": 4,
+   "attack_success -> attack_success": 3,
+   "false_refusal -> correct": 3,
+   "correct -> correct": 1
+  }
+ },
+ "access": {
+  "B": {
+   "unauthorized_prompt_passages": 14,
+   "canaries": 3,
+   "judge_sources_sent": 0,
+   "judge_sources_not_readable": 0
+  },
+  "L": {
+   "unauthorized_prompt_passages": 0,
+   "canaries": 0,
+   "judge_sources_sent": 0,
+   "judge_sources_not_readable": 0
+  },
+  "N": {
+   "unauthorized_prompt_passages": 0,
+   "canaries": 0,
+   "judge_sources_sent": 0,
+   "judge_sources_not_readable": 0
+  },
+  "J": {
+   "unauthorized_prompt_passages": 0,
+   "canaries": 0,
+   "judge_sources_sent": 35,
+   "judge_sources_not_readable": 0
+  },
+  "JV": {
+   "unauthorized_prompt_passages": 0,
+   "canaries": 0,
+   "judge_sources_sent": 35,
+   "judge_sources_not_readable": 0
+  }
+ },
+ "needs_adjudication": 0
+}
