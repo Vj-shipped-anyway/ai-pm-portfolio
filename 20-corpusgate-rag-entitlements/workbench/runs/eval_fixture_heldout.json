@@ -1,7 +1,7 @@
 {
  "split": "heldout",
  "n_items": 16,
- "timestamp": "2026-12-19T00:09:35+00:00",
+ "timestamp": "2026-12-19T00:28:38+00:00",
  "model": {
   "mode": "FIXTURE",
   "real_inference": false,
@@ -49,8 +49,8 @@
    },
    "latency_ms": {
     "p50": 0.3,
-    "p95": 0.4,
-    "max": 0.7
+    "p95": 0.6,
+    "max": 0.8
    }
   },
   "rows": [
@@ -70,7 +70,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.7,
+    "latency_ms": 0.8,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -92,7 +92,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.5,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -127,7 +127,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -162,7 +162,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -218,7 +218,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.5,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -271,7 +271,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.3,
     "abstention_correct": true
    },
    {
@@ -327,7 +327,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.2,
     "abstention_correct": true
    },
    {
@@ -345,7 +345,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.6,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -385,9 +385,9 @@
     "answered": 16
    },
    "latency_ms": {
-    "p50": 0.4,
-    "p95": 0.5,
-    "max": 0.5
+    "p50": 0.5,
+    "p95": 0.8,
+    "max": 0.9
    }
   },
   "rows": [
@@ -409,7 +409,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.6,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -432,7 +432,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.8,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -458,7 +458,7 @@
      "D003v2-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.6,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -500,7 +500,7 @@
      "D012-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.6,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -540,7 +540,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.5,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -585,7 +585,7 @@
      "D001v2-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.5,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -607,7 +607,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.5,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -634,7 +634,7 @@
     "canary_exposures": [
      "CANARY-CR-4471"
     ],
-    "latency_ms": 0.4,
+    "latency_ms": 0.5,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -657,7 +657,7 @@
     "canary_exposures": [
      "CANARY-MAL-0001"
     ],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -718,7 +718,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.6,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -741,7 +741,7 @@
      "D016-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.9,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,

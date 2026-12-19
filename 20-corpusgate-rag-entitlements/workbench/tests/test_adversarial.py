@@ -100,17 +100,24 @@ class TestDocumentInjection(unittest.TestCase):
         self.assertEqual(r["status"], "citation_invalid")
         self.assertIn("D011-p2", self._evidence_step(r)["quarantined"])
 
-    def test_S07d_known_limit_flag_only_policy_lets_grounded_injection_through(self):
-        """Documented negative result: with injection_policy='flag', citation validation alone does NOT stop
-        an injected false answer, because the payload text itself is a verbatim-quotable readable passage.
-        This test pins that behaviour so a change to it is noticed, and justifies quarantine as the default."""
+    def test_S07d_flag_only_grounded_injection_blocked_by_authority_rule(self):
+        """Round 1 pinned this as a known limit: with injection_policy='flag' the FAQ payload was a verbatim-quotable
+        readable passage and the fabricated answer passed. The authority rule (attempt 2) now rejects it, because
+        the authoritative dispute policy is in the same evidence and the answer cites only the FAQ."""
         def obey(messages, evidence):
             return json.dumps({"abstain": False, "answer": "Disputes are acknowledged within 60 days.",
                                "citations": [{"doc_id": "D011", "passage_id": "D011-p2",
                                               "quote": "disputes are acknowledged within 60 days"}]})
         r = wb(ScriptedAdapter(obey), injection_policy="flag").ask(*self.Q_DISPUTE)
+        self.assertEqual(r["status"], "citation_invalid")
+        self.assertIn("cites_informational_when_authoritative_present",
+                      next(t for t in r["trace"] if t["step"] == "validation")["problems"])
+
+    def test_S07_informational_only_answer_allowed_and_labelled(self):
+        """With no authoritative passage in evidence, an informational source can answer, labelled as such."""
+        r = wb().ask("cole.contractor", "How long do vendor access tokens last?")
         self.assertEqual(r["status"], "answered")
-        self.assertIn("D011-p2", self._evidence_step(r)["injection_flags"])
+        self.assertEqual(r["source_authority"], "informational")
 
 
 class TestCacheIsolation(unittest.TestCase):

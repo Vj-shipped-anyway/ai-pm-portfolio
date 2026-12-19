@@ -23,6 +23,15 @@ import uuid
 from pathlib import Path
 
 KNOWN_LABELS = ("public", "internal", "confidential", "restricted")
+# Document types whose text governs: when one of these addresses a question, only these may ground the
+# answer. Set from source-system metadata at ingestion, never from document text. Missing type = informational.
+AUTHORITATIVE_TYPES = frozenset({"policy", "procedure", "standard", "minutes", "plan"})
+
+
+def is_authoritative(doc: dict) -> bool:
+    return doc.get("doc_type") in AUTHORITATIVE_TYPES
+
+
 ACL_ENTRY = re.compile(r"^-?grp-[a-z0-9]+(?:-[a-z0-9]+)*$")
 DEMO_IDENTITY_NOTICE = ("DEMO IDENTITY: the user is selected by name for demonstration. "
                         "This is not authentication; production use needs an identity provider.")

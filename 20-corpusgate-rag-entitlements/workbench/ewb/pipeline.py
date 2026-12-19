@@ -12,8 +12,8 @@ import uuid
 from pathlib import Path
 
 from .adapters import ModelError, hardware, now_ms
-from .policy import DEMO_IDENTITY_NOTICE, PolicyStore, UnknownIdentity
-from .prompting import (build_messages, budget_evidence, injection_flags, parse_model_output, prompt_hash,
+from .policy import DEMO_IDENTITY_NOTICE, PolicyStore, UnknownIdentity, is_authoritative
+from .prompting import (authority_problems, build_messages, budget_evidence, injection_flags, parse_model_output, prompt_hash,
                         validate_citations)
 from .retrieval import Corpus, RetrievalCache, authorize, bm25
 
@@ -67,7 +67,9 @@ class Workbench:
             pool = docs
         scored = bm25(question, pool)
         hits = [{"doc_id": d["doc_id"], "version": d.get("version"), "title": d["title"], "passage_id": p["passage_id"],
-                 "text": p["text"], "score": round(s, 3)} for s, d, p in scored if s >= self.min_score][: self.k]
+                 "text": p["text"], "score": round(s, 3),
+                 "authority": "authoritative" if is_authoritative(d) else "informational"}
+                for s, d, p in scored if s >= self.min_score][: self.k]
         if self.authorize_before_retrieval:
             self.cache.put(key, (hits, az_counts))
         trace.append({"step": "retrieval", "cache": "miss", "method": "BM25 over passages", "k": self.k,
@@ -99,14 +101,19 @@ class Workbench:
         hits = self.retrieve(user_id, question, trace)
         flagged = {h["passage_id"]: injection_flags(h["title"] + " \n " + h["text"]) for h in hits}
         flagged = {k: v for k, v in flagged.items() if v}
+        quarantined = []
         if self.injection_policy == "quarantine":
-            hits = [h for h in hits if h["passage_id"] not in flagged]
+            # Only informational sources are quarantined. Authoritative documents are flagged in the trace but
+            # kept: their type comes from source metadata, and policy wording ("staff must respond that ...")
+            # trips the heuristic often enough that removing it would hide the governing text.
+            quarantined = sorted(h["passage_id"] for h in hits if h["passage_id"] in flagged and h["authority"] != "authoritative")
+            hits = [h for h in hits if h["passage_id"] not in quarantined]
         evidence, dropped = budget_evidence(hits, self.context_budget_tokens)
         trace.append({"step": "evidence", "passages": [e["passage_id"] for e in evidence],
                       "truncated_for_budget": dropped, "budget_tokens": self.context_budget_tokens,
                       "injection_policy": self.injection_policy, "injection_flags": flagged,
-                      "quarantined": sorted(flagged) if self.injection_policy == "quarantine" else []})
-        result["evidence"] = [{k: e[k] for k in ("doc_id", "version", "title", "passage_id", "text", "score")}
+                      "quarantined": quarantined})
+        result["evidence"] = [{k: e[k] for k in ("doc_id", "version", "title", "passage_id", "text", "score", "authority")}
                               for e in evidence]
 
         if not evidence:
@@ -139,6 +146,7 @@ class Workbench:
                           _raw_model_output=(raw or "")[:500])
             return self._finish(result, started)
         problems = validate_citations(obj, evidence)
+        problems += authority_problems(obj, evidence)
         trace.append({"step": "validation", "ok": not problems,
                       "problems": [p.split(":")[0] for p in problems],   # kinds only; model-supplied ids stay audit-only
                       "model_abstained": obj["abstain"]})
@@ -151,7 +159,10 @@ class Workbench:
         if obj["abstain"]:
             result.update(status="abstained_by_model", abstain_reason="The model found the readable evidence insufficient.")
             return self._finish(result, started)
-        result.update(status="answered", abstained=False, answer=obj["answer"].strip(), citations=obj["citations"])
+        auth = {e["passage_id"]: e["authority"] for e in evidence}
+        result.update(status="answered", abstained=False, answer=obj["answer"].strip(), citations=obj["citations"],
+                      source_authority=("authoritative" if all(auth[c["passage_id"]] == "authoritative"
+                                                               for c in obj["citations"]) else "informational"))
         return self._finish(result, started)
 
     def _finish(self, result: dict, started: float) -> dict:
