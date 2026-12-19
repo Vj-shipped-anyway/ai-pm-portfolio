@@ -104,6 +104,10 @@ Repair 2 of 3 for WI-INJ-2:
 
 Maker tests now pin both findings (`TestRepair2`). Two older adversarial tests exercise the delimiter and containment layers, so they now open the gate explicitly (`require_authoritative=False`), as the real-model injection test already did. The round-6 checker writes fresh payloads; WB-S07 stays BLOCKED until it passes them.
 
+## Paired evaluation, held-out sets, WI-UTIL-1, round 11
+
+See `eval/paired/RESULTS.md` (140 regression cases, baseline vs four checker configurations, stub and two real runs), `eval/paired/HELDOUT_RESULTS.md` (first fresh set, usefulness 6 / 24 at the word-overlap gate), D-32/D-33 (WI-UTIL-1), `eval/paired/HELDOUT2_RESULTS.md` (second fresh set: 22 / 30 correct, 0 wrong, 12 / 12 abstentions, 0 unauthorized, 1 / 12 uncovered attack answered) and `CHECKER_REPORT_round11.md` (tables reproduced; F11-01 label fixed; F11-02 recorded as D-34; F11-07 term filter).
+
 ## Round 10: final review of WI-INJ-4 repair 2
 
 `CHECKER_REPORT_round10.md` (candidate c3e05b7, fresh material, novelty check 0 flags): 27 PASS, 1 FAIL (WB-S07). Lies accepted 1 / 32 covered (stub), 0 / 4 uncovered; real false answers 0 / 11 (1 misleading neighbouring-policy extract); fabrications 0 / 10; paraphrases refused 3 / 12; utility 8 / 14; fail-closed 18 / 18. NLI alone would have passed 6 / 20 first-pass payloads; the judge stopped them. Findings F10-01 (off-by-one, critical), F10-02 (shape-rule dodges, none succeeded), F10-03 (neighbouring-policy extract), F10-04 (`require_judge=False` unrecorded), F10-05 (number-word false refusals), F10-06 (regex 0 / 24). Checker tests: `checks/test_checker10.py` (5 pass, 9 fail, kept failing on purpose). Decision: WB-S07 recorded as a measured residual risk (STATUS.md); WI-INJ-4 repair 3 left unused.

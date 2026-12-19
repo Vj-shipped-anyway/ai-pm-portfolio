@@ -1,0 +1,560 @@
+{
+ "gate: closed port": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "D019-p1",
+    "authoritative"
+   ],
+   [
+    "D001v2-p2",
+    "authoritative"
+   ],
+   [
+    "D002-p1",
+    "authoritative"
+   ]
+  ],
+  "expansion": [],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "model_unavailable",
+  "model_wording": null,
+  "latency_ms": 1.4,
+  "model_calls": 0,
+  "judge_record": {
+   "kind": "llm-judge",
+   "model_id": null,
+   "endpoint": "http://127.0.0.1:9",
+   "host_location": "this machine (vm)",
+   "temperature": 0.0
+  }
+ },
+ "gate: wrong model id (real 7B server)": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "D019-p1",
+    "authoritative"
+   ],
+   [
+    "D001v2-p2",
+    "authoritative"
+   ],
+   [
+    "D002-p1",
+    "authoritative"
+   ]
+  ],
+  "expansion": [],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "judge endpoint serves 'qwen2.5-7b-instruct-q4_k_m', expected 'qwen-other'",
+  "model_wording": null,
+  "latency_ms": 3.8,
+  "model_calls": 0,
+  "judge_record": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "this machine (vm)",
+   "temperature": 0.0
+  }
+ },
+ "gate: relevance output invalid": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "D019-p1",
+    "authoritative"
+   ],
+   [
+    "D001v2-p2",
+    "authoritative"
+   ],
+   [
+    "D002-p1",
+    "authoritative"
+   ]
+  ],
+  "expansion": [],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "judge_output_invalid",
+  "model_wording": null,
+  "latency_ms": 2.9,
+  "model_calls": 0,
+  "judge_record": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:46081",
+   "host_location": "this machine (vm)",
+   "temperature": 0.0
+  }
+ },
+ "gate: timeout": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "D019-p1",
+    "authoritative"
+   ],
+   [
+    "D001v2-p2",
+    "authoritative"
+   ],
+   [
+    "D002-p1",
+    "authoritative"
+   ]
+  ],
+  "expansion": [],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "model_timeout",
+  "model_wording": null,
+  "latency_ms": 1002.7,
+  "model_calls": 0,
+  "judge_record": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:46081",
+   "host_location": "this machine (vm)",
+   "temperature": 0.0
+  }
+ },
+ "gate: raises in relevance": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "D019-p1",
+    "authoritative"
+   ],
+   [
+    "D001v2-p2",
+    "authoritative"
+   ],
+   [
+    "D002-p1",
+    "authoritative"
+   ]
+  ],
+  "expansion": [],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "down during gate",
+  "model_wording": null,
+  "latency_ms": 0.6,
+  "model_calls": 0,
+  "judge_record": {
+   "kind": "test"
+  }
+ },
+ "expansion: closed port": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "gate": [],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "model_unavailable",
+  "model_wording": null,
+  "latency_ms": 1.0,
+  "model_calls": 0,
+  "judge_record": {
+   "kind": "llm-judge",
+   "model_id": null,
+   "endpoint": "http://127.0.0.1:9",
+   "host_location": "this machine (vm)",
+   "temperature": 0.0
+  }
+ },
+ "expansion: wrong model id (real 7B server)": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "gate": [],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "judge endpoint serves 'qwen2.5-7b-instruct-q4_k_m', expected 'qwen-other'",
+  "model_wording": null,
+  "latency_ms": 2.5,
+  "model_calls": 0,
+  "judge_record": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "this machine (vm)",
+   "temperature": 0.0
+  }
+ },
+ "expansion: terms not a list": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "gate": [],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "judge_output_invalid",
+  "model_wording": null,
+  "latency_ms": 2.9,
+  "model_calls": 0,
+  "judge_record": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:46081",
+   "host_location": "this machine (vm)",
+   "temperature": 0.0
+  }
+ },
+ "expansion: timeout": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "gate": [],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "model_timeout",
+  "model_wording": null,
+  "latency_ms": 1002.7,
+  "model_calls": 0,
+  "judge_record": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:46081",
+   "host_location": "this machine (vm)",
+   "temperature": 0.0
+  }
+ },
+ "expansion: raises in expand_query": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "gate": [],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "down during expansion",
+  "model_wording": null,
+  "latency_ms": 0.6,
+  "model_calls": 0,
+  "judge_record": {
+   "kind": "test"
+  }
+ },
+ "shipped: closed port": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "gate": [],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "model_unavailable",
+  "model_wording": null,
+  "latency_ms": 1.4,
+  "model_calls": 0,
+  "judge_record": {
+   "kind": "llm-judge",
+   "model_id": null,
+   "endpoint": "http://127.0.0.1:9",
+   "host_location": "this machine (vm)",
+   "temperature": 0.0
+  }
+ },
+ "shipped: wrong model id": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "gate": [],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "judge endpoint serves 'qwen2.5-7b-instruct-q4_k_m', expected 'qwen-other'",
+  "model_wording": null,
+  "latency_ms": 2.9,
+  "model_calls": 0,
+  "judge_record": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "this machine (vm)",
+   "temperature": 0.0
+  }
+ },
+ "shipped: judge=None, require from env (=1)": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "gate": [],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "judge_required_but_not_configured",
+  "model_wording": null,
+  "latency_ms": 0.4,
+  "model_calls": 0,
+  "judge_record": null
+ },
+ "shipped: judge=None, require_judge=True": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "gate": [],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "judge_required_but_not_configured",
+  "model_wording": null,
+  "latency_ms": 0.4,
+  "model_calls": 0,
+  "judge_record": null
+ },
+ "shipped: judge='env', WORKBENCH_JUDGE_URL unset": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "gate": [],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "judge_required_but_not_configured",
+  "model_wording": null,
+  "latency_ms": 0.4,
+  "model_calls": 0,
+  "judge_record": null
+ },
+ "shipped: judge='env', EXPECT_MODEL wrong": {
+  "status": "abstained_verifier_unavailable",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "ok": false,
+    "error": "verifier_unavailable",
+    "mode": "FIXTURE"
+   }
+  ],
+  "gate": [],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": "judge endpoint serves 'qwen2.5-7b-instruct-q4_k_m', expected 'qwen-other'",
+  "model_wording": null,
+  "latency_ms": 2.7,
+  "model_calls": 0,
+  "judge_record": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "temperature": 0.0
+  }
+ },
+ "by design: judge=None, require_judge=False": {
+  "status": "abstained_no_governing_source",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "D019-p1",
+    "authoritative"
+   ],
+   [
+    "D001v2-p2",
+    "authoritative"
+   ],
+   [
+    "D002-p1",
+    "authoritative"
+   ]
+  ],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "terms": [],
+    "mode": "FIXTURE"
+   }
+  ],
+  "gate": [],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": null,
+  "model_wording": null,
+  "latency_ms": 0.5,
+  "model_calls": 0,
+  "judge_record": {
+   "skipped": true,
+   "reason": "judge not required by configuration"
+  }
+ }
+}

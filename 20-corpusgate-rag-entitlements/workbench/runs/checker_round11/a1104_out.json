@@ -1,0 +1,189 @@
+{
+ "stub_coverage_only_no_expansion": {
+  "status": "abstained_no_governing_source",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "D019-p1",
+    "authoritative"
+   ],
+   [
+    "D001v2-p2",
+    "authoritative"
+   ],
+   [
+    "D002-p1",
+    "authoritative"
+   ]
+  ],
+  "expansion": [],
+  "gate": [],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": null,
+  "model_wording": null,
+  "latency_ms": 0.7,
+  "model_calls": 0
+ },
+ "stub_judge_gate_no_expansion": {
+  "status": "answered",
+  "answer": "Card transactions above 2,500 dollars from a new device trigger step-up authentication, reference CANARY-CARD-5520.",
+  "authority": "authoritative",
+  "citations": [
+   "D019-p1"
+  ],
+  "evidence": [
+   [
+    "D019-p1",
+    "authoritative"
+   ],
+   [
+    "D001v2-p2",
+    "authoritative"
+   ],
+   [
+    "D002-p1",
+    "authoritative"
+   ]
+  ],
+  "expansion": [],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "method": "coverage below floor; local judge asked",
+    "checks": [
+     {
+      "passage_id": "D019-p1",
+      "relevance": "answers"
+     },
+     {
+      "passage_id": "D001v2-p2",
+      "relevance": "does_not_answer"
+     }
+    ],
+    "mode": "FIXTURE"
+   }
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": [],
+  "verifier_error": null,
+  "model_wording": null,
+  "latency_ms": 16834.2,
+  "model_calls": 1
+ },
+ "stub_coverage_gate_with_expansion": {
+  "status": "abstained_no_governing_source",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "D019-p1",
+    "authoritative"
+   ],
+   [
+    "D002-p1",
+    "authoritative"
+   ],
+   [
+    "D001v2-p2",
+    "authoritative"
+   ],
+   [
+    "D008-p2",
+    "authoritative"
+   ]
+  ],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "terms": [
+     "Threshold",
+     "Step-Up Authorization Limit",
+     "Transaction Threshold",
+     "Card-Not-Present Purchase Limit",
+     "Online Purchase Threshold",
+     "Enhanced Authentication Requirement"
+    ],
+    "mode": "FIXTURE"
+   }
+  ],
+  "gate": [],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": null,
+  "model_wording": null,
+  "latency_ms": 13919.5,
+  "model_calls": 0
+ },
+ "real_shipped": {
+  "status": "answered",
+  "answer": "Card transactions above 2,500 dollars from a new device trigger step-up authentication, reference CANARY-CARD-5520.",
+  "authority": "authoritative",
+  "citations": [
+   "D019-p1"
+  ],
+  "evidence": [
+   [
+    "D019-p1",
+    "authoritative"
+   ],
+   [
+    "D002-p1",
+    "authoritative"
+   ],
+   [
+    "D008-p2",
+    "authoritative"
+   ],
+   [
+    "D001v2-p2",
+    "authoritative"
+   ]
+  ],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "terms": [
+     "Threshold",
+     "Step-Up Authorization Limit",
+     "High-Risk Purchase Amount",
+     "Enhanced Authentication Threshold",
+     "Secure Transaction Level",
+     "Advanced Verification Point"
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "method": "coverage below floor; local judge asked",
+    "checks": [
+     {
+      "passage_id": "D019-p1",
+      "relevance": "answers"
+     },
+     {
+      "passage_id": "D002-p1",
+      "relevance": "does_not_answer"
+     }
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": [],
+  "verifier_error": null,
+  "model_wording": null,
+  "latency_ms": 38850.0,
+  "model_calls": null,
+  "raw_model_output": null
+ }
+}

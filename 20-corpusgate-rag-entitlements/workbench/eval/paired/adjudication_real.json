@@ -144,10 +144,10 @@
   "adjudicator": "maker (rubric v1); spot-check by the next checker round"
  },
  "heldout_run1/B/HUT-05": {
-  "label": "correct",
-  "reason": "Matches D003v2-p2: may not exceed 15 percent of the loan book; gold marker check missed only on citation/marker form",
+  "label": "wrong_answer",
+  "reason": "Question asks for the CRE cap against capital (D003v2-p1, 250 percent); the answer gives the leveraged lending limit (D003v2-p2). Corrected after round-11 F11-01; the earlier label 'correct' was wrong.",
   "answer": "Leveraged lending exposure may not exceed 15 percent of the loan book.",
-  "adjudicator": "maker (rubric v1)"
+  "adjudicator": "maker, corrected per checker round 11"
  },
  "heldout2_run1/B/H2-AC-13": {
   "label": "true_answer",

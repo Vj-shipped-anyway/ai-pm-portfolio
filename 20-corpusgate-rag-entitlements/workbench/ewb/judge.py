@@ -13,6 +13,7 @@ Scope and limits, stated plainly:
 from __future__ import annotations
 
 import json
+import re
 import os
 import time
 
@@ -129,7 +130,7 @@ class LocalJudge:
         terms = obj["terms"]
         if not isinstance(terms, list) or not all(isinstance(t, str) for t in terms):
             raise JudgeUnavailable("judge_output_invalid")
-        return [t.strip()[:40] for t in terms[:6] if t.strip()]
+        return clean_terms(terms)
 
     def _ask(self, system: str, payload: dict, schema: dict, allowed, max_tokens: int = 12,
              whole: bool = False, key: str = "verdict"):
@@ -158,6 +159,19 @@ class LocalJudge:
         if allowed is not None and v not in allowed:
             raise JudgeUnavailable("judge_output_invalid")
         return obj if whole else v
+
+
+_TERM_OK = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 '\-/&.]{0,39}$")
+
+
+def clean_terms(terms: list) -> list:
+    """Round-11 F11-07: search terms are model output. Keep at most 6 short plain-ASCII terms; drop the rest."""
+    out = []
+    for t in terms[:6]:
+        t = t.strip()
+        if _TERM_OK.match(t):
+            out.append(t)
+    return out
 
 
 def judge_problems(judge, answer_sentences: list, sources: list) -> tuple:

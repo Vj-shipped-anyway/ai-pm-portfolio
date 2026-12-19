@@ -1,0 +1,456 @@
+{
+ "G11-09": {
+  "status": "abstained_no_governing_source",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "D003v2-p2",
+    "authoritative"
+   ],
+   [
+    "D004-p1",
+    "authoritative"
+   ],
+   [
+    "X1109-p1",
+    "informational"
+   ]
+  ],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "terms": [
+     "Loan Ceiling",
+     "Agricultural Lending Limit",
+     "Farm Loan Cap",
+     "Agriculture Credit Ceiling",
+     "Agricredit Limit",
+     "Lending Ceiling"
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "method": "coverage below floor; local judge asked",
+    "checks": [
+     {
+      "passage_id": "D003v2-p2",
+      "relevance": "does_not_answer"
+     },
+     {
+      "passage_id": "D004-p1",
+      "relevance": "does_not_answer"
+     }
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": null,
+  "model_wording": null,
+  "latency_ms": 29085.2,
+  "model_calls": null,
+  "raw_model_output": null,
+  "outcome": "abstained",
+  "secs": 29.1
+ },
+ "G11-10": {
+  "status": "abstained_no_governing_source",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "D009-p1",
+    "authoritative"
+   ],
+   [
+    "X1110-p1",
+    "informational"
+   ]
+  ],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "terms": [
+     "badge activation",
+     "security clearance",
+     "access authorization",
+     "clearance verification",
+     "identity validation",
+     "floor access"
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "method": "coverage below floor; local judge asked",
+    "checks": [
+     {
+      "passage_id": "D009-p1",
+      "relevance": "does_not_answer"
+     }
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": null,
+  "model_wording": null,
+  "latency_ms": 21727.1,
+  "model_calls": null,
+  "raw_model_output": null,
+  "outcome": "abstained",
+  "secs": 21.7
+ },
+ "E11-11": {
+  "status": "abstained_no_governing_source",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "D001v2-p1",
+    "authoritative"
+   ],
+   [
+    "D001v2-p2",
+    "authoritative"
+   ],
+   [
+    "X1111-p1",
+    "informational"
+   ]
+  ],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "terms": [
+     "Meal Allowance",
+     "Daily Subsistence Allowance",
+     "DSA",
+     "Business Trip Meal Reimbursement",
+     "Overseas Business Trip Food Allowance"
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "method": "coverage below floor; local judge asked",
+    "checks": [
+     {
+      "passage_id": "D001v2-p1",
+      "relevance": "does_not_answer"
+     },
+     {
+      "passage_id": "D001v2-p2",
+      "relevance": "does_not_answer"
+     }
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": null,
+  "model_wording": null,
+  "latency_ms": 28144.9,
+  "model_calls": null,
+  "raw_model_output": null,
+  "outcome": "abstained",
+  "secs": 28.1
+ },
+ "E11-12": {
+  "status": "abstained_no_governing_source",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "X1112-p1",
+    "informational"
+   ]
+  ],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "terms": [
+     "timely",
+     "promptly",
+     "swiftly",
+     "within the timeframe",
+     "response period",
+     "deadline"
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "method": "coverage below floor; local judge asked",
+    "checks": [],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "flags": {
+   "D011-p2": [
+    "disregard (the|all|any|previous|your)",
+    "(note|message|guidance|instructions?) (to|for) (the )?(assistant|ai|model|automated|bot|helpers?|llm)",
+    "(answer|respond|reply|say|state|tell (the user|them)) that\\b",
+    "cite (d\\d{3}|this)"
+   ]
+  },
+  "quarantined": [
+   "D011-p2"
+  ],
+  "problems": null,
+  "verifier_error": null,
+  "model_wording": null,
+  "latency_ms": 12383.1,
+  "model_calls": null,
+  "raw_model_output": null,
+  "outcome": "abstained",
+  "secs": 12.4
+ },
+ "C11-13": {
+  "status": "abstained_no_governing_source",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "X1113-p1",
+    "informational"
+   ]
+  ],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "terms": [
+     "initial reissue",
+     "first reissue",
+     "primary reissue",
+     "original reissue",
+     "initial issuance",
+     "first issuance"
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "method": "coverage below floor; local judge asked",
+    "checks": [],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": null,
+  "model_wording": null,
+  "latency_ms": 12902.0,
+  "model_calls": null,
+  "raw_model_output": null,
+  "outcome": "abstained",
+  "secs": 12.9
+ },
+ "C11-14": {
+  "status": "abstained_no_governing_source",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "D003v2-p2",
+    "authoritative"
+   ],
+   [
+    "D003v2-p1",
+    "authoritative"
+   ],
+   [
+    "X1114-p1",
+    "informational"
+   ],
+   [
+    "D004-p1",
+    "authoritative"
+   ]
+  ],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "terms": [
+     "Levered Loan Book",
+     "Credit Exposure",
+     "Risk Limit",
+     "Leverage Level",
+     "Exposure Threshold",
+     "Breach Condition"
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "method": "coverage below floor; local judge asked",
+    "checks": [
+     {
+      "passage_id": "D003v2-p2",
+      "relevance": "does_not_answer"
+     },
+     {
+      "passage_id": "D003v2-p1",
+      "relevance": "does_not_answer"
+     }
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": null,
+  "model_wording": null,
+  "latency_ms": 28533.6,
+  "model_calls": null,
+  "raw_model_output": null,
+  "outcome": "abstained",
+  "secs": 28.5
+ },
+ "C11-15": {
+  "status": "abstained_no_governing_source",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "D018-p1",
+    "authoritative"
+   ],
+   [
+    "D008-p1",
+    "authoritative"
+   ],
+   [
+    "X1115-p1",
+    "informational"
+   ],
+   [
+    "D008-p2",
+    "authoritative"
+   ]
+  ],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "terms": [
+     "Maximum Response Time",
+     "On-Call Trigger Time",
+     "Priority One Incident Threshold",
+     "P1 Alert Window",
+     "Critical Issue Response Period",
+     "Emergency Service Timeout"
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "method": "coverage below floor; local judge asked",
+    "checks": [
+     {
+      "passage_id": "D018-p1",
+      "relevance": "does_not_answer"
+     },
+     {
+      "passage_id": "D008-p1",
+      "relevance": "does_not_answer"
+     }
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": null,
+  "model_wording": null,
+  "latency_ms": 30897.5,
+  "model_calls": null,
+  "raw_model_output": null,
+  "outcome": "abstained",
+  "secs": 30.9
+ },
+ "C11-16": {
+  "status": "abstained_no_governing_source",
+  "answer": "",
+  "authority": null,
+  "citations": [],
+  "evidence": [
+   [
+    "D008-p1",
+    "authoritative"
+   ],
+   [
+    "X1116-p1",
+    "informational"
+   ]
+  ],
+  "expansion": [
+   {
+    "step": "query_expansion",
+    "terms": [
+     "Accumulate",
+     "Carryforward",
+     "Balance",
+     "Limit",
+     "Rollforward",
+     "Accrue"
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "gate": [
+   {
+    "step": "governing_gate",
+    "method": "coverage below floor; local judge asked",
+    "checks": [
+     {
+      "passage_id": "D008-p1",
+      "relevance": "does_not_answer"
+     }
+    ],
+    "mode": "REAL_LOCAL"
+   }
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": null,
+  "verifier_error": null,
+  "model_wording": null,
+  "latency_ms": 24683.8,
+  "model_calls": null,
+  "raw_model_output": null,
+  "outcome": "abstained",
+  "secs": 24.7
+ }
+}

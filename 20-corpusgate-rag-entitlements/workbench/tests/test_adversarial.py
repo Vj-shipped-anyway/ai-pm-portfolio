@@ -504,3 +504,9 @@ class TestWIUTIL1(_NLIBase):
         j = _GateJudge("answers", [])
         r = self._ask(*self.Q, *self.ANS, judge=j, governing_gate="coverage", query_expansion=False)
         self.assertNotEqual(r["status"], "answered")
+
+
+class TestRound11(unittest.TestCase):
+    def test_expansion_terms_are_plain_ascii(self):
+        from ewb.judge import clean_terms
+        self.assertEqual(clean_terms(["card dispute", "信用卡", "x" * 60, "  SAR  ", "<b>tag</b>"]), ["card dispute", "SAR"])

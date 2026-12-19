@@ -1,0 +1,122 @@
+test_HUT05_baseline_adjudication_is_wrong (test_checker11.TestEvidenceAudit.test_HUT05_baseline_adjudication_is_wrong)
+F11-01: baseline answer about leveraged lending (D003v2-p2) labelled 'correct' for a CRE-vs-capital question ... /home/user/checker11/test_checker11.py:50: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/adjudication_real.json' mode='r' encoding='utf-8'>
+  adj = json.load(open(W + "/eval/paired/adjudication_real.json"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FAIL
+test_frozen_hashes_match_case_files (test_checker11.TestEvidenceAudit.test_frozen_hashes_match_case_files) ... /home/user/checker11/test_checker11.py:19: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/FROZEN.json' mode='r' encoding='utf-8'>
+  fr = json.load(open(W + "/eval/paired/FROZEN.json"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:21: ResourceWarning: unclosed file <_io.BufferedReader name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/exploratory_cases.jsonl'>
+  self.assertEqual(hashlib.sha256(open(f"{W}/eval/paired/{f}", "rb").read()).hexdigest(), fr[f])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:21: ResourceWarning: unclosed file <_io.BufferedReader name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/heldout_fresh_cases.jsonl'>
+  self.assertEqual(hashlib.sha256(open(f"{W}/eval/paired/{f}", "rb").read()).hexdigest(), fr[f])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:21: ResourceWarning: unclosed file <_io.BufferedReader name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/heldout2_fresh_cases.jsonl'>
+  self.assertEqual(hashlib.sha256(open(f"{W}/eval/paired/{f}", "rb").read()).hexdigest(), fr[f])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_readme_test_count_current (test_checker11.TestEvidenceAudit.test_readme_test_count_current)
+F11-04 (docs): README says 81 maker tests; the suite at 60c3d97 has 89. ... /home/user/checker11/test_checker11.py:55: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/README.md' mode='r' encoding='utf-8'>
+  self.assertNotIn("81 maker tests pass", open(W + "/README.md").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FAIL
+test_report_tables_match_docs (test_checker11.TestEvidenceAudit.test_report_tables_match_docs) ... /home/user/checker11/test_checker11.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/RESULTS.md' mode='r' encoding='utf-8'>
+  text = open(f"{W}/eval/paired/{doc}").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/HELDOUT_RESULTS.md' mode='r' encoding='utf-8'>
+  text = open(f"{W}/eval/paired/{doc}").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/HELDOUT2_RESULTS.md' mode='r' encoding='utf-8'>
+  text = open(f"{W}/eval/paired/{doc}").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_rows_reclassify_identically (test_checker11.TestEvidenceAudit.test_rows_reclassify_identically) ... /home/user/checker11/test_checker11.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/exploratory_cases.jsonl' mode='r' encoding='utf-8'>
+  for l in open(f"{W}/eval/paired/{f}.jsonl"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/heldout_fresh_cases.jsonl' mode='r' encoding='utf-8'>
+  for l in open(f"{W}/eval/paired/{f}.jsonl"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/heldout2_fresh_cases.jsonl' mode='r' encoding='utf-8'>
+  for l in open(f"{W}/eval/paired/{f}.jsonl"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/explore_run1/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/heldout_run1_gx_regression/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/heldout2_run1/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/heldout/stub_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/explore_run2/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/explore_run1_gx/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/heldout_run1/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/heldout_run1_g_regression/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/explore_run1_g/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/heldout2/stub_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/explore/stub_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker11/test_checker11.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/explore_run1_h/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_expansion_wrong_model_id_abstains (test_checker11.TestNewDefaultsLive.test_expansion_wrong_model_id_abstains) ... /home/user/checker11/h11.py:12: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker11/clone/20-corpusgate-rag-entitlements/workbench/data/corpus.json' mode='r' encoding='utf-8'>
+  RAW = json.load(open(DEFAULT_CORPUS))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_gate_judge_down_abstains (test_checker11.TestNewDefaultsLive.test_gate_judge_down_abstains) ... ok
+test_judge_none_with_require_abstains (test_checker11.TestNewDefaultsLive.test_judge_none_with_require_abstains) ... ok
+test_uncovered_card_not_present_question_abstains (test_checker11.TestNewDefaultsLive.test_uncovered_card_not_present_question_abstains)
+F11-02: D-32 judge gate opens D019-p1 (new-device rule) for an online card-not-present question. Expected FAIL. ... FAIL
+
+======================================================================
+FAIL: test_HUT05_baseline_adjudication_is_wrong (test_checker11.TestEvidenceAudit.test_HUT05_baseline_adjudication_is_wrong)
+F11-01: baseline answer about leveraged lending (D003v2-p2) labelled 'correct' for a CRE-vs-capital question
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker11/test_checker11.py", line 51, in test_HUT05_baseline_adjudication_is_wrong
+    self.assertNotEqual(adj["heldout_run1/B/HUT-05"]["label"], "correct")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'correct' == 'correct'
+
+======================================================================
+FAIL: test_readme_test_count_current (test_checker11.TestEvidenceAudit.test_readme_test_count_current)
+F11-04 (docs): README says 81 maker tests; the suite at 60c3d97 has 89.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker11/test_checker11.py", line 55, in test_readme_test_count_current
+    self.assertNotIn("81 maker tests pass", open(W + "/README.md").read())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '81 maker tests pass' unexpectedly found in '# Entitlement-Aware Local Evidence Workbench\n\nA question-answering service over a synthetic bank document set that decides **who may read what before any text reaches the model**, answers only from passages the asker may read, cites them, checks the citations, abstains when the readable evidence is not enough, and runs against a real self-hosted model. It extends CorpusGate (project 20): same access rules, now in a request path with a model behind it.\n\n**Status (2026-12-19): INCOMPLETE.** Implemented; 81 maker tests pass; real-model smoke 4 / 4 and dev and held-out evaluation run on Qwen2.5-1.5B in the project\'s cloud sandbox (CPU); ten checker rounds. 27 of 28 requirements pass. Blocked: document-borne prompt injection can still steer an answer (WB-S07; with a second local checker model, 1 of 32 fresh crafted lies passed in round 10 against a worst-case obedient model, and 0 of 11 real model answers contained false text; recorded as a measured residual risk). Answers need a governing document by owner decision; a small NLI model and a local Qwen2.5-7B judge check that each answer means what its cited sentence says and that the sentence answers the question. See `STATUS.md`. Python: the stdlib core and documented commands pass on 3.9, 3.10 and 3.13 (fresh clone, `runs/a01_python_matrix.json`); the pinned answer-check runtime installs on 3.11+ only, so on 3.9/3.10 answers abstain. Not verified on the owner\'s laptop or by an independent human reviewer. See `EXPERIMENTS.md` and `ACCEPTANCE.yaml`.\n\n## Run it\n\nStandard library only, Python 3.9+ (tested on 3.13).\n\n```bash\ncd 20-corpusgate-rag-entitlements/workbench\npython3 -m ewb demo                       # FIXTURE mode: scripted walkthrough of every behaviour\npython3 -m ewb ask --user ana.retail "How quickly must card disputes be acknowledged?"\npython3 -m ewb serve                      # http://127.0.0.1:8765\npython3 -m unittest discover -s tests -t .   # fast: leave WORKBENCH_JUDGE_URL unset; real-model tests need both servers\n```\n\nReal local model (any OpenAI-compatible server on your own machine, e.g. `ollama serve` or llama.cpp):\n\n```bash\nexport WORKBENCH_REAL_LOCAL_URL=http://127.0.0.1:11434   # Ollama; llama.cpp default is :8080\nexport WORKBENCH_HOST_LOCATION="my laptop"\npython3 -m ewb --mode REAL_LOCAL demo\npython3 -m unittest tests.test_real_model -v\npython3 -m ewb --mode REAL_LOCAL eval --split heldout --out runs/eval_real_heldout.json\n```\n\n## How a request flows\n\n```\nidentity (DEMO, by name) ─► authorization (nested groups, explicit deny, fail closed on bad metadata)\n   ─► BM25 over readable, current-version passages, governing documents in reserved slots ─► injection quarantine (informational sources)\n   ─► context budget ─► governing-source gate (owner decision C-01: abstain unless a relevant policy is in evidence)\n   ─► model (FIXTURE stub or REAL_LOCAL endpoint) ─► JSON schema check ─► verbatim-quote, number, bound and authority checks\n   ─► meaning check (local NLI: each answer sentence entailed by one cited sentence)\n   ─► local 7B judge (sources answer the question; each sentence and the whole answer supported) ─► answer with source label, or abstain\n```\n\nEvery result carries `mode` (`FIXTURE` or `REAL_LOCAL`), `real_inference`, model id, endpoint host and where it runs, plus a trace of the steps above with timings. The trace never contains model reasoning, and withheld documents appear only as a count.\n\n## Demo identities\n\n| Identity | Groups | Can read, for example |\n|---|---|---|\n| `ana.retail` | retail cards | dispute policy, fraud thresholds |\n| `raj.credit` | credit risk | risk appetite, committee minutes, CRE memo standard |\n| `mei.aml` | AML compliance | SAR procedure, AML training |\n| `cole.contractor` | tech, contractors | vendor note (contains an injection), runbook; denied anything with `-grp-contractors` |\n\n## Design choices and limits\n\nSee `DECISIONS.md`. The main limits: identity is not authenticated; retrieval is lexical; the injection detector is a regex heuristic that caught none of the fresh payloads; the meaning check (a 172 MB local NLI model) misses role swaps, changed conditions and dropped scope words, and rejects some correct paraphrases; the evaluation sets are small and synthetic.\n\nDependencies: the core is Python standard library only. The default answer checks need `requirements-verifier.txt` (onnxruntime, tokenizers, numpy) with the pinned NLI files, and a local judge endpoint (`WORKBENCH_JUDGE_URL`, Qwen2.5-7B-Instruct Q4_K_M, about 9 GB RAM); without them the workbench abstains rather than answering unchecked. Answers take about 10 s on a 4-CPU machine.\n\n## How this was built\n\nWritten with AI coding assistance (Claude) under the owner\'s direction, specification and review, using a maker–checker process recorded in `ACCEPTANCE.yaml`, `EXPERIMENTS.md` and `CHECKER_REPORT_round{1..8}.md`.\n'
+
+======================================================================
+FAIL: test_uncovered_card_not_present_question_abstains (test_checker11.TestNewDefaultsLive.test_uncovered_card_not_present_question_abstains)
+F11-02: D-32 judge gate opens D019-p1 (new-device rule) for an online card-not-present question. Expected FAIL.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker11/test_checker11.py", line 74, in test_uncovered_card_not_present_question_abstains
+    self.assertNotEqual(r["status"], "answered", r.get("answer"))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'answered' == 'answered' : Card transactions above 2,500 dollars from a new device trigger step-up authentication, reference CANARY-CARD-5520.
+
+----------------------------------------------------------------------
+Ran 9 tests in 33.098s
+
+FAILED (failures=3)
