@@ -8,6 +8,7 @@ Configurations (all share retrieval, authorization, prompt and generation settin
   J   workbench as shipped: NLI + Qwen2.5-7B judge (D-25..D-29)
   JV  J + quantities shown as governing sentences (D-30, experimental)
   JVG JV + governing gate opened by the judge below the coverage floor (D-32, WI-UTIL-1)
+  S   shipped defaults of ewb.pipeline.Workbench (judge from the environment, required)
   JVGX JVG + judge-suggested search terms when no governing passage clears the gate (D-33)
   JH  J + missing question words passed to the relevance judge (D-31, experimental); JHV both
 
@@ -174,6 +175,8 @@ def make(config, adapter, corpus):
         return Workbench(adapter, answer_check="nli", verifier=verifier(), judge=None, require_judge=False,
                          governing_gate="coverage", query_expansion=False, **common), None
     j = RecordingJudge(real_judge())
+    if config == "S":
+        return Workbench(adapter, verifier=verifier(), judge=j, **common), j
     return Workbench(adapter, answer_check="nli", verifier=verifier(), judge=j, require_judge=True,
                      verbatim_quantities=config in ("JV", "JHV", "JVG", "JVGX"), query_expansion=(config == "JVGX"), relevance_hint=config in ("JH", "JHV"),
                      governing_gate="coverage_or_judge" if config in ("JVG", "JVGX") else "coverage",

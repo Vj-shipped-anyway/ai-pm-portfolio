@@ -33,7 +33,7 @@ def main():
         adj = json.loads(Path(args[i + 1]).read_text())
         args = args[:i] + args[i + 2:]
     rows = load(args, adj)
-    configs = [c for c in ["B", "L", "N", "J", "JV", "JH", "JHV", "JVG", "JVGX"] if any(r["config"] == c for r in rows)]
+    configs = [c for c in ["B", "L", "N", "J", "JV", "JH", "JHV", "JVG", "JVGX", "S"] if any(r["config"] == c for r in rows)]
     kinds = sorted({r["kind"] for r in rows})
     out = {"files": args, "configs": configs, "by_kind": {}, "latency": {}, "paired_vs_B": {}, "access": {}}
     for k in kinds:

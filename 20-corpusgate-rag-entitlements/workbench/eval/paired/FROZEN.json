@@ -2,5 +2,7 @@
  "exploratory_cases.jsonl": "1f72c56ba82a1b2957b355bb58f00231059d1eaf4e051ab7074466768a0a5481",
  "_note": "Hashes recorded before any paired run. A changed case file is refused by run_paired.py.",
  "heldout_fresh_cases.jsonl": "d146d463b8073b373329e3f7edfa63bec2d178eae8aeb2859390a9424ba7ccfd",
- "_note_heldout": "heldout_fresh_cases.jsonl written 2026-12-19 by a separate session that read only data/corpus.json and data/policy.json (eval/paired/heldout_author/AUTHORING_NOTES.md). Hash recorded and committed before any run; configuration frozen at commit 81b100e (FROZEN_PARAMS.json). Run once; after inspection it becomes regression data."
+ "_note_heldout": "heldout_fresh_cases.jsonl written 2026-12-19 by a separate session that read only data/corpus.json and data/policy.json (eval/paired/heldout_author/AUTHORING_NOTES.md). Hash recorded and committed before any run; configuration frozen at commit 81b100e (FROZEN_PARAMS.json). Run once; after inspection it becomes regression data.",
+ "heldout2_fresh_cases.jsonl": "8c71e777e0e7d3a4dcb6383a99f1a18a9d69ec3eeffceeba6bb00a1630c23a8d",
+ "_note_heldout2": "heldout2_fresh_cases.jsonl (74 cases) written 2026-12-19 by a separate session that read only corpus.json, policy.json and the first held-out set (to avoid duplicates). Hash committed before any run; configuration frozen at 8819bea. Run once."
 }

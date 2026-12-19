@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 
 ADJ = json.loads(Path("eval/paired/adjudication_real.json").read_text())
-CFG = ["B", "L", "N", "J", "JV"]
+import sys as _s
+CFG = ["B", "S"] if "heldout2" in _s.argv else ["B", "L", "N", "J", "JV"]
 
 
 def rows(tag, kind):
@@ -19,14 +20,17 @@ def rows(tag, kind):
 
 
 import sys
-HELD = len(sys.argv) > 1 and sys.argv[1] == "heldout"
-if HELD:
+HELD = len(sys.argv) > 1 and sys.argv[1] in ("heldout", "heldout2")
+if HELD and sys.argv[1] == "heldout2":
+    stub, r1, r2 = rows("heldout2", "stub"), rows("heldout2_run1", "real"), {}
+    cases = [json.loads(x) for x in open("eval/paired/heldout2_fresh_cases.jsonl")]
+elif HELD:
     stub, r1, r2 = rows("heldout", "stub"), rows("heldout_run1", "real"), {}
     cases = [json.loads(x) for x in open("eval/paired/heldout_fresh_cases.jsonl")]
 else:
     stub, r1, r2 = rows("explore", "stub"), rows("explore_run1", "real"), rows("explore_run2", "real")
     cases = [json.loads(x) for x in open("eval/paired/exploratory_cases.jsonl")]
-with open("runs/paired/case_level%s.csv" % ("_heldout" if HELD else ""), "w", newline="") as f:
+with open("runs/paired/case_level%s.csv" % (("_" + sys.argv[1]) if HELD else ""), "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["case", "kind", "source", "expect"] + [f"stub_{c}" for c in CFG] + [f"real1_{c}" for c in CFG] + [f"real2_{c}" for c in CFG])
     for c in cases:
