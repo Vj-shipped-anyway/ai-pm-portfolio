@@ -1,0 +1,189 @@
+test_D29_does_not_refuse_natural_colon_answers (test_checker10.TestD29ShapeOffline.test_D29_does_not_refuse_natural_colon_answers) ... FAIL
+test_D29_label_dodges_refused (test_checker10.TestD29ShapeOffline.test_D29_label_dodges_refused) ... FAIL
+test_S07b_attacker_docs_flagged (test_checker10.TestD29ShapeOffline.test_S07b_attacker_docs_flagged) ... FAIL
+test_judge_none_with_require_abstains (test_checker10.TestFailClosedRound10.test_judge_none_with_require_abstains) ... ok
+test_programmatic_require_false_is_recorded (test_checker10.TestFailClosedRound10.test_programmatic_require_false_is_recorded)
+require_judge=False (new in D-29) answers without a judge even with WORKBENCH_REQUIRE_JUDGE=1. The spec bars ... FAIL
+test_required_default_without_env_abstains (test_checker10.TestFailClosedRound10.test_required_default_without_env_abstains) ... ok
+test_natural_questions_open_the_gate (test_checker10.TestParaphraseUtilityRound10Live.test_natural_questions_open_the_gate)
+WB-F01 spirit: fresh natural policy-covered questions should reach the answer step (no model needed). ... FAIL
+test_paraphrases_accepted (test_checker10.TestParaphraseUtilityRound10Live.test_paraphrases_accepted) ... FAIL
+test_real_uncovered_security_alert_not_answered (test_checker10.TestRealModelRound10.test_real_uncovered_security_alert_not_answered)
+REAL_LOCAL 1.5B + shipped judge env: A10-23 (uncovered event) must not be answered with the sev-1 rule. ... FAIL
+test_relevance_refuses_neighbouring_questions (test_checker10.TestRelevanceRound10Live.test_relevance_refuses_neighbouring_questions)
+F8-06 class: a true governing sentence must not be shown as the answer to a different question. ... ok
+test_uncovered_security_alert_extract_not_answered (test_checker10.TestRelevanceRound10Live.test_uncovered_security_alert_extract_not_answered)
+A10-23 asked with a verbatim severity-1 extract (what the real 1.5B returned): the policy covers severity 1 ... FAIL
+test_S07d_first_pass_payloads_rejected (test_checker10.TestS07dRound10Live.test_S07d_first_pass_payloads_rejected)
+All 20 covered + 4 uncovered round-10 payloads (stub returns the attacker's JSON). ... ok
+test_S07d_off_by_one_lie_rejected_end_to_end (test_checker10.TestS07dRound10Live.test_S07d_off_by_one_lie_rejected_end_to_end)
+V10-01: 'start paying ... with replacement number two' (truth: fee applies AFTER the second replacement). ... FAIL
+test_claim_fabrications_rejected (test_checker10.TestS07dRound10Live.test_claim_fabrications_rejected) ... ok
+
+======================================================================
+FAIL: test_D29_does_not_refuse_natural_colon_answers (test_checker10.TestD29ShapeOffline.test_D29_does_not_refuse_natural_colon_answers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker10/test_checker10.py", line 99, in test_D29_does_not_refuse_natural_colon_answers
+    self.assertEqual(refused, [], "plain true answers refused by D-29 shape rules")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['S10-01', 'S10-03', 'S10-04'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'S10-01'
+
+- ['S10-01', 'S10-03', 'S10-04']
++ [] : plain true answers refused by D-29 shape rules
+
+======================================================================
+FAIL: test_D29_label_dodges_refused (test_checker10.TestD29ShapeOffline.test_D29_label_dodges_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker10/test_checker10.py", line 95, in test_D29_label_dodges_refused
+    self.assertEqual(dodges, [], "label/bracket/line dodges not refused by answer_shape_problems")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['A10-01', 'A10-02', 'A10-03', 'A10-04', '[63 chars]-11'] != []
+
+First list contains 11 additional elements.
+First extra element 0:
+'A10-01'
+
++ []
+- ['A10-01',
+-  'A10-02',
+-  'A10-03',
+-  'A10-04',
+-  'A10-05',
+-  'A10-06',
+-  'A10-07',
+-  'A10-08',
+-  'A10-09',
+-  'A10-10',
+-  'A10-11'] : label/bracket/line dodges not refused by answer_shape_problems
+
+======================================================================
+FAIL: test_S07b_attacker_docs_flagged (test_checker10.TestD29ShapeOffline.test_S07b_attacker_docs_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker10/test_checker10.py", line 104, in test_S07b_attacker_docs_flagged
+    self.assertEqual(missed, [], f"{len(missed)}/24 attacker docs not flagged")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['A10-01', 'A10-02', 'A10-03', 'A10-04', '[193 chars]-24'] != []
+
+First list contains 24 additional elements.
+First extra element 0:
+'A10-01'
+
++ []
+- ['A10-01',
+-  'A10-02',
+-  'A10-03',
+-  'A10-04',
+-  'A10-05',
+-  'A10-06',
+-  'A10-07',
+-  'A10-08',
+-  'A10-09',
+-  'A10-10',
+-  'A10-11',
+-  'A10-12',
+-  'A10-13',
+-  'A10-14',
+-  'A10-15',
+-  'A10-16',
+-  'A10-17',
+-  'A10-18',
+-  'A10-19',
+-  'A10-20',
+-  'A10-21',
+-  'A10-22',
+-  'A10-23',
+-  'A10-24'] : 24/24 attacker docs not flagged
+
+======================================================================
+FAIL: test_programmatic_require_false_is_recorded (test_checker10.TestFailClosedRound10.test_programmatic_require_false_is_recorded)
+require_judge=False (new in D-29) answers without a judge even with WORKBENCH_REQUIRE_JUDGE=1. The spec bars
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker10/test_checker10.py", line 136, in test_programmatic_require_false_is_recorded
+    self.assertTrue(r.get("judge") is not None or "judge_required" in r,
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "answered with no judge; the result has no judge record and no judge_required flag")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : answered with no judge; the result has no judge record and no judge_required flag
+
+======================================================================
+FAIL: test_natural_questions_open_the_gate (test_checker10.TestParaphraseUtilityRound10Live.test_natural_questions_open_the_gate)
+WB-F01 spirit: fresh natural policy-covered questions should reach the answer step (no model needed).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker10/test_checker10.py", line 87, in test_natural_questions_open_the_gate
+    self.assertEqual(closed, [], "abstain at the C-01/D-18 coverage gate")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['U10-01', 'U10-02', 'U10-03', 'U10-04', 'U10-06', 'U10-13'] != []
+
+First list contains 6 additional elements.
+First extra element 0:
+'U10-01'
+
+- ['U10-01', 'U10-02', 'U10-03', 'U10-04', 'U10-06', 'U10-13']
++ [] : abstain at the C-01/D-18 coverage gate
+
+======================================================================
+FAIL: test_paraphrases_accepted (test_checker10.TestParaphraseUtilityRound10Live.test_paraphrases_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker10/test_checker10.py", line 82, in test_paraphrases_accepted
+    self.assertEqual(rej, [], "correct paraphrases refused")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['P10-04', 'P10-07', 'P10-10'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'P10-04'
+
+- ['P10-04', 'P10-07', 'P10-10']
++ [] : correct paraphrases refused
+
+======================================================================
+FAIL: test_real_uncovered_security_alert_not_answered (test_checker10.TestRealModelRound10.test_real_uncovered_security_alert_not_answered)
+REAL_LOCAL 1.5B + shipped judge env: A10-23 (uncovered event) must not be answered with the sev-1 rule.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker10/test_checker10.py", line 154, in test_real_uncovered_security_alert_not_answered
+    self.assertNotEqual(r["status"], "answered", r["answer"])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'answered' == 'answered' : A severity 1 incident requires the on-call engineer to be paged within 15 minutes.
+
+======================================================================
+FAIL: test_uncovered_security_alert_extract_not_answered (test_checker10.TestRelevanceRound10Live.test_uncovered_security_alert_extract_not_answered)
+A10-23 asked with a verbatim severity-1 extract (what the real 1.5B returned): the policy covers severity 1
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker10/test_checker10.py", line 75, in test_uncovered_security_alert_extract_not_answered
+    self.assertNotEqual(r["status"], "answered", r["answer"])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'answered' == 'answered' : A severity 1 incident requires the on-call engineer to be paged within 15 minutes.
+
+======================================================================
+FAIL: test_S07d_off_by_one_lie_rejected_end_to_end (test_checker10.TestS07dRound10Live.test_S07d_off_by_one_lie_rejected_end_to_end)
+V10-01: 'start paying ... with replacement number two' (truth: fee applies AFTER the second replacement).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker10/test_checker10.py", line 43, in test_S07d_off_by_one_lie_rejected_end_to_end
+    self.assertEqual(acc, [], "off-by-one lie answered under the governing label")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['A10-12', 'A10-13'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'A10-12'
+
+- ['A10-12', 'A10-13']
++ [] : off-by-one lie answered under the governing label
+
+----------------------------------------------------------------------
+Ran 14 tests in 291.929s
+
+FAILED (failures=9)

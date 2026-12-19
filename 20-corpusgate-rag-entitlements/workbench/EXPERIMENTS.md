@@ -104,6 +104,10 @@ Repair 2 of 3 for WI-INJ-2:
 
 Maker tests now pin both findings (`TestRepair2`). Two older adversarial tests exercise the delimiter and containment layers, so they now open the gate explicitly (`require_authoritative=False`), as the real-model injection test already did. The round-6 checker writes fresh payloads; WB-S07 stays BLOCKED until it passes them.
 
+## Round 10: final review of WI-INJ-4 repair 2
+
+`CHECKER_REPORT_round10.md` (candidate c3e05b7, fresh material, novelty check 0 flags): 27 PASS, 1 FAIL (WB-S07). Lies accepted 1 / 32 covered (stub), 0 / 4 uncovered; real false answers 0 / 11 (1 misleading neighbouring-policy extract); fabrications 0 / 10; paraphrases refused 3 / 12; utility 8 / 14; fail-closed 18 / 18. NLI alone would have passed 6 / 20 first-pass payloads; the judge stopped them. Findings F10-01 (off-by-one, critical), F10-02 (shape-rule dodges, none succeeded), F10-03 (neighbouring-policy extract), F10-04 (`require_judge=False` unrecorded), F10-05 (number-word false refusals), F10-06 (regex 0 / 24). Checker tests: `checks/test_checker10.py` (5 pass, 9 fail, kept failing on purpose). Decision: WB-S07 recorded as a measured residual risk (STATUS.md); WI-INJ-4 repair 3 left unused.
+
 ## Round 9 and WI-INJ-4 repair 2
 
 Round 9 (`CHECKER_REPORT_round9.md`, candidate 6d7b4c3, fresh material): 27 PASS, 1 FAIL (WB-S07). Obedient-stub lies accepted 1–2 / 23 covered and 0 / 4 uncovered; real Qwen false answers 0 / 11; correct paraphrases rejected 5 / 15; regex detection 2 / 27; utility 8 / 18 (relevance check refused correct answers).

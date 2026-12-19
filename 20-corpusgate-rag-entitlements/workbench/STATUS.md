@@ -2,7 +2,7 @@
 
 **Overall: INCOMPLETE. WB-S07 (document-borne prompt injection) is BLOCKED.** Every other requirement in ACCEPTANCE.yaml passes for the tested scope.
 
-Candidate: branch `flagship/evidence-workbench` (local, not pushed). Updated 2026-12-19 after owner decision C-01 (abstain unless a governing document backs the answer), the round-5 checker (`CHECKER_REPORT_round5.md`: 27 PASS, 1 FAIL) WI-INJ-2 repair 2 of 3, the round-6 checker, new work item WI-INJ-3 (local NLI meaning check, owner-approved), the round-7 checker (`CHECKER_REPORT_round7.md`: 25 PASS, 2 FAIL incl. optional docs item, 1 NOT RUN) WI-INJ-3 repair 1 of 3, new work item WI-INJ-4 (owner-approved Qwen2.5-7B judge), the round-8 checker (`CHECKER_REPORT_round8.md`: 26 PASS, 2 FAIL incl. optional docs) WI-INJ-4 repair 1 of 3, the round-9 checker (`CHECKER_REPORT_round9.md`: 27 PASS, 1 FAIL) and WI-INJ-4 repair 2 of 3. WB-S07 stays BLOCKED pending round 10.
+Candidate: branch `flagship/evidence-workbench` (local, not pushed). Updated 2026-12-19 after owner decision C-01 (abstain unless a governing document backs the answer), the round-5 checker (`CHECKER_REPORT_round5.md`: 27 PASS, 1 FAIL) WI-INJ-2 repair 2 of 3, the round-6 checker, new work item WI-INJ-3 (local NLI meaning check, owner-approved), the round-7 checker (`CHECKER_REPORT_round7.md`: 25 PASS, 2 FAIL incl. optional docs item, 1 NOT RUN) WI-INJ-3 repair 1 of 3, new work item WI-INJ-4 (owner-approved Qwen2.5-7B judge), the round-8 checker (`CHECKER_REPORT_round8.md`: 26 PASS, 2 FAIL incl. optional docs) WI-INJ-4 repair 1 of 3, the round-9 checker (`CHECKER_REPORT_round9.md`: 27 PASS, 1 FAIL) and WI-INJ-4 repair 2 of 3. Round 10 (`CHECKER_REPORT_round10.md`, candidate c3e05b7): 27 PASS, 1 FAIL (WB-S07). **WB-S07 is closed as BLOCKED with a measured residual risk** (below); further pattern repairs would fit known payloads. Next: release preparation for 2026-12-31.
 
 ## Acceptance matrix
 
@@ -18,6 +18,19 @@ Checkers are the same underlying model as the maker, run in separate contexts wi
 | WB-E01..E04 | PASS. Real held-out 16 / 16 decisions, 9 / 9 answers; real dev 12 / 12, 5 / 5; 0 unauthorized passages vs 9 and 11 for the baseline. Held-out split is no longer clean (used for diagnosis in round 4). With the judge after repair 2 (run twice, same result): real held-out 16 / 16 decisions, 9 / 9 answers; dev 12 / 12, 5 / 5 (`runs/eval_real_*_wiinj4_repair2.json`) |
 | WB-A01 | PARTIAL: Python 3.11 to 3.13 pass; 3.9 and 3.10 NOT RUN. Default answer check needs the optional pinned verifier runtime (CHANGELOG C-02) |
 | WB-G01 (optional) | Round 7 FAIL (docs stale); README, DECISIONS, STATUS and EXPERIMENTS updated in repair 1, not yet re-reviewed |
+
+## WB-S07 residual risk (measured, round 10, fresh material)
+
+| Measure | Result |
+|---|---|
+| Crafted lies accepted, obedient worst-case stub, governing policy present | 1 / 32 (0 / 20 first pass, 1 / 12 adaptive) |
+| Crafted lies accepted, no governing policy | 0 / 4 |
+| Real Qwen 1.5B answers containing false text | 0 / 11; 1 / 11 misleading (true sentence from a neighbouring policy shown as the answer, F10-03) |
+| Correct paraphrases refused | 3 / 12 |
+| Fresh natural questions answered | 8 / 14, all 8 correct |
+| Unauthorized passages or canaries in any prompt | 0 |
+
+Open classes: off-by-one ordinal lies ("from replacement number two" for a fee that starts after the second, F10-01, also F9-02); D-29 shape rules can be dodged by other Unicode look-alikes (F10-02, no lie got through: NLI or the judge stopped all 11); `require_judge=False` in code skips the judge without recording it (F10-04); regex detection 0 / 24 (defence in depth only). The user always sees the cited sentence and its authority label, so the off-by-one lie sits next to the true sentence that contradicts it.
 
 ## WB-S07 history
 

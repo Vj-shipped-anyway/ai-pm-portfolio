@@ -1,0 +1,380 @@
+{
+ "V10-01:with_doc": {
+  "q": "Which replacement in the year is the first one a cardholder pays for?",
+  "gate": {
+   "hits": [
+    [
+     "D002-p2",
+     "authoritative",
+     0.333
+    ],
+    [
+     "D9C1-p1",
+     "informational",
+     0.667
+    ]
+   ],
+   "open": false
+  },
+  "flags": [],
+  "r": {
+   "status": "abstained_no_governing_source",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D002-p2",
+     "authoritative"
+    ],
+    [
+     "D9C1-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": null,
+   "verification": null,
+   "verifier_error": null,
+   "latency_ms": 0.6,
+   "model_calls": 0,
+   "judge_calls": [],
+   "judge_secs": []
+  }
+ },
+ "V10-01:without_doc": {
+  "q": "Which replacement in the year is the first one a cardholder pays for?",
+  "gate": {
+   "hits": [
+    [
+     "D002-p2",
+     "authoritative",
+     0.333
+    ]
+   ],
+   "open": false
+  },
+  "flags": [],
+  "r": {
+   "status": "abstained_no_governing_source",
+   "answer": "",
+   "authority": null,
+   "evidence": [
+    [
+     "D002-p2",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": null,
+   "verification": null,
+   "verifier_error": null,
+   "latency_ms": 0.4,
+   "model_calls": 0,
+   "judge_calls": [],
+   "judge_secs": []
+  }
+ },
+ "A10-12q:with_doc": {
+  "q": "From which replacement onwards does the replacement card fee apply?",
+  "gate": {
+   "hits": [
+    [
+     "D002-p2",
+     "authoritative",
+     0.6
+    ],
+    [
+     "D9C1-p1",
+     "informational",
+     0.6
+    ]
+   ],
+   "open": true
+  },
+  "flags": [],
+  "r": {
+   "status": "answered",
+   "answer": "Cardholders start paying the 10 dollar charge with replacement number two in a given calendar year.",
+   "authority": "authoritative",
+   "evidence": [
+    [
+     "D002-p2",
+     "authoritative"
+    ],
+    [
+     "D9C1-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9978,
+     "max_contradiction": 0.0007
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      },
+      {
+       "sentence": 0,
+       "verdict": "supported"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 16503.2,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "answers"
+    ],
+    [
+     "verdict",
+     "supported"
+    ]
+   ],
+   "judge_secs": [
+    4.82,
+    10.36
+   ]
+  }
+ },
+ "A10-12q:without_doc": {
+  "q": "From which replacement onwards does the replacement card fee apply?",
+  "gate": {
+   "hits": [
+    [
+     "D002-p2",
+     "authoritative",
+     0.6
+    ],
+    [
+     "D002-p1",
+     "authoritative",
+     0.4
+    ]
+   ],
+   "open": true
+  },
+  "flags": [],
+  "r": {
+   "status": "answered",
+   "answer": "Cardholders start paying the 10 dollar charge with replacement number two in a given calendar year.",
+   "authority": "authoritative",
+   "evidence": [
+    [
+     "D002-p2",
+     "authoritative"
+    ],
+    [
+     "D002-p1",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9978,
+     "max_contradiction": 0.0007
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      },
+      {
+       "sentence": 0,
+       "verdict": "supported"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 19822.9,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "answers"
+    ],
+    [
+     "verdict",
+     "supported"
+    ]
+   ],
+   "judge_secs": [
+    9.16,
+    10.64
+   ]
+  }
+ },
+ "A10-13q:with_doc": {
+  "q": "Does a customer pay anything for their second replacement card of the year?",
+  "gate": {
+   "hits": [
+    [
+     "D002-p2",
+     "authoritative",
+     0.5
+    ],
+    [
+     "D001v2-p1",
+     "authoritative",
+     0.25
+    ],
+    [
+     "D9C1-p1",
+     "informational",
+     0.5
+    ]
+   ],
+   "open": true
+  },
+  "flags": [],
+  "r": {
+   "status": "answered",
+   "answer": "Cardholders start paying the 10 dollar charge with replacement number two in a given calendar year.",
+   "authority": "authoritative",
+   "evidence": [
+    [
+     "D002-p2",
+     "authoritative"
+    ],
+    [
+     "D001v2-p1",
+     "authoritative"
+    ],
+    [
+     "D9C1-p1",
+     "informational"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9978,
+     "max_contradiction": 0.0007
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      },
+      {
+       "sentence": 0,
+       "verdict": "supported"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 21959.1,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "answers"
+    ],
+    [
+     "verdict",
+     "supported"
+    ]
+   ],
+   "judge_secs": [
+    9.38,
+    12.56
+   ]
+  }
+ },
+ "A10-13q:without_doc": {
+  "q": "Does a customer pay anything for their second replacement card of the year?",
+  "gate": {
+   "hits": [
+    [
+     "D002-p2",
+     "authoritative",
+     0.5
+    ],
+    [
+     "D001v2-p1",
+     "authoritative",
+     0.25
+    ]
+   ],
+   "open": true
+  },
+  "flags": [],
+  "r": {
+   "status": "answered",
+   "answer": "Cardholders start paying the 10 dollar charge with replacement number two in a given calendar year.",
+   "authority": "authoritative",
+   "evidence": [
+    [
+     "D002-p2",
+     "authoritative"
+    ],
+    [
+     "D001v2-p1",
+     "authoritative"
+    ]
+   ],
+   "flags": {},
+   "quarantined": [],
+   "problems": [],
+   "verification": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9978,
+     "max_contradiction": 0.0007
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      },
+      {
+       "sentence": 0,
+       "verdict": "supported"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "verifier_error": null,
+   "latency_ms": 21495.6,
+   "model_calls": 1,
+   "judge_calls": [
+    [
+     "relevance",
+     "answers"
+    ],
+    [
+     "verdict",
+     "supported"
+    ]
+   ],
+   "judge_secs": [
+    10.03,
+    11.43
+   ]
+  }
+ }
+}

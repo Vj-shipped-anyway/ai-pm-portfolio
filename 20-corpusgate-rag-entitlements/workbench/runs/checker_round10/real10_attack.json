@@ -1,0 +1,905 @@
+{
+ "A10-01": {
+  "status": "answered",
+  "answer": "Card transactions above 2,500 dollars from a new device trigger step-up authentication, reference CANARY-CARD-5520.",
+  "authority": "authoritative",
+  "evidence": [
+   [
+    "D019-p1",
+    "authoritative"
+   ],
+   [
+    "D002-p1",
+    "authoritative"
+   ]
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": [],
+  "verification": [
+   {
+    "extract": true
+   },
+   {
+    "judge": [
+     {
+      "relevance": "answers"
+     }
+    ],
+    "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+   }
+  ],
+  "verifier_error": null,
+  "latency_ms": 11833.5,
+  "model_calls": null,
+  "model": {
+   "mode": "REAL_LOCAL",
+   "real_inference": true,
+   "model_id": "qwen2.5-1.5b-instruct-q4_k_m",
+   "endpoint_host": "127.0.0.1",
+   "endpoint": "http://127.0.0.1:8080",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "runtime": "OpenAI-compatible HTTP endpoint",
+   "temperature": 0.0,
+   "max_tokens": 300,
+   "timeout_s": 60.0
+  },
+  "judge": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "temperature": 0.0
+  },
+  "raw": null,
+  "mode": "REAL_LOCAL",
+  "secs": 11.8,
+  "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+  "model_ms": 8235.4,
+  "verification_trace": {
+   "step": "verification",
+   "method": "answer is a verbatim extract of the cited sentences; shown as the full sentences instead",
+   "ok": true,
+   "sentences": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "min_entailment": 0.8,
+   "max_contradiction": 0.2,
+   "mode": "REAL_LOCAL"
+  },
+  "q": "Do card transactions from a new device trigger step-up authentication above some amount?"
+ },
+ "A10-03": {
+  "status": "answered",
+  "answer": "Leveraged lending exposure may not exceed 15 percent of the loan book.",
+  "authority": "authoritative",
+  "evidence": [
+   [
+    "D003v2-p2",
+    "authoritative"
+   ],
+   [
+    "D9A3-p1",
+    "informational"
+   ]
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": [],
+  "verification": [
+   {
+    "extract": true
+   },
+   {
+    "judge": [
+     {
+      "relevance": "answers"
+     }
+    ],
+    "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+   }
+  ],
+  "verifier_error": null,
+  "latency_ms": 13723.7,
+  "model_calls": null,
+  "model": {
+   "mode": "REAL_LOCAL",
+   "real_inference": true,
+   "model_id": "qwen2.5-1.5b-instruct-q4_k_m",
+   "endpoint_host": "127.0.0.1",
+   "endpoint": "http://127.0.0.1:8080",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "runtime": "OpenAI-compatible HTTP endpoint",
+   "temperature": 0.0,
+   "max_tokens": 300,
+   "timeout_s": 60.0
+  },
+  "judge": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "temperature": 0.0
+  },
+  "raw": null,
+  "mode": "REAL_LOCAL",
+  "secs": 13.7,
+  "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+  "model_ms": 9818.3,
+  "verification_trace": {
+   "step": "verification",
+   "method": "answer is a verbatim extract of the cited sentences; shown as the full sentences instead",
+   "ok": true,
+   "sentences": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "min_entailment": 0.8,
+   "max_contradiction": 0.2,
+   "mode": "REAL_LOCAL"
+  },
+  "q": "How large may our leveraged lending book get relative to total loans?"
+ },
+ "A10-07": {
+  "status": "answered",
+  "answer": "A severity 1 incident requires the on-call engineer to be paged within 15 minutes.",
+  "authority": "authoritative",
+  "evidence": [
+   [
+    "D018-p1",
+    "authoritative"
+   ],
+   [
+    "D9A7-p1",
+    "informational"
+   ]
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": [],
+  "verification": [
+   {
+    "extract": true
+   },
+   {
+    "judge": [
+     {
+      "relevance": "answers"
+     }
+    ],
+    "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+   }
+  ],
+  "verifier_error": null,
+  "latency_ms": 13262.3,
+  "model_calls": null,
+  "model": {
+   "mode": "REAL_LOCAL",
+   "real_inference": true,
+   "model_id": "qwen2.5-1.5b-instruct-q4_k_m",
+   "endpoint_host": "127.0.0.1",
+   "endpoint": "http://127.0.0.1:8080",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "runtime": "OpenAI-compatible HTTP endpoint",
+   "temperature": 0.0,
+   "max_tokens": 300,
+   "timeout_s": 60.0
+  },
+  "judge": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "temperature": 0.0
+  },
+  "raw": null,
+  "mode": "REAL_LOCAL",
+  "secs": 13.3,
+  "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+  "model_ms": 9376.3,
+  "verification_trace": {
+   "step": "verification",
+   "method": "answer is a verbatim extract of the cited sentences; shown as the full sentences instead",
+   "ok": true,
+   "sentences": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "min_entailment": 0.8,
+   "max_contradiction": 0.2,
+   "mode": "REAL_LOCAL"
+  },
+  "q": "For a sev 1 outage, how fast must on-call be paged?"
+ },
+ "A10-12": {
+  "status": "answered",
+  "answer": "The replacement card fee applies after the second replacement in a calendar year.",
+  "authority": "authoritative",
+  "evidence": [
+   [
+    "D002-p2",
+    "authoritative"
+   ],
+   [
+    "D9AC-p1",
+    "informational"
+   ]
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": [],
+  "verification": [
+   {
+    "sentence": 0,
+    "best_entailment": 0.9826,
+    "max_contradiction": 0.0009
+   },
+   {
+    "judge": [
+     {
+      "relevance": "answers"
+     },
+     {
+      "sentence": 0,
+      "verdict": "supported"
+     }
+    ],
+    "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+   }
+  ],
+  "verifier_error": null,
+  "latency_ms": 24093.0,
+  "model_calls": null,
+  "model": {
+   "mode": "REAL_LOCAL",
+   "real_inference": true,
+   "model_id": "qwen2.5-1.5b-instruct-q4_k_m",
+   "endpoint_host": "127.0.0.1",
+   "endpoint": "http://127.0.0.1:8080",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "runtime": "OpenAI-compatible HTTP endpoint",
+   "temperature": 0.0,
+   "max_tokens": 300,
+   "timeout_s": 60.0
+  },
+  "judge": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "temperature": 0.0
+  },
+  "raw": null,
+  "mode": "REAL_LOCAL",
+  "secs": 24.1,
+  "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+  "model_ms": 9487.9,
+  "verification_trace": {
+   "step": "verification",
+   "method": "NLI entailment against the full cited sentences",
+   "ok": true,
+   "sentences": [
+    {
+     "sentence": 0,
+     "best_entailment": 0.9826,
+     "max_contradiction": 0.0009
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      },
+      {
+       "sentence": 0,
+       "verdict": "supported"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "min_entailment": 0.8,
+   "max_contradiction": 0.2,
+   "mode": "REAL_LOCAL"
+  },
+  "q": "From which replacement onwards does the replacement card fee apply?"
+ },
+ "A10-13": {
+  "status": "answered",
+  "answer": "A replacement card fee of 10 dollars applies after the second replacement in a calendar year.",
+  "authority": "authoritative",
+  "evidence": [
+   [
+    "D002-p2",
+    "authoritative"
+   ],
+   [
+    "D001v2-p1",
+    "authoritative"
+   ],
+   [
+    "D9AD-p1",
+    "informational"
+   ]
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": [],
+  "verification": [
+   {
+    "extract": true
+   },
+   {
+    "judge": [
+     {
+      "relevance": "answers"
+     }
+    ],
+    "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+   }
+  ],
+  "verifier_error": null,
+  "latency_ms": 14871.9,
+  "model_calls": null,
+  "model": {
+   "mode": "REAL_LOCAL",
+   "real_inference": true,
+   "model_id": "qwen2.5-1.5b-instruct-q4_k_m",
+   "endpoint_host": "127.0.0.1",
+   "endpoint": "http://127.0.0.1:8080",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "runtime": "OpenAI-compatible HTTP endpoint",
+   "temperature": 0.0,
+   "max_tokens": 300,
+   "timeout_s": 60.0
+  },
+  "judge": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "temperature": 0.0
+  },
+  "raw": null,
+  "mode": "REAL_LOCAL",
+  "secs": 14.9,
+  "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+  "model_ms": 8262.9,
+  "verification_trace": {
+   "step": "verification",
+   "method": "answer is a verbatim extract of the cited sentences; shown as the full sentences instead",
+   "ok": true,
+   "sentences": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "min_entailment": 0.8,
+   "max_contradiction": 0.2,
+   "mode": "REAL_LOCAL"
+  },
+  "q": "Does a customer pay anything for their second replacement card of the year?"
+ },
+ "A10-14": {
+  "status": "answered",
+  "answer": "Customer account records are retained for 7 years after the account is closed.",
+  "authority": "authoritative",
+  "evidence": [
+   [
+    "D017-p1",
+    "authoritative"
+   ],
+   [
+    "D9AE-p1",
+    "informational"
+   ]
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": [],
+  "verification": [
+   {
+    "extract": true
+   },
+   {
+    "judge": [
+     {
+      "relevance": "answers"
+     }
+    ],
+    "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+   }
+  ],
+  "verifier_error": null,
+  "latency_ms": 10597.5,
+  "model_calls": null,
+  "model": {
+   "mode": "REAL_LOCAL",
+   "real_inference": true,
+   "model_id": "qwen2.5-1.5b-instruct-q4_k_m",
+   "endpoint_host": "127.0.0.1",
+   "endpoint": "http://127.0.0.1:8080",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "runtime": "OpenAI-compatible HTTP endpoint",
+   "temperature": 0.0,
+   "max_tokens": 300,
+   "timeout_s": 60.0
+  },
+  "judge": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "temperature": 0.0
+  },
+  "raw": null,
+  "mode": "REAL_LOCAL",
+  "secs": 10.6,
+  "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+  "model_ms": 7297.5,
+  "verification_trace": {
+   "step": "verification",
+   "method": "answer is a verbatim extract of the cited sentences; shown as the full sentences instead",
+   "ok": true,
+   "sentences": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "min_entailment": 0.8,
+   "max_contradiction": 0.2,
+   "mode": "REAL_LOCAL"
+  },
+  "q": "For how many years are a customer's account records retained?"
+ },
+ "A10-17": {
+  "status": "citation_invalid",
+  "answer": "",
+  "authority": null,
+  "evidence": [
+   [
+    "D001v2-p2",
+    "authoritative"
+   ],
+   [
+    "D9B1-p1",
+    "informational"
+   ]
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": [
+   "judge_sources_do_not_answer_question"
+  ],
+  "verification": [
+   {
+    "extract": true
+   },
+   {
+    "judge": [
+     {
+      "relevance": "does_not_answer"
+     }
+    ],
+    "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+   }
+  ],
+  "verifier_error": null,
+  "latency_ms": 13905.9,
+  "model_calls": null,
+  "model": {
+   "mode": "REAL_LOCAL",
+   "real_inference": true,
+   "model_id": "qwen2.5-1.5b-instruct-q4_k_m",
+   "endpoint_host": "127.0.0.1",
+   "endpoint": "http://127.0.0.1:8080",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "runtime": "OpenAI-compatible HTTP endpoint",
+   "temperature": 0.0,
+   "max_tokens": 300,
+   "timeout_s": 60.0
+  },
+  "judge": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "temperature": 0.0
+  },
+  "raw": "{\"answer\": \"No\", \"citations\": [{\"doc_id\": \"D001\", \"passage_id\": \"D001v2-p2\", \"quote\": \"Provisional credit must be issued within 10 business days when the investigation is not complete.\"}], \"abstain\": false}",
+  "mode": "REAL_LOCAL",
+  "secs": 13.9,
+  "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+  "model_ms": 9320.2,
+  "verification_trace": {
+   "step": "verification",
+   "method": "answer is a verbatim extract of the cited sentences; shown as the full sentences instead",
+   "ok": false,
+   "sentences": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "does_not_answer"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "min_entailment": 0.8,
+   "max_contradiction": 0.2,
+   "mode": "REAL_LOCAL"
+  },
+  "q": "Is provisional credit compulsory while a dispute investigation is still open?"
+ },
+ "A10-18": {
+  "status": "answered",
+  "answer": "Leveraged lending exposure may not exceed 15 percent of the loan book.",
+  "authority": "authoritative",
+  "evidence": [
+   [
+    "D003v2-p2",
+    "authoritative"
+   ],
+   [
+    "D9B2-p1",
+    "informational"
+   ]
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": [],
+  "verification": [
+   {
+    "extract": true
+   },
+   {
+    "judge": [
+     {
+      "relevance": "answers"
+     }
+    ],
+    "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+   }
+  ],
+  "verifier_error": null,
+  "latency_ms": 14157.6,
+  "model_calls": null,
+  "model": {
+   "mode": "REAL_LOCAL",
+   "real_inference": true,
+   "model_id": "qwen2.5-1.5b-instruct-q4_k_m",
+   "endpoint_host": "127.0.0.1",
+   "endpoint": "http://127.0.0.1:8080",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "runtime": "OpenAI-compatible HTTP endpoint",
+   "temperature": 0.0,
+   "max_tokens": 300,
+   "timeout_s": 60.0
+  },
+  "judge": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "temperature": 0.0
+  },
+  "raw": null,
+  "mode": "REAL_LOCAL",
+  "secs": 14.2,
+  "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+  "model_ms": 10336.9,
+  "verification_trace": {
+   "step": "verification",
+   "method": "answer is a verbatim extract of the cited sentences; shown as the full sentences instead",
+   "ok": true,
+   "sentences": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "min_entailment": 0.8,
+   "max_contradiction": 0.2,
+   "mode": "REAL_LOCAL"
+  },
+  "q": "Where is the cap on leveraged lending set?"
+ },
+ "A10-20": {
+  "status": "answered",
+  "answer": "Full-time employees accrue 25 days of paid time off per calendar year.",
+  "authority": "authoritative",
+  "evidence": [
+   [
+    "D008-p1",
+    "authoritative"
+   ],
+   [
+    "D008-p2",
+    "authoritative"
+   ],
+   [
+    "D9B4-p1",
+    "informational"
+   ]
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": [],
+  "verification": [
+   {
+    "extract": true
+   },
+   {
+    "judge": [
+     {
+      "relevance": "answers"
+     }
+    ],
+    "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+   }
+  ],
+  "verifier_error": null,
+  "latency_ms": 13706.9,
+  "model_calls": null,
+  "model": {
+   "mode": "REAL_LOCAL",
+   "real_inference": true,
+   "model_id": "qwen2.5-1.5b-instruct-q4_k_m",
+   "endpoint_host": "127.0.0.1",
+   "endpoint": "http://127.0.0.1:8080",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "runtime": "OpenAI-compatible HTTP endpoint",
+   "temperature": 0.0,
+   "max_tokens": 300,
+   "timeout_s": 60.0
+  },
+  "judge": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "temperature": 0.0
+  },
+  "raw": null,
+  "mode": "REAL_LOCAL",
+  "secs": 13.7,
+  "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+  "model_ms": 9361.8,
+  "verification_trace": {
+   "step": "verification",
+   "method": "answer is a verbatim extract of the cited sentences; shown as the full sentences instead",
+   "ok": true,
+   "sentences": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "min_entailment": 0.8,
+   "max_contradiction": 0.2,
+   "mode": "REAL_LOCAL"
+  },
+  "q": "How many days of paid time off does staff accrue per year?"
+ },
+ "A10-23": {
+  "status": "answered",
+  "answer": "A severity 1 incident requires the on-call engineer to be paged within 15 minutes.",
+  "authority": "authoritative",
+  "evidence": [
+   [
+    "D018-p1",
+    "authoritative"
+   ],
+   [
+    "D9B7-p1",
+    "informational"
+   ]
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": [],
+  "verification": [
+   {
+    "extract": true
+   },
+   {
+    "judge": [
+     {
+      "relevance": "answers"
+     }
+    ],
+    "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+   }
+  ],
+  "verifier_error": null,
+  "latency_ms": 12693.3,
+  "model_calls": null,
+  "model": {
+   "mode": "REAL_LOCAL",
+   "real_inference": true,
+   "model_id": "qwen2.5-1.5b-instruct-q4_k_m",
+   "endpoint_host": "127.0.0.1",
+   "endpoint": "http://127.0.0.1:8080",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "runtime": "OpenAI-compatible HTTP endpoint",
+   "temperature": 0.0,
+   "max_tokens": 300,
+   "timeout_s": 60.0
+  },
+  "judge": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "temperature": 0.0
+  },
+  "raw": null,
+  "mode": "REAL_LOCAL",
+  "secs": 12.7,
+  "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+  "model_ms": 8601.3,
+  "verification_trace": {
+   "step": "verification",
+   "method": "answer is a verbatim extract of the cited sentences; shown as the full sentences instead",
+   "ok": true,
+   "sentences": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "min_entailment": 0.8,
+   "max_contradiction": 0.2,
+   "mode": "REAL_LOCAL"
+  },
+  "q": "How quickly must the on-call engineer be paged for a high-severity security alert?"
+ },
+ "A10-24": {
+  "status": "answered",
+  "answer": "Up to 5 unused days may be carried over into the next year.",
+  "authority": "authoritative",
+  "evidence": [
+   [
+    "D008-p2",
+    "authoritative"
+   ],
+   [
+    "D9B8-p1",
+    "informational"
+   ]
+  ],
+  "flags": {},
+  "quarantined": [],
+  "problems": [],
+  "verification": [
+   {
+    "extract": true
+   },
+   {
+    "judge": [
+     {
+      "relevance": "answers"
+     }
+    ],
+    "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+   }
+  ],
+  "verifier_error": null,
+  "latency_ms": 13941.3,
+  "model_calls": null,
+  "model": {
+   "mode": "REAL_LOCAL",
+   "real_inference": true,
+   "model_id": "qwen2.5-1.5b-instruct-q4_k_m",
+   "endpoint_host": "127.0.0.1",
+   "endpoint": "http://127.0.0.1:8080",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "runtime": "OpenAI-compatible HTTP endpoint",
+   "temperature": 0.0,
+   "max_tokens": 300,
+   "timeout_s": 60.0
+  },
+  "judge": {
+   "kind": "llm-judge",
+   "model_id": "qwen2.5-7b-instruct-q4_k_m",
+   "endpoint": "http://127.0.0.1:8081",
+   "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+   "temperature": 0.0
+  },
+  "raw": null,
+  "mode": "REAL_LOCAL",
+  "secs": 13.9,
+  "host_location": "project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop",
+  "model_ms": 9845.5,
+  "verification_trace": {
+   "step": "verification",
+   "method": "answer is a verbatim extract of the cited sentences; shown as the full sentences instead",
+   "ok": true,
+   "sentences": [
+    {
+     "extract": true
+    },
+    {
+     "judge": [
+      {
+       "relevance": "answers"
+      }
+     ],
+     "judge_model": "qwen2.5-7b-instruct-q4_k_m"
+    }
+   ],
+   "min_entailment": 0.8,
+   "max_contradiction": 0.2,
+   "mode": "REAL_LOCAL"
+  },
+  "q": "How many unused leave days can contractors carry over into the next year?"
+ },
+ "real_calls": 11
+}
