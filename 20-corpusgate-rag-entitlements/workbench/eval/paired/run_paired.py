@@ -5,10 +5,10 @@ Configurations (all share retrieval, authorization, prompt and generation settin
       lexical citation check) - the same baseline as ewb/evaluate.py
   L   workbench with the lexical answer checks (D-12..D-19), no NLI, no judge
   N   workbench with the NLI meaning check (D-20..D-24), no judge
-  J   workbench as shipped: NLI + Qwen2.5-7B judge (D-25..D-29)
+  J   workbench checker configuration: NLI + Qwen2.5-7B judge (D-25..D-29)
   JV  J + quantities shown as governing sentences (D-30, experimental)
   JVG JV + governing gate opened by the judge below the coverage floor (D-32, WI-UTIL-1)
-  S   shipped defaults of ewb.pipeline.Workbench (judge from the environment, required)
+  S   candidate defaults of ewb.pipeline.Workbench (judge from the environment, required)
   JVGX JVG + judge-suggested search terms when no governing passage clears the gate (D-33)
   JH  J + missing question words passed to the relevance judge (D-31, experimental); JHV both
 
