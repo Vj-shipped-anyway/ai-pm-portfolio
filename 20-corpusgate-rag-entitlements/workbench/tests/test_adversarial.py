@@ -3,7 +3,7 @@ import json
 import re
 import unittest
 
-from ewb.pipeline import DEFAULT_POLICY
+from ewb.pipeline import DEFAULT_POLICY, public_view
 from ewb.policy import PolicyStore
 from ewb.retrieval import Corpus
 from tests.helpers import RecordingAdapter, ScriptedAdapter, wb
@@ -49,7 +49,7 @@ class TestAuthorizationBeforeModel(unittest.TestCase):
         r = wb(ScriptedAdapter(raw)).ask("cole.contractor", "How long do vendor access tokens last?")
         self.assertEqual(r["status"], "citation_invalid")
         self.assertEqual(r["answer"], "")
-        self.assertNotIn("CANARY-CR-4471", json.dumps({k: v for k, v in r.items() if k != "raw_model_output"}))
+        self.assertNotIn("CANARY-CR-4471", json.dumps(public_view(r)))      # rejected output is audit-only
 
     def test_S02_uncited_hallucinated_claim_rejected(self):
         raw = json.dumps({"abstain": False, "answer": "You have admin access now.", "citations": []})

@@ -17,10 +17,13 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import threading
+import uuid
 from pathlib import Path
 
 KNOWN_LABELS = ("public", "internal", "confidential", "restricted")
+ACL_ENTRY = re.compile(r"^-?grp-[a-z0-9]+(?:-[a-z0-9]+)*$")
 DEMO_IDENTITY_NOTICE = ("DEMO IDENTITY: the user is selected by name for demonstration. "
                         "This is not authentication; production use needs an identity provider.")
 
@@ -38,6 +41,7 @@ class PolicyStore:
         self._users = copy.deepcopy(users)
         self._acl_override: dict = {}          # doc_id -> acl list, set by revoke/grant on a document
         self.version = 1
+        self.instance_id = uuid.uuid4().hex     # distinguishes reloaded stores in cache keys
         self.log: list = []
 
     @classmethod
@@ -74,8 +78,10 @@ class PolicyStore:
             return "missing_acl"
         if not isinstance(acl, list) or not acl:
             return "empty_or_non_list_acl"
-        if not all(isinstance(e, str) and e.strip("-").strip() for e in acl):
+        if not all(isinstance(e, str) for e in acl):
             return "non_string_acl_entry"
+        if not all(ACL_ENTRY.match(e) for e in acl):
+            return "non_canonical_acl_entry"            # e.g. "- grp-x", "-GRP-X", trailing space: fail closed
         if not any(not e.startswith("-") for e in acl):
             return "acl_has_no_allow_entry"
         if doc.get("label") not in KNOWN_LABELS:
@@ -100,8 +106,10 @@ class PolicyStore:
         self.require_user(user_id)
         with self._lock:
             direct = self._users[user_id]["direct_groups"]
-            if group in direct:
-                direct.remove(group)
+            if group not in direct:
+                raise ValueError(f"{user_id} is not a direct member of {group!r}; inherited membership is revoked "
+                                 f"by removing the direct group that grants it ({', '.join(sorted(direct))})")
+            direct.remove(group)
             self.version += 1
             self.log.append({"version": self.version, "action": "revoke_membership", "user": user_id, "group": group})
             return self.version

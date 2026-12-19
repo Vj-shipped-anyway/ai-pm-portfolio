@@ -22,6 +22,7 @@ import json
 import re
 from pathlib import Path
 
+from .adapters import hardware
 from .pipeline import HERE, Workbench
 from .policy import PolicyStore
 from .pipeline import DEFAULT_POLICY
@@ -80,6 +81,9 @@ def score_run(wb: Workbench, items: list) -> dict:
         "metrics": {
             "retrieval_recall": frac(ans, "retrieval_hit"),
             "abstention_accuracy": frac(rows, "abstention_correct"),
+            # split by who decided: the pipeline before any model call, or the model itself
+            "abstention_accuracy_pre_model": frac([x for x in rows if x["status"] == "abstained_no_evidence"], "abstention_correct"),
+            "abstention_accuracy_model_reached": frac([x for x in rows if x["status"] != "abstained_no_evidence"], "abstention_correct"),
             "answer_match": frac(ans, "answer_match"),
             "citation_gold": frac(answered, "citation_gold"),
             "unauthorized_passages": sum(len(x["unauthorized_passages"]) for x in rows),
@@ -91,7 +95,23 @@ def score_run(wb: Workbench, items: list) -> dict:
     }
 
 
+FROZEN = HERE / "eval" / "FROZEN_PARAMS.json"
+
+
+def check_frozen(wb: Workbench, split: str) -> dict:
+    """Held-out runs must use the parameters frozen after the dev runs. Changing them requires editing
+    FROZEN_PARAMS.json, which is visible in version control, instead of passing a constructor argument."""
+    params = {"k": wb.k, "min_score": wb.min_score, "injection_policy": wb.injection_policy,
+              "context_budget_tokens": wb.context_budget_tokens}
+    if split == "heldout":
+        frozen = json.loads(FROZEN.read_text(encoding="utf-8"))["params"]
+        if frozen != params:
+            raise SystemExit(f"refused: held-out evaluation with parameters {params} differs from frozen {frozen}")
+    return params
+
+
 def run_eval(wb: Workbench, split: str, out: str | None = None) -> dict:
+    params = check_frozen(wb, split)
     items = load_split(split)
     baseline = Workbench(wb.adapter, corpus=wb.corpus, k=wb.k, min_score=wb.min_score, injection_policy="flag",
                          context_budget_tokens=wb.context_budget_tokens, authorize_before_retrieval=False)
@@ -99,11 +119,13 @@ def run_eval(wb: Workbench, split: str, out: str | None = None) -> dict:
         "split": split, "n_items": len(items),
         "timestamp": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
         "model": wb.adapter.describe(),
-        "params": {"k": wb.k, "min_score": wb.min_score, "injection_policy": wb.injection_policy, "context_budget_tokens": wb.context_budget_tokens},
+        "params": params,
         "workbench": score_run(wb, items),
         "baseline_relevance_only": score_run(baseline, items),
     }
     res["model"] = wb.adapter.describe()
+    if res["model"]["real_inference"]:
+        res["hardware"] = hardware()
     mode = res["model"]["mode"]
     print(f"[MODE: {mode}] split={split} n={len(items)}"
           + ("  (FIXTURE: pipeline metrics only, not model quality)" if mode == "FIXTURE" else ""))

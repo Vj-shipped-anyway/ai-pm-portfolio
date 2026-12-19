@@ -12,3 +12,6 @@
 | D-08 | Model: Qwen2.5-1.5B-Instruct Q4_K_M on llama.cpp, CPU | Fits 4 vCPU / 15 GB without GPU, Apache-2.0, follows JSON instructions; approved by owner | About 7 to 10 s per answer on this hardware |
 | D-09 | Withheld documents appear in traces as a count only | Naming them would disclose existence and titles to the user who may not read them | Operators need a separate audit log for per-document decisions (not built) |
 | D-10 | Demo identity chosen by name, labelled on every surface | Authentication is out of scope for the vertical slice | Not usable as-is beyond a demo |
+| D-11 | REAL_LOCAL ignores proxy environment variables and refuses redirects | Round-1 checker showed both could send the prompt to a host the allowlist rejects | A model behind a reverse redirect must be addressed directly |
+| D-12 | Lexical grounding check on answer text (numbers and at least half the content words must come from cited quotes) | Citation checks alone accepted fabricated answer text next to a real quote | Strict; can reject correct paraphrases, which the user sees as an abstention |
+| D-13 | Malformed ACL syntax fails closed, inherited-group revocation is refused with a reason | Fail open on `"- grp-x"`; silent no-op revocation misled the operator | Data owners must use canonical group ids |

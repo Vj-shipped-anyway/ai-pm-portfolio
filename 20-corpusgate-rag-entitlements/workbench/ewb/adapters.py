@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import http.client
 import ipaddress
 import json
 import os
@@ -76,6 +77,8 @@ def _host_is_local(host: str, extra_allowed: tuple) -> bool:
         ip = ipaddress.ip_address(host)
     except ValueError:
         return False                      # a DNS name that is not explicitly allowlisted is refused
+    if ip.is_link_local or ip.is_unspecified or ip.is_multicast:
+        return False                      # e.g. 169.254.169.254 is the cloud metadata service, not a model host
     return ip.is_loopback or ip.is_private
 
 
@@ -117,13 +120,36 @@ class LocalOpenAICompatibleAdapter:
                    float(os.environ.get("WORKBENCH_TIMEOUT_S", "60")), extra,
                    host_location=os.environ.get("WORKBENCH_HOST_LOCATION"))
 
-    def _request(self, path: str, body: dict | None = None) -> dict:
+    def _request(self, path: str, body: dict | None = None, deadline: float | None = None) -> dict:
+        """One HTTP call to the configured host only: environment proxies are ignored and redirects are
+        refused, so the request cannot be re-routed to a host the constructor would have rejected.
+        `deadline` (time.monotonic) bounds the whole request, including a slow trickle of bytes."""
+        deadline = deadline if deadline is not None else time.monotonic() + self.timeout_s
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise ModelError("model_timeout", "request deadline reached before the call")
         data = json.dumps(body).encode("utf-8") if body is not None else None
         req = urllib.request.Request(self.base_url + path, data=data, method="POST" if body is not None else "GET",
                                      headers={"Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout_s) as r:
-                return json.loads(r.read().decode("utf-8"))
+            with _OPENER.open(req, timeout=remaining) as r:
+                chunks = []
+                while True:
+                    if time.monotonic() > deadline:
+                        raise ModelError("model_timeout", "response not complete within the timeout")
+                    c = r.read1(8192) if hasattr(r, "read1") else r.read(8192)
+                    if not c:
+                        break
+                    chunks.append(c)
+                return json.loads(b"".join(chunks).decode("utf-8"))
+        except ModelError:
+            raise
+        except _RedirectRefused as e:
+            raise ModelError("model_unavailable", str(e))
+        except urllib.error.HTTPError as e:
+            raise ModelError("model_unavailable", f"HTTP {e.code} from endpoint")
+        except http.client.HTTPException as e:
+            raise ModelError("model_output_invalid", f"broken HTTP response: {type(e).__name__}")
         except socket.timeout as e:
             raise ModelError("model_timeout", str(e))
         except urllib.error.URLError as e:
@@ -137,10 +163,10 @@ class LocalOpenAICompatibleAdapter:
         except ValueError as e:
             raise ModelError("model_output_invalid", "endpoint returned non-JSON: " + str(e)[:120])
 
-    def model_id(self) -> str:
+    def model_id(self, deadline: float | None = None) -> str:
         if self._model:
             return self._model
-        d = self._request("/v1/models")
+        d = self._request("/v1/models", None, deadline)
         try:
             self._model = d["data"][0]["id"]
         except (KeyError, IndexError, TypeError):
@@ -154,14 +180,27 @@ class LocalOpenAICompatibleAdapter:
                 "max_tokens": self.max_tokens, "timeout_s": self.timeout_s}
 
     def complete(self, messages: list, evidence: list) -> str:
-        body = {"model": self.model_id(), "messages": messages, "temperature": self.temperature,
+        deadline = time.monotonic() + self.timeout_s           # one budget for the whole model step
+        body = {"model": self.model_id(deadline), "messages": messages, "temperature": self.temperature,
                 "max_tokens": self.max_tokens,
                 "response_format": {"type": "json_object", "schema": ANSWER_SCHEMA}}
-        d = self._request("/v1/chat/completions", body)
+        d = self._request("/v1/chat/completions", body, deadline)
         try:
             return d["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError):
             raise ModelError("model_output_invalid", "response has no choices[0].message.content")
+
+
+class _RedirectRefused(Exception):
+    pass
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise _RedirectRefused(f"endpoint answered HTTP {code} redirect to {newurl!r}; redirects are refused")
+
+
+_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
 
 
 def hardware() -> dict:

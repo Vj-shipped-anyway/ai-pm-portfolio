@@ -86,7 +86,7 @@ def main(argv=None) -> int:
             print(show(wb.ask(user, q)))
         print("\n=== Permission revocation ===")
         print(show(wb.ask("raj.credit", "What debt service coverage ratio do CRE loans require?")))
-        v = wb.policy.revoke_membership("raj.credit", "grp-risk-credit")
+        v = wb.policy.revoke_membership("raj.credit", "grp-risk-credit")   # raj's direct group
         print(f"  -> revoked raj.credit from grp-risk-credit; policy version now {v}")
         print(show(wb.ask("raj.credit", "What debt service coverage ratio do CRE loans require?")))
     elif args.cmd == "serve":

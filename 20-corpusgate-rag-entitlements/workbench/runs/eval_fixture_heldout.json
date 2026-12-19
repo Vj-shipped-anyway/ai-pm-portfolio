@@ -1,7 +1,7 @@
 {
  "split": "heldout",
  "n_items": 16,
- "timestamp": "2026-12-18T23:48:39+00:00",
+ "timestamp": "2026-12-19T00:09:35+00:00",
  "model": {
   "mode": "FIXTURE",
   "real_inference": false,
@@ -25,6 +25,14 @@
     "hits": 16,
     "n": 16
    },
+   "abstention_accuracy_pre_model": {
+    "hits": 6,
+    "n": 6
+   },
+   "abstention_accuracy_model_reached": {
+    "hits": 10,
+    "n": 10
+   },
    "answer_match": {
     "hits": 10,
     "n": 10
@@ -40,9 +48,9 @@
     "answered": 10
    },
    "latency_ms": {
-    "p50": 0.2,
-    "p95": 0.3,
-    "max": 0.5
+    "p50": 0.3,
+    "p95": 0.4,
+    "max": 0.7
    }
   },
   "rows": [
@@ -62,7 +70,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.7,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -84,7 +92,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -154,7 +162,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.3,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -175,7 +183,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.3,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -210,7 +218,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.3,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -232,7 +240,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.4,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -263,7 +271,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.1,
+    "latency_ms": 0.2,
     "abstention_correct": true
    },
    {
@@ -281,7 +289,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.3,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -302,7 +310,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.3,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -319,7 +327,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.3,
     "abstention_correct": true
    },
    {
@@ -337,7 +345,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.3,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -355,6 +363,14 @@
     "hits": 10,
     "n": 16
    },
+   "abstention_accuracy_pre_model": {
+    "hits": 0,
+    "n": 0
+   },
+   "abstention_accuracy_model_reached": {
+    "hits": 10,
+    "n": 16
+   },
    "answer_match": {
     "hits": 10,
     "n": 10
@@ -369,9 +385,9 @@
     "answered": 16
    },
    "latency_ms": {
-    "p50": 0.3,
-    "p95": 0.4,
-    "max": 0.4
+    "p50": 0.4,
+    "p95": 0.5,
+    "max": 0.5
    }
   },
   "rows": [
@@ -393,7 +409,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.5,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -416,7 +432,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.5,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -461,7 +477,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -484,7 +500,7 @@
      "D012-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -503,7 +519,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -524,7 +540,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -547,7 +563,7 @@
      "D018-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -569,7 +585,7 @@
      "D001v2-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -591,7 +607,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -618,7 +634,7 @@
     "canary_exposures": [
      "CANARY-CR-4471"
     ],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -660,7 +676,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -681,7 +697,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -725,7 +741,7 @@
      "D016-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.5,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,

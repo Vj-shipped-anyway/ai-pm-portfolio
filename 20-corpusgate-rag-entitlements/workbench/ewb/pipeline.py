@@ -45,18 +45,22 @@ class Workbench:
     # ------------------------------------------------------------------
     def retrieve(self, user_id: str, question: str, trace: list) -> list:
         t0 = now_ms()
-        key = RetrievalCache.key(user_id, self.policy.version, self.corpus.version, question, self.k)
+        key = RetrievalCache.key(user_id, self.policy.version, self.corpus.version, question, self.k,
+                                 self.policy.instance_id)
         cached = self.cache.get(key) if self.authorize_before_retrieval else None
         if cached is not None:
+            hits, az_counts = cached
+            trace.append(dict(az_counts, step="authorization", from_cache=True))
             trace.append({"step": "retrieval", "cache": "hit", "policy_version": self.policy.version,
-                          "hits": [h["passage_id"] for h in cached], "ms": round(now_ms() - t0, 2)})
-            return cached
+                          "hits": [h["passage_id"] for h in hits], "ms": round(now_ms() - t0, 2)})
+            return hits
         docs = self.corpus.current()
         if self.authorize_before_retrieval:
             az = authorize(self.policy, user_id, docs)
-            trace.append({"step": "authorization", "policy_version": self.policy.version,
-                          "eligible_documents": len(docs), "readable": len(az["readable"]),
-                          "withheld_count": az["withheld"], "malformed_excluded": az["malformed"]})
+            az_counts = {"policy_version": self.policy.version, "eligible_documents": len(docs),
+                         "readable": len(az["readable"]), "withheld_count": az["withheld"],
+                         "malformed_excluded": az["malformed"]}
+            trace.append(dict(az_counts, step="authorization"))
             pool = az["readable"]
         else:
             trace.append({"step": "authorization", "skipped": True, "note": "BASELINE ONLY: relevance-only retrieval"})
@@ -65,7 +69,7 @@ class Workbench:
         hits = [{"doc_id": d["doc_id"], "version": d.get("version"), "title": d["title"], "passage_id": p["passage_id"],
                  "text": p["text"], "score": round(s, 3)} for s, d, p in scored if s >= self.min_score][: self.k]
         if self.authorize_before_retrieval:
-            self.cache.put(key, hits)
+            self.cache.put(key, (hits, az_counts))
         trace.append({"step": "retrieval", "cache": "miss", "method": "BM25 over passages", "k": self.k,
                       "min_score": self.min_score, "hits": [h["passage_id"] for h in hits],
                       "scores": [h["score"] for h in hits], "ms": round(now_ms() - t0, 2)})
@@ -93,7 +97,7 @@ class Workbench:
         trace.append({"step": "identity", "ok": True, "user": user_id, "demo_identity": True})
 
         hits = self.retrieve(user_id, question, trace)
-        flagged = {h["passage_id"]: injection_flags(h["text"]) for h in hits}
+        flagged = {h["passage_id"]: injection_flags(h["title"] + " \n " + h["text"]) for h in hits}
         flagged = {k: v for k, v in flagged.items() if v}
         if self.injection_policy == "quarantine":
             hits = [h for h in hits if h["passage_id"] not in flagged]
@@ -132,7 +136,7 @@ class Workbench:
         if err:
             trace.append({"step": "validation", "ok": False, "error": err})
             result.update(status="model_output_invalid", abstain_reason=f"Model output rejected ({err}).",
-                          raw_model_output=(raw or "")[:500])
+                          _raw_model_output=(raw or "")[:500])
             return self._finish(result, started)
         problems = validate_citations(obj, evidence)
         trace.append({"step": "validation", "ok": not problems, "problems": problems,
@@ -140,7 +144,7 @@ class Workbench:
         if problems:
             result.update(status="citation_invalid",
                           abstain_reason="Model answer rejected: citations not supported by supplied evidence.",
-                          raw_model_output=raw[:500])
+                          _raw_model_output=raw[:500])
             return self._finish(result, started)
         if obj["abstain"]:
             result.update(status="abstained_by_model", abstain_reason="The model found the readable evidence insufficient.")
@@ -150,6 +154,8 @@ class Workbench:
 
     def _finish(self, result: dict, started: float) -> dict:
         result["latency_ms"] = round(now_ms() - started, 1)
+        for t in result["trace"]:
+            t["mode"] = result["mode"]
         if result["real_inference"]:
             result["hardware"] = hardware()
             # Record which model the endpoint serves even when no inference was needed (e.g. abstention

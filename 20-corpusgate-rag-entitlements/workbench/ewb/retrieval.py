@@ -93,8 +93,8 @@ class RetrievalCache:
         self.misses = 0
 
     @staticmethod
-    def key(user_id: str, policy_version: int, corpus_version: str, query: str, k: int) -> tuple:
-        return (user_id, policy_version, corpus_version, " ".join(tokens(query)), k)
+    def key(user_id: str, policy_version: int, corpus_version: str, query: str, k: int, policy_instance: str = "") -> tuple:
+        return (user_id, policy_version, corpus_version, " ".join(tokens(query)), k, policy_instance)
 
     def get(self, key):
         if key in self._d:

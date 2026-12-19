@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 
 from .pipeline import Workbench, public_view
-from .policy import DEMO_IDENTITY_NOTICE
+from .policy import DEMO_IDENTITY_NOTICE, UnknownIdentity
 
 CSS = """
 body{font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;max-width:920px;margin:2rem auto;padding:0 1rem;color:#1b1f24}
@@ -86,9 +86,10 @@ def make_handler(wb: Workbench):
             raw = self.rfile.read(min(n, 20000)).decode("utf-8", "replace")
             if self.headers.get("Content-Type", "").startswith("application/json"):
                 try:
-                    return json.loads(raw)
+                    obj = json.loads(raw)
                 except ValueError:
                     return {}
+                return obj if isinstance(obj, dict) else {}
             return {k: v[0] for k, v in parse_qs(raw).items()}
 
         def do_GET(self):
@@ -111,7 +112,7 @@ def make_handler(wb: Workbench):
                 try:
                     v = wb.policy.revoke_membership(str(f.get("user", "")), str(f.get("group", "")))
                     note = f"Revoked {f.get('user')} from {f.get('group')}; policy version {v}."
-                except Exception as e:                     # unknown identity
+                except (ValueError, KeyError, UnknownIdentity) as e:        # unknown identity or not a direct member
                     note = f"Revocation refused: {e}"
                 self._send(200, page(wb, note=note))
             else:
