@@ -57,7 +57,7 @@ get gets got getting go going happen happens there's here someone somebody anyon
 case situation exact official officially stated state written writing document documents doc docs manual handbook
 internal again remind reminder rough roughly approximately around up down always anything ask big compared ever
 everything hard her his important looking longest most only put read see something stay take team lead wants we're
-we've that's don't doesn't isn't aren't hasn't haven't wait yet overall vs versus between enough kick heading use
+we've that's wait yet overall vs versus between enough kick heading use
 used made meet set sets point run hold give given onto onwards whole basically generally usually typically normally
 am owe owed bill billed buy bought start starts started due sign signs signed log fix fixed initiated calculated
 level target percentage proportion large frequently frequency period window granted kind type sort happened asked
@@ -68,8 +68,10 @@ called calling call
 # A negated phrase ("not a contractor", "rather than a renewal") says what the question is NOT about. If it is
 # foreign to the passage it is skipped; if it negates the passage's own scope ("not full-time", "not from a new
 # device") the passage does not apply (checker S2 H1).
-_NEGATORS = ("not", "isn't", "isnt", "aren't", "arent", "wasn't", "rather than", "instead of", "excluding", "except",
-             "other than")
+_NEGATORS = ("not", "isn't", "isnt", "aren't", "arent", "wasn't", "wasnt", "weren't", "don't", "dont", "doesn't",
+             "doesnt", "didn't", "didnt", "haven't", "havent", "hasn't", "hasnt", "hadn't", "won't", "wont", "can't",
+             "cant", "cannot", "never", "no longer", "without", "rather than", "instead of", "excluding", "except",
+             "other than", "non")
 _NEG_FILLER = frozenset("a an the for on of from in by to at being yet one".split())
 # Numbers after these labels, and years, are scope (tier 5, sev 0, in 2025) and must match the passage (S2 H2).
 _NUMBER_LABELS = frozenset("tier tiers sev severity priority p level levels q quarter phase class category grade "
@@ -86,7 +88,7 @@ def _norm(text: str) -> str:
 
 
 def _stem(w: str) -> str:
-    for suf in ("ings", "ing", "ed", "es", "s"):
+    for suf in ("ings", "ing", "ed", "es", "s", "e"):      # "e" (S3 M1): approve / approved -> approv
         if len(w) > len(suf) + 2 and w.endswith(suf):
             return w[: -len(suf)]
     return w
@@ -168,9 +170,11 @@ class ScopeIndex:
                 if aligned[i:i + len(n)] == n:
                     neg_words.update(range(i, i + len(n)))
                     j = i + len(n)
-                    while j < len(qwords) and qwords[j] in _NEG_FILLER:
-                        neg_words.add(j)
+                    k = 0
+                    while j < len(qwords) and (qwords[j] in _NEG_FILLER or qwords[j] in GENERIC) and k < 4:
+                        neg_words.add(j)          # "don't use a new device": skip "use a" to reach the scope words
                         j += 1
+                        k += 1
                     negated.update(range(j, min(j + 2, len(qwords))))
         return neg_words, negated - neg_words
 

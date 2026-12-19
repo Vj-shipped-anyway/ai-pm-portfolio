@@ -81,6 +81,13 @@ class TestScopeIndex(unittest.TestCase):
         self.assertFalse(chk("How often are tier 1 and tier 3 models validated?", "D012-p1")["applies"])
         self.assertTrue(chk("For a sev 1 (not a sev 2), how fast is on-call paged?", "D018-p1")["applies"])
 
+    def test_checker_s3_negation_forms_and_stemming(self):
+        # WI-SCOPE-2 (S3 H1, M1): contractions and other negators; stems of words ending in "e"
+        self.assertFalse(chk("How much PTO do employees who don't work full-time accrue?", "D008-p1")["applies"])
+        self.assertFalse(chk("Step-up threshold for card transactions that don't use a new device?", "D019-p1")["applies"])
+        self.assertFalse(chk("How long do we keep records for accounts that haven't been closed?", "D017-p1")["applies"])
+        self.assertTrue(chk("What exception did the committee approve for the borrower?", "D004-p1")["applies"])
+
     def test_negation_and_hyphenated_compound(self):
         self.assertTrue(chk("I'm full time, not a contractor - how much PTO do I accrue?", "D008-p1")["applies"])
         self.assertFalse(chk("What is the step-up threshold for card-not-present purchases?", "D019-p1")["applies"])

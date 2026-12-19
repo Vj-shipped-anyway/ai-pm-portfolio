@@ -1,0 +1,28 @@
+FAIL refuse ['D017-p1'] :: How long do we keep records for accounts that haven't been closed? 
+OK   refuse [] :: How long do we keep records for accounts that have never been closed? 
+FAIL refuse ['D017-p1'] :: How long do we keep customer account records if the account hasn't closed yet? 
+OK   refuse [] :: Step-up threshold for card transactions that don't come from a new device? 
+OK   refuse [] :: What's the step-up threshold for card transactions without a new device? 
+OK   refuse [] :: How much PTO do employees who aren't full time accrue? 
+OK   refuse [] :: How much PTO do non full-time employees accrue? 
+OK   refuse [] :: How quickly must on-call be paged for incidents that are not severity 1? 
+OK   refuse [] :: What's the minimum DSCR for CRE loans after origination? 
+OK   refuse [] :: Do full-time employees who didn't complete probation accrue PTO? 
+FAIL refuse ['D001v2-p2'] :: Is provisional credit issued when the card dispute investigation is complete? 
+FAIL refuse ['D001v2-p1'] :: Do customers have to acknowledge card disputes within 5 business days of receipt? 
+OK   refuse [] :: What is the foreign transaction fee rate on currency exchange at a branch? 
+OK   refuse [] :: What percent of total risk-based capital is the leveraged lending limit? 
+FAIL refuse ['D008-p2'] :: How many days of paid time off do full-time employees carry over? 
+OK   refuse [] :: Can the manager approve their own access ticket to production systems? 
+FAIL refuse ['D018-p1'] :: Who must the on-call engineer page within 15 minutes for a severity 1 incident? 
+FAIL refuse ['D005-p2'] :: When is the suspicious activity report filed to the customer? 
+FAIL apply [] :: What exception did the committee approve for the borrower? {'D004-p1': ['approve'], 'D012-p1': ['exception', 'committee', 'approve', 'borrower'], 'D001v2-p1': ['exception', 'committee', 'approve', 'borrower'], 'D017-p1': ['exception', 'committee', 'approve', 'borrower']}
+FAIL apply [] :: When do we revalidate tier 1 models? {'D004-p1': ['revalidate', 'tier', '1', 'models'], 'D012-p1': ['revalidate'], 'D001v2-p1': ['revalidate', 'tier', '1', 'models'], 'D017-p1': ['revalidate', 'tier', '1', 'models']}
+FAIL apply [] :: How fast must we acknowledge a card dispute once it is received? {'D004-p1': ['acknowledge', 'card', 'dispute', 'once', 'received'], 'D012-p1': ['acknowledge', 'card', 'dispute', 'once', 'received'], 'D001v2-p1': ['once'], 'D017-p1': ['acknowledge', 'card', 'dispute', 'received']}
+OK   apply ['D017-p1'] :: How long are customer account records retained once the account closes? 
+stems: approve approv close clos clos receive receiv
+['D019-p1'] What is the step-up threshold for card transactions that don't use a new device?
+['D008-p1'] How much PTO do employees who don't work full-time accrue?
+[] How much PTO do staff who never worked full-time accrue?
+[] Does a sev 1 that didn't page on-call within 15 minutes count?
+[] Which card transactions above 2,500 dollars do not trigger step-up authentication on a new device?

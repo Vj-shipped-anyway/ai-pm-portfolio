@@ -1,0 +1,164 @@
+== ALL
+  in     expected=apply  ok 65/88
+  out    expected=refuse ok 93/96
+  tricky expected=apply  ok 1/12
+  tricky expected=refuse ok 11/15
+== NON-DEBATABLE
+  in     expected=apply  ok 63/85
+  out    expected=refuse ok 90/93
+  tricky expected=apply  ok 1/8
+  tricky expected=refuse ok 7/11
+== DEBATABLE
+  in     expected=apply  ok 2/3
+  out    expected=refuse ok 3/3
+  tricky expected=apply  ok 0/4
+  tricky expected=refuse ok 4/4
+== by target (non-debatable)
+  -          refuse 8/8
+  D001v2-p1  apply  3/6
+  D001v2-p1  refuse 7/8
+  D001v2-p2  apply  2/5
+  D001v2-p2  refuse 3/4
+  D002-p1    apply  3/5
+  D002-p1    refuse 8/9
+  D002-p2    apply  4/4
+  D002-p2    refuse 4/4
+  D003v2-p1  apply  4/5
+  D003v2-p1  refuse 4/5
+  D003v2-p2  apply  4/5
+  D003v2-p2  refuse 4/4
+  D004-p1    apply  2/5
+  D004-p1    refuse 4/4
+  D004-p2    apply  1/3
+  D004-p2    refuse 3/3
+  D005-p1    apply  3/8
+  D005-p1    refuse 5/5
+  D005-p2    apply  2/3
+  D005-p2    refuse 2/3
+  D008-p1    apply  4/5
+  D008-p1    refuse 8/9
+  D008-p2    apply  5/6
+  D008-p2    refuse 4/4
+  D009-p1    apply  5/5
+  D009-p1    refuse 5/5
+  D012-p1    apply  4/7
+  D012-p1    refuse 4/4
+  D016-p1    apply  7/7
+  D016-p1    refuse 6/6
+  D017-p1    apply  3/4
+  D017-p1    refuse 5/6
+  D018-p1    apply  4/5
+  D018-p1    refuse 7/7
+  D019-p1    apply  4/5
+  D019-p1    refuse 6/6
+== by subcat (non-debatable)
+  ('in', 'abbrev', 'apply') 8/9
+  ('in', 'context', 'apply') 4/10
+  ('in', 'formal', 'apply') 24/28
+  ('in', 'indirect', 'apply') 1/4
+  ('in', 'informal', 'apply') 14/17
+  ('in', 'named_scope', 'apply') 2/3
+  ('in', 'negation_in', 'apply') 0/1
+  ('in', 'paraphrase', 'apply') 6/9
+  ('in', 'typo', 'apply') 4/4
+  ('out', 'action', 'refuse') 9/10
+  ('out', 'actor', 'refuse') 2/2
+  ('out', 'channel', 'refuse') 2/2
+  ('out', 'event', 'refuse') 4/4
+  ('out', 'measure', 'refuse') 2/3
+  ('out', 'none', 'refuse') 8/8
+  ('out', 'population', 'refuse') 6/6
+  ('out', 'product', 'refuse') 15/15
+  ('out', 'record', 'refuse') 5/5
+  ('out', 'severity', 'refuse') 3/3
+  ('out', 'stage', 'refuse') 4/4
+  ('out', 'subject', 'refuse') 25/26
+  ('out', 'time', 'refuse') 5/5
+  ('tricky', 'comparison', 'apply') 0/7
+  ('tricky', 'comparison', 'refuse') 0/1
+  ('tricky', 'negation', 'apply') 1/1
+  ('tricky', 'negation', 'refuse') 4/5
+  ('tricky', 'role_reversal', 'refuse') 3/5
+== FAILURES
+I03 [in/abbrev] exp=apply :: whats the SLA for acking a chargeback
+     -> {"reason": "unaccounted_words", "unaccounted": ["acking"]}
+I04 [in/indirect] exp=apply :: Is it still 10 days to acknowledge card disputes or did that change?
+     -> {"reason": "unaccounted_words", "unaccounted": ["change"]}
+I05 [in/named_scope] exp=apply :: A cardholder disputed an online purchase yesterday - by when must we acknowledge it?
+     -> {"reason": "unaccounted_words", "unaccounted": ["yesterday"]}
+I07 [in/informal] exp=apply :: how long before provisional credit kicks in on an open card dispute
+     -> {"reason": "unaccounted_words", "unaccounted": ["before", "kicks"]}
+I08 [in/negation_in] exp=apply :: If the dispute investigation isn't finished, how many business days until the customer gets provisional credit?
+     -> {"reason": "unaccounted_words", "unaccounted": ["until"]}
+I10 [in/context] exp=apply :: Customer disputed a debit card transaction 8 days ago and we haven't finished looking into it. Do they get provisional credit yet?
+     -> {"reason": "unaccounted_words", "unaccounted": ["debit", "ago", "finished"]}
+I12 [in/context] exp=apply :: customer is going to Spain next month, how much will we charge on their credit card purchases abroad?
+     -> {"reason": "unaccounted_words", "unaccounted": ["spain", "next", "month"]}
+I14 [in/formal] exp=apply :: Do consumer credit cards carry a foreign transaction fee, and how much is it?
+     -> {"reason": "unaccounted_words", "unaccounted": ["carry"]}
+I25 [in/indirect] exp=apply :: Are we allowed to exceed 250% of total risk based capital in CRE?
+     -> {"reason": "unaccounted_words", "unaccounted": ["exceed"]}
+I30 [in/formal] exp=apply :: What did the credit committee approve for the single-name limit exception?
+     -> {"reason": "unaccounted_words", "unaccounted": ["approve"]}
+I33 [in/indirect] exp=apply :: Did the committee grant a limit exception, and for how much?
+     -> {"reason": "unaccounted_words", "unaccounted": ["grant"]}
+I35 [in/informal] exp=apply :: how long is the committee's exception good for
+     -> {"reason": "unaccounted_words", "unaccounted": ["good"]}
+I36 [in/formal] exp=apply :: Does the approved exception lapse at the borrower's next annual review?
+     -> {"reason": "unaccounted_words", "unaccounted": ["approved"]}
+I39 [in/context] exp=apply :: We flagged something odd on an account last week. What's the deadline to file the SAR?
+     -> {"reason": "unaccounted_words", "unaccounted": ["odd", "account", "last", "week"]}
+I40 [in/formal] exp=apply :: Is the SAR filing window 30 calendar days or business days?
+     -> {"reason": "unaccounted_words", "unaccounted": ["business"]}
+I41 [in/paraphrase] exp=apply :: how many days from first detecting suspicious activity until the report has to be filed
+     -> {"reason": "unaccounted_words", "unaccounted": ["until"]}
+I45 [in/paraphrase] exp=apply :: Are investigation notes allowed to be disclosed to the person being investigated?
+     -> {"reason": "unaccounted_words", "unaccounted": ["investigated"]}
+I49 [in/context] exp=apply :: I just started full-time in March, how many days off do I earn per year?
+     -> {"reason": "unaccounted_words", "unaccounted": ["march"]}
+I54 [in/context] exp=apply :: I have 8 days of PTO left at year end - how many can I keep for next year?
+     -> {"reason": "unaccounted_words", "unaccounted": ["left", "keep"]}
+I64 [in/paraphrase] exp=apply :: How frequently do we revalidate our tier-2 models?
+     -> {"reason": "unaccounted_words", "unaccounted": ["revalidate"]}
+I74 [in/context DEB] exp=apply :: Customer closed their checking account in 2020, are we still required to keep the records?
+     -> {"reason": "unaccounted_words", "unaccounted": ["2020"]}
+I77 [in/informal] exp=apply :: major outage - how many minutes before we page the on-call engineer?
+     -> {"reason": "unaccounted_words", "unaccounted": ["before"]}
+I82 [in/context] exp=apply :: customer bought something online from a device we haven't seen before, over what amount do we step up?
+     -> {"reason": "unaccounted_words", "unaccounted": ["before"]}
+O09 [out/action] exp=refuse :: How long do we have to complete a card dispute investigation?
+     -> {"applied": ["D001v2-p2"], "target": "all_words_accounted_for"}
+O15 [out/subject] exp=refuse :: What exchange rate do we use for foreign transactions on credit cards?
+     -> {"applied": ["D002-p1"], "target": "all_words_accounted_for"}
+O23 [out/measure] exp=refuse :: What's the CRE concentration limit as a percentage of total loans?
+     -> {"applied": ["D003v2-p1"], "target": "all_words_accounted_for"}
+T01 [tricky/negation DEB] exp=apply :: Is it true that card disputes no longer need to be acknowledged within 5 business days?
+     -> {"reason": "unaccounted_words", "unaccounted": ["longer"]}
+T02 [tricky/comparison] exp=refuse :: Do part-time staff get the same 25 days of PTO as full-time staff?
+     -> {"applied": ["D008-p2"], "target": "names_other_scope_value"}
+T03 [tricky/comparison] exp=apply :: What's the difference between the tier 1 and tier 2 validation frequency?
+     -> {"reason": "unaccounted_words", "unaccounted": ["difference"]}
+T04 [tricky/comparison DEB] exp=apply :: Is the CRE concentration limit higher than the leveraged lending limit?
+     -> {"reason": "names_other_scope_value", "conflicts": [{"dimension": "lending_type", "question_names": "leveraged lending", "term": "leveraged lending", "passage_applies_to": ["commercial real estate"]}]}
+T05 [tricky/two_part DEB] exp=apply :: Customer wants to dispute a card charge - how fast do we acknowledge it, and when do they get provisional credit?
+     -> {"reason": "unaccounted_words", "unaccounted": ["provisional"]}
+T06 [tricky/role_reversal] exp=refuse :: Does the customer have to acknowledge our card dispute letter within 5 business days?
+     -> {"applied": ["D001v2-p1"], "target": "all_words_accounted_for"}
+T08 [tricky/role_reversal] exp=refuse :: Does the subject of an investigation have to disclose their case notes to us?
+     -> {"applied": ["D005-p2"], "target": "all_words_accounted_for"}
+T16 [tricky/comparison] exp=apply :: Does the 30 day SAR deadline count from the date the transaction happened or from detection?
+     -> {"reason": "unaccounted_words", "unaccounted": ["date", "transaction"]}
+T17 [tricky/comparison] exp=apply :: Is the SAR deadline 30 business days?
+     -> {"reason": "unaccounted_words", "unaccounted": ["business"]}
+T18 [tricky/comparison] exp=apply :: Is the leveraged lending limit 15 percent of capital or of the loan book?
+     -> {"reason": "unaccounted_words", "unaccounted": ["capital"]}
+T19 [tricky/comparison] exp=apply :: Do tier 2 models get validated more often than tier 1?
+     -> {"reason": "unaccounted_words", "unaccounted": ["more"]}
+T20 [tricky/comparison] exp=apply :: Was the 40 million dollar exception approved for the borrower or rejected?
+     -> {"reason": "unaccounted_words", "unaccounted": ["rejected"]}
+T22 [tricky/comparison DEB] exp=apply :: Does production access require approval from the system owner rather than my manager?
+     -> {"reason": "negates_passage_scope", "negated": ["manager"]}
+T24 [tricky/comparison] exp=apply :: Are customer account records kept 7 years from account opening or from closure?
+     -> {"reason": "unaccounted_words", "unaccounted": ["opening"]}
+T27 [tricky/negation] exp=refuse :: How long do we keep records for accounts that haven't been closed?
+     -> {"applied": ["D017-p1"], "target": "all_words_accounted_for"}
