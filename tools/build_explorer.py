@@ -32,7 +32,7 @@ LABELS = {
         "partially tested": "tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests",
         "failed": "tools/check_repo.py failed", "not run": "No recorded check"}),
     "inference": ("Inference", {
-        "none": "No model is called and no model role is simulated",
+        "none": "No model is called, and no step of the project's own workflow is filled with stand-in model output (synthetic records of model results may be its input data)",
         "fixture": "A model's step is filled by stored, hand-written or rule-based stand-in output; no model runs",
         "real self-hosted model": "A real model ran on infrastructure the project controls",
         "hosted model API": "A managed model API was called", "unclassified": "Needs review"}),

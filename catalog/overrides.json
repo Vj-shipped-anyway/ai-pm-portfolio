@@ -81,6 +81,7 @@
     }
   },
   "07": {
+    "summary_note": "Built: the step scripts read the CSVs in data/ and make no network calls; reconciliation against vendor billing APIs is designed, not built (README: 'The step scripts read the CSVs in data/ and make no network calls').",
     "inference": {
       "mode": "none",
       "evidence": "Reviewed 2026-12-19: 'Simulate the API-key tenancy model' refers to a billing data model, not an AI model; no model step is simulated."
@@ -102,6 +103,18 @@
     "inference": {
       "mode": "none",
       "evidence": "Reviewed 2026-12-19: README 'There is no model call'. Like 13, it reads graded evaluation results as input data."
+    }
+  },
+  "04": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "README: the gate reads 'pass rates and kappas stored in data/eval_runs.csv; no assistant or judge model runs', and the LLM-as-judge step uses 'the canned scoring in the synthetic data'. The judge step a model would perform is filled by canned scores, as with 01's mock verifier."
+    }
+  },
+  "37": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "README: 'The retrieval system is a stand-in: a keyword index'. Same as 20: the retrieval step is filled by a toy stand-in."
     }
   }
 }

@@ -71,6 +71,8 @@ def emoji_strip(s: str) -> str:
 
 def md_plain(s: str) -> str:
     """Markdown inline to plain text: drop links' targets, emphasis and code ticks."""
+    import html as _html
+    s = _html.unescape(s)
     s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", s)
     s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)
     s = s.replace("**", "").replace("__", "").replace("`", "")
@@ -103,7 +105,7 @@ def bullets(block: str | None) -> list[str]:
             if cur:
                 out.append(cur)
             cur = line[2:].strip()
-        elif cur is not None and line.startswith("  ") and line.strip():
+        elif cur is not None and line.strip() and not re.match(r"\s*(?:[-*#|>]|\d+\.\s|```)", line):
             cur += " " + line.strip()
         elif cur is not None and not line.strip():
             out.append(cur)
@@ -118,6 +120,38 @@ def labelled_para(block: str | None, label: str) -> str | None:
         return None
     m = re.search(rf"^\*\*{label}\.?\*\*\.?\s*(.+?)(?=\n\s*\n|\Z)", block, re.M | re.S)
     return md_plain(m.group(1)) if m else None
+
+
+def limit_context_ok(md: str, pos: int, exec_sum: str | None) -> bool:
+    """False inside the status-quo setup: the Problem paragraph, the use case, Steps 1-2 and sample-data sections."""
+    heads = list(re.finditer(r"^##+\s+(.+)$", md[:pos], re.M))
+    head = heads[-1].group(1) if heads else ""
+    if re.search(r"Use Case|Step 1|Step 2|Sample Data|Why this lands|competitive", head, re.I):
+        return False
+    if exec_sum:
+        prob = re.search(r"^\*\*Problem\.?\*\*.*$", exec_sum, re.M)
+        line = md[md.rfind("\n", 0, pos) + 1: md.find("\n", pos)]
+        if prob and line.strip() and line.strip() in prob.group(0):
+            return False
+    return True
+
+
+def expand_leadins(md: str, limits: list[str]) -> list[str]:
+    """Replace a lead-in ("Three limits:", "... does not prove.") with the list that follows it in the README."""
+    out: list[str] = []
+    for l in limits:
+        if re.search(r"(?::|does not prove\.?)$", l.strip()):
+            key = re.escape(l.strip()[:40])
+            m = re.search(key, md_plain(md)) and re.search(re.escape(l.strip().split()[0]) + r"[^\n]*\n+((?:\s*(?:[-*]|\d+\.)\s+[^\n]+\n?(?:[ \t]+[^\n]+\n?)*)+)", md)
+            items = []
+            if m:
+                for it in re.findall(r"^\s*(?:[-*]|\d+\.)\s+(.+(?:\n[ \t]+.+)*)", m.group(1), re.M):
+                    items.append(tag_words(md_plain(it)))
+            out += [i for i in items if not any(similar(i, o) for o in out)]
+            continue
+        if not any(similar(l, o) for o in out):
+            out.append(l)
+    return out
 
 
 def sentence_at(md: str, pos: int) -> str | None:
@@ -205,16 +239,16 @@ TAG_RULES = [
     ("retrieval", r"\bretriev(?:al|e|er|es)\b(?! depth)|\bRAG\b"),
     ("access control", r"entitle|permission|least-privilege|access list|grants?\b"),
     ("prompt injection", r"injection|jailbreak"),
-    ("agents", r"\bagents?\b|tool call|tool-use|MCP"),
+    ("agents", r"\bagents?\b(?!\s+skill)|tool call|tool-use|MCP"),
     ("evaluation", r"\beval|probe|benchmark|bootstrap|scor(e|ing) (against|by)"),
-    ("model risk", r"model risk|SR 26-2|SR 11-7|validation|drift"),
+    ("model risk", r"model risk|SR 26-2|SR 11-7|model validation|model drift|drift (?:monitoring|detection)|schema drift"),
     ("fairness", r"\bfairness\b|FairLens|adverse impact"),
-    ("audit trail", r"(?<!no )audit(?! or certification)|lineage|evidence"),
+    ("audit trail", r"audit trail|audit chain|decision audit|lineage|evidence (?:gate|pack|bundle|record)|append-only|exam pack"),
     ("incident response", r"incident|kill switch|fallback|failover|runbook"),
     ("cost", r"cost per|inference cost|economics|FinOps|tag chargeback|\bspend\b|budget|cloud bill"),
     ("payments", r"payment|ISO 20022|mandate|wire"),
-    ("fraud and disputes", r"fraud|scam|\bdisputes?\b(?! resolution)|card chargeback|chargeback packet|merchant dispute"),
-    ("credit", r"credit|underwrit|spreading|\bspreads?\b(?! of)|financial statement"),
+    ("fraud and disputes", r"fraud|scam|(?<!reconciliation )\bdisputes?\b(?! resolution)|card chargeback|chargeback packet|merchant dispute"),
+    ("credit", r"(?<!provisional )credit|underwrit|spreading|\bspreads?\b(?! of)|financial statement"),
     ("KYC and KYB", r"\bKYC\b|\bKYB\b|name match|sanctions (?:screening|list)|screening threshold"),
     ("vendor risk", r"vendor|third-party|TPRM|concentration"),
     ("commercial real estate", r"\bCRE\b|\bleases?\b|real estate"),
@@ -240,6 +274,7 @@ def step_docs(src: Path) -> list[dict]:
         except SyntaxError:
             doc = ""
         para = doc.strip().split("\n\n")[0] if doc.strip() else ""
+        para = re.sub(r"(?<=\w)-\s*\n\s*(?=\w)", "-", para)
         first = re.sub(r"\s+", " ", para).strip()
         if len(first) > 320:
             first = first[:320].rsplit(" ", 1)[0] + " …"
@@ -268,10 +303,10 @@ def imports(src: Path, app: bool = False) -> set[str]:
 
 
 MODEL_ROLE = re.compile(
-    r"(?:\b(?:stub|stubbed|simulat\w*|mock|stand-?ins?|hand-written|stored drafts?|AI-drafted)\b[^.\n]{0,50}"
-    r"\b(?:model|llm|reader|extractor|verifier|scorecard|retriever|endpoint|drafts?|memos?|answers?|classifier|judge)\b"
-    r"|\b(?:model|llm|reader|extractor|verifier|scorecard|retriever|endpoint|classifier|judge)s?\b[^.\n]{0,25}"
-    r"\b(?:is|are) (?:a )?(?:stub|mock|simulated|stand-in))", re.I)
+    r"(?:\b(?:stub|stubbed|simulat\w*|mock|stand-?ins?|hand-written|stored drafts?|AI-drafted|canned)\b[^.\n]{0,50}"
+    r"\b(?:model|llm|reader|extractor|verifier|scorecard|retriev\w*|endpoint|drafts?|memos?|answers?|classifier|judge|scor\w*)\b"
+    r"|\b(?:model|llm|reader|extractor|verifier|scorecard|retriev\w*(?: system)?|endpoint|classifier|judge)s?\b[^.\n]{0,25}"
+    r"\b(?:is|are) (?:a |an |the )?(?:toy )?(?:stub|mock|simulated|stand-in))", re.I)
 
 
 def model_role_mentions(folder: Path, md: str) -> list[str]:
@@ -400,7 +435,10 @@ def build() -> dict:
                 for m in re.finditer(r"\b(?:not built|never built|not measured|not yet executed|never tested|does not prove|"
                                      r"counts records, not detections|no assistant or judge model runs)\b", md, re.I):
                     sent = sentence_at(md, m.start())
-                    if not sent or sent.startswith(("|", "Every number in this README", ">")):
+                    line = md[md.rfind("\n", 0, m.start()) + 1: m.start()]
+                    if (not sent or line.lstrip().startswith(("|", ">", "*n/m")) or sent.startswith(("Every number in this README", "Result:", "What's next"))
+                            or re.search(r"(?:Modeled|Hypothetical) cost|engagement in a real|pilot in a real", sent)
+                            or not limit_context_ok(md, m.start(), exec_sum)):
                         continue
                     sent = tag_words(md_plain(sent)).strip(" -")
                     if len(sent) > 30 and not any(similar(sent, l) for l in limits):
@@ -416,6 +454,9 @@ def build() -> dict:
                         seg = md_plain(tagged(seg)[1])
                         if not any(similar(seg, l) for l in limits):
                             limits.append(seg)
+        limits = [l for l in expand_leadins(md, limits)
+                  if l and len(l) > 24 and not l.startswith(("*n/m", "What's next", "Result:"))
+                  and not (re.match(r"(?:That|This|It) is\b", l) and len(l) < 60) and l[0].isupper() or (l and l.startswith("["))]
         results = [r for r in results if r["evidence"] is not None]
         if exec_sum:
             for m in re.finditer(r"^🔴 (.+)$", exec_sum, re.M):

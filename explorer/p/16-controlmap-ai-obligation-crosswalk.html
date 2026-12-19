@@ -22,7 +22,7 @@
   <p class="card-meta"><span class="pid">16</span> case study · Four-step walkthrough + Streamlit app</p>
   <h1>ControlMap — AI Obligation to Control Crosswalk</h1>
   <p class="lede">A portfolio prototype for mapping AI-related obligations (EU AI Act, model risk guidance, NIST AI RMF, ECOA / Regulation B) to the controls that meet them and to evidence that is still current: a theme dictionary, a scope check, an evidence-freshness check, an orphan-control list and one consolidated evidence request per theme. Aligned to the govern, map, measure and manage themes in the NIST AI RMF and to the inventory, validation and monitoring themes in SR 26-2 (the April 2026 model-risk guidance; SR 11-7 was its 2011 predecessor).</p>
-  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
   <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
   <div class="actions"><a class="btn" href="../../16-controlmap-ai-obligation-crosswalk/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/16-controlmap-ai-obligation-crosswalk">Source code</a></div>
 </header>
@@ -59,7 +59,7 @@
     <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
     <dt>Streamlit app</dt><dd>yes, <code>src/app.py</code>, importing pandas, plotly, streamlit</dd>
     
-    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called and no model role is simulated"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;No model is used anywhere in this repo&quot;</span></dd>
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;No model is used anywhere in this repo&quot;</span></dd>
   </dl>
 </section>
 

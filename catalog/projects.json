@@ -58,10 +58,7 @@
         }
       ],
       "limitations": [
-        "*n/m: not measured by a step script.*",
-        "The set is built from failure cases, so the live handoff rate should be lower, but it is not measured.",
-        "The abstention rate on real traffic is not measured.",
-        "What's next — DPO with full deployment-surface coverage, distillation to DeBERTa, targeting sub-50ms verification ( [hypothetical] design target, not measured), multi-language probe set.",
+        "The 63.3% handoff rate comes from a set built from failure cases; the handoff rate on live traffic is not measured",
         "What that result shows. The verifier scores in Step 4 are fixed values (VERIFIER_SCORES) set to match the design, so 19 to 0 shows the threshold and routing logic working. It does not measure a trained verifier. The 63.3% handoff rate comes from a set built from failure cases; the handoff rate on live traffic is not measured"
       ],
       "workflow": {
@@ -209,8 +206,7 @@
         }
       ],
       "limitations": [
-        "What Step 4 computes from the data: the segment PSIs, the GenAI proxy deltas, and the decision, which comes from a short set of threshold rules. The upstream-lineage line (feature_pipeline.dti_v2025_11 deployed Day 58) is a stored note in diagnose_upstream_lineage(). Step 4 does not bisect features or learn the cause.",
-        "[hypothetical] Hypothetical cost. ~$280k for a 90-day pilot in a real engagement (compute + 1 PM + 0.5 FTE engineer + line-2 partner time) — designed, not yet executed."
+        "What Step 4 computes from the data: the segment PSIs, the GenAI proxy deltas, and the decision, which comes from a short set of threshold rules. The upstream-lineage line (feature_pipeline.dti_v2025_11 deployed Day 58) is a stored note in diagnose_upstream_lineage(). Step 4 does not bisect features or learn the cause."
       ],
       "workflow": {
         "steps": [
@@ -319,7 +315,6 @@
       "category": "Commercial real estate",
       "stage": "Same method, another domain",
       "tags": [
-        "fraud and disputes",
         "commercial real estate"
       ],
       "tagline": "A walkthrough: why deployed lease-abstraction AI silently breaks on non-standard leases, and what an AI Product Manager would build to catch the misses before they show up in a CAM reconciliation dispute two years later.",
@@ -352,10 +347,8 @@
       ],
       "limitations": [
         "Caveat: these are modeled, not measured. Every CRE portfolio is different — heavy retail vs heavy office vs industrial moves the deficiency-class mix and changes the lift.",
-        "CPI vs fixed-pct on a long lease changes NOI (size not measured in this repo). |",
-        "The bottleneck is scale. In the Step 1 model ( [modeled] modeled, not measured) a standard lease takes 2.86 hours to abstract and the most complex sample lease takes 4.44.",
-        "Result: [modeled] Avg ~3.7 hours / lease, ~$278 / lease (paralegal time plus 0.5 h senior QC), ~96% per-field accuracy (modeled from blended paralegal rates and lease-page complexity multipliers; not measured against a deployed paralegal team).",
-        "The write to Yardi only happens after triage clears (design, not built)."
+        "The write to Yardi only happens after triage clears (design, not built).",
+        "[hypothetical] Triage resolution and write-back are designed in ARCHITECTURE.md, not built in this prototype."
       ],
       "workflow": {
         "steps": [
@@ -495,10 +488,7 @@
         }
       ],
       "limitations": [
-        "The gate applies fixed thresholds to pass rates and kappas stored in data/eval_runs.csv; no assistant or judge model runs",
-        "[modeled] ~14% of the deploys to those features produce a silent post-deploy regression (an assumed rate, not measured) — the model still answers, the answer is still plausible, but the answer is subtly worse than yesterday (more refusing, less specific, occasionally hallucinating fee waivers or eligibility floors).",
-        "[hypothetical] Modeled cost. ~$220k for a 90-day pilot in a real engagement (compute + 1 PM + 0.5 FTE platform engineer + L2 partner time) — designed, not yet executed.",
-        "A modeled Tier-1 US retail bank ($50B-asset). 14 customer-facing GenAI features in production. [hypothetical] The session volume, refusal rates and complaint timeline in this scenario are illustrative, not measured."
+        "The gate applies fixed thresholds to pass rates and kappas stored in data/eval_runs.csv; no assistant or judge model runs"
       ],
       "workflow": {
         "steps": [
@@ -537,8 +527,8 @@
         ],
         "undeclared_imports": []
       },
-      "inference": "none",
-      "inference_evidence": "no model client imported in src/ (README has no explicit statement)",
+      "inference": "fixture",
+      "inference_evidence": "README: the gate reads 'pass rates and kappas stored in data/eval_runs.csv; no assistant or judge model runs', and the LLM-as-judge step uses 'the canned scoring in the synthetic data'. The judge step a model would perform is filled by canned scores, as with 01's mock verifier.",
       "inference_review_needed": false,
       "data": "committed files; generator not found in data/",
       "artifacts": {
@@ -562,7 +552,7 @@
         "verification": "partially tested",
         "verification_scope": "tools/check_repo.py on synthetic data: the four step scripts exit 0; no data generator, so committed data is not regenerated; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; no unit tests.",
         "verification_notes": [],
-        "inference": "none",
+        "inference": "fixture",
         "demo": "interactive",
         "last_verified": "2026-12-18",
         "candidate": "9bf6d7a"
@@ -599,7 +589,6 @@
       "stage": "Watch and respond",
       "tags": [
         "agents",
-        "model risk",
         "incident response",
         "cost",
         "grounded answers"
@@ -633,7 +622,7 @@
         },
         {
           "evidence": "hypothetical",
-          "text": "MTTR: 4 hours → &lt;10 minutes (designed against published BFSI agent-incident review intervals; not yet tested with a real SRE pager rotation)."
+          "text": "MTTR: 4 hours → <10 minutes (designed against published BFSI agent-incident review intervals; not yet tested with a real SRE pager rotation)."
         },
         {
           "evidence": "modeled",
@@ -645,8 +634,7 @@
         }
       ],
       "limitations": [
-        "It reads each incident's class from data/incidents.csv, so this counts records, not detections or dollars capped; 9 of the 24 runs carry status BOUNDED_BY_AGENTWATCH in agent_runs.csv)",
-        "[hypothetical] Modeled cost. ~$380k for a 90-day engagement in a real deployment (compute on existing OpenTelemetry / Datadog / Langfuse infra + 1 PM + 1.5 FTE engineers + 0.5 FTE SRE partner + 0.25 FTE FinOps partner) — designed, not yet executed."
+        "It reads each incident's class from data/incidents.csv, so this counts records, not detections or dollars capped; 9 of the 24 runs carry status BOUNDED_BY_AGENTWATCH in agent_runs.csv)"
       ],
       "workflow": {
         "steps": [
@@ -664,7 +652,7 @@
           },
           {
             "file": "src/step_04_with_agentwatch.py",
-            "summary": "Step 4 — The fix: AgentWatch's sidecar with reasoning-trace capture, per-incident cost ceiling, tool-call diff vs baseline, auto-bounded blast radius, and named- outcome attribution."
+            "summary": "Step 4 — The fix: AgentWatch's sidecar with reasoning-trace capture, per-incident cost ceiling, tool-call diff vs baseline, auto-bounded blast radius, and named-outcome attribution."
           }
         ],
         "tool_command": null
@@ -791,7 +779,6 @@
       ],
       "limitations": [
         "What this does not show. The rule packs in step_04_with_promptshield.py contain phrases taken from these same rows (for example wealth-summary template in L1 and full_other_customer_record in L3), so 99%, 1% and 100% describe fit to this suite, not performance on attacks nobody has written yet. The 96%+ and ~4% production figures below are modeled assumptions. L3 and L4 are not scored on the attack suite (L3 is scored on the 50-call set, L4 first-fired on none of the attacks), so the \"three independent controls\" claim below is a design argument; the run does not measure how often layers fail together.",
-        "[hypothetical] Hypothetical cost. ~$380k for a 90-day engagement in a real deployment (compute on existing K8s footprint + 1 PM + 1.5 FTE engineers + 0.5 FTE InfoSec partner + the fine-tuned classifier inference budget on T4 / L4 GPUs) — designed, not yet executed.",
         "In production, the latency budget is set by the L1/L2 classifier inference (~80ms P99 on T4 GPUs); L3 and L5 are budgeted under 1ms and L4 under 10ms P99 (design budgets, not measured here)."
       ],
       "workflow": {
@@ -897,7 +884,7 @@
       "problem": "A Tier-1 US retail bank runs 18 customer-facing GenAI features across retail / wealth / enterprise lines. Aggregate compute spend is ~$4M/month. Vendor invoices arrive on the 5th, aggregated, decoupled from the feature catalog. On May 1, 2026, a developer pushed a one-line config change to the customer-service-assistant feature: retrieval depth from 5 documents to 50. Per-call cost jumped from ~$0.012 to ~$0.043 (3.7x). Daily spend on that one feature jumped from ~$1,632 to ~$5,966. [modeled] Modeled exposure: a ~$195k overspend by June 14 before the quarterly cost review notices. This is the framing this prototype is designed against, built from published Anthropic / Azure OpenAI / Bedrock list prices and an assumed Tier-1 BFSI GenAI portfolio shape. The 18 features in the shipped logs add up to $206,167 a month; the $4M is the bank-wide compute line used for framing.",
       "product_as_designed": "InferenceLens — a per-feature inference-economics layer that reads OpenTelemetry span attributes from each feature, reconciles against vendor billing APIs, and runs five derived views: per-feature attribution + runaway detection + cheaper-model substitution recommender + dead-feature flagger + per-feature ROI ranking. Six-deficiency taxonomy: no per-feature attribution + no per-tenant attribution + no runaway detection + no substitution recommender + no dead-feature flagger + no per-feature ROI. All five views composed in milliseconds on the prototype.",
       "summary": "Per-feature inference economics from synthetic span-style logs and billing data: attribution per feature, runaway detection, a cheaper-model substitution recommender, a dead-feature flagger and ROI ranking; per-tenant attribution is designed, not computed",
-      "summary_note": null,
+      "summary_note": "Built: the step scripts read the CSVs in data/ and make no network calls; reconciliation against vendor billing APIs is designed, not built (README: 'The step scripts read the CSVs in data/ and make no network calls').",
       "results": [
         {
           "evidence": "measured",
@@ -929,7 +916,6 @@
         }
       ],
       "limitations": [
-        "[hypothetical] Hypothetical cost. ~$340k for a 90-day engagement in a real deployment (compute on existing ClickHouse footprint + 1 PM + 1.5 FTE engineers + 0.25 FTE Finance partner + Snowflake reads for revenue join) — designed, not yet executed.",
         "[hypothetical] Production is designed for sub-15-min detection; not built."
       ],
       "workflow": {
@@ -1070,9 +1056,7 @@
         }
       ],
       "limitations": [
-        "What this does not show. The after-column is routing rules applied to the same recorded reviews; no reviewer is re-run, so 0 rubber-stamps and 0 edge cases to junior hold by construction. The 204 RUBBER_STAMPED_BLOCKED verdicts are 125 private-banking reviews under the 60-second floor plus 79 SME reviews under the 30-second floor; the 8-second retail floor is in the design but is not enforced in step 4. The 2 flagged reviewers (D and H) are both leads, the slowest reviewers with the highest override rates: the drift check measures distance from the cohort mean, not error, so the ground-truth loop (deficiency #6) is what would say whether they or the cohort are wrong.",
-        "The bank's MRM attestation reads: \"All Tier-1 KYC decisions undergo human review.\" The reality, when you look at the audit log nobody reads, is that [modeled] ~94% of reviews complete in under 10 seconds (an assumed baseline, not measured; step 1 prints 41% on the shipped corpus) and the reviewer-vs-ground-truth divergence rate over a 6-12-month tail is ~38% (also assumed; the shipped ground-truth file flags 198 of 1,000 reviews, 20%, in a 90-day window).",
-        "[hypothetical] Hypothetical cost. ~$380k for a 90-day engagement in a real deployment (compute on existing BPM infra + 1 PM + 1.5 FTE engineers + 0.5 FTE compliance partner + reviewer-ops co-design time) — designed, not yet executed."
+        "What this does not show. The after-column is routing rules applied to the same recorded reviews; no reviewer is re-run, so 0 rubber-stamps and 0 edge cases to junior hold by construction. The 204 RUBBER_STAMPED_BLOCKED verdicts are 125 private-banking reviews under the 60-second floor plus 79 SME reviews under the 30-second floor; the 8-second retail floor is in the design but is not enforced in step 4. The 2 flagged reviewers (D and H) are both leads, the slowest reviewers with the highest override rates: the drift check measures distance from the cohort mean, not error, so the ground-truth loop (deficiency #6) is what would say whether they or the cohort are wrong."
       ],
       "workflow": {
         "steps": [
@@ -1204,7 +1188,6 @@
         }
       ],
       "limitations": [
-        "[hypothetical] Hypothetical cost. ~$420k for a 90-day engagement in a real deployment (compute on existing Cloud Logging/Audit infra + 1 PM + 1.5 FTE engineers + 0.5 FTE compliance partner + WORM bucket storage) — designed, not yet executed.",
         "[hypothetical] The 7%, 11% and 18% rates and the 6-12 hour rebuild time in the table are illustrative assumptions written into step_03, not measured."
       ],
       "workflow": {
@@ -1436,7 +1419,6 @@
       "stage": "Govern the intake",
       "tags": [
         "model risk",
-        "audit trail",
         "vendor risk",
         "AI governance",
         "human review"
@@ -1776,8 +1758,7 @@
         "The 720-item set is one draw. I scanned seeds 1 to 300 and committed seed 270 because its draw shows the whole story; data/README.md lists the criteria. The 200-scenario test does not depend on that choice.",
         "The test uses levels I chose. The simulation calls a migration \"bad\" when a slice truly lost 3 points or more, cost per correct answer truly rose 5% or more, or p95 truly rose 10% or more. The cost and p95 levels are the rule's own watch levels. The test shows whether the rule finds such problems through sampling noise. It does not show the levels are right for a bank; that is the model risk reviewer's call.",
         "The rates depend on how often problems occur in the simulated worlds. About 5% of slices truly regress in the base mix. Step 4 prints the rates at half and double that mix.",
-        "Nothing here judges answers. In production the correct column comes from the evaluation harness (EvalForge, project 04); here it is simulated.",
-        "long_answers has 40 items. Its interval (-20.0 to +15.0 pp) is too wide to confirm or rule out a regression, and the sample shows -2.5 pp while the generator's true change is -10.0 pp."
+        "Nothing here judges answers. In production the correct column comes from the evaluation harness (EvalForge, project 04); here it is simulated."
       ],
       "workflow": {
         "steps": [
@@ -1919,7 +1900,9 @@
         }
       ],
       "limitations": [
-        "Three things the prototype does not prove.",
+        "The catch rates describe the harness against stubs with known faults. They do not describe any real model. 100% versus 0% is what you get when one test is built to expose the planted faults and the other contains none of the structures they need. It shows the harness can see what the short test cannot. It does not estimate how many real assistants carry such faults.",
+        "The multiplication assumes every launch carries at least one fault of the kinds modeled. That is the optimistic case. [modeled] If one launch in four does, the figure is 2 a year.",
+        "The known limit applies. Exact-match scoring would flag a correct but wordy assistant as broken (the control wrapped in a sentence scores 0 of 270). Until a tolerant scorer replaces it, the catch rate is a property of the stubs.",
         "Sending the 90 questions for a manual in one session with the manual cached would cut it; that is a design option, not measured here.",
         "Review routing is designed, not built."
       ],
@@ -2069,7 +2052,12 @@
       ],
       "limitations": [
         "Other limits, stated plainly: constraint changes (minimum, maximum, maxLength, patterns) are outside the diff, and patterns and nested objects are outside the validator; the gate can only hold what passes through a registry or pipeline the owners agreed to use; and replay is only as good as the recorded calls.",
-        "SchemaWatch does not detect a change in meaning that carries no number and no unit. 3 of the 45 ledger changes are of this kind:"
+        "Step 2 — Basic approach — version-string check and content hash; what each catches and flags falsely",
+        "Step 3 — The six named deficiencies — each with a count from the dataset",
+        "Step 4 — The fix (SchemaWatch) — diff, heuristic, replay, blast radius, gate; measured against the ledger, with the known limit printed",
+        "Utility delivered — a multiplied number with the assumption named",
+        "Architecture & call flow — topology and a per-release sequence",
+        "PM artifacts — PRD and architecture"
       ],
       "workflow": {
         "steps": [
@@ -2173,7 +2161,6 @@
       "stage": "Govern the intake",
       "tags": [
         "model risk",
-        "audit trail",
         "AI governance"
       ],
       "tagline": "A portfolio prototype for mapping AI-related obligations (EU AI Act, model risk guidance, NIST AI RMF, ECOA / Regulation B) to the controls that meet them and to evidence that is still current: a theme dictionary, a scope check, an evidence-freshness check, an orphan-control list and one consolidated evidence request per theme. Aligned to the govern, map, measure and manage themes in the NIST AI RMF and to the inventory, validation and monitoring themes in SR 26-2 (the April 2026 model-risk guidance; SR 11-7 was its 2011 predecessor).",
@@ -2475,7 +2462,6 @@
       "stage": "Govern the intake",
       "tags": [
         "model risk",
-        "audit trail",
         "vendor risk"
       ],
       "tagline": "A portfolio prototype for scoring AI vendors on what can be checked: each questionnaire answer weighed against a document or the contract, the upstream model provider mapped for concentration, exit readiness scored, and a review cadence set by tier. Aligned to the interagency third-party risk guidance in SR 23-4 and the model-risk guidance in SR 26-2 (which replaced SR 11-7 in April 2026), and to the NIST AI RMF.",
@@ -2522,9 +2508,7 @@
         "Weights and lines are mine. The weights, the HIGH line and the 40% concentration line are assumptions, not regulatory values and not legal advice. The sensitivity table is the honest answer to \"why those numbers\".",
         "Evidence authenticity is not verified. A document counts as valid if it exists, is recent and covers the AI service. The data has no field for a forged or inaccurate report, so this limit cannot be measured here. Two of the vendors rated LOW (V-32 and V-19) are truly high risk and pass the questionnaire.",
         "Undisclosed providers understate concentration, by construction. 5 of 40 vendors do not name their provider. MP-1 is shown at 42.9% and is really 53.6%, 10.7 points higher, and the HHI is 3282 where the truth is 3546. A real bank would not know the second number. The mitigation is a contract term that requires disclosure of the upstream provider, which is [hypothetical] designed in the PRD, never tested.",
-        "Real misses. 5 of 10 truly high-risk vendors are not rated HIGH. The generator gives every vendor a risk factor no answer, document or contract field reveals, so no score built from those fields can match the truth.",
-        "Small test set. At 40 vendors, one vendor moves a rate by 2.5 points.",
-        "Five points, stated plainly:"
+        "Small test set. At 40 vendors, one vendor moves a rate by 2.5 points."
       ],
       "workflow": {
         "steps": [
@@ -2675,7 +2659,9 @@
       ],
       "limitations": [
         "Other limits, stated plainly: the policy hours are assumptions that counsel would have to confirm; severity and clock agreement hold by construction; the engine trusts the five rubric fields as reported; and notification is only as good as the person who sends it.",
-        "Three limits, all printed above:"
+        "A severe incident filed low, with its deadlines missed. INC-0102 (\"Exposed loan file in an export\", on advisor-notes-tool) is filed by the reporter as P4 and sits at position 110 of 120 in the queue. The rubric says S1: personal data exposed for 390 customers (100 or more). [measured] 3 of its 4 notification deadlines are missed (Internal executive notice, Regulator notice, Serious-incident report to an AI regulator); Customer notice is running.",
+        "A clock that never starts. INC-0012 (\"Payments routing agent worse after change CHG-2845\") is rated S2 by the rubric, but nobody has recorded a determination more than 86 days after it was detected, so its clock (Regulator notice) has not started and nothing in the queue says so. [measured] 5 incidents are in this state.",
+        "One root cause, several tickets. 4 tickets (INC-0109, INC-0110, INC-0111, INC-0114) are misuse on collections-draft-tool with one root cause, filed over 3 days. The queue links none of them; the linker puts three of them in one group and leaves INC-0111 alone."
       ],
       "workflow": {
         "steps": [
@@ -2826,8 +2812,7 @@
       "limitations": [
         "Personal data in an unusual format. 10 of 60 injected documents use spaces, no separator, a spelled-out or bracketed e-mail address, or a different account wording. They are indexed and served as written: [measured] 11 results in the test set still carry them. The mitigation is process, not a longer pattern list: a review queue for scan misses and an owner attestation at ingestion. That is [hypothetical] designed in the PRD, never tested with real owners. (The 11 here and the 11 leaked results above are different counts that happen to match.)",
         "The ACL-sync window. 3 ACL changes landed after the last sync (D0191, D0393, D0346). The gate reads source ACLs at sync time, so for those documents it still allows 103 user and document pairs the source denies. The canary pack caught it (7 of 120), and so did 11 test results. This prototype does not close the window. The production design in ARCHITECTURE.md sketches a change feed with a fail-closed overlay; that is [hypothetical] designed, never built.",
-        "Other limits, stated plainly: the corpus is one chunk per document; the retriever is a stub, so nothing here says how an embedding index ranks or how its filtered search behaves; the resolver agrees with the truth file by construction; and the scan is regex patterns, not a classifier.",
-        "Two things CorpusGate does not catch, both printed by the script:"
+        "Other limits, stated plainly: the corpus is one chunk per document; the retriever is a stub, so nothing here says how an embedding index ranks or how its filtered search behaves; the resolver agrees with the truth file by construction; and the scan is regex patterns, not a classifier."
       ],
       "workflow": {
         "steps": [
@@ -3365,7 +3350,6 @@
       "stage": "Govern the intake",
       "tags": [
         "model risk",
-        "audit trail",
         "adoption and value",
         "human review"
       ],
@@ -3410,7 +3394,6 @@
         }
       ],
       "limitations": [
-        "10 of 30 programs have a criterion marked met whose evidence is older than its freshness rule (14 criteria). The board marks them stale; it cannot tell whether the criterion still holds.",
         "Benefit figures are owner estimates. A measured benefit, against a holdout, is what 12 ValueLedger is for. That link is designed, none built here.",
         "The mitigation is in the process, not the code: a sample audit of \"met\" flags against the documents, with the audit result feeding the status. It is designed in the PRD, never tested with real reviewers.",
         "Other limits, stated plainly: demand figures are what owners plan, not what they will use; the pause and fund order uses owner-estimated value, which an owner can inflate; a pause suggestion is a suggestion, and the pause only holds if someone with authority agrees to it.",
@@ -3728,11 +3711,9 @@
         }
       ],
       "limitations": [
-        "No model is used anywhere in this repo: the classifier is plain rules, and the agent a build brief describes is not built.",
-        "That is a privacy and works-council question this prototype only designs for (pseudonymous worker ids, counts of typed characters and never the text, aggregate views): [hypothetical] designed, not built.",
         "[hypothetical] Design target: a desktop collector with pseudonymous ids and aggregate-only views, a step labeler, and a control register fed by the data-classification and control owners. Designed in ARCHITECTURE.md, never built or timed.",
-        "If every one of the 1,500 cases took this path: 1,500 x 38 min = 950 hours in the 30 days (modeled from the interview, not measured).",
-        "What would find it earlier is a check of whether similar inputs lead to different choices, which needs the inputs the prototype does not capture: also [hypothetical] designed, not built."
+        "What would find it earlier is a check of whether similar inputs lead to different choices, which needs the inputs the prototype does not capture: also [hypothetical] designed, not built.",
+        "[hypothetical] What I have not measured: what a real agent removes from a real step, whether the engineer's build matches the brief, how long a build takes, or what any of this costs to run."
       ],
       "workflow": {
         "steps": [
@@ -3824,7 +3805,6 @@
       "stage": "Find the work and hand it off",
       "tags": [
         "agents",
-        "model risk",
         "audit trail",
         "incident response",
         "human review"
@@ -3887,7 +3867,6 @@
       ],
       "limitations": [
         "A real reviewer's catch rate is not measured.",
-        "That is [hypothetical] designed, not built.",
         "Design response ( [hypothetical] designed from this miss, not built, not tested, so not held-out evidence): send RX02 name",
         "The kit shows the match score and the screening result there, and how many a real reviewer would catch is not measured ( [hypothetical]).",
         "The design response ( [hypothetical] not built, not tested) is to send name mismatches and closed-account returns that carry an advised account to a person."
@@ -4153,7 +4132,6 @@
       "category": "Model risk and governance",
       "stage": null,
       "tags": [
-        "audit trail",
         "incident response",
         "vendor risk"
       ],
@@ -4296,7 +4274,6 @@
       "stage": null,
       "tags": [
         "agents",
-        "audit trail",
         "payments"
       ],
       "tagline": "I wanted to know what stands between an AI agent and a payment its customer never delegated, and how much of that a check at the point of release can stop. This is a command-line tool that compares each payment instruction with the customer's mandate (limits, payees, expiry) before anything is released, prints RELEASE, HOLD or REJECT with the reasons, and writes a hash-chained audit record.",
@@ -4340,7 +4317,6 @@
         }
       ],
       "limitations": [
-        "24 of 475 instructions are released that should not be, and the scripts print them (step_03, step_04). Sixteen are the second and third pieces of 8 payments split so that each piece sits under the confirmation threshold while the total does not; the rules look at one instruction at a time against a daily total, and nothing adds up one payee over an hour. Eight are payments whose declared category is allowed and whose memo says gift cards for resale. The check does not read the memo, on purpose, because it is the agent's free text.",
         "The data and the rules share an author. I planted the scenarios and wrote the rules. Eight kinds of hard negative and two kinds of hard miss are in the set on purpose, but 0 stopped of 249 legitimate is a ceiling for these rules, not a rate on real traffic, which I have not tested.",
         "The instruction describes itself. Category, rail and account are what the agent says. The check compares them with the mandate. It does not verify that an account belongs to the payee or that the goods were bought.",
         "The audit chain shows consistency, not authorship. Anyone who can write the file can rebuild every hash after an edit. Keep the head hash somewhere the gateway cannot write.",
@@ -4486,7 +4462,6 @@
         "Six tiers too high, seven too low. The 13 misses have these causes, and one issue can have more than one: 6 treat a blank or unsure customer-facing answer as customer-facing when it was not (the flag was raised 13 times and 2 were right), 4 have a vendor left off the form that the registry does not list, 2 have a customer-facing \"no\" that was wrong, 2 have a data class below the true class, and 1 has a catalog that overstates the class (step_04).",
         "The text cue is a weak signal. A summary that mentions a customer while the form says \"no\" raised a flag 33 times and 3 were truly customer-facing. My first version let the cue raise the tier; I changed it to a flag only, so it does not move the tier (step_04).",
         "Strict reading costs a look. 7 of 57 tier 3-4 issues get no tier until the sponsor fixes the form, and 4 complete forms are sent to needs-info only because a pasted block repeats a heading (step_04). I chose that over guessing which answer counts.",
-        "The test set and the rules share an author. I wrote the generator and the rules, so the numbers above are a ceiling for these rules on this data, not a rate on real intake. The mention rates, error rates and the 4% of bodies that arrive with no form are parameters I picked.",
         "The rubric is mine. The points per answer and the cut-offs (tier = min(4, 1 + points // 4)) are an assumption carried over from project 11. The same goes for the evidence list in the comment. Neither comes from a framework.",
         "The body format is from memory. The parser expects ### label, a blank line, then the answer, and No response for an empty optional field. I did not verify this against a real GitHub issue. If the format differs, the tool sends the issue to needs-info and names the heading it could not find; it does not guess.",
         "The registry is keyed by issue number, which assumes procurement files its vendor decisions against the intake issue. That is an invented export.",
@@ -4643,9 +4618,6 @@
         }
       ],
       "limitations": [
-        "7 of the 59 should-block pull requests pass (step_04 prints each). Four are a reference to a real file that holds another use case's evidence: the listing proves the file is there, not what it says. A rule that the path must contain the use case id would catch them, and I left it out on purpose, because it infers structure from a naming convention. Three are use cases the registry holds one tier too low, where the author copies the registry (PR-031, PR-034 and PR-067).",
-        "3 of the 59 only reach review: a use case not yet in the registry that declares a tier one below its true one. The gate cannot know the true tier, so it asks a person.",
-        "3 of 42 fine pull requests are blocked because the evidence is a markdown table, not the template's lines. 7 of 42 fine ones go to review: 4 with a link outside the repository and 3 new use cases that declared the right tier. I accept both costs.",
         "The test set and the rules share an author. I planted the cases and wrote the rules, and every finding kind exists because I planted a case for it, so 49 of 59 shows the rules cover what I planted. Treat it as a ceiling, not a rate on real descriptions, which I have not tested. The set is dense in problems on purpose (59 of 107 should be blocked).",
         "The date is the author's claim. The gate checks the date typed on the line, not the file's history. A stale document with a fresh date typed next to it passes.",
         "Presence, not quality. It does not open the evidence. A one-line file named E05-independent-validation.md passes.",
@@ -4959,7 +4931,6 @@
         }
       ],
       "limitations": [
-        "15 of 91 planted edits pass step 4, all in the open tail: 6 forged appends, 4 full rewrites, 4 cuts that keep every anchored event, and the edit of the last event with its own hash recomputed (step_04 prints each group). Whatever is written after the last anchor is protected by the chain alone, so the interval between anchors is the window an attacker has.",
         "A forged append and a real one are the same bytes: 0 of 6 forged appends flagged, 6 of 6 legitimate appends accepted (step_03). Telling them apart needs a key held by the writer, so a forged event fails to verify. I have not built that.",
         "The anchor is only as good as where you keep it. If the person who can edit the log can also edit the anchor, nothing is detected. The tool writes and reads an anchor file; it does not store it anywhere safe.",
         "An action that was never logged leaves no trace. AgentKit checks the log against the orchestrator's own counts; I did not copy that check here.",
@@ -5074,7 +5045,6 @@
       "category": "AI operations: agents, evals and gates",
       "stage": null,
       "tags": [
-        "agents",
         "vendor risk",
         "AI governance",
         "human review"
@@ -5120,13 +5090,10 @@
         }
       ],
       "limitations": [
-        "11 of 200 forms stay below the reference after the recompute, and step_04 prints each one: 8 have a vendor dependency that is missing from the form and from the registry, 2 have a data class understated on the form while the catalog entry is stale, and 1 is a customer-facing tool that the form calls internal and whose text names nobody. Where the form and the second source agree, or the second source is silent, there is nothing for the check to disagree with.",
-        "A planted situation does not always move the tier: 6 forms carry an understated class with a stale catalog entry, and 2 of them end up below the reference (step_04). Step 3 counts 9 of 200 forms (4.5%) with a wrong class and no second source that disagrees.",
         "The recompute buys its recall with false alarms. Forms above the reference rise from 6 to 19, and 15 of those 19 carry a planted hard negative: 9 forms whose text names customers but whose tool is internal, and 6 raised by a catalog entry that overstates the class (step_04). Blank and unsure answers are treated as customer-facing until the sponsor confirms, which is deliberate and also raises some forms.",
         "The data and the rules share an author. I wrote the generator and the rules, and I know which words the customer-facing rule looks for. The hard cases are planted on purpose and in a number that makes them visible. Treat 85.0% as a ceiling for these rules on this data, not a rate on real intake forms, which I have not tested.",
         "The customer-facing rule is a keyword match. It reads \"client-side\" as a client. It has no view of a tool whose description names nobody.",
-        "The rubric points, the cut-offs between tiers and the choice of tier 3 and 4 as \"full review\" are my assumptions. See Aligned to.",
-        "This is the recompute only. Duplicate linking, the evidence gate and the review queue are in 11 TierGate and are not repeated here."
+        "The rubric points, the cut-offs between tiers and the choice of tier 3 and 4 as \"full review\" are my assumptions. See Aligned to."
       ],
       "workflow": {
         "steps": [
@@ -5422,9 +5389,7 @@
       ],
       "limitations": [
         "One leaking pull request passes: PR-011, a delegation change that leaks one (user, document) pair, with no canary aimed at it (step_04 prints it). The other three delegation pull requests are blocked, one of them by a canary aimed at its pair.",
-        "7 of the 27 blocks have no canary aimed at a leaked pair: some other canary's results held a document its user may not open, and the check reads every returned document. That is luck as much as design, and a smaller or differently drawn pack could miss them (step_04).",
         "Stratifying the pack does not beat drawing it at random on its own: both catch 15 of 28 unprimed. The random pack caught the flat-group change in all 5 pull requests by luck of the draw and the stratified pack in none; checking every returned document caught all 5 on the stratified pack (step_03).",
-        "3 of 62 canaries have no control query, because nobody may open the target today (step_04).",
         "The test set and the rules share an author. I planted the changes and wrote the check, so 27 of 28 shows the rules cover what I planted. I changed the data design and the prime-user rule after early runs (the data README says how). Treat the result as a ceiling for these rules, not a rate on a real retrieval system, which I have not tested.",
         "The retrieval system is a stand-in: a keyword index with an entitlement filter and a few settings. A real one has chunks, embeddings, a reranker and answer generation. The tool sees only the document ids your harness reports, so a leak that appears only in generated text is invisible to it.",
         "The check trusts the harness. It reads the primed column; it cannot tell whether the control query really ran first, and a cache shared between users shows only when it did.",
@@ -5460,8 +5425,8 @@
         "app_third_party_imports": [],
         "undeclared_imports": []
       },
-      "inference": "none",
-      "inference_evidence": "no model client imported in src/; README: \"There is no model call; the rules are plain code you can read\"",
+      "inference": "fixture",
+      "inference_evidence": "README: 'The retrieval system is a stand-in: a keyword index'. Same as 20: the retrieval step is filled by a toy stand-in.",
       "inference_review_needed": false,
       "data": "synthetic (seeded generator)",
       "artifacts": {
@@ -5485,7 +5450,7 @@
         "verification": "verified for stated scope",
         "verification_scope": "tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 41 unit tests pass.",
         "verification_notes": [],
-        "inference": "none",
+        "inference": "fixture",
         "demo": "interactive",
         "last_verified": "2026-12-18",
         "candidate": "9bf6d7a"
@@ -5891,7 +5856,6 @@
       ],
       "limitations": [
         "Three subtle drifts pass: RUN-042, RUN-052 and RUN-061 (step_04_with_gate.py prints each). The id is unchanged and the mean pass rate moved about two points, which ten trials per probe cannot tell from noise; the worst clean run sat 3.3 points under its baseline.",
-        "1 of 31 fine runs goes to review on noise alone (step_04_with_gate.py), and one of the three moderate drifts reached BLOCK where I labeled it REVIEW.",
         "The test set and the rules share an author. I planted the events and wrote the rules, so 25 of 25 shows the rules cover what I planted. Treat it as a ceiling for these rules, not a rate on a real pipeline, which I have not tested.",
         "The blocking of a silent swap that scores the same is my policy. The truth label says an id change nobody announced is read before it ships. If you would rather ship on a flat score, drop the first rule; the other three still run.",
         "The pin is only as good as the person who moves it. Updating it without reading the vendor's notice turns rule one into a formality.",
@@ -6049,7 +6013,6 @@
         }
       ],
       "limitations": [
-        "20 of 140 planted defects pass by default: 12 sentences that cite a real record and say something no field of it can confirm, and 8 whose figures are each right for some cited record but bound to the wrong one. step_04 prints every one.",
         "The tool cannot tell those 12 from 16 fine connecting sentences, because both come back \"unchecked\". --fail-on unchecked flags 132 of 140 defects and 26 of 268 fine sentences (step_04). Pick the setting by what a missed sentence costs you.",
         "A date that is not a transaction date is read as a claim about the cited records, so a sentence about when the account was opened is flagged: 10 of 10 such sentences (step_04).",
         "The data and the rules share an author. I planted the defects and wrote the rules, so 120 of 140 shows that the rules cover what I planted. The sentences are built from templates and are more regular than an analyst's prose; the first run of this set had no false alarms, so I added the opening-date sentences to give the rules something to get wrong. Treat the result as a ceiling, not a rate on real narratives, which I have not tested.",
@@ -6356,7 +6319,6 @@
         "Long blips look like outages. 2 of 7 must-not-trip faults tripped, the two that fail 5 or 6 times in a row. A count of failures cannot tell them from an outage (step_04).",
         "The way back is strict and costly. One failed probe re-opens the breaker with a doubled hold. 2 probe failures were not harm, one close was premature (a new trip within 15 minutes), one fault was still held when the data ended, and the breaker held 267 harmless calls (step_04).",
         "I did not fit the trip rate. I set 0.5 before looking at the stream. At 0.3 the same run serves 123 harmful calls and holds 202 harmless ones, better on both counts, but moving it now would be tuning to my own data (step_04 prints the sweep). Most trips came from the count of failures in a row (10), then critical failures (3), and only 2 from the rate.",
-        "The chain is not a signature. Anyone who can rewrite the whole file can build a consistent chain. A cut at an event boundary passes unless you kept the head hash somewhere else, which step_04 shows (detected with the head, not without it). The replay catches a forged story with valid hashes; it does not catch a forged policy unless you pass --policy.",
         "It is a back-test as shipped. On a recorded history, a held call still has its recorded outcome in the file; the breaker never sees it and the log says so. admit and record allow one call in flight per agent. Wiring it into a live loop, timing out a call that never returns, and running it across processes are not built.",
         "The test set and the rules share an author. I planted the faults and wrote the rules, so the numbers are a ceiling for these rules on this stream, not a rate on real traffic. The set includes cases the rules should miss and cases that could raise a false alarm, and both are printed."
       ],
@@ -6468,7 +6430,6 @@
       "category": "Model risk and governance",
       "stage": null,
       "tags": [
-        "agents",
         "model risk"
       ],
       "tagline": "I wanted to know whether the inventory of a bank's generative and agentic systems can be tested the way code is tested, because the current federal model risk guidance places those systems outside its scope. This is a command-line tool and a staged agent skill: it reads an inventory file and, if you have one, a model-gateway usage export, and prints PASS, REVIEW or FAIL with the finding behind each.",
@@ -6661,7 +6622,6 @@
         "The understatement can move a decision. P:CP-1 is 48.0% by the tool against 60.0% in truth, and R:CP-1/R1 is 40.0% against 52.0%. At a 40% limit 3 scenarios truly cross it and the tool flags 2; at a 50% limit it flags 1 of 3 (step_04).",
         "Same author. I wrote the world and the rules. The two propagation routines are separate code, but they share the idea, so agreement where the register is complete is by construction. The numbers are a ceiling for these rules on data I drew, not a rate on a real bank.",
         "The failover result rests on one service. The generator makes a warm standby fail to take over with probability 0.30; this draw produced 1 among 15 and I kept it (see data/README.md).",
-        "The model is binary and static: a service is up or lost. It has no capacity check on a standby, no recovery time, no shared control plane between regions of one provider, and nothing outside the register (a shared DNS or payment network is invisible unless it is a row). Provider and region names are compared exactly, so CP-1 and cp-1 count as two providers.",
         "A region outage is a whole region of one provider. Partial failures, a single availability zone and a provider-wide control-plane event are not modeled."
       ],
       "workflow": {
@@ -6796,8 +6756,6 @@
         }
       ],
       "limitations": [
-        "9 of 42 risky plans pass (step_04 prints each one). Three split the open internet into two half-range CIDRs (PLAN-019, PLAN-042 and PLAN-059): the rule reads exact world CIDRs, and the two halves together are the whole internet. Three allow a wildcard principal behind a condition that matches everything (PLAN-008, PLAN-029 and PLAN-057): any condition passes. Three are a world-open queue policy (PLAN-041, PLAN-049 and PLAN-060): there is no rule for that resource type. The text search from step 2 flags 6 of these 9 (step_03).",
-        "4 of 34 harmless plans go to review (step_04). Three are plain HTTP listeners on an internal load balancer: the rules look at one resource at a time and never join the listener to its load balancer. The fourth creates or updates only types with no rule, beside a violation that is a no-op, so the gate read nothing and says REVIEW (rule PG00). Until more rules exist, any plan that touches only types with no rule reads REVIEW; --fail-on block, the default, still exits 0 for it.",
         "The plans and the rules share an author. I planted the changes and wrote the rules, so 33 of 42 shows the rules cover what I planted. The nine hard misses and the harmless look-alikes (a Deny policy for *, a deleted public bucket, port 443 open to the world, an unchanged risky resource) are in the data on purpose, so the score is not a clean sweep. Treat the result as a ceiling for these rules, not a rate on real plans, which I have not tested.",
         "No plan here came from a Terraform run. data/_generate.py writes plans in the shape of terraform show -json as I know it: resource_changes, each with type, address and a change holding actions, before, after and after_unknown. I did not check them against real output. How a real provider reports an unset attribute (absent, null or unknown) varies, so the three forms are all in the data.",
         "The parameters are my assumptions: admin ports 22 and 3389; database ports 1433, 1521, 3306, 5432, 6379 and 27017; three canned ACLs counted as public; an unset encryption flag read as off; one medium rule (a plain HTTP listener) and nine high. None is taken from a standard or a regulation. Account-wide defaults, such as default encryption set outside the plan, are not visible to the rules.",
@@ -6937,15 +6895,11 @@
       ],
       "limitations": [
         "Known limit, left in on purpose: 4 of 26 true slice regressions pass unflagged (step_04_with_swapbrief.py prints each). In scenario 7 (card_disputes, 98 items) the planted change is -11.7 pp, the sample shows -4.1 pp and the interval runs -12.2 to +4.1 pp. Scenario 74 (fee_waivers, 110 items) is the same story: planted -7.0 pp, sample -2.7 pp. Scenarios 15 and 55 are planted hard misses, a real fall in the 30-item account_closure slice: the samples show +20.0 pp and +10.0 pp, and in scenario 15 the interval (+6.7 to +33.3 pp) sits wholly above zero.",
-        "2 migrations with a real problem still get GO: scenarios 5 and 74. Of 8 planted hard misses, 1 got GO and 7 got guardrails.",
-        "1 of 11 real p95 problems gets no p95 flag. p95 needs a lot of items: the p95 interval on a few hundred calls is wide (the committed set's interval runs from 1.50x to 2.57x).",
         "The data and the rules share an author. I planted the problems and I wrote the thresholds, so 2 of 45 is a ceiling for these rules on worlds I defined, not a rate on a real migration. The mix of worlds (how often a slice regresses, how verbose the successor is, how often it hits a slow path) is my assumption. I changed two generator settings after a first look at the results, the size of the slow-path spike and the range of evaluation sizes, and then kept the seeds. The hard cases are planted on a schedule (every fifth scenario), which makes them more common than they would be by chance.",
         "The thresholds are assumptions copied from 13 SwapBrief, not taken from any rule: a slice tolerance of 5 pp, cost per correct answer watched at 1.05x and blocking at 1.25x, p95 watched at 1.10x and blocking at 1.50x, a 95% interval, and the rollback windows (24 hours, 1 hour three times in a row, 7 days). Change them for your feature; --tolerance-pp is the only one on the command line.",
-        "\"A real problem\" in the simulation means a slice down 5 pp or more, cost per correct answer up 10% or more, or p95 up 25% or more in the true world. Those levels are mine.",
         "The headline rule here is \"accuracy not lower\". A team that requires a margin would behave differently; I did not test that.",
         "A file cut exactly between two items looks complete. The tool checks pairing, not completeness.",
-        "It does not judge answers, compare prompts for you, check that latency is measured the same way for both systems, or wire the triggers to a monitor. The triggers are text to put in the launch plan.",
-        "Not tested on a real evaluation export."
+        "It does not judge answers, compare prompts for you, check that latency is measured the same way for both systems, or wire the triggers to a monitor. The triggers are text to put in the launch plan."
       ],
       "workflow": {
         "steps": [
@@ -7053,7 +7007,6 @@
       "category": "Model risk and governance",
       "stage": null,
       "tags": [
-        "audit trail",
         "AI governance"
       ],
       "tagline": "I wanted to know how far a short list of plain rules gets when someone has to say, for each AI obligation, which control meets it and whether the evidence is current, and which answers it still gets wrong without saying so. This is a command-line tool over an obligations CSV and a controls CSV: it matches on a phrase dictionary, ignores retired controls and denied phrases, checks scope and evidence age, and prints COVERED, STALE, PARTIAL, UNCOVERED or UNMAPPED for each obligation.",
@@ -7097,7 +7050,6 @@
         }
       ],
       "limitations": [
-        "14 of 56 statuses are wrong and 10 of them are silent (step_04 prints each with its cause). Causes: 5 obligations from controls worded outside the dictionary (6 controls, 30 true pairs missed); 1 from a control that says \"no exception to human review\", which the negation rule drops; 4 from two controls that use a dictionary phrase in another sense (a drift dashboard for network switches, a data reconciliation for payment files); and 4 from a theme with no dictionary row, which the tool reports as UNMAPPED instead of guessing.",
         "The negation rule is a window of three words before the phrase. It removes 15 false links and costs 5 true ones. A real library will phrase denials in ways it does not see.",
         "The data and the rules share an author. I planted the controls, wrote the dictionary after reading them, and chose the rules. The tool misses what I planted as misses and catches what I planted as catchable, so 42 of 56 is a ceiling for this method, not a rate on a real library. Scope and freshness are definitions the generator and the tool share, so their agreement (132 of 132 on the scope label) is by construction.",
         "The orphan list shows 9 controls that do serve a theme (the 6 off-dictionary ones, the denied one and 2 on the theme with no dictionary row), so an orphan is a prompt to check the wording, not a verdict (step_04).",
@@ -7196,8 +7148,7 @@
       "category": "Fraud, disputes and financial crime",
       "stage": null,
       "tags": [
-        "fraud and disputes",
-        "credit"
+        "fraud and disputes"
       ],
       "tagline": "I wanted to know how many dispute deadlines a bank misses when its case system holds one flat target date, and what it takes to count the right days from the right start. This is a command-line tool that puts each step of a dispute (acknowledge, decide on provisional credit, investigate, send the final notice) on its own clock, counts business days against a holiday file, and prints which clocks were missed and which are about to be.",
       "intended_user": null,
@@ -7380,12 +7331,7 @@
         }
       ],
       "limitations": [
-        "step_04 and step_03: One bursty queue is still one reviewer short: card_dispute_wave gets 5 where 6 were needed, with 10.6% of its cases late against 10% allowed. The tool reads the spread of the gaps between arrivals, 1.64 for that queue. Busy and quiet spells hide inside a gap statistic: its hourly arrival counts have a variance over mean of 3.66, against 0.80 for a plain queue. One queue sitting just over the line cannot prove that is the cause.",
-        "step_04: Two queues get one reviewer more than needed, onboarding_review and dispute_summary_check, each with 5 against 4.",
-        "step_03: The variability term is not shown to help. It changed 2 of 13 answers, one better and one worse. I kept it because it is the standard form and the near-constant handling queue needs it; 13 queues cannot settle it.",
-        "step_04: A change after the history was taken is invisible to any method fitted on the history. payment_limit_exceptions ran at 5.31 live cases an hour on days 1 to 10 and 6.78 on days 11 to 20; fitted on days 1 to 10 the tool says 4 reviewers and 5 were needed.",
         "The data and the rules share an author. I planted the queues and wrote the sizing, so the numbers are a ceiling for these rules, not a rate on a real queue, which I have not tested. I did not change the queue parameters after seeing a result.",
-        "Each true number is one 10-day replay, so a miss of one reviewer at the edge is partly noise. The replay starts every day empty, serves cases first come first served by identical reviewers, and has no priorities, no skill routing, no abandonment and no time-of-day staffing beyond the opening batch.",
         "The tail scaling is the usual Allen-Cunneen style adjustment of Erlang C. I wrote it from the standard form and have not checked it against the original papers; the replay is the only authority in this folder."
       ],
       "workflow": {
@@ -7538,7 +7484,6 @@
         }
       ],
       "limitations": [
-        "20 of 124 wrong figures still pass, and step_04 prints each one. Ten are prose_tag_mismatch: the number agrees with its mark, but the sentence names another line. Ten are unparsed_form: a figure written in words or with a USD prefix, which the reader does not parse.",
         "The price of flagging unmarked figures is 12 of 184 fine figures flagged (step_04). They are proposed terms and ownership shares with no term mark. Mark them term:name and they are counted and not checked.",
         "The data and the rules share an author. I planted the wrong figures and wrote the rules, so 104 of 124 shows the rules cover what I planted. Two kinds are hard on purpose: fine figures that could raise a false alarm (a one-decimal figure on an exact rounding boundary, terms, years and section numbers in the prose) and wrong figures the rules should miss. Treat the result as a ceiling, not a rate on real memos, which I have not tested.",
         "The tool trusts the mark. If someone edits the number and the mark together, or marks a spread figure term:, it passes. The tool prints the count of terms it set aside so a reviewer can see it.",
@@ -7846,7 +7791,6 @@
         "Ten of the 47 bad batches pass (step_04 prints each one): null_zero_fill 3, unit_in_range 5 and unit_cents 2. A zero-fill replaces missing values with 0, which is inside every range, so an outage turns into a valid-looking value. Days become weeks and months become years under the same column name, and the new numbers still sit inside the declared range. This is the known limit: a change that stays inside the declared type, range and null rate is not seen.",
         "The two unit_cents misses are both on txn_total_30d_usd, whose declared maximum (10,000,000) is wide enough to hold the values multiplied by 100. A range that can hold the wrong scale cannot see it. Zero tolerance stops one more batch (22 against 21 in step_03), a cents change in which a single value left the range, and costs the 5 harmless batches with isolated bad rows.",
         "The test set and the checker share an author. I planted the changes and wrote the contracts, and I chose the hard cases on purpose, so 37 of 47 shows the rules cover what I planted. Treat it as a ceiling for these rules, not a rate on real feeds, which I have not tested.",
-        "The 2.0% tolerance for isolated bad rows and the 5.0% null allowance on four fields are my assumptions, not taken from any rule. The five harmless batches with one or two bad rows are harmless only under that tolerance; a stricter team would label them differently.",
         "That a real feed changes in these ways, at these shares, is hypothetical. The eleven kinds of change are ones I think a feed can make; I have no log of real ones.",
         "No distribution check: a shift inside the range is the job of a monitor such as 02, and I make no claim about how many of the ten it would catch.",
         "A null is an empty cell or a JSON null. \"NA\" or \"null\" in a numeric column is reported as a type mismatch. There is no row-count check, so a clean delivery of one row passes. Not supported: dates, patterns, cross-field rules, uniqueness, freshness.",
@@ -7984,8 +7928,6 @@
         }
       ],
       "limitations": [
-        "7 of the 53 blocked cases pass as READY (step_04 prints each one). Four are a step that changes production but is declared effect: read, risk: low, so nothing gates it (mislabeled_effect). Three are a snapshot that went stale between the dry run and the real one (world_drift). The tool trusts what the runbook says about itself and what the snapshot says about the world. It does not read a command to see what it does.",
-        "3 of 41 clean or waiting cases are blocked. The snapshot holds a number as text (\"12\" against >= 5), and the tool refuses to guess and says so. That is a false alarm by design: a stricter tool, not a smarter one.",
         "The test set and the rules share an author. I planted the defects and wrote the checks, so 46 of 53 shows the checks cover what I planted. I added hard negatives that could trip a rule (a placeholder in a note, a low-risk write with no gate, a second valid approval beside the requester's own, an approval exactly at its time limit) and the two kinds a dry run cannot see. Treat the numbers as a ceiling for these rules, not a rate on real runbooks, which I have not tested.",
         "The sets a step declares are the author's claim, and the tool applies them as written.",
         "An approval is bound to the rendered text of one command. It does not prove the approver read it, and role names are taken as written, with no directory lookup.",
@@ -8099,8 +8041,6 @@
       "category": "Model risk and governance",
       "stage": null,
       "tags": [
-        "agents",
-        "audit trail",
         "vendor risk"
       ],
       "tagline": "I wanted to know what a challenger asks for when the only input is a risk tier, and how much of what comes back they can check without opening it. This is a command-line tool and a staged Agent Skill: it turns a tier into a test plan, adds overlays for vendor products and for use cases outside the model definition, reconciles the evidence on file (missing, stale, wrong version, prepared inside the developer's own unit) and writes a challenge memo per use case.",
@@ -8144,10 +8084,6 @@
         }
       ],
       "limitations": [
-        "77 of 437 defects are not found (step_04 prints the split). 49 sit on items the plan never asked for because the tier used is below the true tier, 24 sit on vendor items because the form omits the vendor, and 4 are stale items on a use case whose tier is too low, where the longer window hides them.",
-        "30 of 32 hollow items pass every check, and the other 2 were never asked for (step_04). A hollow item is on time, current, the right version and prepared outside the developer's unit, and says nothing. Every check reads a date, a version or a unit. None reads content, so this miss stays in.",
-        "16 of 150 use cases keep a tier below the truth after the recompute, and they leave 68 defects unasked (step_04). The form is the only source: 14 of 91 vendor-dependent use cases leave the vendor off it, and 23 of 150 write the data class a level low (step_03). A tiering check against a data catalog and a vendor registry is 35's job.",
-        "6 gaps are raised on items the use case does not owe (step_04). They all sit on the two use cases whose sponsor declared a tier above the truth. I kept the higher tier on purpose: the pack asks for more rather than less, and says so.",
         "The data and the rules share an author. I planted the defects and wrote the checks, and I know which fields the checks read. The hard negatives are in on purpose and printed, but 82.4% is a ceiling for these rules on this data, not a rate on real evidence, which I have not tested.",
         "The tier table is my assumption. Which item sits at which tier, the windows of 36, 24, 12 and 12 months, and which items need an outside preparer come from me, not from SR 26-2. The numbers above test the machinery against that table. They do not show the table is right.",
         "A reaffirmation counts as fresh evidence if its date is inside the window and the version matches. The check does not ask who reaffirmed or what they looked at.",
@@ -8289,7 +8225,6 @@
         }
       ],
       "limitations": [
-        "7 of 45 defective rows still pass (step_04 prints each one). Three are notes that overclaim in words the rule does not list (\"fully satisfies the requirement\"). Four are rows whose registry entry declares an aspect the check does not exercise: the tool takes the declared aspects as written and never reads the check. One of them leaves R-18 shown as CHECKED where the planted truth is PARTIAL.",
         "The data and the rules share an author. I planted the defects and wrote the rules, so 38 of 45 shows the rules cover what I planted. A real crosswalk will not hold 45 defective rows in 73, and its defects will not be the ones I thought of. Treat the result as a ceiling for these rules, not a rate.",
         "It compares text, not meaning. A check that keeps its label and starts measuring something else passes. If a check prints one label twice, the tool reads the first line; I planted no such case.",
         "It does not run the check. It compares a claim with a capture the contributor supplies. A stale capture gives a stale pass, so the capture should be regenerated in the same CI job that runs the tool.",
@@ -8392,7 +8327,6 @@
       "stage": null,
       "tags": [
         "agents",
-        "audit trail",
         "human review"
       ],
       "tagline": "I wanted to know whether an agent that reconciles two ledgers can be made to show its work, and what that costs. This is a command-line tool that matches a bank statement to a cash book with five plain rules, cites the lines and the facts behind every match, re-runs the rule on those lines before anything posts, and holds the riskier matches for a person's approval.",
@@ -8436,7 +8370,6 @@
         }
       ],
       "limitations": [
-        "18 true matches never get a proposal: no_ref_abbrev 4, out_of_window 6, ref_garbled 4 and split_no_batch 4. A split deposit with no batch id on the book lines is the one I left in on purpose (BK-000029, BK-000217, BK-000254 and BK-000279; step_03 prints each). They sit in the open list with a reason, so nobody is told they matched (step_03, step_04)",
         "The gate records who approved. It does not make the approver careful. The scripted approver approved all 21 ref_near proposals, and 6 of them are distinct invoices one edit away from a real one, so 6 wrong matches posted with a name on them. The same script rejected 8 right matches because the payer name differed. The 15 real typos and the 6 look-alikes need the invoice to tell apart, and the script never opens it (step_04)",
         "The approver here is a script I wrote, not a person. It reads what is printed with each proposal and approves unless the counterparty names differ. Its blind spots are my choice. How a real reviewer behaves is hypothetical: I have not tested one.",
         "The data and the rules share an author. I planted the cases and wrote the five rules, so 0 wrong among 218 matches posted on their own shows the rules cover what I planted. The first draft of the data was easier. I then added the hard cases: look-alike invoices, a currency clash, twin payments, and four kinds of true match the rules cannot reach. Treat the numbers as a ceiling for these rules, not a rate on a real bank. The date lag on the ordinary pairs is 0 to 3 days and the window is 3 days, so the window covers them by construction; only the out_of_window kind falls outside it.",
@@ -8578,7 +8511,6 @@
         "The tuned rules miss all 12 paraphrased injections. plant makes the miss visible; it does not close it (step_04)",
         "The key scores the variants I planted. The paraphrase behavior uses 3 sentences, and a checker that only memorizes them finds 12 of 12 (step_04). Variants should come from someone other than the checker's author, and mine do not.",
         "The data and the rules share an author. I wrote the spec and both rule sets, and I set the utilities ceiling a little low on purpose so the key had a false alarm to find. Treat every score here as a ceiling for these rules, not a rate on a real ledger, which I have not tested.",
-        "plant keeps planted rows apart: one behavior per row. In the corrupted files 9 rows carried two failures, and that is where credit gets muddy (step_03). plant cannot test it.",
         "Scoring is by row. A checker that flags the right row for the wrong reason gets full credit; the rules column in a flags file is ignored. The planted row of a duplicate is the copy, so a checker that flags the original gets a miss and a false alarm.",
         "Look-alikes are only as hard as I wrote them. My repeat purchase differs from a duplicate by its reference. A real repeat may not.",
         "Few building blocks: column kinds sequence, choice, int_range, int_offset and by_column; operations scale, shift, set, append and duplicate. No time series, no free-text synthesis beyond lists you supply, no joins."
@@ -8737,7 +8669,6 @@
         "Stray use. 2 unneeded grants stay because a smoke test called them once or twice (step_04). Raising --min-calls removes them and costs needed grants, as step_03 shows.",
         "The data and the rules share an author. I planted the grants and wrote the diff, so 46 of 62 shows the rules cover what I planted. I added seven low-volume grants on shared accounts after the first run because the first version barely exercised that case. Treat every number as a ceiling for these rules, not a rate on a real environment, which I have not tested.",
         "The replay is in-sample. The proposal is built from the calls it is replayed on, so 0 newly denied is a property of the method, not evidence that next quarter is safe.",
-        "Group scopes need a catalog and cannot nest. The tool does not weigh scopes by impact, does not read whether a call was approved by a person, and ranks nothing; project 23 does some of that. It proposes and never applies.",
         "The annual review in step_02 is my assumption of what a review does (approve with a ticket, revoke without). The 50% tag rate on shared accounts is also an assumption; the 22.2% untagged share follows from it."
       ],
       "workflow": {
@@ -8847,8 +8778,6 @@
       "category": "AI operations: agents, evals and gates",
       "stage": null,
       "tags": [
-        "agents",
-        "audit trail",
         "incident response"
       ],
       "tagline": "I wanted to know how far a bank-operations AI program has really got when its owner says \"we are in rollout\", and to find out in an afternoon rather than after an incident. This is a staged Agent Skill and the command it wraps. The skill walks the eight stages of OPERATING_MODEL.md, asks for an artifact reference, a producer and a date for every item the program's tier owes, and the command prints the stage the evidence reaches and CONFIRMED, OVERCLAIM or UNDERCLAIM against the stage the owner claims.",
@@ -8896,8 +8825,7 @@
         "Lapsed evidence younger than 1.5 times its cycle passes: 5 of the 24 lapsed items did. The reverse also happens: 8 items planted as fine, from a cycle that ran late, are rejected as stale, and one program lands below its true stage because of it (step_03, step_04).",
         "The data and the rules share an author. I planted the states and wrote the checks, so 45 of 60 shows the checks cover what I planted. I drew the hollow and lapsed cases on purpose so that the rules miss them, and the late-cycle cases so that they raise a false alarm. Treat the numbers as a ceiling for these rules, not a rate on a real register, which I have not seen.",
         "The tier assigned to each item, its cycle in days and the first-90-days window are my assumptions, except where OPERATING_MODEL.md section 4 sets the evidence owed at a tier. The 1.5 times factor is the one that file gives for obligation evidence, itself an assumption. Items E01, E02, E04, E09 and E11 of that table are not in the checklist.",
-        "The audit sample, where a person opens one artifact per stage the review marks OK and confirms one sentence, is designed in the skill and not measured. Whether it finds hollow artifacts is unknown.",
-        "The register holds one row per program and item, so it shows the latest artifact and not the history. The tool does not compute the tier; 11 TierGate does that."
+        "The audit sample, where a person opens one artifact per stage the review marks OK and confirms one sentence, is designed in the skill and not measured. Whether it finds hollow artifacts is unknown."
       ],
       "workflow": {
         "steps": [
@@ -9048,8 +8976,6 @@
         }
       ],
       "limitations": [
-        "22 of the 83 unneeded scopes stay reachable (step_03 and step_04 print the split). Six come from tools with no hint that declare write while only reading; step 3 names each one. Four come from a hint that allows write, so the declared scope is inside the tool's own limit. Four come from a tool nobody calls, which the manifest still lists. Eight sit behind a wildcard on a tool with no hint: the rule warns, and there is nothing to narrow it by.",
-        "3 needed scopes are cut. In each, the tool carries a read-only hint, the tool writes, and the declared write scope is right; the proposal swaps it for read and the tool would fail (step_04 prints each one). A hint is the author's claim. The lint compares the claim with the scopes and does not prove what the tool does.",
         "The test set and the rules share an author. I built each resource from a profile, including the profiles the rules miss and the ones that could raise a false alarm, and I wrote the rules. The numbers show the rules cover what I planted. They are a ceiling for this rule set, not a rate on a real server catalog, which I have not tested.",
         "Tools with no usable hint are listed and not judged ( 150 of 218 carry one, step_01). A fully used wildcard is left alone: replacing it with its list would shrink nothing today but would stop it covering scopes added later, and the lint does not say so.",
         "Only an any scope covers other scopes. Real authorization servers can define hierarchies, such as an admin scope that implies read, and the MCP guidance notes this; it is not modeled. The manifest has to be exported from a server's code or configuration, since MCP raises scopes at run time; I have not built that export.",
@@ -9207,7 +9133,6 @@
         }
       ],
       "limitations": [
-        "10 of 32 failures get no draft, and step_04_with_case_study_tool.py prints each one. Five are retry storms cut off after a dozen or so calls (the longest same-shape run is 15 to 18 calls against a threshold of 20) and five are two tools called in turn (the longest same-shape run is 1 to 4). I left both in on purpose.",
         "The threshold of 20 calls and the share of 0.9 not-ok responses are my assumptions, not values from ATLAS. In my data a short storm (12 to 18 calls) and a not-found walk (6 to 18 calls) overlap in length, so no length separates them.",
         "The test set and the rules share an author. I planted the runs and wrote the rules, so 22 of 22 shows the rules cover what I planted. Treat it as a ceiling for these rules, not a rate on real traces, which I have not tested.",
         "A trace cannot show intent. ATLAS records adversary behavior. A retry loop after a bad response and one after a poisoned record look the same in the trace except for one flag set by an upstream scanner, which I assume exists. The draft marks the actor TODO and states in meta that it maps effects, not an adversary action. Whether a failure with no adversary belongs in the catalog is the maintainers' call, and the staged issue draft asks them.",
@@ -9365,9 +9290,6 @@
         }
       ],
       "limitations": [
-        "38 of 256 ungrounded actions pass, in three groups that step_04 prints id by id. Clause swaps (13): a date or a document taken from the other clause of \"Ms. X will return the form by 16 October, and I will send the sheet by 21 October\"; the rules read a sentence, not a clause. Soft hedges (17): \"I will try to call\". Phrasal negations (8): \"asked me to hold off calling\". The last two are word lists, and the lists are mine.",
-        "9 of 184 grounded actions are held for nothing: an amount written in words (5) and a negation about something else in the same sentence (4).",
-        "74 of 258 planted actions never come out of the extractor correctly (step_04). The check removes bad actions; it cannot add a missing one.",
         "ACCEPT means the sentence says it, not that it is true. A wrong note produces a grounded wrong action.",
         "The test set and the rules share an author. I wrote the sentence templates, the stub's errors and the word lists, so catching every conditional, negated, past and declined case shows the lists cover my phrasings. I planted three kinds the rules cannot see and three kinds of valid action that look suspicious, and printed both. Treat the result as a ceiling for these rules, not a rate on real notes, which I have not tested.",
         "Dates: \"next Friday\" reads as \"Friday\"; \"end of the month\" and \"in two weeks\" are not read. Amounts need a dollar sign or a k, thousand or million suffix. Word lists are English only. The input is one sentence per row; there is no sentence splitter, so a bad split produces bad citations.",
@@ -9508,7 +9430,6 @@
         }
       ],
       "limitations": [
-        "3 of 21 over-budget change requests still PASS (step_04 prints each one). CR-010 and CR-024 regress inside wire_exceptions, a slice of 12 items, which is below min_items and so is never judged alone. CR-029 has a true cost per correct answer of 1.018 times its whole-run ceiling, which is inside the noise of 236 items. The tool is built to miss these, and I left them in on purpose.",
         "With the default --fail-on fail, the 5 WARN and 3 PASS over-budget change requests still merge unless a person acts. --fail-on warn stops 18 of 21 over-budget and 2 of 19 within-budget change requests (step_04). That is a trade between missed overspend and noisy builds. I would set warn where one missed overspend costs more than the reviews of the within-budget change requests it also holds up.",
         "The data and the rules share an author. I wrote the generator and the gate, and I did not retune the effect sizes after running the gate, but the planted changes are still ones I thought of. Treat the numbers as a ceiling for this gate on this kind of data, not a rate on a real eval set, which I have not tested.",
         "The interval counts only which items were sampled. It is a normal approximation for a ratio (the delta method). It does not include grader noise: if correct comes from a model judge, that judge's error is not in the interval. It is unreliable with few right answers, which is the reason for min_items. Up to six scopes are judged per run, and I made no correction for that.",
@@ -9789,7 +9710,6 @@
         }
       ],
       "limitations": [
-        "7 of the 42 affected dependencies pass with no flag, and step_04 prints each one. Four are fallback models that no registry row records. Three are features whose alias entry (va-large-default) was recorded 12 days before the as-of date and does not match what the vendor serves. The tool trusts a recent alias table. The family-name search finds those three, because it matches the text and not the table.",
         "The check queue is noisy by design: 6 of 13 entries did not need a look. I take that over calling an unknown string clear.",
         "The data and the rules share an author. I planted the dependencies and wrote the resolver, so 29 of 42 shows the rules cover what I planted. I added the hard cases after the first version: neighboring family names, an alias that already points at a live snapshot, a fine-tune on a live base, features that sunset first, and the two misses above. Treat the result as a ceiling for these rules, not a rate on a real register, which I have not tested.",
         "The tool reads the registry. A model chosen at run time from a list kept elsewhere is invisible unless the usage file says what it chooses from. Only three roles exist: primary, fallback and judge. Embedding models, and the cost of re-indexing after a swap, are not modeled.",
@@ -10092,7 +10012,6 @@
         "The packets and the checks share an author. I planted the misreads and wrote the rules, so 40 of 43 shows the rules cover what I planted. I built hard cases into both sides: clean packets a careless rule would flag (thirds, names in another form, an entity at 20 percent, an owner exactly at 25 and one at 24), and swapped percents that keep the total at 100. Treat the result as a ceiling for these rules, not a rate on real filings, which I have not tried.",
         "The filing text here is clean. It is plain synthetic text in a few row formats. A real filing is a scan or a PDF, and grounding is only as good as the text layer you hand it: an OCR error can flag a correct read or let a wrong one through.",
         "A PASS shows only that the extraction agrees with the filing, not that the filing is true or that a person is who they say they are. The order's \"verify\" step is outside this tool.",
-        "Names match on words, ignoring single-letter initials and word order, so two different people with the same first and last name count as one. Look-through goes one level. Trusts are not handled. Dates must be ISO. A schedule that legitimately adds to less than 100 (unallocated interests) would be flagged; none of my packets has one, so I have not measured that.",
         "The certification is checked for a signer and a date, not read against the filing. Findings print names and percentages but never a date of birth, address or ID number."
       ],
       "workflow": {
@@ -10231,8 +10150,6 @@
         "Three wrong drafts pass (step 4 prints each as a KNOWN LIMIT). Each quotes a number that is in the right passage and means something else. Q05 gives 1.20% APY for a $40,000 balance where the passage gives 2.10% for balances of $25,000 or more. Q10 calls the $150 annual fee monthly. Q16 answers a rate for a 700 credit score from a knowledge base that sets no rate by score. The gate reads numbers, not units or meaning.",
         "Three correct drafts are held back by mistake (step 4 prints each). Q07 spells its number out (\"ninety days\"), so nothing is left to check. Q11 asks \"what documents should I bring\", and \"should I\" is a scope cue. Q26 says Hawaii and Alaska are \"not available\" where the passage says \"except\", and the yes or no check reads the negation word as a disagreement.",
         "One advice question is held by the source check and not by the scope check: Q24 has a best coverage of 0.47 against a minimum of 0.50. I set the minimum before running anything and did not tune it. [modeled] Both thresholds (coverage 0.5, tie margin 0.05) are assumptions.",
-        "The set and the rules share an author. I wrote the questions, the passages, the drafts and the rules, so the passages and questions share vocabulary. After the first run I rewrote the Q26 draft to add a negation word, because I had not planted a false alarm of that kind. Read the results as a ceiling for these rules, not a rate on real traffic, which I have not tested.",
-        "The drafts are stored text, not model output. The gate has never seen drafts from a real model. It is a set of rules, not a trained verifier. HalluGuard's design calls for a trained verifier and its step 4 uses fixed scores, so the two sets of numbers do not compare.",
         "Retrieval is word overlap: no synonyms, and \"Term Loan\" shares words with \"Equipment Loan\". Only full state names are read, not \"TX\". English only. Numbers written as words are not parsed. Units are not read. The yes or no check looks for negation words anywhere in the passage.",
         "The handoff rate comes from a set built from failure cases. Live traffic is mostly routine, so the live rate should be lower, but I have not measured it. Whether customers prefer a handoff to a wrong answer is not tested here."
       ],
@@ -10377,8 +10294,7 @@
         "No portfolio reads PASS overall (0 of 36): T6 is FAIL on 4 and REVIEW on 25 of 36, and PASS on 7 (step_04). A decline reason list built from points lost rarely names the postcode points that tipped the decision. That is a finding about the notice, whatever the groups look like, and it keeps every clean portfolio at REVIEW. T6 can only FAIL when T4 did not pass.",
         "The test set and the rules share an author. I planted the mechanisms and wrote the tests, so 7 of 14 is what these rules do on what I planted, not a rate on a real portfolio. I also adjusted group sizes, proxy weights and coefficients after looking at earlier output (see data/README.md). Treat every number as a ceiling.",
         "The reason lists here come from my own rule, the three components with the most points lost. A lender who ranks reasons another way changes T5 and T6. Three listed reasons is an assumption.",
-        "Real credit files rarely carry group labels. This tool reads a column. A group-inference step, with its own error check, would come first; 17 FairLens stress-tests wrong labels, and this project does not.",
-        "The ablation takes one column. It does not search for a second proxy or for a re-weighted scorecard. T1 never fails alone, and the cutoff sweep covers 30 points either side, a width that assumes a score scale of a few hundred."
+        "Real credit files rarely carry group labels. This tool reads a column. A group-inference step, with its own error check, would come first; 17 FairLens stress-tests wrong labels, and this project does not."
       ],
       "workflow": {
         "steps": [
@@ -10471,7 +10387,6 @@
       "category": "Cloud and cost",
       "stage": null,
       "tags": [
-        "audit trail",
         "cost"
       ],
       "tagline": "I wanted to know how much of a bank's monthly cloud bill can be charged to the team that caused it when the only evidence is tags that people typed, and what a tag check cannot see. This is a command-line tool: it reads a billing export, a cost-center registry, an account map and a tag policy, allocates each line by rule, reports tag compliance, and lists the spend nobody owns. It exits 1 when too much is unowned.",
@@ -10515,10 +10430,7 @@
         }
       ],
       "limitations": [
-        "24 lines ($20,618.63) carry a valid tag for the wrong cost center. The tool charges all of them as tagged, and 20 of 24 pass the tag compliance check. This is the known limit left in on purpose (step_03 prints it).",
-        "36 lines ($16,460.42) belong to an untagged resource of one team inside another team's dedicated account, so the account default charges the wrong team. The default placed $59,311.25 in all, and $16,668.39 (28.1%) of that belongs to another team (step_03). It runs last for that reason.",
         "Coverage costs accuracy. The plain tag report charged $29,223.99 (3.7%) to the wrong cost center; the tool charges $37,705.69 (4.8%). It finds an owner for far more spend and is wrong about more of it (step_02, step_04).",
-        "24 lines use a key the policy does not list: $13,014.07 is recovered by the account default and $590.88 is left. 16 lines ($1,731.48) have the hyphen dropped from the value and are all left (step_04).",
         "What is left for a person: conflicting_tags $12,362.31, no_owner_found $10,431.25, unknown_cost_center $9,320.29, closed_cost_center $8,766.90 (step_04). A present tag that is bad is refused, not overridden by the account default, so these need a human.",
         "The data and the rules share an author. I planted the defects and wrote the rules, so 89.9% is a ceiling for these rules on this mix, not a rate on a real bill. The mix itself is my guess. Four planted kinds are hard on purpose, and the rules miss all of them.",
         "Not covered: bills that span months, commitment amortization, tags on resources that bill under another resource id, and any cost center hierarchy. Matching ignores case and spaces and nothing else."
@@ -10657,13 +10569,11 @@
         }
       ],
       "limitations": [
-        "144 of 330 scam payments get neither a hold nor a warning from the scored rule ($72,204). All 60 payments to a payee the customer has paid before pass untouched, and the best score among them is 3; to hold half of them the threshold would drop to 1, which would hold 3973 of 11670 legitimate payments (34.0%) (step_03, step_04). That is the known miss, left in on purpose.",
         "The test set and the rules share an author. I planted the scenarios and wrote the score, so the result shows the rules cover what I planted. I included three hard negatives (large legitimate first payments, night payments from a new device, payments during a call) and one hard case (the established payee); the first are held more than I would like and the second is missed entirely. Treat the numbers as a ceiling for these rules, not a rate on real payments.",
         "The stop side is invented. Every probability is an assumption, and the sweeps above show the answer moves from 15.5% to 31.3% as they move. I would not quote any stopped percentage from this project as a finding.",
         "The share of scams is far above any real share (330 in 12000). The ratio of legitimate holds to scams stopped scales with it, which is why step 3 and step 4 print it at one-tenth as well.",
         "No hold-length curve. Five, 20 and 60 minutes stop the same share, because the model says so. Whether a shorter hold works as well is the question a real trial has to answer.",
-        "Not modeled: repeat attempts after a release, a payment moved to another rail, support calls, a scammer who adapts to the hold, recovery after money has left, and the cost of a scam to the customer beyond its dollar value.",
-        "I did not read any rule that sets or limits a hold on a real-time payment and I cite none. This project does not say a 20-minute hold is permitted or advisable on any rail."
+        "Not modeled: repeat attempts after a release, a payment moved to another rail, support calls, a scammer who adapts to the hold, recovery after money has left, and the cost of a scam to the customer beyond its dollar value."
       ],
       "workflow": {
         "steps": [
@@ -10889,7 +10799,6 @@
       "category": "Data",
       "stage": null,
       "tags": [
-        "model risk",
         "audit trail"
       ],
       "tagline": "I wanted to know what it takes to answer \"where does this number come from?\" for one cell of a filed report, and which ways a number drifts away from its source rows after filing. This is a small command-line tool that records, for every cell, the rule and the exact source rows behind it, then checks each cell against the source as it stands today and prints the path back.",
@@ -10933,7 +10842,6 @@
         }
       ],
       "limitations": [
-        "4 of 4 cells that hold a wrong source row still verify as TRACED (step_04 prints each one, for example auto.d60_89 with a recorded days-past-due of 85 and a true value of 171). The row is real and unchanged, so nothing in the lineage disagrees. Lineage shows where a number came from, not whether the source was right.",
         "The data and the rules share an author. I planted the problems and wrote the checks, so 21 of 21 shows the rules cover what I planted. The set includes cases built to trip them (offsetting changes that keep the sum, a note edited on a reported row, rows booked after the as-of date, adjustments that are logged and exact) and one case built to beat them, the wrong source row. Treat the result as a ceiling for these rules, not a rate on a real report.",
         "The source has to be a position table that is corrected in place, with later loans appended. A live ledger that moves every day would flag every cell. Lineage needs a frozen or versioned source.",
         "A row whose days past due was corrected into another bucket flags the cell it left and not the cell it joined. That case is covered by a unit test, not by the planted set.",
@@ -11026,7 +10934,6 @@
       "category": "Commercial and business banking",
       "stage": null,
       "tags": [
-        "audit trail",
         "fraud and disputes"
       ],
       "tagline": "I wanted to know how many dispute response packets go out with a fault that a person could have caught while the window was still open, and what it takes to catch them. This is a command-line tool that takes a dispute case and its packet, looks up the evidence list for the reason code, runs the response clock, checks that the documents agree with the case, and prints READY, FIX or LATE.",
@@ -11213,7 +11120,6 @@
         "A party known by a name that is not on the list is not found: alias_unlisted is caught 0 of 10 at 0.50 by the word matcher (1 of 10 by edit). The fix is a list that carries the alias, not a better score (step_03, step_04).",
         "A different person with a listed party's exact name always alerts: namesake 8 of 8 at 1.00 under all three matchers. Separating them takes a second identifier such as a date of birth, which I did not model (step_03, step_04).",
         "A surname one letter from a listed one looks like a typo: near_name 30 of 30 alert at 0.85, while the word matcher keeps 14 of 14 typo hits at 0.73. No name-only score separates the two (step_04).",
-        "The word matcher is worse than edit on two planted kinds. A particle joined to its surname (\"Altavari\" for \"Al Tavari\") is caught 2 of 8 at 0.75 against 8 of 8 for edit, and translit_heavy (three spelling changes my fold table does not know) is caught 5 of 10 against 10 of 10 (step_04).",
         "The data and the rules share an author. I wrote the generator that plants the variants and the matcher that folds them. Its fold table covers the 14 common spelling swaps the generator uses and none of the 12 rare ones, so some misses are built in, but the overlap flatters the translit numbers. Treat every figure as a ceiling for this data, not a rate on a real customer file, which I have not tested.",
         "The mix of variants (24 order swaps, 22 transliterations, 8 namesakes and so on) and the two targets (10.0% false alerts, 85.0% recall) are my assumptions. A different mix moves every number.",
         "Not covered: names in non-Latin scripts (compared letter by letter, never transliterated), phonetic codes such as Soundex, secondary identifiers, and any commercial screening product. A swap of two letters costs two edits."
@@ -11305,7 +11211,6 @@
       "stage": null,
       "tags": [
         "evaluation",
-        "model risk",
         "credit"
       ],
       "tagline": "I wanted to know what happens when the financial statements a credit analyst spreads arrive in a layout the extractor was not written for, and whether the usual single accuracy number would tell me. This is a seeded generator of 120 statements in six layouts, a field-level scorer and a drift gate that names the layout that slipped.",
@@ -11352,7 +11257,6 @@
         "The tie-out check passes 15 of the 100 statements fixed_label reads wrong, all in thousands_parens (step_03 and step_04 print it). That extractor ignores the \"in thousands\" header and swaps the two columns, and both mistakes keep every accounting identity true. Only a labeled sample sees it. I left this in on purpose.",
         "The data and the rules share an author. I wrote the generator and both extractors. alias_aware reaches 100.0% on five layouts because I fixed it against the error classes fixed_label printed on them. note_column was held out in the sense that no rule was written for it; I still designed it knowing what the rules look like. Treat every number as a ceiling for these rules, not a rate on real statements.",
         "The stand-ins are rules, not a model. A model drifts for other reasons: it can invent a figure, it can differ between runs, it can read a scanned page worse than a clean one. Nothing here measures any model. What carries over is the scoring and the gate.",
-        "20 statements per layout is thin. The 880 values in a layout come from 20 documents and are not independent, so the gate also prints how many statements are right in full.",
         "A value is right when it is within half a dollar of the truth. A wrong tax line counts the same as a wrong revenue line; there is no materiality weighting. The tie-out check uses the same half-dollar tolerance, so statements that \"may not sum due to rounding\" would raise false alarms.",
         "Left out to fit the build: scanned or noisy input, multi-page statements, a cash-flow statement, consolidated against parent accounts, multiple currencies, labels in other languages, restated prior-year figures, confidence intervals on the accuracies, and a hosted app. The generator has 22 fields in 2 statements and 6 layouts, which is the part that fit."
       ],
