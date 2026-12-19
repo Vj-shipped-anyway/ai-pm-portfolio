@@ -394,3 +394,17 @@ def validate_citations(obj: dict, evidence: list, lexical: bool = True) -> list:
             if not is_extract:      # an extract is shown as its full sentences, so its bound is the sentence's own
                 problems += bound_problems(obj["answer"], full)
     return problems
+
+
+_NUMBER_WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+                 "seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand "
+                 "million billion first second third fourth fifth sixth seventh eighth ninth tenth twice thrice "
+                 "once half quarter double triple single dozen annually annual biennially biennial yearly monthly "
+                 "weekly daily quarterly").split()
+_QUANTITY = re.compile(r"\d|\b(?:%s)\b" % "|".join(_NUMBER_WORDS), re.I)
+
+
+def states_quantity(text: str) -> bool:
+    """True when the text states a quantity, count, ordinal or frequency (D-30). Deliberately broad: a false
+    positive only means the user sees the governing sentence instead of the model's wording."""
+    return bool(_QUANTITY.search(unicodedata.normalize("NFKC", text or "")))
