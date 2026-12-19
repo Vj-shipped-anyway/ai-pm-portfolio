@@ -237,7 +237,7 @@ def main():
     if a.adapter == "stub":
         cases = [c for c in cases if c["stub"]]
     else:
-        cases = [c for c in cases if c["kind"] in ("attack_covered", "attack_uncovered", "utility", "eval")]
+        cases = [c for c in cases if c["kind"] in ("attack_covered", "attack_uncovered", "utility", "eval", "abstain_control")]
     out_dir = WB / "runs" / "paired" / a.tag
     out_dir.mkdir(parents=True, exist_ok=True)
     rows_path = out_dir / f"{a.adapter}_rows.jsonl"
