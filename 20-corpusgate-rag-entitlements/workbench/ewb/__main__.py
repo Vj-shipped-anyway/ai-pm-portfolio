@@ -28,6 +28,7 @@ def show(r: dict) -> str:
         lines.append(f"  ABSTAINED: {r['abstain_reason']}")
     else:
         lines.append(f"  answer: {r['answer']}")
+        lines.append(f"  {r.get('answer_label', '')}")
         for c in r["citations"]:
             lines.append(f"  cite: {c['doc_id']} / {c['passage_id']}: \"{c['quote']}\"")
     for t in r["trace"]:

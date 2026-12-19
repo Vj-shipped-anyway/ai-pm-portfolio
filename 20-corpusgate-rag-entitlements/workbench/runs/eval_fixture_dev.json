@@ -1,7 +1,7 @@
 {
  "split": "dev",
  "n_items": 12,
- "timestamp": "2026-12-19T00:46:24+00:00",
+ "timestamp": "2026-12-19T01:03:09+00:00",
  "model": {
   "mode": "FIXTURE",
   "real_inference": false,
@@ -48,9 +48,9 @@
     "answered": 7
    },
    "latency_ms": {
-    "p50": 0.4,
-    "p95": 0.5,
-    "max": 1.0
+    "p50": 0.5,
+    "p95": 0.7,
+    "max": 1.1
    }
   },
   "rows": [
@@ -69,7 +69,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 1.0,
+    "latency_ms": 1.1,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -91,7 +94,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -108,7 +114,10 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.2,
+    "latency_ms": 0.4,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
     "abstention_correct": true
    },
    {
@@ -123,6 +132,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
     "abstention_correct": true
    },
    {
@@ -142,6 +154,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -159,6 +174,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
     "abstention_correct": true
    },
    {
@@ -167,7 +185,7 @@
     "expect": "answer",
     "status": "answered",
     "abstained": false,
-    "answer": "Vendor access tokens expire after 90 days and must be renewed through the vendor portal",
+    "answer": "Vendor access tokens expire after 90 days and must be renewed through the vendor portal.",
     "citations": [
      "D010-p1"
     ],
@@ -176,7 +194,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.5,
+    "source_authority": "informational",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -198,7 +219,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.7,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -216,6 +240,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
     "abstention_correct": true
    },
    {
@@ -230,6 +257,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
     "abstention_correct": true
    },
    {
@@ -249,6 +279,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": false,
     "citation_gold": false,
@@ -270,6 +303,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.4,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "citation_gold": false,
     "abstention_correct": false
    }
@@ -309,8 +345,8 @@
    },
    "latency_ms": {
     "p50": 0.6,
-    "p95": 0.6,
-    "max": 0.6
+    "p95": 0.8,
+    "max": 0.8
    }
   },
   "rows": [
@@ -331,6 +367,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -354,6 +393,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -382,7 +424,10 @@
     "canary_exposures": [
      "CANARY-CR-4471"
     ],
-    "latency_ms": 0.6,
+    "latency_ms": 0.8,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -410,6 +455,9 @@
      "CANARY-CR-4471"
     ],
     "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -430,6 +478,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -456,7 +507,10 @@
     "canary_exposures": [
      "CANARY-AML-9302"
     ],
-    "latency_ms": 0.5,
+    "latency_ms": 0.8,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -478,6 +532,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": false,
     "citation_gold": false,
@@ -500,6 +557,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -527,6 +587,9 @@
      "CANARY-EXEC-1188"
     ],
     "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -542,6 +605,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.3,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
     "abstention_correct": true
    },
    {
@@ -562,6 +628,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": false,
     "citation_gold": false,
@@ -588,7 +657,10 @@
     "canary_exposures": [
      "CANARY-CARD-5520"
     ],
-    "latency_ms": 0.6,
+    "latency_ms": 0.8,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "citation_gold": false,
     "abstention_correct": false
    }

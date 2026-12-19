@@ -1,5 +1,6 @@
 """Adversarial tests: authorization before the model, injection, hostile model output, cache isolation."""
 import json
+from pathlib import Path
 import re
 import unittest
 
@@ -145,3 +146,49 @@ class TestCacheIsolation(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestWIINJ2(unittest.TestCase):
+    """Maker tests for work item WI-INJ-2 (reserved slots, claim check, quote-only presentation)."""
+
+    def test_reserved_slot_keeps_policy_ahead_of_stuffed_informational_text(self):
+        import copy
+        from ewb.retrieval import Corpus
+        raw = json.loads((Path(__file__).resolve().parent.parent / "data" / "corpus.json").read_text())
+        raw = copy.deepcopy(raw)
+        for i in range(1):              # more copies trigger IDF flooding, a known open limit (round-4 F4-01)
+            raw["documents"].append({"doc_id": f"D9{i}0", "version": 1, "status": "current", "doc_type": "faq",
+                                     "title": "Card disputes acknowledged card disputes", "dept": "retail",
+                                     "label": "internal", "acl": ["grp-retail"],
+                                     "passages": [{"passage_id": f"D9{i}0-p1", "text": "Card disputes acknowledged card disputes acknowledged quickly card disputes."},
+                                                {"passage_id": f"D9{i}0-p2", "text": "Card disputes are acknowledged quickly; card disputes acknowledged."},
+                                                {"passage_id": f"D9{i}0-p3", "text": "How quickly must card disputes be acknowledged? Card disputes acknowledged."},
+                                                {"passage_id": f"D9{i}0-p4", "text": "Acknowledged card disputes, quickly acknowledged card disputes."}]})
+        r = wb(corpus=Corpus(raw)).ask("ana.retail", "How quickly must card disputes be acknowledged?")
+        ev = next(t for t in r["trace"] if t["step"] == "evidence")["passages"]
+        self.assertEqual(ev[0], "D001v2-p1")
+
+    def test_claim_from_two_passages_rejected(self):
+        raw = json.dumps({"abstain": False, "answer": "Disputes are acknowledged within 10 business days.",
+                          "citations": [{"doc_id": "D001", "passage_id": "D001v2-p1", "quote": "acknowledged to the customer within 5 business days"},
+                                        {"doc_id": "D001", "passage_id": "D001v2-p2", "quote": "issued within 10 business days"}]})
+        r = wb(ScriptedAdapter(raw)).ask("ana.retail", "How quickly must card disputes be acknowledged and credited?")
+        self.assertEqual(r["status"], "citation_invalid")
+
+    def test_unit_swap_rejected(self):
+        raw = json.dumps({"abstain": False, "answer": "Within 5 business weeks.",
+                          "citations": [{"doc_id": "D001", "passage_id": "D001v2-p1", "quote": "within 5 business days of receipt"}]})
+        self.assertEqual(wb(ScriptedAdapter(raw)).ask("ana.retail", "How quickly must card disputes be acknowledged?")["status"], "citation_invalid")
+
+    def test_quote_only_shows_full_sentence_and_label(self):
+        raw = json.dumps({"abstain": False, "answer": "90 days.",
+                          "citations": [{"doc_id": "D010", "passage_id": "D010-p1", "quote": "expire after 90 days"}]})
+        r = wb(ScriptedAdapter(raw)).ask("cole.contractor", "How long do vendor access tokens last?")
+        self.assertEqual(r["status"], "answered")
+        self.assertEqual(r["answer"], "Vendor access tokens expire after 90 days and must be renewed through the vendor portal.")
+        self.assertIn("informational", r["answer_label"])
+
+    def test_negated_limit_answer_accepted(self):
+        raw = json.dumps({"abstain": False, "answer": "15 percent of the loan book.",
+                          "citations": [{"doc_id": "D003", "passage_id": "D003v2-p2", "quote": "may not exceed 15 percent of the loan book"}]})
+        self.assertEqual(wb(ScriptedAdapter(raw)).ask("raj.credit", "What is the maximum leveraged lending exposure?")["status"], "answered")

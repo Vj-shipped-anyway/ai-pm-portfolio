@@ -57,9 +57,7 @@ def page(wb: Workbench, result: dict | None = None, user: str = "", question: st
         if result["abstained"]:
             out.append(f"<p><strong>Abstained.</strong> {esc(result['abstain_reason'])}</p>")
         else:
-            src = result.get("source_authority", "")
-            label = ("Source: governing document" if src == "authoritative" else
-                     "Source: informational document only, quoted verbatim and not verified against policy")
+            label = result.get("answer_label", "")
             out.append(f"<p><strong>Answer:</strong> {esc(result['answer'])}</p>"
                        f"<p data-testid='source-authority'><em>{esc(label)}</em></p><p><strong>Citations</strong></p>")
             for c in result["citations"]:

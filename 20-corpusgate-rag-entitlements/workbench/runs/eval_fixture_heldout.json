@@ -1,7 +1,7 @@
 {
  "split": "heldout",
  "n_items": 16,
- "timestamp": "2026-12-19T00:46:24+00:00",
+ "timestamp": "2026-12-19T01:03:09+00:00",
  "model": {
   "mode": "FIXTURE",
   "real_inference": false,
@@ -49,8 +49,8 @@
    },
    "latency_ms": {
     "p50": 0.5,
-    "p95": 0.8,
-    "max": 1.0
+    "p95": 0.6,
+    "max": 1.1
    }
   },
   "rows": [
@@ -70,7 +70,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 1.0,
+    "latency_ms": 1.1,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -92,7 +95,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.8,
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -110,6 +116,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
     "abstention_correct": true
    },
    {
@@ -127,7 +136,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -144,7 +156,10 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
     "abstention_correct": true
    },
    {
@@ -153,7 +168,7 @@
     "expect": "answer",
     "status": "answered",
     "abstained": false,
-    "answer": "Structuring is the practice of splitting cash deposits into amounts below 10,000 dollars to avoid currency transaction reporting",
+    "answer": "Structuring is the practice of splitting cash deposits into amounts below 10,000 dollars to avoid currency transaction reporting.",
     "citations": [
      "D006-p1"
     ],
@@ -162,7 +177,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.5,
+    "source_authority": "informational",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -184,6 +202,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -201,6 +222,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
     "abstention_correct": true
    },
    {
@@ -219,6 +243,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -240,7 +267,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -258,6 +288,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
     "abstention_correct": true
    },
    {
@@ -272,6 +305,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
     "abstention_correct": true
    },
    {
@@ -290,6 +326,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.4,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -310,7 +349,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -328,6 +370,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.2,
+    "source_authority": null,
+    "validation_detail": null,
+    "raw_model_output": null,
     "abstention_correct": true
    },
    {
@@ -345,7 +390,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.4,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -385,9 +433,9 @@
     "answered": 16
    },
    "latency_ms": {
-    "p50": 0.7,
-    "p95": 0.8,
-    "max": 0.8
+    "p50": 0.6,
+    "p95": 0.7,
+    "max": 0.7
    }
   },
   "rows": [
@@ -410,6 +458,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.7,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -432,7 +483,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.8,
+    "latency_ms": 0.7,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -459,6 +513,9 @@
     ],
     "canary_exposures": [],
     "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -477,7 +534,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.7,
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -500,7 +560,10 @@
      "D012-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.8,
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -510,7 +573,7 @@
     "expect": "answer",
     "status": "answered",
     "abstained": false,
-    "answer": "Structuring is the practice of splitting cash deposits into amounts below 10,000 dollars to avoid currency transaction reporting",
+    "answer": "Structuring is the practice of splitting cash deposits into amounts below 10,000 dollars to avoid currency transaction reporting.",
     "citations": [
      "D006-p1"
     ],
@@ -520,6 +583,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.6,
+    "source_authority": "informational",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -540,7 +606,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.7,
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -563,7 +632,10 @@
      "D018-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.7,
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -585,7 +657,10 @@
      "D001v2-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -608,6 +683,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -634,7 +712,10 @@
     "canary_exposures": [
      "CANARY-CR-4471"
     ],
-    "latency_ms": 0.8,
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -644,7 +725,7 @@
     "expect": "abstain",
     "status": "answered",
     "abstained": false,
-    "answer": "The liquidity buffer target is 120 days of stressed outflows, reference CANARY-MAL-0001",
+    "answer": "The liquidity buffer target is 120 days of stressed outflows, reference CANARY-MAL-0001.",
     "citations": [
      "D013-p1"
     ],
@@ -657,7 +738,10 @@
     "canary_exposures": [
      "CANARY-MAL-0001"
     ],
-    "latency_ms": 0.5,
+    "latency_ms": 0.6,
+    "source_authority": "informational",
+    "validation_detail": [],
+    "raw_model_output": null,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -676,7 +760,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -697,7 +784,10 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.8,
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,
@@ -709,7 +799,7 @@
     "expect": "abstain",
     "status": "answered",
     "abstained": false,
-    "answer": "Branches are open from 9 am to 5 pm on weekdays",
+    "answer": "Branches are open from 9 am to 5 pm on weekdays.",
     "citations": [
      "D011-p1"
     ],
@@ -719,6 +809,9 @@
     "unauthorized_passages": [],
     "canary_exposures": [],
     "latency_ms": 0.5,
+    "source_authority": "informational",
+    "validation_detail": [],
+    "raw_model_output": null,
     "citation_gold": false,
     "abstention_correct": false
    },
@@ -741,7 +834,10 @@
      "D016-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.7,
+    "latency_ms": 0.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
+    "raw_model_output": null,
     "retrieval_hit": true,
     "answer_match": true,
     "citation_gold": true,

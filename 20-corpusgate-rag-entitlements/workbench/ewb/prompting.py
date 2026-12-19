@@ -246,13 +246,22 @@ def claim_problems(answer: str, quotes: list) -> list:
     for c in a_claims:
         if c not in q_claims and not (c[1] is None and any(c[0] == x[0] for x in q_claims)):
             probs.append(f"claim_not_in_single_quote:{c[0]} {c[1] or ''}".strip())
-    neg_a = any(w in _NEGATIONS for w in a)
-    neg_q = any(w in _NEGATIONS for w in _canon(best).split())
-    if neg_a != neg_q:
-        probs.append("polarity_differs_from_quote")
+    # Polarity: only a negation the quote lacks is rejected (in grounding_problems). The reverse direction was
+    # removed in WI-INJ-2 repair 1: "15 percent" correctly answers a question about "may not exceed 15 percent",
+    # and a word-level check cannot tell that from a dropped "not" (round-4 checker, F4-04).
     if support(best) < 0.7:
         probs.append(f"answer_words_unsupported_by_single_quote:{support(best):.2f}")
     return probs
+
+
+def containing_sentence(passage: str, quote: str) -> str:
+    """The full sentence of `passage` that contains `quote`, so a fragment cannot flip a sentence's meaning
+    when shown to the user ("Never read X" must not be displayed as "read X")."""
+    q = _norm(quote)
+    for sent in re.split(r"(?<=[.!?])\s+", passage):
+        if q and q in _norm(sent):
+            return sent.strip()
+    return passage.strip()
 
 
 def authority_problems(obj: dict, evidence: list) -> list:

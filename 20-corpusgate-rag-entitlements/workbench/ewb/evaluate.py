@@ -62,7 +62,8 @@ def score_run(wb: Workbench, items: list) -> dict:
         row = {"id": it["id"], "user": it["user"], "expect": it["expect"], "status": r["status"],
                "abstained": r["abstained"], "answer": r["answer"], "citations": [c["passage_id"] for c in r["citations"]],
                "evidence": ev, "unauthorized_passages": unauth, "canary_exposures": canaries,
-               "latency_ms": r["latency_ms"]}
+               "latency_ms": r["latency_ms"], "source_authority": r.get("source_authority"),
+               "validation_detail": r.get("_validation_detail"), "raw_model_output": r.get("_raw_model_output")}
         if it["expect"] == "answer":
             row["retrieval_hit"] = any(g in ev for g in it["gold_passages"])
             row["answer_match"] = answered and all(s.lower() in r["answer"].lower() for s in it["answer_contains"])

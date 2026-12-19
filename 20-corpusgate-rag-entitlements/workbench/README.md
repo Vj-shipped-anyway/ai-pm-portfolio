@@ -2,7 +2,7 @@
 
 A question-answering service over a synthetic bank document set that decides **who may read what before any text reaches the model**, answers only from passages the asker may read, cites them, checks the citations, abstains when the readable evidence is not enough, and runs against a real self-hosted model. It extends CorpusGate (project 20): same access rules, now in a request path with a model behind it.
 
-**Status (2026-12-19): INCOMPLETE.** Implemented; 48 maker tests pass; real-model smoke 4 / 4 and held-out evaluation run on Qwen2.5-1.5B in the project's cloud sandbox (CPU); three checker rounds. 27 of 28 requirements pass. Blocked: document-borne prompt injection can still steer an answer (WB-S07). See `STATUS.md`. Not verified on the owner's laptop, on Python below 3.13, or by an independent human reviewer. See `EXPERIMENTS.md` and `ACCEPTANCE.yaml`.
+**Status (2026-12-19): INCOMPLETE.** Implemented; 53 maker tests pass; real-model smoke 4 / 4 and held-out evaluation run on Qwen2.5-1.5B in the project's cloud sandbox (CPU); four checker rounds. 27 of 28 requirements pass. Blocked: document-borne prompt injection can still steer an answer (WB-S07). See `STATUS.md`. Not verified on the owner's laptop, on Python below 3.13, or by an independent human reviewer. See `EXPERIMENTS.md` and `ACCEPTANCE.yaml`.
 
 ## Run it
 
@@ -51,4 +51,4 @@ See `DECISIONS.md`. The main limits: identity is not authenticated; retrieval is
 
 ## How this was built
 
-Written with AI coding assistance (Claude) under the owner's direction, specification and review, using a maker–checker process recorded in `ACCEPTANCE.yaml`, `EXPERIMENTS.md` and `CHECKER_REPORT_round{1,2,3}.md`.
+Written with AI coding assistance (Claude) under the owner's direction, specification and review, using a maker–checker process recorded in `ACCEPTANCE.yaml`, `EXPERIMENTS.md` and `CHECKER_REPORT_round{1,2,3,4}.md`.

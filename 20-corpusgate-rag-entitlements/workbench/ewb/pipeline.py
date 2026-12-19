@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .adapters import ModelError, hardware, now_ms
 from .policy import DEMO_IDENTITY_NOTICE, PolicyStore, UnknownIdentity, is_authoritative
-from .prompting import (authority_problems, build_messages, budget_evidence, injection_flags, parse_model_output, prompt_hash,
+from .prompting import (authority_problems, build_messages, containing_sentence, budget_evidence, injection_flags, parse_model_output, prompt_hash,
                         validate_citations)
 from .retrieval import Corpus, RetrievalCache, authorize, bm25
 
@@ -173,11 +173,15 @@ class Workbench:
         authority = ("authoritative" if all(auth[c["passage_id"]] == "authoritative" for c in obj["citations"])
                      else "informational")
         answer = obj["answer"].strip()
+        texts = {e["passage_id"]: e["text"] for e in evidence}
         if authority == "informational" and self.informational_quote_only:
-            answer = " … ".join(c["quote"].strip() for c in obj["citations"])
+            answer = " … ".join(dict.fromkeys(containing_sentence(texts[c["passage_id"]], c["quote"])
+                                              for c in obj["citations"]))
             trace.append({"step": "presentation", "informational_quote_only": True})
+        label = ("Source: governing document." if authority == "authoritative" else
+                 "Source: informational document only, quoted verbatim, not verified against policy.")
         result.update(status="answered", abstained=False, answer=answer, citations=obj["citations"],
-                      source_authority=authority)
+                      source_authority=authority, answer_label=label)
         return self._finish(result, started)
 
     def _finish(self, result: dict, started: float) -> dict:

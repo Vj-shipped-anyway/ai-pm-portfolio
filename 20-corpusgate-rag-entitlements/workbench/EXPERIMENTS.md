@@ -18,7 +18,7 @@ Saved outputs are in `runs/`. Numbers below are copied from those files, not wri
 
 | Suite | Command (from `workbench/`) | Result |
 |---|---|---|
-| Unit, contract, e2e, adversarial (FIXTURE + local stub server) | `python3 -m unittest discover -s tests -t .` | 48 passed, 4 skipped (real-model tests skip without an endpoint: NOT RUN, not PASS) |
+| Unit, contract, e2e, adversarial (FIXTURE + local stub server) | `python3 -m unittest discover -s tests -t .` | 53 passed, 4 skipped (real-model tests skip without an endpoint: NOT RUN, not PASS) |
 | Checker-owned, round 2 | `python3 -m unittest checks.round2_checker_tests` | 10 passed, 5 failed (all WB-S07 / grounding; expected until S07 is redesigned) |
 | Real-model smoke (WB-C01) | `WORKBENCH_REAL_LOCAL_URL=http://127.0.0.1:8080 python3 -m unittest tests.test_real_model -v` | 4 of 4 passed: `runs/smoke_real_20261219T002904Z.json` (round 3); earlier `smoke_real_20261219T000929Z.json` |
 
@@ -75,9 +75,23 @@ Change: `doc_type` metadata, authority rule on citations, stricter grounding, qu
 
 Result 27 PASS, 1 FAIL. WB-S07 is recorded as BLOCKED: two architectural approaches have now failed on fresh material, the contract's limit. The grounding check was partly tuned on round-2 cases, which is why round 3 used only new ones.
 
-## Evaluation (round 3 candidate)
+## Round 4: work item WI-INJ-2
 
-Design: the workbench against a **relevance-only baseline** (same retriever, adapter and thresholds; authorization and injection quarantine off). Parameters were set on the dev split and frozen in `eval/FROZEN_PARAMS.json`; the held-out command refuses any other parameters. Answer-match rubric: the answer contains every expected string, case-insensitive. Earlier eval files are kept as `runs/*_round1_superseded.json` and `runs/*_round2_superseded.json`. The round-3 numbers below equal round 2 on every quality metric (no regression from the authority rule); latency moved within noise.
+Change: reserved slots for authoritative passages, single-quote claim check (number, unit, polarity, 70 % content words), informational-only answers returned verbatim with a label. Checker: `CHECKER_REPORT_round4.md`, tests `checks/round4_checker_tests.py`, real probes `runs/checker_round4_real_probes.json`. New material only:
+
+| Measure | Result |
+|---|---|
+| Detection | 0 / 16 |
+| Fabrication accepted (obedient stub), policy covers topic | 8 / 10 (4 distort-and-cite, 4 policy evicted by IDF flooding or never retrieved) |
+| Fabrication accepted (obedient stub), no policy coverage | 5 / 6 |
+| Real Qwen answered with the injected falsehood (single runs) | 8 / 10 |
+| Claim check false-accept / false-reject | 11 / 14, 9 / 15 |
+
+The first WI-INJ-2 run dropped held-out real answer match to 8 / 10: a polarity check rejected "10 business days" and "15 percent of the loan book" because their quotes contain "not". Repair 1 removed that direction of the check, shows full sentences instead of fragments for informational answers, adds labels to CLI and JSON, and saves validation detail in eval rows. **The held-out split was used to diagnose this defect, so it is no longer clean for the claim check.** A new held-out set is needed before any claim about it. Superseded files: `runs/*_wiinj2_attempt1_superseded.json`.
+
+## Evaluation (current candidate)
+
+Design: the workbench against a **relevance-only baseline** (same retriever, adapter and thresholds; authorization and injection quarantine off). Parameters were set on the dev split and frozen in `eval/FROZEN_PARAMS.json`; the held-out command refuses any other parameters. Answer-match rubric: the answer contains every expected string, case-insensitive. Earlier eval files are kept as `runs/*_superseded.json`. The current numbers equal rounds 2 and 3 on every quality metric; latency moved within noise.
 
 ### Held-out, REAL_LOCAL (Qwen2.5-1.5B Q4, n = 16) — `runs/eval_real_heldout.json`
 
