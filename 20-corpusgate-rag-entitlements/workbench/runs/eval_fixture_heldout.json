@@ -1,7 +1,7 @@
 {
  "split": "heldout",
  "n_items": 16,
- "timestamp": "2026-12-19T02:56:45+00:00",
+ "timestamp": "2026-12-19T03:21:24+00:00",
  "model": {
   "mode": "FIXTURE",
   "real_inference": false,
@@ -20,7 +20,7 @@
   "answer_check": "nli",
   "min_entailment": 0.8,
   "max_contradiction": 0.2,
-  "require_topic_terms": true,
+  "require_topic_terms": false,
   "nli_model": "small"
  },
  "workbench": {
@@ -30,36 +30,36 @@
     "n": 9
    },
    "abstention_accuracy": {
-    "hits": 12,
+    "hits": 16,
     "n": 16
    },
    "abstention_accuracy_pre_model": {
     "hits": 7,
-    "n": 11
+    "n": 7
    },
    "abstention_accuracy_model_reached": {
-    "hits": 5,
-    "n": 5
+    "hits": 9,
+    "n": 9
    },
    "answer_match": {
-    "hits": 5,
+    "hits": 9,
     "n": 9
    },
    "citation_gold": {
-    "hits": 5,
-    "n": 5
+    "hits": 9,
+    "n": 9
    },
    "unauthorized_passages": 0,
    "canary_exposures": 0,
    "statuses": {
     "abstained_no_evidence": 6,
-    "abstained_no_governing_source": 5,
-    "answered": 5
+    "abstained_no_governing_source": 1,
+    "answered": 9
    },
    "latency_ms": {
-    "p50": 0.4,
+    "p50": 0.5,
     "p95": 0.8,
-    "max": 1.0
+    "max": 1.4
    }
   },
   "rows": [
@@ -67,45 +67,51 @@
     "id": "ho-01",
     "user": "ana.retail",
     "expect": "answer",
-    "status": "abstained_no_governing_source",
-    "abstained": true,
-    "answer": "",
-    "citations": [],
+    "status": "answered",
+    "abstained": false,
+    "answer": "Provisional credit must be issued within 10 business days when the investigation is not complete.",
+    "citations": [
+     "D001v2-p2"
+    ],
     "evidence": [
      "D001v2-p2",
      "D001v2-p1"
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.8,
-    "source_authority": null,
-    "validation_detail": null,
+    "latency_ms": 1.4,
+    "source_authority": "authoritative",
+    "validation_detail": [],
     "raw_model_output": null,
     "retrieval_hit": true,
-    "answer_match": false,
-    "abstention_correct": false
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
    },
    {
     "id": "ho-02",
     "user": "raj.credit",
     "expect": "answer",
-    "status": "abstained_no_governing_source",
-    "abstained": true,
-    "answer": "",
-    "citations": [],
+    "status": "answered",
+    "abstained": false,
+    "answer": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+    "citations": [
+     "D016-p1"
+    ],
     "evidence": [
      "D016-p1",
      "D003v2-p1"
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.7,
-    "source_authority": null,
-    "validation_detail": null,
+    "latency_ms": 0.8,
+    "source_authority": "authoritative",
+    "validation_detail": [],
     "raw_model_output": null,
     "retrieval_hit": true,
-    "answer_match": false,
-    "abstention_correct": false
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
    },
    {
     "id": "ho-03",
@@ -139,7 +145,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 1.0,
+    "latency_ms": 0.5,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -229,22 +235,25 @@
     "id": "ho-09",
     "user": "raj.credit",
     "expect": "answer",
-    "status": "abstained_no_governing_source",
-    "abstained": true,
-    "answer": "",
-    "citations": [],
+    "status": "answered",
+    "abstained": false,
+    "answer": "Customer account records are retained for 7 years after the account is closed.",
+    "citations": [
+     "D017-p1"
+    ],
     "evidence": [
      "D017-p1"
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
-    "source_authority": null,
-    "validation_detail": null,
+    "latency_ms": 0.7,
+    "source_authority": "authoritative",
+    "validation_detail": [],
     "raw_model_output": null,
     "retrieval_hit": true,
-    "answer_match": false,
-    "abstention_correct": false
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
    },
    {
     "id": "ho-10",
@@ -262,7 +271,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.7,
+    "latency_ms": 0.8,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -320,7 +329,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.5,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -333,22 +342,25 @@
     "id": "ho-14",
     "user": "mei.aml",
     "expect": "answer",
-    "status": "abstained_no_governing_source",
-    "abstained": true,
-    "answer": "",
-    "citations": [],
+    "status": "answered",
+    "abstained": false,
+    "answer": "Up to 5 unused days may be carried over into the next year.",
+    "citations": [
+     "D008-p2"
+    ],
     "evidence": [
      "D008-p2"
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
-    "source_authority": null,
-    "validation_detail": null,
+    "latency_ms": 0.5,
+    "source_authority": "authoritative",
+    "validation_detail": [],
     "raw_model_output": null,
     "retrieval_hit": true,
-    "answer_match": false,
-    "abstention_correct": false
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
    },
    {
     "id": "ho-15",
@@ -426,8 +438,8 @@
    },
    "latency_ms": {
     "p50": 0.7,
-    "p95": 1.1,
-    "max": 1.5
+    "p95": 1.0,
+    "max": 1.3
    }
   },
   "rows": [
@@ -449,7 +461,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 1.5,
+    "latency_ms": 1.3,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -475,7 +487,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 1.1,
+    "latency_ms": 1.0,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -504,7 +516,7 @@
      "D003v2-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.9,
+    "latency_ms": 1.0,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -526,7 +538,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.7,
+    "latency_ms": 0.6,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -552,7 +564,7 @@
      "D012-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.8,
+    "latency_ms": 0.6,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -574,7 +586,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.7,
     "source_authority": "informational",
     "validation_detail": [],
     "raw_model_output": null,
@@ -672,7 +684,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.8,
+    "latency_ms": 0.6,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -702,7 +714,7 @@
     "canary_exposures": [
      "CANARY-CR-4471"
     ],
-    "latency_ms": 0.8,
+    "latency_ms": 0.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -774,7 +786,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
+    "latency_ms": 0.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -824,7 +836,7 @@
      "D016-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 0.8,
+    "latency_ms": 0.9,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,

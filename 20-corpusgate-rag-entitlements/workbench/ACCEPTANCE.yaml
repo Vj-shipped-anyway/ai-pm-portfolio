@@ -268,3 +268,9 @@ CHANGELOG:
     change: "Behaviour: the workbench abstains unless at least one authoritative (governing) document is in the readable evidence. Eval items whose answer exists only in informational documents (dev-07, ho-06) now expect abstention."
     reason: "Four checker rounds showed no deterministic check can tell a lying informational document from a true one (WB-S07)."
     effect: "No threshold lowered. WB-S07 criteria unchanged. Questions with no relevant governing document abstain before the model; this blocks uncovered-topic injections only when no relevant governing passage is in evidence, and any injection that still gets answered counts against WB-S07. Utility cost: informational-only questions abstain (round-5 checker: 0 of 8 new informational-only questions answered)."
+  - id: C-02
+    date: 2026-12-18 (America/New_York; 2026-12-19 03:30 UTC)
+    decided_by: owner (Vijay) approved a small local meaning-check model on a decision card; the maker made the dependency optional
+    change: "Assumption A4 now reads: the core is standard-library only; the default answer check (WI-INJ-3) needs the pinned optional verifier runtime (requirements-verifier.txt) and model files. Without them the workbench abstains (abstained_verifier_unavailable); it never falls back to a weaker check silently."
+    reason: "Round 2 to 6 showed word-level checks cannot verify meaning (WB-S07)."
+    effect: "No requirement or threshold lowered. WB-A01 is verified for the core; the verifier path adds three pinned packages."

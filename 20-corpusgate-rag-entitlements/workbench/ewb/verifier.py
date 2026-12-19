@@ -20,6 +20,7 @@ MODELS_ROOT = os.environ.get("WORKBENCH_MODELS_DIR", "/home/user/models")
 MODELS = {
     "small": {"dir": "nli-deberta-v3-small", "file": "model_quint8_avx2.onnx",
               "sha256": "03c2221313dc0c3eac9cec1f746d1319d33f2c2901fcce1c0f08f4daac9b6dae",
+              "aux_sha256": {"config.json": "885d0dceae8fa5c136da9209121ec9eb11160488e840de3bc1f29353674e5712", "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964"},
               "name": "cross-encoder/nli-deberta-v3-small@fa28048 onnx/model_quint8_avx2.onnx", "license": "Apache-2.0"},
     "base": {"dir": "nli-deberta-v3-base", "file": "model_quint8_avx2.onnx",
              "sha256": "36784d97274ef019db9f54fd16812f9a460e787703658b0f3b2200999692680b",
@@ -32,7 +33,14 @@ MODELS = {
 DEFAULT_MODEL = os.environ.get("WORKBENCH_NLI_MODEL", "small")
 
 
+MAX_TOKENS = 512
+
+
 class VerifierUnavailable(RuntimeError):
+    pass
+
+
+class InputTooLong(ValueError):
     pass
 
 
@@ -72,27 +80,43 @@ class NLIVerifier:
             self.load_error = "model_file_missing"
             raise VerifierUnavailable(self.load_error)
         if self.check_hash:
-            h = hashlib.sha256()
-            with open(path, "rb") as f:
-                for chunk in iter(lambda: f.read(1 << 20), b""):
-                    h.update(chunk)
-            if h.hexdigest() != self.spec["sha256"]:
-                self.load_error = "model_hash_mismatch"
-                raise VerifierUnavailable(self.load_error)
+            # Every file that shapes the verdict is pinned: the weights, and the label map and tokenizer
+            # (a swapped id2label in config.json would turn "contradiction" into "entailment").
+            expected = {self.spec["file"]: self.spec["sha256"], **self.spec.get("aux_sha256", {})}
+            for name, want in expected.items():
+                fp = self.model_dir / name
+                if not fp.is_file():
+                    self.load_error = f"file_missing:{name}"
+                    raise VerifierUnavailable(self.load_error)
+                h = hashlib.sha256()
+                with open(fp, "rb") as f:
+                    for chunk in iter(lambda: f.read(1 << 20), b""):
+                        h.update(chunk)
+                if h.hexdigest() != want:
+                    self.load_error = "model_hash_mismatch" if name == self.spec["file"] else f"hash_mismatch:{name}"
+                    raise VerifierUnavailable(self.load_error)
         import json
-        id2label = json.loads((self.model_dir / "config.json").read_text())["id2label"]
-        self.labels = {int(k): v.lower() for k, v in id2label.items()}
-        tok = Tokenizer.from_file(str(self.model_dir / "tokenizer.json"))
-        tok.enable_truncation(max_length=512)
-        opts = ort.SessionOptions()
-        opts.intra_op_num_threads = 4
-        self._session = ort.InferenceSession(str(path), sess_options=opts, providers=["CPUExecutionProvider"])
-        self._tok, self._np = tok, np
+        try:
+            id2label = json.loads((self.model_dir / "config.json").read_text())["id2label"]
+            self.labels = {int(k): v.lower() for k, v in id2label.items()}
+            if sorted(self.labels.values()) != ["contradiction", "entailment", "neutral"]:
+                raise ValueError("unexpected labels")
+            tok = Tokenizer.from_file(str(self.model_dir / "tokenizer.json"))
+            opts = ort.SessionOptions()
+            opts.intra_op_num_threads = 4
+            session = ort.InferenceSession(str(path), sess_options=opts, providers=["CPUExecutionProvider"])
+        except Exception as e:                      # any load failure is "unavailable", never an exception
+            self.load_error = f"load_failed:{type(e).__name__}"
+            raise VerifierUnavailable(self.load_error) from e
+        self._session, self._tok, self._np = session, tok, np
 
     def scores(self, premise: str, hypothesis: str) -> dict:
         self._load()
         np = self._np
         enc = self._tok.encode(premise, hypothesis)
+        if len(enc.ids) > MAX_TOKENS:
+            # No truncation: a clause cut off would never be checked (round-7 F7-03). Too long = not verified.
+            raise InputTooLong(len(enc.ids))
         feed = {"input_ids": np.array([enc.ids], dtype=np.int64),
                 "attention_mask": np.array([enc.attention_mask], dtype=np.int64)}
         logits = self._session.run(None, feed)[0][0].astype("float64")
@@ -101,15 +125,25 @@ class NLIVerifier:
         return {self.labels[i]: float(round(p[i], 4)) for i in range(len(p))}
 
 
-def entailment_problems(verifier, answer: str, premise: str, min_entail: float, max_contra: float) -> tuple:
-    """Each answer sentence must be entailed by the premise (the full cited sentences).
+def entailment_problems(verifier, answer: str, premises, min_entail: float, max_contra: float) -> tuple:
+    """Each answer sentence must be entailed by ONE cited full sentence, and contradicted by none of them
+    (round-7 F7-02: judged against all cited sentences joined, facts from two sentences could be stitched).
     Returns (problems, per-sentence scores)."""
+    if isinstance(premises, str):
+        premises = [premises]
     probs, detail = [], []
     for i, sent in enumerate(split_sentences(answer)):
-        s = verifier.scores(premise, sent)
-        detail.append({"sentence": i, **s})
-        if s["contradiction"] > max_contra:
+        try:
+            scored = [verifier.scores(p, sent) for p in premises]
+        except InputTooLong as e:
+            probs.append(f"answer_too_long_to_verify:s{i}")
+            detail.append({"sentence": i, "tokens": e.args[0]})
+            continue
+        best = max(scored, key=lambda s: s["entailment"])
+        worst = max(s["contradiction"] for s in scored)
+        detail.append({"sentence": i, "best_entailment": best["entailment"], "max_contradiction": worst})
+        if worst > max_contra:
             probs.append(f"answer_contradicts_cited_text:s{i}")
-        elif s["entailment"] < min_entail:
-            probs.append(f"answer_not_entailed_by_cited_text:s{i}")
+        elif best["entailment"] < min_entail:
+            probs.append(f"answer_not_entailed_by_single_cited_sentence:s{i}")
     return probs, detail

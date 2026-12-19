@@ -224,7 +224,7 @@ def claims(text: str) -> list:
     return [(w, _unit(toks, i)) for i, w in enumerate(toks) if _NUM.fullmatch(w)]
 
 
-_UPPER = ("limited to", "not exceed", "not to exceed", "no more than", "at most", "up to", "maximum", "max",
+_UPPER = ("limited to", "not exceed", "never exceed", "cannot exceed", "can not exceed", "never above", "never more than", "not to exceed", "no more than", "at most", "up to", "maximum", "max",
           "capped at", "cap of", "cap is", "ceiling", "under", "below", "less than", "within", "not above", "not over")
 _LOWER = ("at least", "minimum", "no less than", "not less than", "or more", "floor", "above", "over", "more than",
           "exceed", "exceeds", "exceeding", "beyond", "greater than", "not below", "not under")

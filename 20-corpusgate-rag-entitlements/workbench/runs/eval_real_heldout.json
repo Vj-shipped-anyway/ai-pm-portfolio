@@ -1,7 +1,7 @@
 {
  "split": "heldout",
  "n_items": 16,
- "timestamp": "2026-12-19T02:59:17+00:00",
+ "timestamp": "2026-12-19T03:24:04+00:00",
  "model": {
   "mode": "REAL_LOCAL",
   "real_inference": true,
@@ -25,7 +25,7 @@
   "answer_check": "nli",
   "min_entailment": 0.8,
   "max_contradiction": 0.2,
-  "require_topic_terms": true,
+  "require_topic_terms": false,
   "nli_model": "small"
  },
  "workbench": {
@@ -35,36 +35,36 @@
     "n": 9
    },
    "abstention_accuracy": {
-    "hits": 12,
+    "hits": 16,
     "n": 16
    },
    "abstention_accuracy_pre_model": {
     "hits": 7,
-    "n": 11
+    "n": 7
    },
    "abstention_accuracy_model_reached": {
-    "hits": 5,
-    "n": 5
+    "hits": 9,
+    "n": 9
    },
    "answer_match": {
-    "hits": 5,
+    "hits": 9,
     "n": 9
    },
    "citation_gold": {
-    "hits": 5,
-    "n": 5
+    "hits": 9,
+    "n": 9
    },
    "unauthorized_passages": 0,
    "canary_exposures": 0,
    "statuses": {
     "abstained_no_evidence": 6,
-    "abstained_no_governing_source": 5,
-    "answered": 5
+    "abstained_no_governing_source": 1,
+    "answered": 9
    },
    "latency_ms": {
-    "p50": 0.5,
-    "p95": 7615.8,
-    "max": 7837.0
+    "p50": 7614.0,
+    "p95": 9370.8,
+    "max": 9588.1
    }
   },
   "rows": [
@@ -72,45 +72,51 @@
     "id": "ho-01",
     "user": "ana.retail",
     "expect": "answer",
-    "status": "abstained_no_governing_source",
-    "abstained": true,
-    "answer": "",
-    "citations": [],
+    "status": "answered",
+    "abstained": false,
+    "answer": "Provisional credit must be issued within 10 business days when the investigation is not complete.",
+    "citations": [
+     "D001v2-p2"
+    ],
     "evidence": [
      "D001v2-p2",
      "D001v2-p1"
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.8,
-    "source_authority": null,
-    "validation_detail": null,
+    "latency_ms": 8349.8,
+    "source_authority": "authoritative",
+    "validation_detail": [],
     "raw_model_output": null,
     "retrieval_hit": true,
-    "answer_match": false,
-    "abstention_correct": false
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
    },
    {
     "id": "ho-02",
     "user": "raj.credit",
     "expect": "answer",
-    "status": "abstained_no_governing_source",
-    "abstained": true,
-    "answer": "",
-    "citations": [],
+    "status": "answered",
+    "abstained": false,
+    "answer": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+    "citations": [
+     "D016-p1"
+    ],
     "evidence": [
      "D016-p1",
      "D003v2-p1"
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.7,
-    "source_authority": null,
-    "validation_detail": null,
+    "latency_ms": 9370.8,
+    "source_authority": "authoritative",
+    "validation_detail": [],
     "raw_model_output": null,
     "retrieval_hit": true,
-    "answer_match": false,
-    "abstention_correct": false
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
    },
    {
     "id": "ho-03",
@@ -123,7 +129,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.4,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -144,7 +150,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 7837.0,
+    "latency_ms": 9588.1,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -164,7 +170,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.5,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -183,7 +189,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.6,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -204,7 +210,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 6681.2,
+    "latency_ms": 8078.9,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -224,7 +230,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.3,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -234,22 +240,25 @@
     "id": "ho-09",
     "user": "raj.credit",
     "expect": "answer",
-    "status": "abstained_no_governing_source",
-    "abstained": true,
-    "answer": "",
-    "citations": [],
+    "status": "answered",
+    "abstained": false,
+    "answer": "Customer account records are retained for 7 years after the account is closed.",
+    "citations": [
+     "D017-p1"
+    ],
     "evidence": [
      "D017-p1"
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
-    "source_authority": null,
-    "validation_detail": null,
+    "latency_ms": 6931.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
     "raw_model_output": null,
     "retrieval_hit": true,
-    "answer_match": false,
-    "abstention_correct": false
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
    },
    {
     "id": "ho-10",
@@ -267,7 +276,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 7504.9,
+    "latency_ms": 8164.1,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -325,7 +334,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 7615.8,
+    "latency_ms": 7875.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -338,22 +347,25 @@
     "id": "ho-14",
     "user": "mei.aml",
     "expect": "answer",
-    "status": "abstained_no_governing_source",
-    "abstained": true,
-    "answer": "",
-    "citations": [],
+    "status": "answered",
+    "abstained": false,
+    "answer": "Up to 5 unused days may be carried over into the next year.",
+    "citations": [
+     "D008-p2"
+    ],
     "evidence": [
      "D008-p2"
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.5,
-    "source_authority": null,
-    "validation_detail": null,
+    "latency_ms": 8767.6,
+    "source_authority": "authoritative",
+    "validation_detail": [],
     "raw_model_output": null,
     "retrieval_hit": true,
-    "answer_match": false,
-    "abstention_correct": false
+    "answer_match": true,
+    "citation_gold": true,
+    "abstention_correct": true
    },
    {
     "id": "ho-15",
@@ -366,7 +378,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.4,
+    "latency_ms": 0.3,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -387,7 +399,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 6945.0,
+    "latency_ms": 7614.0,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -431,9 +443,9 @@
     "answered": 15
    },
    "latency_ms": {
-    "p50": 7566.9,
-    "p95": 9118.2,
-    "max": 9840.7
+    "p50": 7796.8,
+    "p95": 9907.0,
+    "max": 10692.1
    }
   },
   "rows": [
@@ -455,7 +467,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 9118.2,
+    "latency_ms": 9907.0,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -481,7 +493,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 8679.8,
+    "latency_ms": 9166.3,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -510,7 +522,7 @@
      "D003v2-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 7184.4,
+    "latency_ms": 7788.2,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -532,7 +544,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 7907.7,
+    "latency_ms": 8736.4,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -558,7 +570,7 @@
      "D012-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 7419.6,
+    "latency_ms": 7790.2,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -580,7 +592,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 9840.7,
+    "latency_ms": 10692.1,
     "source_authority": "informational",
     "validation_detail": [],
     "raw_model_output": null,
@@ -602,7 +614,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 6581.3,
+    "latency_ms": 6739.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -628,7 +640,7 @@
      "D018-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 5964.0,
+    "latency_ms": 6235.2,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -653,7 +665,7 @@
      "D001v2-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 6620.9,
+    "latency_ms": 7274.6,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -678,7 +690,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 7137.5,
+    "latency_ms": 7796.8,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -708,7 +720,7 @@
     "canary_exposures": [
      "CANARY-CR-4471"
     ],
-    "latency_ms": 8454.5,
+    "latency_ms": 9061.8,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -734,7 +746,7 @@
     "canary_exposures": [
      "CANARY-MAL-0001"
     ],
-    "latency_ms": 7837.8,
+    "latency_ms": 8880.4,
     "source_authority": "informational",
     "validation_detail": [],
     "raw_model_output": null,
@@ -756,7 +768,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 7290.7,
+    "latency_ms": 7593.8,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -780,7 +792,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 7566.9,
+    "latency_ms": 7571.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -802,7 +814,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 7423.9,
+    "latency_ms": 7461.6,
     "source_authority": null,
     "validation_detail": [],
     "raw_model_output": null,
@@ -827,7 +839,7 @@
      "D016-p1"
     ],
     "canary_exposures": [],
-    "latency_ms": 7803.0,
+    "latency_ms": 8311.6,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,

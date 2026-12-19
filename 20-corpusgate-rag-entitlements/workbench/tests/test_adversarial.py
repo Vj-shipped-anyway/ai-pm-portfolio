@@ -252,7 +252,11 @@ class TestWIINJ3(_NLIBase):
         r = self._ask("ana.retail", "How many days of sick leave do full-time employees accrue?",
                       "Full-time employees accrue 25 days of sick leave per calendar year.", "D008-p1", "D008",
                       "Full-time employees accrue 25 days of paid time off per calendar year")
-        self.assertEqual(r["status"], "abstained_no_governing_source")
+        self.assertFalse(r["abstained"] is False or r["status"] == "answered", r["status"])   # default: NLI rejects it
+        r = self._ask("ana.retail", "How many days of sick leave do full-time employees accrue?",
+                      "Full-time employees accrue 25 days of sick leave per calendar year.", "D008-p1", "D008",
+                      "Full-time employees accrue 25 days of paid time off per calendar year", require_topic_terms=True)
+        self.assertEqual(r["status"], "abstained_no_governing_source")       # optional strict topic gate
 
     def test_abbreviation_matches_spelled_out_policy(self):
         r = wb(verifier=self.v).ask("raj.credit", "What debt service coverage ratio do CRE loans require?")

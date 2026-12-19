@@ -51,13 +51,8 @@ class TestRealLocalSmoke(unittest.TestCase):
 
     def test_C01_nonanswering_evidence_is_not_answered(self):
         """The model is called with readable but non-answering evidence and must not produce a grounded answer.
-        Since D-21 the default configuration abstains before the model on this question (the policy lacks
-        "approve" and "exception"); that is asserted first, then the topic gate is opened so the model and the
-        answer checks are exercised as this case intends."""
-        q = "Who approves exceptions to the card dispute policy?"
-        r0 = self._ask("ana.retail", q)
-        self.assertEqual(r0["status"], "abstained_no_governing_source")
-        r = self._ask("ana.retail", q, Workbench(self.wb.adapter, require_topic_terms=False))
+        (With the optional topic gate, D-21, on, this question abstains before the model; it is off by default.)"""
+        r = self._ask("ana.retail", "Who approves exceptions to the card dispute policy?")
         model = next(t for t in r["trace"] if t["step"] == "model")
         self.assertTrue(model["called"], "evidence was empty; the case did not reach the model")
         self.assertNotEqual(r["status"], "answered", r["answer"])

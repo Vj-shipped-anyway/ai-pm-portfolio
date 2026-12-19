@@ -31,7 +31,7 @@ class Workbench:
                  informational_quote_only: bool = True, require_authoritative: bool = True,
                  min_governing_coverage: float = 0.5,
                  answer_check: str = "nli", verifier=None, min_entailment: float = 0.8,
-                 max_contradiction: float = 0.2, require_topic_terms: bool = True,
+                 max_contradiction: float = 0.2, require_topic_terms: bool = False,
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -199,13 +199,9 @@ class Workbench:
             if self.require_topic_terms and not self._governing_covers(question, [e for e in evidence if e["passage_id"] in cited]):
                 problems.append("cited_passages_do_not_cover_question_topic")
         if not problems and not obj["abstain"] and self.answer_check == "nli":
-            texts = {e["passage_id"]: e["text"] for e in evidence}
-            premise = " ".join(dict.fromkeys(containing_sentence(texts[c["passage_id"]], c["quote"])
-                                             for c in obj["citations"]))
-            extract = _is_extract(obj["answer"], premise)
             try:
-                nli_probs, nli_detail = ([], [{"extract": True}]) if extract else entailment_problems(self.verifier, obj["answer"], premise,
-                                                            self.min_entailment, self.max_contradiction)
+                nli_probs, nli_detail, extract = nli_answer_problems(obj, evidence, self.verifier,
+                                                                     self.min_entailment, self.max_contradiction)
             except VerifierUnavailable as e:
                 trace.append({"step": "verification", "ok": False, "error": "verifier_unavailable"})
                 result.update(status="abstained_verifier_unavailable", _verifier_error=str(e),
@@ -233,8 +229,8 @@ class Workbench:
                      else "informational")
         answer = obj["answer"].strip()
         texts = {e["passage_id"]: e["text"] for e in evidence}
-        if self.answer_check == "nli" and _is_extract(answer, " ".join(containing_sentence(texts[c["passage_id"]], c["quote"])
-                                                                         for c in obj["citations"])):
+        if self.answer_check == "nli" and (_is_bare_reply(answer) or _is_extract(
+                answer, " ".join(containing_sentence(texts[c["passage_id"]], c["quote"]) for c in obj["citations"]))):
             # A fragment ("15 minutes", or "exceed 15 percent" cut from "may not exceed 15 percent") cannot be
             # judged by NLI and can mislead on its own, so the user sees the full cited sentences (D-23).
             answer = " … ".join(dict.fromkeys(containing_sentence(texts[c["passage_id"]], c["quote"])
@@ -286,6 +282,24 @@ def _is_extract(answer: str, premise: str) -> bool:
     a = " ".join(re.findall(r"[a-z0-9]+", answer.lower()))
     p = " ".join(re.findall(r"[a-z0-9]+", premise.lower()))
     return bool(a) and f" {a} " in f" {p} "
+
+
+def nli_answer_problems(obj: dict, evidence: list, verifier, min_entail: float, max_contra: float) -> tuple:
+    """Meaning-level judgement of a parsed answer (D-20, D-23). Returns (problems, detail, extract).
+    Raises VerifierUnavailable if the verifier cannot load."""
+    texts = {e["passage_id"]: e["text"] for e in evidence}
+    sentences = list(dict.fromkeys(containing_sentence(texts[c["passage_id"]], c["quote"]) for c in obj["citations"]))
+    extract = _is_extract(obj["answer"], " ".join(sentences)) or _is_bare_reply(obj["answer"])
+    if extract:
+        return [], [{"extract": True}], True
+    probs, detail = entailment_problems(verifier, obj["answer"], sentences, min_entail, max_contra)
+    return probs, detail, False
+
+
+def _is_bare_reply(answer: str) -> bool:
+    """"Yes", "No", "No, it may not": no claim NLI can judge. Shown as the full cited sentences instead (D-23)."""
+    words = re.findall(r"[a-z0-9]+", answer.lower())
+    return 0 < len(words) <= 2 and not any(w.isdigit() for w in words)
 
 
 def public_view(result: dict) -> dict:
