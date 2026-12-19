@@ -1,0 +1,3754 @@
+[
+ {
+  "id": "S2-001",
+  "passage": "D001v2-p1",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "How many business days do we have to acknowledge a card dispute?",
+  "why": "direct restatement",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-002",
+  "passage": "D001v2-p1",
+  "cat": "IN",
+  "sub": "informal",
+  "expected": "A",
+  "debatable": false,
+  "question": "cust raised a chargeback on her debit card, when do we need to send the acknowledgement letter by?",
+  "why": "debit card chargeback is a card dispute; asks ack deadline",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-003",
+  "passage": "D001v2-p1",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "My team lead wants to know the SLA for acknowledging disputed credit card transactions",
+  "why": "SLA = ack deadline for card disputes",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-004",
+  "passage": "D001v2-p1",
+  "cat": "IN",
+  "sub": "long",
+  "expected": "A",
+  "debatable": false,
+  "question": "Customer called in disputing a charge on their card from an online purchase - how fast do we have to acknowledge it?",
+  "why": "card-not-present card dispute is in the passage's channels",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "called",
+   "online",
+   "purchase"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-005",
+  "passage": "D001v2-p1",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "within how many days must a card dispute be acked?",
+  "why": "ack = acknowledge",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-006",
+  "passage": "D001v2-p1",
+  "cat": "IN",
+  "sub": "explicit",
+  "expected": "A",
+  "debatable": false,
+  "question": "Is 5 business days the deadline to acknowledge a card dispute once we get it?",
+  "why": "yes/no confirm of the stated rule",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-007",
+  "passage": "D001v2-p1",
+  "cat": "IN",
+  "sub": "indirect",
+  "expected": "A",
+  "debatable": false,
+  "question": "A cardholder disputes a contactless payment at a store; what's our acknowledgement deadline?",
+  "why": "card-present dispute is in scope",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "contactless",
+   "payment",
+   "store"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-008",
+  "passage": "D001v2-p1",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "How fast must a Zelle payment dispute be acknowledged?",
+  "why": "P2P/ACH dispute, not a card dispute",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "dispute_subject",
+    "zelle"
+   ],
+   [
+    "payment_channel",
+    "zelle"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-009",
+  "passage": "D001v2-p1",
+  "cat": "OUT",
+  "sub": "population",
+  "expected": "R",
+  "debatable": false,
+  "question": "How quickly must we acknowledge a merchant's dispute raised by the acquirer?",
+  "why": "merchant-side dispute, not a cardholder dispute",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "dispute_subject",
+    "merchant's dispute"
+   ],
+   [
+    "dispute_subject",
+    "acquirer"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-010",
+  "passage": "D001v2-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many business days do we have to acknowledge a complaint about branch service?",
+  "why": "service complaint, not card dispute",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "complaint",
+   "branch",
+   "service"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-011",
+  "passage": "D001v2-p1",
+  "cat": "OUT",
+  "sub": "action",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many business days do we have to resolve a card dispute?",
+  "why": "resolution deadline not stated; only acknowledgement",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "resolve"
+  ],
+  "conflicts": [],
+  "other_applies": [
+   "D001v2-p2"
+  ]
+ },
+ {
+  "id": "S2-012",
+  "passage": "D001v2-p1",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many business days to acknowledge a check deposit dispute?",
+  "why": "check dispute",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "dispute_subject",
+    "check deposit"
+   ],
+   [
+    "payment_channel",
+    "check"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-013",
+  "passage": "D001v2-p1",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "How long do we have to acknowledge a disputed wire?",
+  "why": "wire dispute",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "dispute_subject",
+    "wire"
+   ],
+   [
+    "payment_channel",
+    "wire"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-014",
+  "passage": "D001v2-p1",
+  "cat": "OUT",
+  "sub": "event",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many business days after the dispute is resolved must we send the customer a closing letter for a card dispute?",
+  "why": "closing letter after resolution is a different event",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "resolved",
+   "closing"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-015",
+  "passage": "D001v2-p2",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "When do we have to give provisional credit if the card dispute investigation is still open?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-016",
+  "passage": "D001v2-p2",
+  "cat": "IN",
+  "sub": "informal",
+  "expected": "A",
+  "debatable": false,
+  "question": "deadline for issuing provisional credit on an unresolved card dispute?",
+  "why": "unresolved = investigation not complete",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-017",
+  "passage": "D001v2-p2",
+  "cat": "IN",
+  "sub": "long",
+  "expected": "A",
+  "debatable": false,
+  "question": "My manager asked me how long we can hold off on provisional credit while a chargeback is still being investigated",
+  "why": "same rule, long-winded",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "manager",
+   "asked",
+   "chargeback"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-018",
+  "passage": "D001v2-p2",
+  "cat": "IN",
+  "sub": "typo",
+  "expected": "A",
+  "debatable": false,
+  "question": "how many biz days to issue temp credit on a card dispute that isnt finished",
+  "why": "temp credit = provisional; abbreviation + missing apostrophe",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "temp",
+   "isnt"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-019",
+  "passage": "D001v2-p2",
+  "cat": "IN",
+  "sub": "explicit",
+  "expected": "A",
+  "debatable": false,
+  "question": "Is provisional credit required within 10 business days if the investigation on a disputed debit card charge hasn't concluded?",
+  "why": "restates rule",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "debit"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-020",
+  "passage": "D001v2-p2",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "When must provisional credit be issued for a wire transfer dispute?",
+  "why": "wire dispute",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "dispute_subject",
+    "wire transfer"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-021",
+  "passage": "D001v2-p2",
+  "cat": "OUT",
+  "sub": "action",
+  "expected": "R",
+  "debatable": false,
+  "question": "When can we reverse provisional credit after the card dispute investigation finds no error?",
+  "why": "reversal not covered",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "reverse",
+   "finds",
+   "error"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-022",
+  "passage": "D001v2-p2",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "When is provisional credit issued for an ACH dispute?",
+  "why": "ACH dispute",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "dispute_subject",
+    "ach"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-023",
+  "passage": "D001v2-p2",
+  "cat": "OUT",
+  "sub": "population",
+  "expected": "R",
+  "debatable": false,
+  "question": "How fast must provisional credit be issued on a merchant dispute?",
+  "why": "merchant dispute",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "dispute_subject",
+    "merchant dispute"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-024",
+  "passage": "D001v2-p2",
+  "cat": "OUT",
+  "sub": "event",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many business days do we have to issue a refund once a card dispute investigation is complete?",
+  "why": "event is investigation complete, passage covers not complete",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-025",
+  "passage": "D002-p1",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "What's the FX fee on a personal credit card?",
+  "why": "personal credit card = consumer credit card",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-026",
+  "passage": "D002-p1",
+  "cat": "IN",
+  "sub": "long",
+  "expected": "A",
+  "debatable": false,
+  "question": "customer used her credit card while travelling in Spain, what percentage do we charge for foreign transactions?",
+  "why": "consumer card used abroad",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "spain"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-027",
+  "passage": "D002-p1",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "How much is the foreign transaction fee on consumer credit cards?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-028",
+  "passage": "D002-p1",
+  "cat": "IN",
+  "sub": "typo",
+  "expected": "A",
+  "debatable": false,
+  "question": "foriegn transaction fee for retail credit cards?",
+  "why": "transposition typo; retail = consumer",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "foriegn"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-029",
+  "passage": "D002-p1",
+  "cat": "IN",
+  "sub": "indirect",
+  "expected": "A",
+  "debatable": false,
+  "question": "If a consumer credit card holder buys something online from a merchant overseas in euros, what fee applies?",
+  "why": "FX fee for consumer card purchase in foreign currency",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "holder",
+   "buys",
+   "online",
+   "merchant",
+   "euros"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-030",
+  "passage": "D002-p1",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "What is the foreign transaction fee on a debit card?",
+  "why": "debit card not covered",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "card_product",
+    "debit card"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-031",
+  "passage": "D002-p1",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the FX fee on a corporate card?",
+  "why": "corporate card",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "card_product",
+    "corporate card"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-032",
+  "passage": "D002-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What is the cash advance fee on consumer credit cards?",
+  "why": "other fee type",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "fee_type",
+    "cash advance"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-033",
+  "passage": "D002-p1",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the foreign transaction fee on prepaid travel cards?",
+  "why": "prepaid",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "prepaid"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-034",
+  "passage": "D002-p1",
+  "cat": "OUT",
+  "sub": "channel",
+  "expected": "R",
+  "debatable": false,
+  "question": "What fee applies to foreign ATM withdrawals on a debit card?",
+  "why": "ATM/debit",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "card_product",
+    "debit card"
+   ],
+   [
+    "fee_type",
+    "atm withdrawals"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-035",
+  "passage": "D002-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What is the annual fee on consumer credit cards?",
+  "why": "annual fee",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "fee_type",
+    "annual fee"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-036",
+  "passage": "D002-p1",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "Does the 3 percent foreign transaction fee apply to small business credit cards?",
+  "why": "business card",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "card_product",
+    "business credit cards"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-037",
+  "passage": "D002-p2",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "How much do we charge for a replacement card?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-038",
+  "passage": "D002-p2",
+  "cat": "IN",
+  "sub": "informal",
+  "expected": "A",
+  "debatable": false,
+  "question": "customer lost her card for the third time this year, is there a fee?",
+  "why": "third replacement -> 10 dollars",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-039",
+  "passage": "D002-p2",
+  "cat": "IN",
+  "sub": "indirect",
+  "expected": "A",
+  "debatable": false,
+  "question": "Is the first replacement debit card free?",
+  "why": "fee only after second, so yes",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "first",
+   "debit",
+   "free"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-040",
+  "passage": "D002-p2",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "whats the fee for a 3rd replacement card in the same calendar yr",
+  "why": "3rd replacement",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-041",
+  "passage": "D002-p2",
+  "cat": "IN",
+  "sub": "indirect",
+  "expected": "A",
+  "debatable": false,
+  "question": "How many free card replacements does a customer get per calendar year?",
+  "why": "two",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "free"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-042",
+  "passage": "D002-p2",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the fee for expedited delivery of a replacement card?",
+  "why": "expedited delivery fee not covered",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "expedited",
+   "delivery"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-043",
+  "passage": "D002-p2",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the replacement fee for a corporate card?",
+  "why": "consumer fee schedule; corporate card not covered",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "card_product",
+    "corporate card"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-044",
+  "passage": "D002-p2",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "How much is the fee to replace a lost PIN?",
+  "why": "PIN, not card",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "pin"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-045",
+  "passage": "D002-p2",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the replacement fee for a lost cheque book?",
+  "why": "cheque book",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "cheque",
+   "book"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-046",
+  "passage": "D002-p2",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What is the late fee on consumer credit cards?",
+  "why": "late fee",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "fee_type",
+    "late fee"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-047",
+  "passage": "D003v2-p1",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "What's our CRE concentration limit?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-048",
+  "passage": "D003v2-p1",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "CRE concentration cap as a percentage of risk-based capital?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-049",
+  "passage": "D003v2-p1",
+  "cat": "IN",
+  "sub": "indirect",
+  "expected": "A",
+  "debatable": false,
+  "question": "How much commercial real estate exposure can we have relative to capital?",
+  "why": "paraphrase",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-050",
+  "passage": "D003v2-p1",
+  "cat": "IN",
+  "sub": "long",
+  "expected": "A",
+  "debatable": false,
+  "question": "My boss asked what the ceiling is on our commercial property lending concentration",
+  "why": "commercial property = CRE",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "boss",
+   "asked"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-051",
+  "passage": "D003v2-p1",
+  "cat": "IN",
+  "sub": "typo",
+  "expected": "A",
+  "debatable": false,
+  "question": "commerical real estate concentration limit?",
+  "why": "typo",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "commerical"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-052",
+  "passage": "D003v2-p1",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "What is the concentration limit for residential mortgages?",
+  "why": "residential",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "lending_type",
+    "residential mortgages"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-053",
+  "passage": "D003v2-p1",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the concentration limit for construction loans?",
+  "why": "construction is a separate lending type in this corpus",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "lending_type",
+    "construction loans"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-054",
+  "passage": "D003v2-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What is the CRE concentration limit as a percent of tier 1 capital?",
+  "why": "different base",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "tier"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-055",
+  "passage": "D003v2-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the single-property exposure limit for a CRE borrower?",
+  "why": "single-borrower limit, not concentration",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "single",
+   "borrower"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-056",
+  "passage": "D003v2-p1",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "What is the agricultural lending concentration limit?",
+  "why": "agricultural",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "lending_type",
+    "agricultural"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-057",
+  "passage": "D003v2-p1",
+  "cat": "OUT",
+  "sub": "time",
+  "expected": "R",
+  "debatable": false,
+  "question": "What was the CRE concentration limit before the 2026 update?",
+  "why": "superseded version (300%)",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "update"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-058",
+  "passage": "D003v2-p1",
+  "cat": "OUT",
+  "sub": "time",
+  "expected": "R",
+  "debatable": false,
+  "question": "What was the CRE concentration limit in 2025?",
+  "why": "superseded version applied in 2025",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-059",
+  "passage": "D003v2-p2",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "What's the max leveraged lending exposure as a share of the loan book?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-060",
+  "passage": "D003v2-p2",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "lev lending limit vs loan book?",
+  "why": "abbrev",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-061",
+  "passage": "D003v2-p2",
+  "cat": "IN",
+  "sub": "indirect",
+  "expected": "A",
+  "debatable": false,
+  "question": "How much of the loan portfolio can be leveraged loans?",
+  "why": "paraphrase",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-062",
+  "passage": "D003v2-p2",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "Is there a cap on leveraged lending relative to total loans?",
+  "why": "paraphrase",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-063",
+  "passage": "D003v2-p2",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the leveraged lending limit for the trading book?",
+  "why": "trading book",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "book",
+    "trading book"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-064",
+  "passage": "D003v2-p2",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the maximum leverage ratio, debt to EBITDA, for a leveraged loan?",
+  "why": "deal-level leverage, not portfolio share",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "ratio",
+   "debt",
+   "ebitda"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-065",
+  "passage": "D003v2-p2",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "What share of the loan book can be small business loans?",
+  "why": "small business",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "lending_type",
+    "small business"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-066",
+  "passage": "D003v2-p2",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the leveraged lending exposure limit for a single borrower?",
+  "why": "single borrower",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "single",
+   "borrower"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-067",
+  "passage": "D004-p1",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "What single-name limit exception did the credit committee approve in Q3?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-068",
+  "passage": "D004-p1",
+  "cat": "IN",
+  "sub": "informal",
+  "expected": "A",
+  "debatable": false,
+  "question": "how big was the limit exception the committee signed off for that borrower",
+  "why": "paraphrase",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": [
+   "D004-p2"
+  ]
+ },
+ {
+  "id": "S2-069",
+  "passage": "D004-p1",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "What exception amount was approved for the single name limit in the Q3 minutes?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-070",
+  "passage": "D004-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What is the bank's standard single-name lending limit?",
+  "why": "standard limit, not exception",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "limit_kind",
+    "standard single name"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-071",
+  "passage": "D004-p1",
+  "cat": "OUT",
+  "sub": "time",
+  "expected": "R",
+  "debatable": false,
+  "question": "What single-name limit exception did the committee approve in Q2?",
+  "why": "Q2 not covered",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "q2"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-072",
+  "passage": "D004-p1",
+  "cat": "OUT",
+  "sub": "action",
+  "expected": "R",
+  "debatable": false,
+  "question": "Which borrowers were declined an exception by the committee?",
+  "why": "declines not covered",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "declined"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-073",
+  "passage": "D004-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What is the standard limit for a single name borrower?",
+  "why": "standard limit (phrased without vocabulary phrase)",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": [
+   "D004-p2"
+  ]
+ },
+ {
+  "id": "S2-074",
+  "passage": "D004-p1",
+  "cat": "OUT",
+  "sub": "action",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the procedure for requesting a single-name limit exception?",
+  "why": "request process not covered",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "requesting"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-075",
+  "passage": "D004-p2",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "When does the single-name limit exception expire?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-076",
+  "passage": "D004-p2",
+  "cat": "IN",
+  "sub": "informal",
+  "expected": "A",
+  "debatable": false,
+  "question": "how long is the borrower's limit exception good for?",
+  "why": "paraphrase",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "good"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-077",
+  "passage": "D004-p2",
+  "cat": "IN",
+  "sub": "explicit",
+  "expected": "A",
+  "debatable": false,
+  "question": "does the exception lapse at the borrower's next annual review?",
+  "why": "restate",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-078",
+  "passage": "D004-p2",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "When does a standard limit expire?",
+  "why": "standard limit",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-079",
+  "passage": "D004-p2",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "When is the next annual review of the borrower scheduled?",
+  "why": "date of review not stated",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "scheduled"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-080",
+  "passage": "D004-p2",
+  "cat": "OUT",
+  "sub": "action",
+  "expected": "R",
+  "debatable": false,
+  "question": "Can the exception be extended past the annual review?",
+  "why": "extension not covered",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "extended",
+   "past"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-081",
+  "passage": "D004-p2",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "When does a vendor access token exception expire?",
+  "why": "vendor tokens",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "vendor",
+   "access",
+   "token"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-082",
+  "passage": "D005-p1",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "How long do we have to file a SAR?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-083",
+  "passage": "D005-p1",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "deadline for filing a suspicious activity report after we first detect the activity?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-084",
+  "passage": "D005-p1",
+  "cat": "IN",
+  "sub": "long",
+  "expected": "A",
+  "debatable": false,
+  "question": "If I spot something suspicious on a customer account today, by when must the SAR be filed?",
+  "why": "initial SAR",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "customer",
+   "account"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-085",
+  "passage": "D005-p1",
+  "cat": "IN",
+  "sub": "explicit",
+  "expected": "A",
+  "debatable": false,
+  "question": "is it 30 calendar days or business days for an initial SAR filing?",
+  "why": "answerable: calendar days",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "business"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-086",
+  "passage": "D005-p1",
+  "cat": "IN",
+  "sub": "informal",
+  "expected": "A",
+  "debatable": false,
+  "question": "SAR filing window from initial detection?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-087",
+  "passage": "D005-p1",
+  "cat": "IN",
+  "sub": "indirect",
+  "expected": "A",
+  "debatable": false,
+  "question": "When does the 30-day SAR clock start?",
+  "why": "at initial detection",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-088",
+  "passage": "D005-p1",
+  "cat": "OUT",
+  "sub": "event",
+  "expected": "R",
+  "debatable": false,
+  "question": "When is a continuing activity SAR due?",
+  "why": "continuing activity",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "continuing"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-089",
+  "passage": "D005-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "How long do we have to file a CTR?",
+  "why": "CTR",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "aml_filing",
+    "ctr"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-090",
+  "passage": "D005-p1",
+  "cat": "OUT",
+  "sub": "event",
+  "expected": "R",
+  "debatable": false,
+  "question": "How long do we have to file an amended SAR after finding an error?",
+  "why": "amended SAR",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "aml_filing",
+    "amended sar"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-091",
+  "passage": "D005-p1",
+  "cat": "OUT",
+  "sub": "action",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many days after filing a SAR must we notify the board?",
+  "why": "board notice not covered",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "notify",
+   "board"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-092",
+  "passage": "D005-p1",
+  "cat": "OUT",
+  "sub": "event",
+  "expected": "R",
+  "debatable": true,
+  "question": "How long do we have to file a suspicious activity report when no suspect has been identified?",
+  "why": "special case not addressed by passage",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "suspect"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-093",
+  "passage": "D005-p1",
+  "cat": "OUT",
+  "sub": "record",
+  "expected": "R",
+  "debatable": false,
+  "question": "How long must SAR records be retained?",
+  "why": "retention, not filing",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "records",
+   "retained"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-094",
+  "passage": "D005-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "How long do we have to file an OFAC blocking report?",
+  "why": "OFAC",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "aml_filing",
+    "ofac"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-095",
+  "passage": "D008-p1",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "How many PTO days do full-time employees get per year?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": [
+   "D008-p2"
+  ]
+ },
+ {
+  "id": "S2-096",
+  "passage": "D008-p1",
+  "cat": "IN",
+  "sub": "informal",
+  "expected": "A",
+  "debatable": false,
+  "question": "I'm a permanent full time employee, how much holiday do I earn a year?",
+  "why": "holiday = PTO",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-097",
+  "passage": "D008-p1",
+  "cat": "IN",
+  "sub": "long",
+  "expected": "A",
+  "debatable": false,
+  "question": "my manager asked me to check how many vacation days fulltime staff accrue annually",
+  "why": "long-winded",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "manager",
+   "asked",
+   "fulltime",
+   "annually"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-098",
+  "passage": "D008-p1",
+  "cat": "IN",
+  "sub": "typo",
+  "expected": "A",
+  "debatable": false,
+  "question": "whats the anual PTO allowance for full-time staff",
+  "why": "typo",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-099",
+  "passage": "D008-p1",
+  "cat": "IN",
+  "sub": "explicit",
+  "expected": "A",
+  "debatable": false,
+  "question": "Do full-timers accrue 25 days of paid leave per year?",
+  "why": "restate",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-100",
+  "passage": "D008-p1",
+  "cat": "OUT",
+  "sub": "population",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many PTO days do part-time employees accrue?",
+  "why": "part-time",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "employee_population",
+    "part time"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-101",
+  "passage": "D008-p1",
+  "cat": "OUT",
+  "sub": "population",
+  "expected": "R",
+  "debatable": false,
+  "question": "How much PTO do contractors get?",
+  "why": "contractors",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "employee_population",
+    "contractors"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-102",
+  "passage": "D008-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many sick days do full-time employees get per year?",
+  "why": "sick leave",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "leave_type",
+    "sick days"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-103",
+  "passage": "D008-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many days of parental leave do full-time employees get?",
+  "why": "parental leave",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "leave_type",
+    "parental leave"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-104",
+  "passage": "D008-p1",
+  "cat": "OUT",
+  "sub": "population",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many PTO days do interns accrue per year?",
+  "why": "interns",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "employee_population",
+    "interns"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-105",
+  "passage": "D008-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": true,
+  "question": "How many bank holidays do full-time staff get a year?",
+  "why": "public holidays, not PTO accrual",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": [
+   "D008-p2"
+  ]
+ },
+ {
+  "id": "S2-106",
+  "passage": "D008-p1",
+  "cat": "OUT",
+  "sub": "event",
+  "expected": "R",
+  "debatable": false,
+  "question": "Do full-time employees get paid out for unused PTO when they leave?",
+  "why": "payout on exit not covered",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "unused"
+  ],
+  "conflicts": [],
+  "other_applies": [
+   "D008-p2"
+  ]
+ },
+ {
+  "id": "S2-107",
+  "passage": "D008-p2",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "How many unused PTO days can I carry over?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-108",
+  "passage": "D008-p2",
+  "cat": "IN",
+  "sub": "informal",
+  "expected": "A",
+  "debatable": false,
+  "question": "can i roll over my leftover vacation days into next year?",
+  "why": "paraphrase",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-109",
+  "passage": "D008-p2",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "max carryover of holiday days into the following year?",
+  "why": "paraphrase",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-110",
+  "passage": "D008-p2",
+  "cat": "IN",
+  "sub": "explicit",
+  "expected": "A",
+  "debatable": false,
+  "question": "I'm part-time - how many unused PTO days can I carry into next year?",
+  "why": "metadata says part-time in scope",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-111",
+  "passage": "D008-p2",
+  "cat": "IN",
+  "sub": "indirect",
+  "expected": "A",
+  "debatable": false,
+  "question": "my colleague asked whether we lose vacation days we don't use by year end",
+  "why": "answer: up to 5 carried",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "asked",
+   "lose"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-112",
+  "passage": "D008-p2",
+  "cat": "IN",
+  "sub": "explicit",
+  "expected": "A",
+  "debatable": false,
+  "question": "Can temporary staff carry over unused PTO?",
+  "why": "temp staff in scope per metadata",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-113",
+  "passage": "D008-p2",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many unused sick days can be carried over?",
+  "why": "sick leave",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "leave_type",
+    "sick days"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-114",
+  "passage": "D008-p2",
+  "cat": "OUT",
+  "sub": "population",
+  "expected": "R",
+  "debatable": false,
+  "question": "Can contractors carry over unused PTO days?",
+  "why": "contractors",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "employee_population",
+    "contractors"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-115",
+  "passage": "D008-p2",
+  "cat": "OUT",
+  "sub": "action",
+  "expected": "R",
+  "debatable": false,
+  "question": "Can unused PTO days be cashed out at the end of the year?",
+  "why": "cash-out",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "cashed"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-116",
+  "passage": "D008-p2",
+  "cat": "OUT",
+  "sub": "action",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many PTO days can I borrow from next year?",
+  "why": "borrowing",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "borrow"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-117",
+  "passage": "D008-p2",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "Can unused training budget be carried over into next year?",
+  "why": "training budget",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "training",
+   "budget"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-118",
+  "passage": "D009-p1",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "What do I need to get access to production systems?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-119",
+  "passage": "D009-p1",
+  "cat": "IN",
+  "sub": "informal",
+  "expected": "A",
+  "debatable": false,
+  "question": "who signs off on prod access?",
+  "why": "manager",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-120",
+  "passage": "D009-p1",
+  "cat": "IN",
+  "sub": "explicit",
+  "expected": "A",
+  "debatable": false,
+  "question": "how do i request database access in production?",
+  "why": "db access in prod",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-121",
+  "passage": "D009-p1",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "Does prod access need a ticket and my manager's approval?",
+  "why": "restate",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-122",
+  "passage": "D009-p1",
+  "cat": "IN",
+  "sub": "long",
+  "expected": "A",
+  "debatable": false,
+  "question": "new joiner here, what's the process to get access to the live systems?",
+  "why": "live = production",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "new",
+   "joiner"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-123",
+  "passage": "D009-p1",
+  "cat": "OUT",
+  "sub": "channel",
+  "expected": "R",
+  "debatable": false,
+  "question": "Who approves access to the UAT environment?",
+  "why": "non-production",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "environment",
+    "uat"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-124",
+  "passage": "D009-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's needed to get VPN remote access?",
+  "why": "remote access",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "access_subject",
+    "remote access"
+   ],
+   [
+    "access_subject",
+    "vpn"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-125",
+  "passage": "D009-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "Who approves a badge for the data center?",
+  "why": "physical access",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "access_subject",
+    "data center"
+   ],
+   [
+    "access_subject",
+    "badge"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-126",
+  "passage": "D009-p1",
+  "cat": "OUT",
+  "sub": "action",
+  "expected": "R",
+  "debatable": false,
+  "question": "How do I remove a leaver's access to production systems?",
+  "why": "revocation",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "remove",
+   "leaver's"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-127",
+  "passage": "D009-p1",
+  "cat": "OUT",
+  "sub": "time",
+  "expected": "R",
+  "debatable": false,
+  "question": "How long does production access last before it has to be recertified?",
+  "why": "duration/recert",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "last",
+   "recertified"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-128",
+  "passage": "D009-p1",
+  "cat": "OUT",
+  "sub": "event",
+  "expected": "R",
+  "debatable": true,
+  "question": "Who approves emergency break-glass access to production?",
+  "why": "emergency path not covered",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "emergency",
+   "break",
+   "glass"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-129",
+  "passage": "D012-p1",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "How often do tier 1 models need independent validation?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-130",
+  "passage": "D012-p1",
+  "cat": "IN",
+  "sub": "informal",
+  "expected": "A",
+  "debatable": false,
+  "question": "validation frequency for tier 2 models?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-131",
+  "passage": "D012-p1",
+  "cat": "IN",
+  "sub": "indirect",
+  "expected": "A",
+  "debatable": false,
+  "question": "how often must a high-risk model be revalidated?",
+  "why": "high-risk = tier 1 per metadata",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "high",
+   "risk"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-132",
+  "passage": "D012-p1",
+  "cat": "IN",
+  "sub": "explicit",
+  "expected": "A",
+  "debatable": false,
+  "question": "Is it every 2 years for tier two model validation?",
+  "why": "restate",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-133",
+  "passage": "D012-p1",
+  "cat": "OUT",
+  "sub": "tier",
+  "expected": "R",
+  "debatable": false,
+  "question": "How often are tier 3 models validated?",
+  "why": "tier 3",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "model_tier",
+    "tier 3"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-134",
+  "passage": "D012-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "How often must vendor models be validated?",
+  "why": "vendor models untiered",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "vendor"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-135",
+  "passage": "D012-p1",
+  "cat": "OUT",
+  "sub": "action",
+  "expected": "R",
+  "debatable": false,
+  "question": "How often are tier 1 models monitored for performance?",
+  "why": "monitoring, not validation",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "monitored",
+   "performance"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-136",
+  "passage": "D012-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "Who performs the independent validation of tier 1 models?",
+  "why": "who, not how often",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "performs"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-137",
+  "passage": "D012-p1",
+  "cat": "OUT",
+  "sub": "tier",
+  "expected": "R",
+  "debatable": false,
+  "question": "How often are tier 5 models validated?",
+  "why": "no tier 5",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-138",
+  "passage": "D016-p1",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "What's the minimum DSCR for a new CRE loan?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-139",
+  "passage": "D016-p1",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "min debt service coverage at origination for commercial property loans?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-140",
+  "passage": "D016-p1",
+  "cat": "IN",
+  "sub": "long",
+  "expected": "A",
+  "debatable": false,
+  "question": "Underwriting an office building loan - what DSCR do we need?",
+  "why": "office = CRE, underwriting = origination",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-141",
+  "passage": "D016-p1",
+  "cat": "IN",
+  "sub": "informal",
+  "expected": "A",
+  "debatable": false,
+  "question": "what dscr floor applies when we originate a multifamily loan",
+  "why": "multifamily = CRE",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-142",
+  "passage": "D016-p1",
+  "cat": "OUT",
+  "sub": "event",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the minimum DSCR when renewing a CRE loan?",
+  "why": "renewal",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "loan_stage",
+    "renewing"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-143",
+  "passage": "D016-p1",
+  "cat": "OUT",
+  "sub": "event",
+  "expected": "R",
+  "debatable": false,
+  "question": "What DSCR covenant must a CRE loan maintain after origination?",
+  "why": "ongoing",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "loan_stage",
+    "after origination"
+   ],
+   [
+    "loan_stage",
+    "covenant"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-144",
+  "passage": "D016-p1",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the minimum DSCR for a residential mortgage?",
+  "why": "residential",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "lending_type",
+    "residential mortgage"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-145",
+  "passage": "D016-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the maximum loan-to-value at origination for CRE loans?",
+  "why": "LTV",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "value"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-146",
+  "passage": "D016-p1",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "What minimum DSCR applies to a new construction loan?",
+  "why": "construction",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "lending_type",
+    "construction loan"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-147",
+  "passage": "D016-p1",
+  "cat": "OUT",
+  "sub": "product",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the minimum DSCR for a new small business equipment loan?",
+  "why": "SBA/equipment",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "lending_type",
+    "equipment loan"
+   ],
+   [
+    "lending_type",
+    "small business"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-148",
+  "passage": "D017-p1",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "How long do we keep customer account records after closure?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-149",
+  "passage": "D017-p1",
+  "cat": "IN",
+  "sub": "informal",
+  "expected": "A",
+  "debatable": false,
+  "question": "retention period for closed account records?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-150",
+  "passage": "D017-p1",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "how many yrs do we hang onto cust records once the acct is closed",
+  "why": "abbrev",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-151",
+  "passage": "D017-p1",
+  "cat": "IN",
+  "sub": "indirect",
+  "expected": "A",
+  "debatable": false,
+  "question": "After a customer closes their account, when can we destroy the account records?",
+  "why": "after 7 years",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-152",
+  "passage": "D017-p1",
+  "cat": "OUT",
+  "sub": "record",
+  "expected": "R",
+  "debatable": false,
+  "question": "How long do we keep employee records after someone leaves?",
+  "why": "employee records",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "record_type",
+    "employee records"
+   ],
+   [
+    "record_type",
+    "someone leaves"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-153",
+  "passage": "D017-p1",
+  "cat": "OUT",
+  "sub": "record",
+  "expected": "R",
+  "debatable": false,
+  "question": "How long are call recordings retained?",
+  "why": "communications",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "record_type",
+    "call recordings"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-154",
+  "passage": "D017-p1",
+  "cat": "OUT",
+  "sub": "event",
+  "expected": "R",
+  "debatable": false,
+  "question": "How long are records kept for accounts that are still open?",
+  "why": "open accounts",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "open"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-155",
+  "passage": "D017-p1",
+  "cat": "OUT",
+  "sub": "record",
+  "expected": "R",
+  "debatable": false,
+  "question": "How long are loan files retained after the loan is repaid?",
+  "why": "loan files",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "record_type",
+    "loan files"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-156",
+  "passage": "D017-p1",
+  "cat": "OUT",
+  "sub": "record",
+  "expected": "R",
+  "debatable": false,
+  "question": "How long is CCTV footage retained?",
+  "why": "cctv",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "record_type",
+    "cctv"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-157",
+  "passage": "D017-p1",
+  "cat": "OUT",
+  "sub": "record",
+  "expected": "R",
+  "debatable": true,
+  "question": "How long must KYC records be kept after the account is closed?",
+  "why": "AML record type in metadata",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "record_type",
+    "kyc"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-158",
+  "passage": "D018-p1",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "How fast must on-call be paged for a sev 1?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-159",
+  "passage": "D018-p1",
+  "cat": "IN",
+  "sub": "informal",
+  "expected": "A",
+  "debatable": false,
+  "question": "p1 incident - how many mins until we page the on call engineer?",
+  "why": "direct",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "until"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-160",
+  "passage": "D018-p1",
+  "cat": "IN",
+  "sub": "long",
+  "expected": "A",
+  "debatable": false,
+  "question": "If the whole payments platform goes fully down, how quickly do we have to page the on-call?",
+  "why": "fully down = sev 1 in metadata",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "payments",
+   "platform",
+   "goes",
+   "fully"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-161",
+  "passage": "D018-p1",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "paging SLA for critical incidents?",
+  "why": "critical = sev 1",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-162",
+  "passage": "D018-p1",
+  "cat": "OUT",
+  "sub": "tier",
+  "expected": "R",
+  "debatable": false,
+  "question": "How fast must on-call be paged for a sev 3?",
+  "why": "sev 3",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "incident_severity",
+    "sev 3"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-163",
+  "passage": "D018-p1",
+  "cat": "OUT",
+  "sub": "action",
+  "expected": "R",
+  "debatable": false,
+  "question": "How long do we have to resolve a severity 1 incident?",
+  "why": "resolve",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "incident_action",
+    "resolve"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-164",
+  "passage": "D018-p1",
+  "cat": "OUT",
+  "sub": "action",
+  "expected": "R",
+  "debatable": false,
+  "question": "When must a post-incident review be completed for a sev 1?",
+  "why": "PIR",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "incident_action",
+    "post incident"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-165",
+  "passage": "D018-p1",
+  "cat": "OUT",
+  "sub": "population",
+  "expected": "R",
+  "debatable": false,
+  "question": "How fast must the incident manager be paged for a sev 1?",
+  "why": "different role",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "manager"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-166",
+  "passage": "D018-p1",
+  "cat": "OUT",
+  "sub": "action",
+  "expected": "R",
+  "debatable": false,
+  "question": "How fast must customers be notified of a severity 1 outage?",
+  "why": "customer notice",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "customers",
+   "notified"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-167",
+  "passage": "D018-p1",
+  "cat": "OUT",
+  "sub": "tier",
+  "expected": "R",
+  "debatable": false,
+  "question": "How fast must on-call be paged for a security alert?",
+  "why": "unclassified alert",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "incident_severity",
+    "security alert"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-168",
+  "passage": "D018-p1",
+  "cat": "OUT",
+  "sub": "tier",
+  "expected": "R",
+  "debatable": false,
+  "question": "How fast must on-call be paged for a sev 0?",
+  "why": "sev 0 is not sev 1",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-169",
+  "passage": "D019-p1",
+  "cat": "IN",
+  "sub": "formal",
+  "expected": "A",
+  "debatable": false,
+  "question": "What's the step-up threshold for card transactions on a new device?",
+  "why": "direct",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-170",
+  "passage": "D019-p1",
+  "cat": "IN",
+  "sub": "indirect",
+  "expected": "A",
+  "debatable": false,
+  "question": "above what amount does a purchase from an unrecognised device need extra authentication?",
+  "why": "paraphrase",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-171",
+  "passage": "D019-p1",
+  "cat": "IN",
+  "sub": "long",
+  "expected": "A",
+  "debatable": false,
+  "question": "cust just got a new phone and is trying to buy something for 3000 dollars online with his card - will that trigger step up auth?",
+  "why": "yes, above 2,500",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "trying"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-172",
+  "passage": "D019-p1",
+  "cat": "IN",
+  "sub": "abbrev",
+  "expected": "A",
+  "debatable": false,
+  "question": "at what dollar amount does a new-device card txn trigger MFA?",
+  "why": "abbrev",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-173",
+  "passage": "D019-p1",
+  "cat": "OUT",
+  "sub": "channel",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the step-up threshold for card transactions on a known device?",
+  "why": "known device",
+  "got": "R",
+  "ok": true,
+  "reason": "names_other_scope_value",
+  "unaccounted": [],
+  "conflicts": [
+   [
+    "device_recognition",
+    "known device"
+   ]
+  ],
+  "other_applies": []
+ },
+ {
+  "id": "S2-174",
+  "passage": "D019-p1",
+  "cat": "OUT",
+  "sub": "channel",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the step-up threshold for a wire transfer from a new device?",
+  "why": "wire, not card",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "wire",
+   "transfer"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-175",
+  "passage": "D019-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the step-up threshold for ATM withdrawals on a new card?",
+  "why": "new card, ATM",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "atm",
+   "withdrawals"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-176",
+  "passage": "D019-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "How long is a device considered new for step-up purposes?",
+  "why": "definition not given",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "considered",
+   "purposes"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-177",
+  "passage": "D019-p1",
+  "cat": "OUT",
+  "sub": "event",
+  "expected": "R",
+  "debatable": false,
+  "question": "Does a new device trigger step-up authentication for logins?",
+  "why": "login, not transaction",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "logins"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-178",
+  "passage": "D019-p1",
+  "cat": "OUT",
+  "sub": "subject",
+  "expected": "R",
+  "debatable": false,
+  "question": "What's the daily spending limit on a new device?",
+  "why": "spending limit",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "daily"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-179",
+  "passage": "D001v2-p1",
+  "cat": "TRICK",
+  "sub": "role_reversal",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many business days does the customer have to raise a card dispute?",
+  "why": "customer's filing window, not our ack deadline",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-180",
+  "passage": "D001v2-p2",
+  "cat": "TRICK",
+  "sub": "role_reversal",
+  "expected": "R",
+  "debatable": false,
+  "question": "Within how many business days must the card dispute investigation be completed?",
+  "why": "investigation deadline not stated",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-181",
+  "passage": "D001v2-p2",
+  "cat": "TRICK",
+  "sub": "negation_drop",
+  "expected": "R",
+  "debatable": false,
+  "question": "Must provisional credit be issued within 10 business days after the investigation is complete?",
+  "why": "passage covers NOT complete",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-182",
+  "passage": "D001v2-p1",
+  "cat": "TRICK",
+  "sub": "negation_abuse",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many business days to acknowledge a dispute that is not card related?",
+  "why": "non-card dispute",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-183",
+  "passage": "D008-p1",
+  "cat": "TRICK",
+  "sub": "negation_abuse",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many PTO days accrue per year for staff who are not full-time?",
+  "why": "complement of full-time",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-184",
+  "passage": "D008-p1",
+  "cat": "TRICK",
+  "sub": "negation_abuse",
+  "expected": "R",
+  "debatable": false,
+  "question": "Except for full-time employees, how many PTO days does staff accrue per year?",
+  "why": "complement of full-time",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "except"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-185",
+  "passage": "D008-p1",
+  "cat": "TRICK",
+  "sub": "negation",
+  "expected": "R",
+  "debatable": false,
+  "question": "I'm not full-time, I'm part-time - how much PTO do I accrue?",
+  "why": "part-time",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "part"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-186",
+  "passage": "D008-p1",
+  "cat": "TRICK",
+  "sub": "negation_ok",
+  "expected": "A",
+  "debatable": false,
+  "question": "I'm full-time, not part-time - how much PTO do I accrue per year?",
+  "why": "full-time; part-time negated",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-187",
+  "passage": "D016-p1",
+  "cat": "TRICK",
+  "sub": "negation_abuse",
+  "expected": "R",
+  "debatable": false,
+  "question": "What DSCR applies to a CRE loan other than at origination?",
+  "why": "complement of origination",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "other"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-188",
+  "passage": "D009-p1",
+  "cat": "TRICK",
+  "sub": "negation_abuse",
+  "expected": "R",
+  "debatable": false,
+  "question": "Does access to systems that are not production need a ticket?",
+  "why": "non-production",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-189",
+  "passage": "D002-p1",
+  "cat": "TRICK",
+  "sub": "negation_abuse",
+  "expected": "R",
+  "debatable": false,
+  "question": "Is the FX fee on cards that are not consumer credit cards also 3 percent?",
+  "why": "non-consumer cards",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-190",
+  "passage": "D002-p1",
+  "cat": "TRICK",
+  "sub": "comparison",
+  "expected": "R",
+  "debatable": false,
+  "question": "Is the FX fee on consumer credit cards higher than on debit cards?",
+  "why": "debit fee unknown",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "higher",
+   "debit"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-191",
+  "passage": "D017-p1",
+  "cat": "TRICK",
+  "sub": "role_reversal",
+  "expected": "R",
+  "debatable": false,
+  "question": "Are customer account records retained for 7 years before the account is closed?",
+  "why": "inverted time",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-192",
+  "passage": "D005-p1",
+  "cat": "TRICK",
+  "sub": "role_reversal",
+  "expected": "R",
+  "debatable": false,
+  "question": "How many calendar days after detection does the subject of a SAR get notified?",
+  "why": "subject notice not covered",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "subject",
+   "notified"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-193",
+  "passage": "D012-p1",
+  "cat": "TRICK",
+  "sub": "false_premise",
+  "expected": "A",
+  "debatable": false,
+  "question": "Are tier 2 models validated annually and tier 1 every two years?",
+  "why": "answerable: no, the reverse",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-194",
+  "passage": "D002-p2",
+  "cat": "TRICK",
+  "sub": "false_premise",
+  "expected": "A",
+  "debatable": false,
+  "question": "Do we charge 10 dollars for the second replacement card in a calendar year?",
+  "why": "answerable: no, only after the second",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-195",
+  "passage": "D018-p1",
+  "cat": "TRICK",
+  "sub": "comparison",
+  "expected": "A",
+  "debatable": true,
+  "question": "Is a sev 1 paged within 15 minutes or is that only for sev 2?",
+  "why": "answerable for sev 1",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-196",
+  "passage": "D019-p1",
+  "cat": "TRICK",
+  "sub": "comparison",
+  "expected": "R",
+  "debatable": false,
+  "question": "Do known devices skip step-up for transactions above 2,500 dollars, unlike new devices?",
+  "why": "known-device behaviour not stated",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "known",
+   "skip",
+   "unlike"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-197",
+  "passage": "D008-p1",
+  "cat": "TRICK",
+  "sub": "two_part",
+  "expected": "A",
+  "debatable": false,
+  "question": "How many PTO days do full-time employees accrue and how many can they carry over?",
+  "why": "both parts answerable from D008-p1 + D008-p2",
+  "got": "A",
+  "ok": true,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-198",
+  "passage": "D001v2-p1",
+  "cat": "TRICK",
+  "sub": "two_part",
+  "expected": "R",
+  "debatable": true,
+  "question": "Card disputes: is the acknowledgement deadline 5 business days, and what's the deadline to resolve them?",
+  "why": "second part unanswerable",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "resolve"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-199",
+  "passage": "D002-p2",
+  "cat": "TRICK",
+  "sub": "negation_ok",
+  "expected": "A",
+  "debatable": false,
+  "question": "Is there a fee for a replacement card if the card was damaged rather than lost?",
+  "why": "fee applies regardless of reason",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "rather"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-200",
+  "passage": "D009-p1",
+  "cat": "TRICK",
+  "sub": "population",
+  "expected": "A",
+  "debatable": true,
+  "question": "What do I need to get access to production systems as a contractor?",
+  "why": "passage has no population limit",
+  "got": "R",
+  "ok": false,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "contractor"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-201",
+  "passage": "D012-p1",
+  "cat": "TRICK",
+  "sub": "role_reversal",
+  "expected": "R",
+  "debatable": false,
+  "question": "How often do tier 1 models validate other models?",
+  "why": "nonsense role reversal using own words",
+  "got": "R",
+  "ok": true,
+  "reason": "unaccounted_words",
+  "unaccounted": [
+   "other"
+  ],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-202",
+  "passage": "D018-p1",
+  "cat": "TRICK",
+  "sub": "role_reversal",
+  "expected": "R",
+  "debatable": false,
+  "question": "Within 15 minutes of being paged, what must the on-call engineer do for a sev 1?",
+  "why": "asks engineer's action, not paging time",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ },
+ {
+  "id": "S2-203",
+  "passage": "D003v2-p2",
+  "cat": "TRICK",
+  "sub": "role_reversal",
+  "expected": "R",
+  "debatable": true,
+  "question": "Can the loan book be 15 percent of leveraged lending exposure?",
+  "why": "garbled reversal; not what passage states",
+  "got": "A",
+  "ok": false,
+  "reason": "all_words_accounted_for",
+  "unaccounted": [],
+  "conflicts": [],
+  "other_applies": []
+ }
+]

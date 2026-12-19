@@ -1,0 +1,33 @@
+expected-R refused by every passage: 98/117
+OUT only, refused by every passage: 90/99
+
+GENERIC ∩ vocabulary-term words: ['a', 'about', 'after', 'and', 'bank', "bank's", 'before', 'check', 'data', 'documents', 'down', 'due', 'fixed', "haven't", 'i', 'in', 'just', 'know', 'limit', 'log', 'newly', 'not', 'of', 'off', 'on', 'one', 'out', 'over', 'paid', 'pay', 'point', 'share', 'someone', 'standard', 'the', 'time', 'to', 'total', 'up', 'used', 'we', 'your']
+GENERIC ∩ passage-text words: ['a', 'after', 'amount', 'and', 'applies', 'are', 'at', 'be', 'case', 'every', 'for', 'from', 'in', 'into', 'is', 'limit', 'may', 'minimum', 'must', 'not', 'of', 'off', 'on', 'over', 'paid', 'per', 'require', 'requires', 'set', 'the', 'time', 'to', 'total', 'under', 'up', 'when']
+negator words not in GENERIC: ['except', 'excluding', 'instead', 'other', 'rather']
+acronym collisions D003v2-p1 ['cre']
+acronym collisions D004-p2 ['eat']
+acronym collisions D005-p1 ['sar']
+acronym collisions D005-p2 ['rca', 'sar']
+acronym collisions D008-p1 ['pto']
+acronym collisions D008-p2 ['pto']
+acronym collisions D009-p1 ['sar']
+acronym collisions D016-p1 ['cre']
+acronym collisions D017-p1 ['car']
+acronym collisions D019-p1 ['and']
+typo-accepted D001v2-p1 [('change', 'charge'), ('failed', 'filed'), ('lending', 'send'), ('spent', 'sent')]
+typo-accepted D001v2-p2 [('change', 'charge'), ('lending', 'pending'), ('resolve', 'resolv')]
+typo-accepted D002-p1 [('change', 'charge'), ('spent', 'spend')]
+typo-accepted D002-p2 [('change', 'charge'), ('timer', 'times'), ('timers', 'times')]
+typo-accepted D004-p2 [('express', 'expires')]
+typo-accepted D005-p1 [('blocked', 'clock'), ('failed', 'filed')]
+typo-accepted D005-p2 [('cause', 'case'), ('store', 'stored')]
+typo-accepted D007-p1 [('bonds', 'bonu')]
+typo-accepted D008-p1 [('employer', 'employe'), ('employers', 'employe'), ('fully', 'full'), ('learn', 'earn'), ('leaver', 'leave'), ('leavers', 'leave'), ('leaves', 'leave')]
+typo-accepted D008-p2 [('employer', 'employee'), ('employers', 'employee'), ('fully', 'full'), ('leaver', 'leave'), ('leavers', 'leave'), ('leaves', 'leave'), ('party', 'part')]
+typo-accepted D012-p1 [('timer', 'tier'), ('timers', 'tier')]
+typo-accepted D016-p1 [('debit', 'debt'), ('debits', 'debt'), ('timer', 'times'), ('timers', 'times')]
+typo-accepted D017-p1 [('ongoing', 'onto'), ('retail', 'retain')]
+typo-accepted D018-p1 [('waged', 'paged')]
+typo-accepted D019-p1 [('devices', 'device'), ('spent', 'spend')]
+
+negation alignment mismatches in fuzz: 0 

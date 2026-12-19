@@ -53,18 +53,33 @@ class TestScopeIndex(unittest.TestCase):
         self.assertEqual((r["applies"], r["reason"]), (False, "scope_metadata_stale"))
 
     def test_every_current_governing_passage_has_bound_metadata(self):
-        import hashlib
+        from ewb.scope import _passage_hash
         for d in _DOCS:
             if d.get("status") == "current" and d.get("doc_type") in ("policy", "procedure", "standard", "minutes", "plan"):
                 for p in d["passages"]:
                     e = S.passages.get(p["passage_id"])
                     self.assertIsNotNone(e, p["passage_id"])
-                    self.assertEqual(e["text_sha256"], hashlib.sha256(p["text"].encode()).hexdigest(), p["passage_id"])
+                    self.assertEqual(e["text_sha256"], _passage_hash(p["text"], d["title"]), p["passage_id"])
 
     def test_unforeseen_word_fails_closed(self):
         r = chk("How much PTO do hourly workers accrue?", "D008-p1")
         self.assertEqual((r["applies"], r["reason"]), (False, "unaccounted_words"))
         self.assertIn("hourly", r["unaccounted"])
+
+    def test_checker_s2_generalizing_fixes(self):
+        # H1: a negation of the passage's own scope rules it out
+        self.assertEqual(chk("How much PTO do staff who are not full-time accrue?", "D008-p1")["reason"], "negates_passage_scope")
+        self.assertFalse(chk("Step-up threshold for card transactions that are not from a new device?", "D019-p1")["applies"])
+        # H2: labelled numbers and years must match the passage
+        self.assertFalse(chk("How often are tier 5 models validated?", "D012-p1")["applies"])
+        self.assertFalse(chk("What was the CRE concentration limit in 2025?", "D003v2-p1")["applies"])
+        # M1: direction words are not generic
+        self.assertFalse(chk("What is the maximum DSCR at origination for CRE loans?", "D016-p1")["applies"])
+        # M2: real words are not typos
+        self.assertFalse(chk("How quickly must we acknowledge a lending dispute?", "D001v2-p1")["applies"])
+        # M3: naming another value alongside the passage's own value rules it out; a negated one does not
+        self.assertFalse(chk("How often are tier 1 and tier 3 models validated?", "D012-p1")["applies"])
+        self.assertTrue(chk("For a sev 1 (not a sev 2), how fast is on-call paged?", "D018-p1")["applies"])
 
     def test_negation_and_hyphenated_compound(self):
         self.assertTrue(chk("I'm full time, not a contractor - how much PTO do I accrue?", "D008-p1")["applies"])

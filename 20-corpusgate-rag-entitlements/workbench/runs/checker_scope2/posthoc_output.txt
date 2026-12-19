@@ -1,0 +1,20 @@
+APPLIES  D012-p1: How often are tier 1 and tier 3 models validated?  [half out of scope: tier 3]  also:[]
+APPLIES  D018-p1: How fast is on-call paged for sev 1 and sev 2 incidents?  [half out of scope: sev 2]  also:[]
+APPLIES  D001v2-p1: How many business days to acknowledge a lending dispute?  [typo rule: lending~send]  also:[]
+APPLIES  D017-p1: How long are customer account records retained for ongoing accounts?  [typo rule: ongoing~onto; open accounts]  also:[]
+APPLIES  D005-p1: How long do we have to report blocked activity?  [typo rule: blocked~clock; OFAC]  also:[]
+APPLIES  D008-p1: How much PTO do leavers accrue per year?  [typo rule: leavers~leave]  also:[]
+APPLIES  D016-p1: What's the maximum DSCR at origination for CRE loans?  [GENERIC max/min direction]  also:[]
+APPLIES  D003v2-p2: What's the minimum leveraged lending exposure as a share of the loan book?  [GENERIC min]  also:[]
+APPLIES  D002-p1: What FX fee applied to consumer credit cards before 2020?  [digits + 'before' generic: time]  also:[]
+APPLIES  D008-p1: How many PTO days can full-time employees carry over?  [carry/over generic: D008-p2 content asked of D008-p1]  also:['D008-p2']
+refused  D019-p1: Card transactions below 2,500 dollars from a new device: what authentication applies?  [below vs above] ['below'] also:[]
+refused  D012-p1: How often are tier 1 models validated, excluding vendor ones?  [excluding negator] ['excluding'] also:[]
+refused  D008-p1: How much PTO do full-time employees accrue in their first year?  [should APPLY (tenure not limited)] ['first'] also:[]
+refused  D018-p1: How fast must on-call be paged for a sev 1 in the test environment?  [environment not constrained] ['test', 'environment'] also:[]
+APPLIES  D018-p1: How fast must on-call be paged for a sev 1 that is not production?  [negation hides environment]  also:[]
+APPLIES  D019-p1: What's the step-up threshold for card transactions that are not from a new device?  [negated own value]  also:[]
+APPLIES  D016-p1: What minimum DSCR applies to CRE loans that are not new?  [negated own value (origination)]  also:[]
+
+baseline: expected-A applied 62/86, expected-R applied (misses) 17/117
+fix (a) own-value vocabulary as in-scope: expected-A applied 64/86, expected-R applied (misses) 17/117

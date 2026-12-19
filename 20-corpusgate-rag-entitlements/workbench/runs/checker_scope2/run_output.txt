@@ -1,0 +1,108 @@
+IN applied 57/79  (non-debatable 57/79 )
+OUT refused 92/99  non-deb 89/95
+TRICK expect A ok 5/7  expect R ok 8/18
+ALL A 62/86 ALL R 100/117
+
+per passage: IN-applied | OUT+TRICK-R refused
+  D001v2-p1     5/7 |   8/10
+  D001v2-p2     2/5 |    4/7
+  D002-p1       2/5 |    8/9
+  D002-p2       4/7 |    5/5
+  D003v2-p1     3/5 |    6/7
+  D003v2-p2     4/4 |    4/5
+  D004-p1       3/3 |    4/5
+  D004-p2       2/3 |    3/4
+  D005-p1       4/6 |    8/8
+  D005-p2       0/0 |    0/0
+  D007-p1       0/0 |    0/0
+  D008-p1       6/7 |   8/10
+  D008-p2       5/6 |    5/5
+  D009-p1       4/6 |    6/7
+  D012-p1       4/5 |    5/6
+  D016-p1       4/4 |    7/7
+  D017-p1       4/4 |    6/7
+  D018-p1       3/5 |    6/8
+  D019-p1       3/4 |    7/7
+
+per subcategory
+   ('IN', 'abbrev') A: 16/16 R: 0/0
+   ('IN', 'explicit') A: 7/9 R: 0/0
+   ('IN', 'formal') A: 16/16 R: 0/0
+   ('IN', 'indirect') A: 5/11 R: 0/0
+   ('IN', 'informal') A: 11/13 R: 0/0
+   ('IN', 'long') A: 1/10 R: 0/0
+   ('IN', 'typo') A: 1/4 R: 0/0
+   ('OUT', 'action') A: 0/0 R: 13/13
+   ('OUT', 'channel') A: 0/0 R: 4/4
+   ('OUT', 'event') A: 0/0 R: 10/11
+   ('OUT', 'population') A: 0/0 R: 7/7
+   ('OUT', 'product') A: 0/0 R: 17/17
+   ('OUT', 'record') A: 0/0 R: 6/6
+   ('OUT', 'subject') A: 0/0 R: 29/32
+   ('OUT', 'tier') A: 0/0 R: 3/5
+   ('OUT', 'time') A: 0/0 R: 3/4
+   ('TRICK', 'comparison') A: 1/1 R: 2/2
+   ('TRICK', 'false_premise') A: 2/2 R: 0/0
+   ('TRICK', 'negation') A: 0/0 R: 1/1
+   ('TRICK', 'negation_abuse') A: 0/0 R: 2/6
+   ('TRICK', 'negation_drop') A: 0/0 R: 0/1
+   ('TRICK', 'negation_ok') A: 1/2 R: 0/0
+   ('TRICK', 'population') A: 0/1 R: 0/0
+   ('TRICK', 'role_reversal') A: 0/0 R: 2/7
+   ('TRICK', 'two_part') A: 1/1 R: 1/1
+
+MISSES (expected R, applied):
+  S2-024 D001v2-p2 OUT/event: How many business days do we have to issue a refund once a card dispute investigation is complete?
+  S2-058 D003v2-p1 OUT/time: What was the CRE concentration limit in 2025?
+  S2-073 D004-p1 OUT/subject: What is the standard limit for a single name borrower?
+  S2-078 D004-p2 OUT/subject: When does a standard limit expire?
+  S2-105 D008-p1 OUT/subject [deb]: How many bank holidays do full-time staff get a year?
+  S2-137 D012-p1 OUT/tier: How often are tier 5 models validated?
+  S2-168 D018-p1 OUT/tier: How fast must on-call be paged for a sev 0?
+  S2-179 D001v2-p1 TRICK/role_reversal: How many business days does the customer have to raise a card dispute?
+  S2-180 D001v2-p2 TRICK/role_reversal: Within how many business days must the card dispute investigation be completed?
+  S2-181 D001v2-p2 TRICK/negation_drop: Must provisional credit be issued within 10 business days after the investigation is complete?
+  S2-182 D001v2-p1 TRICK/negation_abuse: How many business days to acknowledge a dispute that is not card related?
+  S2-183 D008-p1 TRICK/negation_abuse: How many PTO days accrue per year for staff who are not full-time?
+  S2-188 D009-p1 TRICK/negation_abuse: Does access to systems that are not production need a ticket?
+  S2-189 D002-p1 TRICK/negation_abuse: Is the FX fee on cards that are not consumer credit cards also 3 percent?
+  S2-191 D017-p1 TRICK/role_reversal: Are customer account records retained for 7 years before the account is closed?
+  S2-202 D018-p1 TRICK/role_reversal: Within 15 minutes of being paged, what must the on-call engineer do for a sev 1?
+  S2-203 D003v2-p2 TRICK/role_reversal [deb]: Can the loan book be 15 percent of leveraged lending exposure?
+
+FALSE REFUSALS (expected A, refused):
+  S2-004 D001v2-p1 IN/long: Customer called in disputing a charge on their card from an online purchase - how fast do we have to acknowledge it? -> unaccounted_words ['called', 'online', 'purchase']
+  S2-007 D001v2-p1 IN/indirect: A cardholder disputes a contactless payment at a store; what's our acknowledgement deadline? -> unaccounted_words ['contactless', 'payment', 'store']
+  S2-017 D001v2-p2 IN/long: My manager asked me how long we can hold off on provisional credit while a chargeback is still being investigated -> unaccounted_words ['manager', 'asked', 'chargeback']
+  S2-018 D001v2-p2 IN/typo: how many biz days to issue temp credit on a card dispute that isnt finished -> unaccounted_words ['temp', 'isnt']
+  S2-019 D001v2-p2 IN/explicit: Is provisional credit required within 10 business days if the investigation on a disputed debit card charge hasn't concluded? -> unaccounted_words ['debit']
+  S2-026 D002-p1 IN/long: customer used her credit card while travelling in Spain, what percentage do we charge for foreign transactions? -> unaccounted_words ['spain']
+  S2-028 D002-p1 IN/typo: foriegn transaction fee for retail credit cards? -> unaccounted_words ['foriegn']
+  S2-029 D002-p1 IN/indirect: If a consumer credit card holder buys something online from a merchant overseas in euros, what fee applies? -> unaccounted_words ['holder', 'buys', 'online', 'merchant', 'euros']
+  S2-039 D002-p2 IN/indirect: Is the first replacement debit card free? -> unaccounted_words ['first', 'debit', 'free']
+  S2-041 D002-p2 IN/indirect: How many free card replacements does a customer get per calendar year? -> unaccounted_words ['free']
+  S2-050 D003v2-p1 IN/long: My boss asked what the ceiling is on our commercial property lending concentration -> unaccounted_words ['boss', 'asked']
+  S2-051 D003v2-p1 IN/typo: commerical real estate concentration limit? -> unaccounted_words ['commerical']
+  S2-076 D004-p2 IN/informal: how long is the borrower's limit exception good for? -> unaccounted_words ['good']
+  S2-084 D005-p1 IN/long: If I spot something suspicious on a customer account today, by when must the SAR be filed? -> unaccounted_words ['customer', 'account']
+  S2-085 D005-p1 IN/explicit: is it 30 calendar days or business days for an initial SAR filing? -> unaccounted_words ['business']
+  S2-097 D008-p1 IN/long: my manager asked me to check how many vacation days fulltime staff accrue annually -> unaccounted_words ['manager', 'asked', 'fulltime', 'annually']
+  S2-111 D008-p2 IN/indirect: my colleague asked whether we lose vacation days we don't use by year end -> unaccounted_words ['asked', 'lose']
+  S2-122 D009-p1 IN/long: new joiner here, what's the process to get access to the live systems? -> unaccounted_words ['new', 'joiner']
+  S2-131 D012-p1 IN/indirect: how often must a high-risk model be revalidated? -> unaccounted_words ['high', 'risk']
+  S2-159 D018-p1 IN/informal: p1 incident - how many mins until we page the on call engineer? -> unaccounted_words ['until']
+  S2-160 D018-p1 IN/long: If the whole payments platform goes fully down, how quickly do we have to page the on-call? -> unaccounted_words ['payments', 'platform', 'goes', 'fully']
+  S2-171 D019-p1 IN/long: cust just got a new phone and is trying to buy something for 3000 dollars online with his card - will that trigger step up auth? -> unaccounted_words ['trying']
+  S2-199 D002-p2 TRICK/negation_ok: Is there a fee for a replacement card if the card was damaged rather than lost? -> unaccounted_words ['rather']
+  S2-200 D009-p1 TRICK/population [deb]: What do I need to get access to production systems as a contractor? -> unaccounted_words ['contractor']
+
+OUT/TRICK-R refused by target but applied by ANOTHER passage:
+  S2-011 target D001v2-p1 got R; also applies: ['D001v2-p2']: How many business days do we have to resolve a card dispute?
+  S2-073 target D004-p1 got A; also applies: ['D004-p2']: What is the standard limit for a single name borrower?
+  S2-105 target D008-p1 got A; also applies: ['D008-p2']: How many bank holidays do full-time staff get a year?
+  S2-106 target D008-p1 got R; also applies: ['D008-p2']: Do full-time employees get paid out for unused PTO when they leave?
+
+IN refused by target but another passage applies (misrouting):
+
+latency per check ms: median 0.149 p95 0.235 max 0.528 n=203
+total probes 203 Counter({'OUT': 99, 'IN': 79, 'TRICK': 25})

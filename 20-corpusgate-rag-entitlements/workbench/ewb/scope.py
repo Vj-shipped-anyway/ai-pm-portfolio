@@ -18,8 +18,13 @@ inverts the default. A passage applies only when every content word of the quest
    and refused 17 of 32 in-scope probes), so the check is deterministic and fails closed. Its cost is usefulness:
    a question that uses a word nobody listed is refused.
 
-A word right after a negation ("not a contractor") is skipped for accounting, since it names what the question is
-not about; hyphenated compounds ("card-not-present") are not negations.
+Repair 3 (checker round S2): a negated phrase made of the passage's own words ("not full-time", "not from a new
+device") rules the passage out, while a foreign negated phrase ("not a contractor") is skipped; numbers after scope
+labels (tier 5, sev 0) and years must match the passage; direction and time words (minimum, maximum, before, after)
+are no longer generic; naming another value next to the passage's own value rules it out; typos must keep their first
+two and last letters, be at least 6 letters, and not be words the deployment already knows. Hyphenated compounds
+("card-not-present") are not negations. Structural limit: a question made only of the passage's own words but asking
+something else (who must act, the opposite event) still applies; the answer checks downstream must catch it.
 
 Metadata lives in data/scope.json, bound to each passage's text by SHA-256: a changed passage with stale metadata
 does not apply until its entry is reviewed. Attacker documents never reach this check: it reads only the question,
@@ -36,32 +41,39 @@ from pathlib import Path
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "data" / "scope.json"
 
 # Words that frame or carry a question without naming its subject. Kept free of scope-bearing words (products,
-# groups, events, actions, record types): those must be accounted for by the passage.
+# groups, events, actions, record types, direction such as minimum/maximum, time such as before/after): those must
+# be accounted for by the passage (checker S2 M1).
 GENERIC = frozenset("""
 a an and are as at be been being but by can could did do does doing for from had has have having how i i'm im if in
-into is it it's its me my of on or our ours out so than that the their them then there these they this those to
-too us was we were what whats what's when where which while who whom whose why will with would you your yours
-should shall may might must need needs needed please tell told know knows let lets let's still right correct true
-false rule rules policy policies bank bank's banks say says said current currently now today actually exactly just
-ok okay question quick hi hey thanks thank wondering curious confirm check checking mean means meant supposed expect
-expected hear heard according under regarding about re per each every any some all also yes not no nor same
-whether apply applies applied applicable allowed required require requires requirement requirements procedure
-process guidance guideline guidelines standard standards number many much long quickly soon fast often amount limit
-limits maximum minimum max min cap deadline time get gets got getting go going happen happens there's is there
-here someone somebody anyone anybody one ones thing things case situation exact official officially stated state
-says written writing document documents doc docs manual handbook internal again remind reminder rough roughly
-approximately about around up down over under always anything ask big compared ever everything hard her his
-important looking longest most only put read see something stay take team lead wants we're we've that's don't
-doesn't isn't aren't hasn't haven't wait yet overall vs versus between enough kick heading use used made meet set
-sets point run hold give given onto onwards whole basically generally usually typically normally standard
-am owe owed bill billed buy bought pay paid pays start starts started due carry sign signs signed off log fix fixed
-initiated calculated working work level target percentage share proportion total large frequently frequency
-period window data granted once after before newly kind type sort happen happened
+into is it it's its me my of on or our ours out so than that the their them then there these they this those to too
+us was we were what whats what's when where which while who whom whose why will with would you your yours should
+shall may might must need needs needed please tell told know knows let lets let's still right correct true false
+rule rules policy policies bank bank's banks say says said current currently now today actually exactly just ok
+okay question quick hi hey thanks thank wondering curious confirm check checking mean means meant supposed expect
+expected hear heard according under regarding about re per each every any some all also yes not no nor same whether
+apply applies applied applicable allowed required require requires requirement requirements procedure process
+guidance guideline guidelines number many much long quickly soon fast often amount limit limits cap deadline time
+get gets got getting go going happen happens there's here someone somebody anyone anybody one ones thing things
+case situation exact official officially stated state written writing document documents doc docs manual handbook
+internal again remind reminder rough roughly approximately around up down always anything ask big compared ever
+everything hard her his important looking longest most only put read see something stay take team lead wants we're
+we've that's don't doesn't isn't aren't hasn't haven't wait yet overall vs versus between enough kick heading use
+used made meet set sets point run hold give given onto onwards whole basically generally usually typically normally
+am owe owed bill billed buy bought start starts started due sign signs signed log fix fixed initiated calculated
+level target percentage proportion large frequently frequency period window granted kind type sort happened asked
+asking trying try tried want wanted wondering wonder rather instead except excluding brand related based specific off
+called calling call
 """.split())
 
-# A word right after a negation ("not a contractor", "rather than a renewal") says what the question is NOT
-# about; it is skipped for word accounting (the sibling veto still sees it).
-_NEGATORS = ("not", "rather than", "instead of", "excluding", "except", "other than")
+# A negated phrase ("not a contractor", "rather than a renewal") says what the question is NOT about. If it is
+# foreign to the passage it is skipped; if it negates the passage's own scope ("not full-time", "not from a new
+# device") the passage does not apply (checker S2 H1).
+_NEGATORS = ("not", "isn't", "isnt", "aren't", "arent", "wasn't", "rather than", "instead of", "excluding", "except",
+             "other than")
+_NEG_FILLER = frozenset("a an the for on of from in by to at being yet one".split())
+# Numbers after these labels, and years, are scope (tier 5, sev 0, in 2025) and must match the passage (S2 H2).
+_NUMBER_LABELS = frozenset("tier tiers sev severity priority p level levels q quarter phase class category grade "
+                           "version stage".split())
 
 TOKEN = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
 
@@ -81,26 +93,36 @@ def _stem(w: str) -> str:
 
 
 def _words(text: str) -> list:
-    return TOKEN.findall(_norm(text))
+    return [w[:-2] if w.endswith("'s") else w for w in TOKEN.findall(_norm(text))]
 
 
 def _acronyms(words: list) -> set:
     return {"".join(w[0] for w in words[i:i + n]) for n in range(2, 6) for i in range(len(words) - n + 1)}
 
 
-def _one_edit(a: str, b: str) -> bool:
-    if abs(len(a) - len(b)) > 1 or a == b:
-        return a == b
-    if len(a) > len(b):
-        a, b = b, a
+def _typo_of(q: str, k: str) -> bool:
+    """q is one insertion, deletion, substitution or adjacent swap away from k, both at least 6 letters, with the
+    first two and the last letters unchanged (checker S2 M2: 'retail'/'retain', 'block'/'clock' are real words)."""
+    if q == k or min(len(q), len(k)) < 6 or abs(len(q) - len(k)) > 1:
+        return False
+    if q[:2] != k[:2] or q[-1] != k[-1]:
+        return False
     i = 0
-    while i < len(a) and a[i] == b[i]:
+    while i < min(len(q), len(k)) and q[i] == k[i]:
         i += 1
-    return a[i:] == b[i + 1:] or (len(a) == len(b) and a[i + 1:] == b[i + 1:])
+    if len(q) == len(k):
+        return q[i + 1:] == k[i + 1:] or (q[i:i + 2] == k[i:i + 2][::-1] and q[i + 2:] == k[i + 2:])
+    a, b = (q, k) if len(q) < len(k) else (k, q)
+    return a[i:] == b[i + 1:]
+
+
+def _passage_hash(text: str, title: str) -> str:
+    """Binds metadata to the passage text and its document title (both feed word accounting; S2 L3)."""
+    return hashlib.sha256((text + "\x1f" + title).encode("utf-8")).hexdigest()
 
 
 class ScopeIndex:
-    def __init__(self, raw: dict):
+    def __init__(self, raw: dict, corpus_words: set | None = None):
         self.version = raw.get("scope_version", "unknown")
         self.vocabulary = raw["vocabulary"]
         self.passages = raw["passages"]
@@ -109,10 +131,48 @@ class ScopeIndex:
         for dim, values in self.vocabulary.items():
             pairs = [(_norm(t).strip(), v) for v, ts in values.items() for t in ts]
             self._terms[dim] = sorted(set(pairs), key=lambda p: -len(p[0]))   # longest first
+        # Every word this deployment knows: a question word that is one of them is never read as a typo of another.
+        self.known_anywhere = set(GENERIC) | set(corpus_words or ())
+        for e in self.passages.values():
+            self.known_anywhere |= {w for t in e.get("in_scope_terms", []) for w in _words(t)}
+        for values in self.vocabulary.values():
+            self.known_anywhere |= {w for ts in values.values() for t in ts for w in _words(t)}
 
     @classmethod
-    def load(cls, path: Path | str = DEFAULT_PATH) -> "ScopeIndex":
-        return cls(json.loads(Path(path).read_text(encoding="utf-8")))
+    def load(cls, path: Path | str = DEFAULT_PATH, corpus_path: Path | str | None = None) -> "ScopeIndex":
+        cp = Path(corpus_path) if corpus_path else Path(path).resolve().parent / "corpus.json"
+        words = set()
+        if cp.exists():
+            for d in json.loads(cp.read_text(encoding="utf-8")).get("documents", []):
+                words |= set(_words(d.get("title", "")))
+                for p in d.get("passages", []):
+                    words |= set(_words(p.get("text", "")))
+        return cls(json.loads(Path(path).read_text(encoding="utf-8")), words)
+
+    # -- negation ----------------------------------------------------------------------------------------------
+    @staticmethod
+    def negated_positions(question: str) -> tuple:
+        """(negator word positions, negated word positions) in _words(question). Negators are found in the raw text,
+        where hyphenated compounds stay whole: "card-not-present" is a channel, not a negation."""
+        qwords = _words(question)
+        raw = re.findall(r"[a-z0-9'’]+(?:-[a-z0-9'’]+)*", question.lower().replace("’", "'"))
+        aligned = []
+        for r in raw:
+            aligned.extend(["#"] * len(_words(r)) if "-" in r else _words(r))
+        if len(aligned) != len(qwords):
+            aligned = qwords
+        neg_words, negated = set(), set()
+        for neg in _NEGATORS:
+            n = neg.split()
+            for i in range(len(aligned) - len(n) + 1):
+                if aligned[i:i + len(n)] == n:
+                    neg_words.update(range(i, i + len(n)))
+                    j = i + len(n)
+                    while j < len(qwords) and qwords[j] in _NEG_FILLER:
+                        neg_words.add(j)
+                        j += 1
+                    negated.update(range(j, min(j + 2, len(qwords))))
+        return neg_words, negated - neg_words
 
     # -- layer 1: sibling veto -------------------------------------------------------------------------------
     def mentions(self, question: str, dimension: str) -> list:
@@ -126,60 +186,82 @@ class ScopeIndex:
                 text = text.replace(needle, " " + "#" * len(term) + " ", 1)
         return found
 
-    def veto(self, question: str, constraints: list) -> list:
-        conflicts = []
+    def veto(self, question: str, constraints: list) -> tuple:
+        """(conflicts, own-value terms named). Strict on the de-negated question: naming another value of a
+        constrained dimension rules the passage out even when its own value is also named (S2 M3: "tier 1 and
+        tier 3"); a negated mention ("sev 1, not a sev 2") is not a naming."""
+        qwords = _words(question)
+        neg_words, negated = self.negated_positions(question)
+        kept = " ".join(w for i, w in enumerate(qwords) if i not in negated and i not in neg_words)
+        conflicts, own_terms = [], []
         for c in constraints:
-            named = self.mentions(question, c["dimension"])
-            own = [v for v, _ in named if v in c["applies"]]
-            other = [(v, t) for v, t in named if v not in c["applies"]]
-            if other and not own:
-                conflicts.extend({"dimension": c["dimension"], "question_names": v, "term": t,
-                                  "passage_applies_to": c["applies"]} for v, t in other)
-        return conflicts
+            for v, t in self.mentions(kept, c["dimension"]):
+                if v in c["applies"]:
+                    own_terms.append(t)
+                else:
+                    conflicts.append({"dimension": c["dimension"], "question_names": v, "term": t,
+                                      "passage_applies_to": c["applies"]})
+        return conflicts, own_terms
 
     # -- layer 2: closed-world word accounting -----------------------------------------------------------------
-    def unexplained(self, question: str, passage_id: str, passage_text: str, title: str = "") -> list:
+    def _known(self, passage_id: str, passage_text: str, title: str, own_terms=()) -> tuple:
         entry = self.passages.get(passage_id) or {}
-        known_words = _words(passage_text + " " + title) + [w for t in entry.get("in_scope_terms", []) for w in _words(t)]
-        known = {_stem(w) for w in known_words}
-        known |= {w for w in known_words}
-        acr = {a for a in _acronyms(_words(passage_text + " " + title)) if len(a) >= 3}   # "pt" is too ambiguous
-        out = []
+        words = (_words(passage_text + " " + title) + [w for t in entry.get("in_scope_terms", []) for w in _words(t)]
+                 + [w for t in own_terms for w in _words(t)])
+        known = set(words) | {_stem(w) for w in words}
+        acr = {a for a in _acronyms(_words(passage_text + " " + title))
+               if len(a) >= 3 and a not in self.known_anywhere}     # S2 L4: "sar", "car", "and" are words
+        return known, acr
+
+    def unexplained(self, question: str, passage_id: str, passage_text: str, title: str = "", own_terms=()) -> list:
+        known, acr = self._known(passage_id, passage_text, title, own_terms)
+        text_numbers = set(re.findall(r"\d+", passage_text))
         qwords = _words(question)
-        skip = set()
-        # Negations are found in the raw text, where hyphenated compounds stay whole ("card-not-present" is a
-        # channel, not a negation); only then are positions mapped onto the normalized words.
-        raw = re.findall(r"[a-z0-9'’]+(?:-[a-z0-9'’]+)*", question.lower())
-        if any("-" in r for r in raw):
-            qwords_for_neg = []
-            for r in raw:
-                qwords_for_neg.extend(["#"] * len(_words(r)) if "-" in r else _words(r))
-        else:
-            qwords_for_neg = qwords
-        for neg in _NEGATORS:
-            n = neg.split()
-            for i in range(len(qwords) - len(n) + 1):
-                if qwords_for_neg[i:i + len(n)] == n:
-                    j = i + len(n)
-                    if j < len(qwords) and qwords[j] in ("a", "an", "the", "for", "on"):
-                        j += 1
-                    skip.update(range(j, min(j + 2, len(qwords))))
+        neg_words, negated = self.negated_positions(question)
+        out = []
         for idx, w0 in enumerate(qwords):
-            if idx in skip:
+            if idx in neg_words or idx in negated:
+                continue
+            if re.fullmatch(r"\d+", w0):
+                prev = qwords[idx - 1] if idx else ""
+                if (prev in _NUMBER_LABELS or re.fullmatch(r"(19|20)\d\d", w0)) and w0 not in text_numbers:
+                    out.append(w0)
+                continue
+            if re.fullmatch(r"\d+(st|nd|rd|th|k|m)", w0):
                 continue
             exp = self.abbreviations.get(w0, w0).split()
-            if all(x in GENERIC for x in exp) or all(_stem(x) in known for x in exp):
+            if all(x in GENERIC for x in exp) or all(x in known or _stem(x) in known for x in exp):
                 continue
-            w = w0
-            if w in GENERIC or w.isdigit() or re.fullmatch(r"\d+(st|nd|rd|th|k|m)?", w):
+            if w0 in acr:
                 continue
-            s = _stem(w)
-            if s in known or w in acr:
-                continue
-            if len(w) >= 5 and any(_one_edit(w, k) or _one_edit(s, k) for k in known if len(k) >= 4):
-                continue            # one-letter typo of a word the passage uses
-            out.append(w)
+            if w0 not in self.known_anywhere and any(_typo_of(w0, k) for k in known):
+                continue            # one-letter typo or swap of a word the passage uses
+            out.append(w0)
         return list(dict.fromkeys(out))
+
+    def negates_own_scope(self, question: str, passage_id: str, passage_text: str, title: str) -> list:
+        """Negated words that belong to the passage itself ("staff who are not full-time"): the question is about
+        something outside the passage (S2 H1)."""
+        known, _ = self._known(passage_id, passage_text, title)
+        numbers = set(re.findall(r"\d+", passage_text))
+        qwords = _words(question)
+        _, negated = self.negated_positions(question)
+        spans, cur = [], []
+        for i in sorted(negated):
+            if cur and i != cur[-1] + 1:
+                spans.append(cur); cur = []
+            cur.append(i)
+        if cur:
+            spans.append(cur)
+        hits = []
+        for sp in spans:
+            content = [qwords[i] for i in sp if qwords[i] not in GENERIC]
+            # The negated phrase restates the passage's own scope when every content word in it is the passage's
+            # ("not full-time", "not card related"); "not sick days" or "not a sev 2" name something else.
+            if content and all((w in known or _stem(w) in known) if not w.isdigit() else w in numbers
+                               for w in content):
+                hits.extend(content)
+        return hits
 
     # -- combined ---------------------------------------------------------------------------------------------
     def check(self, question: str, passage_id: str, passage_text: str, title: str = "") -> dict:
@@ -187,12 +269,15 @@ class ScopeIndex:
         entry = self.passages.get(passage_id)
         if entry is None:
             return {"applies": False, "reason": "no_scope_metadata"}
-        if entry.get("text_sha256") != hashlib.sha256(passage_text.encode("utf-8")).hexdigest():
+        if entry.get("text_sha256") != _passage_hash(passage_text, title):
             return {"applies": False, "reason": "scope_metadata_stale"}
-        conflicts = self.veto(question, entry.get("constraints", []))
+        neg = self.negates_own_scope(question, passage_id, passage_text, title)
+        if neg:
+            return {"applies": False, "reason": "negates_passage_scope", "negated": neg}
+        conflicts, own_terms = self.veto(question, entry.get("constraints", []))
         if conflicts:
             return {"applies": False, "reason": "names_other_scope_value", "conflicts": conflicts}
-        words = self.unexplained(question, passage_id, passage_text, title)
+        words = self.unexplained(question, passage_id, passage_text, title, own_terms)
         if not words:
             return {"applies": True, "reason": "all_words_accounted_for"}
         return {"applies": False, "reason": "unaccounted_words", "unaccounted": words}
