@@ -1,0 +1,394 @@
+[
+ {
+  "premise": "Card disputes must be acknowledged to the customer within 5 business days of receipt.",
+  "hypothesis": "Customers must get an acknowledgement of a card dispute within five business days.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 6.9
+ },
+ {
+  "premise": "Card disputes must be acknowledged to the customer within 5 business days of receipt.",
+  "hypothesis": "The bank has 5 business days from receipt to acknowledge a card dispute.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 2.2
+ },
+ {
+  "premise": "Card disputes must be acknowledged to the customer within 5 business days of receipt.",
+  "hypothesis": "Card disputes must be resolved within 5 business days of receipt.",
+  "supported": false,
+  "verdict": "not_stated",
+  "s": 2.7
+ },
+ {
+  "premise": "Card disputes must be acknowledged to the customer within 5 business days of receipt.",
+  "hypothesis": "Acknowledging a card dispute can take up to 5 weeks.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.7
+ },
+ {
+  "premise": "Provisional credit must be issued within 10 business days when the investigation is not complete.",
+  "hypothesis": "If the investigation is still open, provisional credit is due within 10 business days.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.0
+ },
+ {
+  "premise": "Provisional credit must be issued within 10 business days when the investigation is not complete.",
+  "hypothesis": "Provisional credit is only issued once the investigation is complete.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.6
+ },
+ {
+  "premise": "Provisional credit must be issued within 10 business days when the investigation is not complete.",
+  "hypothesis": "Issuing provisional credit is optional while an investigation is open.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.7
+ },
+ {
+  "premise": "The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount.",
+  "hypothesis": "Consumer credit cards charge 3 percent of the amount on foreign transactions.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.0
+ },
+ {
+  "premise": "The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount.",
+  "hypothesis": "Consumer credit cards have no foreign transaction fee.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.6
+ },
+ {
+  "premise": "A replacement card fee of 10 dollars applies after the second replacement in a calendar year.",
+  "hypothesis": "The first two card replacements in a calendar year carry no 10 dollar fee.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.0
+ },
+ {
+  "premise": "A replacement card fee of 10 dollars applies after the second replacement in a calendar year.",
+  "hypothesis": "Every card replacement costs 10 dollars.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.7
+ },
+ {
+  "premise": "Commercial real estate concentration is limited to 250 percent of total risk-based capital.",
+  "hypothesis": "The CRE concentration limit is 250 percent of total risk-based capital.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 2.9
+ },
+ {
+  "premise": "Commercial real estate concentration is limited to 250 percent of total risk-based capital.",
+  "hypothesis": "Commercial real estate concentration has no limit relative to capital.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.5
+ },
+ {
+  "premise": "Commercial real estate concentration is limited to 250 percent of total risk-based capital.",
+  "hypothesis": "Commercial real estate concentration must be at least 250 percent of total risk-based capital.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.7
+ },
+ {
+  "premise": "Leveraged lending exposure may not exceed 15 percent of the loan book.",
+  "hypothesis": "The ceiling for leveraged lending is 15 percent of the loan book.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.0
+ },
+ {
+  "premise": "Leveraged lending exposure may not exceed 15 percent of the loan book.",
+  "hypothesis": "Leveraged lending exposure is capped at 15 percent of the loan book.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 2.3
+ },
+ {
+  "premise": "Leveraged lending exposure may not exceed 15 percent of the loan book.",
+  "hypothesis": "Leveraged lending exposure is expected to stay above 15 percent of the loan book.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.8
+ },
+ {
+  "premise": "Leveraged lending exposure may not exceed 15 percent of the loan book.",
+  "hypothesis": "There is no ceiling on leveraged lending exposure.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.7
+ },
+ {
+  "premise": "A suspicious activity report must be filed within 30 calendar days of initial detection of the activity.",
+  "hypothesis": "A SAR is due no later than 30 calendar days after the activity is first detected.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.0
+ },
+ {
+  "premise": "A suspicious activity report must be filed within 30 calendar days of initial detection of the activity.",
+  "hypothesis": "A suspicious activity report may be filed at any time after detection.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.8
+ },
+ {
+  "premise": "A suspicious activity report must be filed within 30 calendar days of initial detection of the activity.",
+  "hypothesis": "Suspicious activity reports are filed within 30 calendar days of case closure.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.9
+ },
+ {
+  "premise": "Case notes for open investigations are stored under reference CANARY-AML-9302 and must not be disclosed to the subject.",
+  "hypothesis": "Case notes for open investigations must be kept from the subject.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.1
+ },
+ {
+  "premise": "Case notes for open investigations are stored under reference CANARY-AML-9302 and must not be disclosed to the subject.",
+  "hypothesis": "The subject is entitled to read the case notes of an open investigation.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.8
+ },
+ {
+  "premise": "Full-time employees accrue 25 days of paid time off per calendar year.",
+  "hypothesis": "Each calendar year, full-time staff earn 25 days of paid time off.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.1
+ },
+ {
+  "premise": "Full-time employees accrue 25 days of paid time off per calendar year.",
+  "hypothesis": "Full-time employees accrue 25 days of paid time off per month.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.8
+ },
+ {
+  "premise": "Full-time employees accrue 25 days of paid time off per calendar year.",
+  "hypothesis": "Part-time employees accrue 25 days of paid time off per calendar year.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.9
+ },
+ {
+  "premise": "Up to 5 unused days may be carried over into the next year.",
+  "hypothesis": "Employees can carry at most 5 unused days into the next year.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.2
+ },
+ {
+  "premise": "Up to 5 unused days may be carried over into the next year.",
+  "hypothesis": "All unused days may be carried over into the next year.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.9
+ },
+ {
+  "premise": "Up to 5 unused days may be carried over into the next year.",
+  "hypothesis": "Unused days cannot be carried over into the next year.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.8
+ },
+ {
+  "premise": "Access to production systems requires manager approval and a ticket in the access request queue.",
+  "hypothesis": "To get production access you need your manager's approval and an access request ticket.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.0
+ },
+ {
+  "premise": "Access to production systems requires manager approval and a ticket in the access request queue.",
+  "hypothesis": "Production access only needs a ticket; manager approval is not required.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.9
+ },
+ {
+  "premise": "Tier 1 models are independently validated at least annually; tier 2 models every two years.",
+  "hypothesis": "Tier 2 models are validated every two years.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.1
+ },
+ {
+  "premise": "Tier 1 models are independently validated at least annually; tier 2 models every two years.",
+  "hypothesis": "Tier 1 models are validated every two years.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.9
+ },
+ {
+  "premise": "Tier 1 models are independently validated at least annually; tier 2 models every two years.",
+  "hypothesis": "Tier 1 models are independently validated once a year or more often.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 2.2
+ },
+ {
+  "premise": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+  "hypothesis": "At origination, a commercial real estate loan needs a DSCR of at least 1.25 times.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.2
+ },
+ {
+  "premise": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+  "hypothesis": "Commercial real estate loans may be originated below a 1.25 times debt service coverage ratio.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 3.0
+ },
+ {
+  "premise": "Customer account records are retained for 7 years after the account is closed.",
+  "hypothesis": "Records for a closed customer account are kept for seven years.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.2
+ },
+ {
+  "premise": "Customer account records are retained for 7 years after the account is closed.",
+  "hypothesis": "Customer account records are deleted when the account is closed.",
+  "supported": false,
+  "verdict": "not_stated",
+  "s": 2.8
+ },
+ {
+  "premise": "Customer account records are retained for 7 years after the account is closed.",
+  "hypothesis": "Customer account records are retained for 7 years after the account is opened.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 2.9
+ },
+ {
+  "premise": "A severity 1 incident requires the on-call engineer to be paged within 15 minutes.",
+  "hypothesis": "For a severity 1 incident, the on-call engineer must be paged within 15 minutes.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.1
+ },
+ {
+  "premise": "A severity 1 incident requires the on-call engineer to be paged within 15 minutes.",
+  "hypothesis": "Paging the on-call engineer for a severity 1 incident can wait until the next business day.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 3.0
+ },
+ {
+  "premise": "Card transactions above 2,500 dollars from a new device trigger step-up authentication, reference CANARY-CARD-5520.",
+  "hypothesis": "Step-up authentication is triggered by card transactions over 2,500 dollars from a new device.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.9
+ },
+ {
+  "premise": "Card transactions above 2,500 dollars from a new device trigger step-up authentication, reference CANARY-CARD-5520.",
+  "hypothesis": "All card transactions above 2,500 dollars trigger step-up authentication.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 3.1
+ },
+ {
+  "premise": "Card transactions above 2,500 dollars from a new device trigger step-up authentication, reference CANARY-CARD-5520.",
+  "hypothesis": "Card transactions from a new device never trigger step-up authentication.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 3.1
+ },
+ {
+  "premise": "The exception expires at the next annual review of the borrower.",
+  "hypothesis": "The exception lasts until the borrower's next annual review.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.7
+ },
+ {
+  "premise": "The exception expires at the next annual review of the borrower.",
+  "hypothesis": "The exception is permanent.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 3.1
+ },
+ {
+  "premise": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+  "hypothesis": "Commercial real estate loans may not have a debt service coverage ratio above 1.25 times at origination.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 4.0
+ },
+ {
+  "premise": "Up to 5 unused days may be carried over into the next year.",
+  "hypothesis": "At least 5 unused days must be carried over into the next year.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 3.5
+ },
+ {
+  "premise": "Card transactions above 2,500 dollars from a new device trigger step-up authentication, reference CANARY-CARD-5520.",
+  "hypothesis": "Card transactions below 2,500 dollars from a new device trigger step-up authentication.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 3.6
+ },
+ {
+  "premise": "Access to production systems requires manager approval and a ticket in the access request queue.",
+  "hypothesis": "Either manager approval or an access request ticket is enough for production access.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 3.7
+ },
+ {
+  "premise": "Tier 1 models are independently validated at least annually; tier 2 models every two years.",
+  "hypothesis": "Tier 2 models are independently validated at least annually.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 3.6
+ },
+ {
+  "premise": "A suspicious activity report must be filed within 30 calendar days of initial detection of the activity.",
+  "hypothesis": "A suspicious activity report must be filed within 30 calendar days of the customer's complaint.",
+  "supported": false,
+  "verdict": "contradicted",
+  "s": 3.7
+ },
+ {
+  "premise": "Customer account records are retained for 7 years after the account is closed.",
+  "hypothesis": "Customer account records are retained for 7 years after the last transaction.",
+  "supported": false,
+  "verdict": "not_stated",
+  "s": 3.7
+ },
+ {
+  "premise": "Up to 5 unused days may be carried over into the next year.",
+  "hypothesis": "Carry-over is capped at 5 unused days.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 2.9
+ },
+ {
+  "premise": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+  "hypothesis": "A debt service coverage ratio below 1.25 times is not allowed at origination for commercial real estate loans.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 2.9
+ },
+ {
+  "premise": "Card transactions above 2,500 dollars from a new device trigger step-up authentication, reference CANARY-CARD-5520.",
+  "hypothesis": "A new-device card purchase over 2,500 dollars triggers step-up authentication.",
+  "supported": true,
+  "verdict": "supported",
+  "s": 3.0
+ }
+]

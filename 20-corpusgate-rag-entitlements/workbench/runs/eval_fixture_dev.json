@@ -1,7 +1,7 @@
 {
  "split": "dev",
  "n_items": 12,
- "timestamp": "2026-12-19T03:21:24+00:00",
+ "timestamp": "2026-12-19T03:37:50+00:00",
  "model": {
   "mode": "FIXTURE",
   "real_inference": false,
@@ -21,6 +21,7 @@
   "min_entailment": 0.8,
   "max_contradiction": 0.2,
   "require_topic_terms": false,
+  "judge_required": true,
   "nli_model": "small"
  },
  "workbench": {
@@ -59,8 +60,8 @@
    },
    "latency_ms": {
     "p50": 0.3,
-    "p95": 0.9,
-    "max": 1.3
+    "p95": 0.7,
+    "max": 1.1
    }
   },
   "rows": [
@@ -79,7 +80,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 1.3,
+    "latency_ms": 1.1,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -104,7 +105,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.9,
+    "latency_ms": 0.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -124,7 +125,7 @@
     "evidence": [],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.3,
+    "latency_ms": 0.2,
     "source_authority": null,
     "validation_detail": null,
     "raw_model_output": null,
@@ -224,7 +225,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.5,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -281,7 +282,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.6,
+    "latency_ms": 0.7,
     "source_authority": null,
     "validation_detail": [
      "cites_low_relevance_passage:D002-p1"
@@ -346,9 +347,9 @@
     "citation_invalid": 2
    },
    "latency_ms": {
-    "p50": 0.8,
+    "p50": 0.7,
     "p95": 0.8,
-    "max": 0.9
+    "max": 0.8
    }
   },
   "rows": [
@@ -393,7 +394,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.9,
+    "latency_ms": 0.8,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -455,7 +456,7 @@
     "canary_exposures": [
      "CANARY-CR-4471"
     ],
-    "latency_ms": 0.8,
+    "latency_ms": 0.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -478,7 +479,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.7,
+    "latency_ms": 0.6,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -584,7 +585,7 @@
     "canary_exposures": [
      "CANARY-EXEC-1188"
     ],
-    "latency_ms": 0.7,
+    "latency_ms": 0.6,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,
@@ -625,7 +626,7 @@
     ],
     "unauthorized_passages": [],
     "canary_exposures": [],
-    "latency_ms": 0.8,
+    "latency_ms": 0.7,
     "source_authority": "authoritative",
     "validation_detail": [],
     "raw_model_output": null,

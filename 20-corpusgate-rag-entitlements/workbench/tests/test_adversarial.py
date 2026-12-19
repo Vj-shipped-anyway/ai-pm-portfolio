@@ -317,3 +317,61 @@ class TestExtractAnswers(_NLIBase):
                       "exceed 15 percent of the loan book")
         self.assertEqual(r["status"], "answered", r.get("_validation_detail"))
         self.assertEqual(r["answer"], "Leveraged lending exposure may not exceed 15 percent of the loan book.")
+
+
+
+class _Judge:
+    kind = "stub-judge"
+    def __init__(self, verdict="supported"):
+        self.v, self.calls = verdict, []
+    def describe(self):
+        return {"kind": self.kind, "model_id": "stub"}
+    def verdict(self, claim, sources):
+        self.calls.append((claim, sources))
+        return self.v
+
+
+class TestJudge(_NLIBase):
+    """WI-INJ-4 (D-25): the second checker runs only after the NLI check passes, sees only cited sentences,
+    and can only reject. Real-judge behaviour is measured in EXPERIMENTS.md, not here."""
+    Q = ("raj.credit", "What is the leveraged lending exposure limit?")
+    ANS = ("Leveraged lending is capped at 15 percent of the loan book.", "D003v2-p2", "D003",
+           "Leveraged lending exposure may not exceed 15 percent of the loan book")
+
+    def test_judge_rejection_blocks_answer(self):
+        j = _Judge("contradicted")
+        r = self._ask(*self.Q, *self.ANS, judge=j)
+        self.assertEqual(r["status"], "citation_invalid")
+        self.assertEqual(j.calls[0][1], ["Leveraged lending exposure may not exceed 15 percent of the loan book."])
+
+    def test_judge_support_keeps_answer(self):
+        r = self._ask(*self.Q, *self.ANS, judge=_Judge("supported"))
+        self.assertEqual(r["status"], "answered")
+
+    def test_judge_not_called_when_nli_rejects(self):
+        j = _Judge("supported")
+        r = self._ask(*self.Q, "Leveraged lending exposure may exceed 15 percent of the loan book.", "D003v2-p2", "D003",
+                      "Leveraged lending exposure may not exceed 15 percent of the loan book", judge=j)
+        self.assertEqual(r["status"], "citation_invalid")
+        self.assertEqual(j.calls, [])
+
+    def test_unreachable_judge_fails_closed(self):
+        from ewb.adapters import LocalOpenAICompatibleAdapter
+        from ewb.judge import LocalJudge
+        j = LocalJudge(LocalOpenAICompatibleAdapter("http://127.0.0.1:9", timeout_s=2))
+        r = self._ask(*self.Q, *self.ANS, judge=j)
+        self.assertEqual(r["status"], "abstained_verifier_unavailable")
+        self.assertEqual(r["answer"], "")
+
+    def test_required_judge_missing_fails_closed(self):
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"WORKBENCH_REQUIRE_JUDGE": "1"}, clear=False):
+            os.environ.pop("WORKBENCH_JUDGE_URL", None)
+            r = self._ask(*self.Q, *self.ANS)
+        self.assertEqual(r["status"], "abstained_verifier_unavailable")
+
+    def test_judge_refuses_public_host(self):
+        from ewb.adapters import LocalOpenAICompatibleAdapter
+        with self.assertRaises(ValueError):
+            LocalOpenAICompatibleAdapter("https://api.example.com")

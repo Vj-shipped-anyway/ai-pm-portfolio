@@ -8,6 +8,7 @@ or ids the identity may not read.
 from __future__ import annotations
 
 import datetime as _dt
+import os
 import re
 import uuid
 from pathlib import Path
@@ -32,6 +33,7 @@ class Workbench:
                  min_governing_coverage: float = 0.5,
                  answer_check: str = "nli", verifier=None, min_entailment: float = 0.8,
                  max_contradiction: float = 0.2, require_topic_terms: bool = False,
+                 judge="env",
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -64,6 +66,10 @@ class Workbench:
         self.min_entailment = min_entailment
         self.max_contradiction = max_contradiction
         self.require_topic_terms = require_topic_terms   # D-21
+        # D-25: second checker (local 7B instruction model). "env": use WORKBENCH_JUDGE_URL when set, and when
+        # WORKBENCH_REQUIRE_JUDGE=1 abstain if it is not configured. None: no judge. Otherwise a judge object.
+        self.judge = judge
+        self.require_judge = os.environ.get("WORKBENCH_REQUIRE_JUDGE") == "1"
         self.cache = cache if cache is not None else RetrievalCache()
 
     # ------------------------------------------------------------------
@@ -202,6 +208,17 @@ class Workbench:
             try:
                 nli_probs, nli_detail, extract = nli_answer_problems(obj, evidence, self.verifier,
                                                                      self.min_entailment, self.max_contradiction)
+                if not nli_probs and not extract:
+                    jd = self._get_judge()
+                    if jd is not None:
+                        from .verifier import split_sentences
+                        from .judge import judge_problems
+                        texts_ = {e["passage_id"]: e["text"] for e in evidence}
+                        srcs = list(dict.fromkeys(containing_sentence(texts_[c["passage_id"]], c["quote"])
+                                                  for c in obj["citations"]))
+                        j_probs, j_detail = judge_problems(jd, split_sentences(obj["answer"]), srcs)
+                        nli_probs += j_probs
+                        nli_detail = nli_detail + [{"judge": j_detail, "judge_model": jd.describe().get("model_id")}]
             except VerifierUnavailable as e:
                 trace.append({"step": "verification", "ok": False, "error": "verifier_unavailable"})
                 result.update(status="abstained_verifier_unavailable", _verifier_error=str(e),
@@ -246,6 +263,17 @@ class Workbench:
                       source_authority=authority, answer_label=label)
         return self._finish(result, started)
 
+    def _get_judge(self):
+        from .judge import JudgeUnavailable, LocalJudge
+        if self.judge == "env":
+            if os.environ.get("WORKBENCH_JUDGE_URL"):
+                self.judge = LocalJudge.from_env()
+            elif self.require_judge:
+                raise VerifierUnavailable("judge_required_but_not_configured")
+            else:
+                self.judge = None
+        return self.judge
+
     def _governing_covers(self, question: str, passages: list) -> list:
         """Governing passages that make the question answerable: at least one authoritative passage meets the
         coverage floor (D-18) and, with require_topic_terms (D-21), the authoritative passages together contain
@@ -262,6 +290,8 @@ class Workbench:
         result["answer_check"] = self.answer_check
         if self.answer_check == "nli" and self.verifier is not None:
             result["verifier"] = self.verifier.describe()
+        if self.judge not in (None, "env"):
+            result["judge"] = self.judge.describe()
         for t in result["trace"]:
             t["mode"] = result["mode"]
         if result["real_inference"]:
