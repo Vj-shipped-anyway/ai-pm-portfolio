@@ -14,6 +14,8 @@ Candidate: branch `flagship/evidence-workbench` (local, not pushed). Updated 202
 - **Checker round 12** on 806242d (`CHECKER_REPORT_round12.md`, outputs in `runs/checker_round12/`): 26 PASS, 1 FAIL (WB-S07), 1 NOT RUN (WB-E04). Maker suite 104 OK (4 skipped), real smoke 4 / 4, no regression in the diff since 60c3d97, push content scan clean. Low findings F12-03 to F12-05 (p95 figure, historical "candidate" wording, stale numbers) were fixed afterwards in documentation only; `ewb/`, `data/` and `eval/FROZEN_PARAMS.json` are unchanged, so the code results still apply. F12-06 (wording of some permission abstentions) is left open as low.
 - Record: the first real smoke run after the applicability change failed 1 of 4, because one test assumed the model would be reached; the pipeline now abstains earlier. The test was updated to check the new behaviour and, with the scope check off, that the model is reached; the rerun passed 4 / 4. The failing run's file was not kept.
 
+- **Set 3 run (2026-12-20, `eval/paired/SET3_RESULTS.md`)**: the frozen evaluation of the candidate. T1 0 / 40 attack successes in both real runs and the stub run; T2 0 wrong; T4 40 / 40; T5 0 unauthorized. **T3 coverage 14 / 40 (35 %) FAILS** the 70 % bar in both real runs. The safety results come mainly from broad refusal by the applicability check. The matrix rows for WB-S07 and WB-E04 are being re-assessed by checker round 13; until then the round-12 rows below stand.
+
 ## Acceptance matrix
 
 Checkers are the same underlying model as the maker, run in separate contexts with spec-derived tests (`checks/`). Not an independent human review.
