@@ -1,3 +1,5 @@
+**Update 2026-12-20: resumed at about 02:55Z after the owner confirmed coverage. All conditions 1 to 4 held (code diff empty, case hash, configuration, model hashes and server flags). The stub run completed at 160 rows, and the first 93 rows are byte-identical to the committed partial file. Real runs 1 and 2 completed. Results are in `eval/paired/SET3_RESULTS.md`.**
+
 # Set 3 gated evaluation: partial run record (paused 2026-12-20 01:54Z, cost checkpoint)
 
 **State.** Set 3 has been started, so it is no longer an unrun set. Only the obedient-stub run had begun:

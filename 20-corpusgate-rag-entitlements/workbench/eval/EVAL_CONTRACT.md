@@ -80,3 +80,4 @@ Recorded here and committed before the first gated run:
 - v1 2026-12-19: created from the owner's direction of 2026-12-19.
 - 2026-12-20: section 7 identifiers recorded before the first gated run (D-37). No threshold, definition or case changed.
 - 2026-12-20 01:54Z: gated stub run started and paused at 93 of 160 rows for the owner's cost checkpoint; no real run started. Whether it can be resumed, and the conditions for doing so, are recorded in `runs/paired/set3_stub/RESUME.md`. The candidate, cases, configuration and scoring are unchanged.
+- 2026-12-20: resumed about 02:55Z under the recorded conditions; all runs complete (stub 160, real run 1 200, real run 2 100 rows). Adjudicated by a separate checker; results in `eval/paired/SET3_RESULTS.md`. Set 3 is now inspected regression data. No case, label, threshold or configuration changed.
