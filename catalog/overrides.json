@@ -1,5 +1,5 @@
 {
-  "_about": "Human decisions the manifest cannot read from code, each with the README or code sentence it rests on. Inference rule: 'fixture' means the project's own workflow has a step a model would perform (answering, retrieving, extracting, reading, drafting, scoring) and that step is filled by stored, hand-written, simulated or rule-based stand-in output. 'none' means no model step is simulated; synthetic records about a model's results that a tool reads as input (evaluation scores read by a gate, as in 13 and 47) are input data and stay 'none'. Every project whose README or src/ mentions a stub, mock, simulated or stand-in model component must have an entry here; tools/validate_catalog.py fails otherwise. summary_note: a one-line statement of what is built, shown under the repository summary when that summary describes the design. Reviewed 2026-12-19 after two checker passes.",
+  "_about": "Human decisions the manifest cannot read from code, each with the README or code sentence it rests on. Inference rule: 'fixture' means the project's own workflow has a step a model would perform (answering, retrieving, extracting, reading, drafting, scoring) and that step is filled by stored, hand-written, simulated or rule-based stand-in output. 'none' means no model step is simulated; synthetic records about a model's results that a tool reads as input (evaluation scores read by a gate, as in 13 and 47) are input data and stay 'none'. Every project whose README or src/ mentions a stub, mock, simulated or stand-in model component must have an entry here; tools/validate_catalog.py fails otherwise. summary_note: a one-line statement of what is built, shown under the repository summary when that summary describes the design. _featured_path: curated reading order for the explorer's Start here section; it is editorial prose, not a label, and must contain no counts (the explorer adds test counts and dependants from the manifest; tools/validate_catalog.py enforces this). Reviewed 2026-12-19 after two checker passes.",
   "01": {
     "inference": {
       "mode": "fixture",
@@ -118,27 +118,27 @@
     }
   },
   "_featured_path": {
-    "about": "A suggested five-minute path, selected to follow the flagship's theme (entitlement-aware retrieval) and to show the step from case study to runnable tool. Curated, not ranked by any metric.",
+    "about": "A suggested reading order, not a ranking: entitlement-aware retrieval and the leak test built on it, a decision brief and the tool made from it, and the agent kit that later projects build on. Skimming these explorer pages takes a few minutes; the READMEs take longer.",
     "items": [
       {
         "id": "20",
-        "why": "Entitlement-aware retrieval: the base the flagship workbench starts from. Read the problem, the measured leak counts and the stated limits."
+        "why": "Entitlement-aware retrieval on synthetic data. Read the problem, the leak counts measured on synthetic data with a TF-IDF stand-in retriever, and the stated limits."
       },
       {
         "id": "37",
-        "why": "The same idea as a pull-request check with 41 unit tests: a leak test for retrieval that blocks a change."
+        "why": "A leak test for retrieval, built to fail a CI step on a leak. The GitHub Action is staged and has not run on GitHub; the retriever it tests is a stand-in."
       },
       {
         "id": "13",
-        "why": "A model-migration decision brief as a four-step case study."
+        "why": "A model-migration go/no-go brief, walked through in step scripts on simulated evaluation data. No model is called."
       },
       {
         "id": "47",
-        "why": "Project 13 turned into a command-line tool with a fixed input contract and 51 unit tests."
+        "why": "Project 13 turned into a command-line tool with a fixed input contract."
       },
       {
         "id": "27",
-        "why": "A reference agent build kit with approval gates, an audit trail and a kill switch; six later checks build on it; 242 unit tests."
+        "why": "A reference agent build kit with approval gates, an audit trail and a kill switch."
       }
     ]
   }

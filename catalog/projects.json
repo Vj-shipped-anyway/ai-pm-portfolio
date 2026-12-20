@@ -1,26 +1,26 @@
 {
   "featured_path": {
-    "about": "A suggested five-minute path, selected to follow the flagship's theme (entitlement-aware retrieval) and to show the step from case study to runnable tool. Curated, not ranked by any metric.",
+    "about": "A suggested reading order, not a ranking: entitlement-aware retrieval and the leak test built on it, a decision brief and the tool made from it, and the agent kit that later projects build on. Skimming these explorer pages takes a few minutes; the READMEs take longer.",
     "items": [
       {
         "id": "20",
-        "why": "Entitlement-aware retrieval: the base the flagship workbench starts from. Read the problem, the measured leak counts and the stated limits."
+        "why": "Entitlement-aware retrieval on synthetic data. Read the problem, the leak counts measured on synthetic data with a TF-IDF stand-in retriever, and the stated limits."
       },
       {
         "id": "37",
-        "why": "The same idea as a pull-request check with 41 unit tests: a leak test for retrieval that blocks a change."
+        "why": "A leak test for retrieval, built to fail a CI step on a leak. The GitHub Action is staged and has not run on GitHub; the retriever it tests is a stand-in."
       },
       {
         "id": "13",
-        "why": "A model-migration decision brief as a four-step case study."
+        "why": "A model-migration go/no-go brief, walked through in step scripts on simulated evaluation data. No model is called."
       },
       {
         "id": "47",
-        "why": "Project 13 turned into a command-line tool with a fixed input contract and 51 unit tests."
+        "why": "Project 13 turned into a command-line tool with a fixed input contract."
       },
       {
         "id": "27",
-        "why": "A reference agent build kit with approval gates, an audit trail and a kill switch; six later checks build on it; 242 unit tests."
+        "why": "A reference agent build kit with approval gates, an audit trail and a kill switch."
       }
     ]
   },

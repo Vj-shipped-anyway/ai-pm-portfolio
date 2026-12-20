@@ -588,7 +588,7 @@ def build() -> dict:
     featured = overrides.get("_featured_path", {})
     ids = {p["id"] for p in projects}
     featured_path = {"about": featured.get("about"),
-                     "items": [it for it in featured.get("items", []) if it["id"] in ids]}
+                     "items": list(featured.get("items", []))}
     return {
         "featured_path": featured_path,
         "schema": "catalog/schema.md",

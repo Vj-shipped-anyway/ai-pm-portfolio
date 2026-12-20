@@ -124,24 +124,34 @@ def options(values, label_all) -> str:
 
 def start_here() -> str:
     fp = DATA.get("featured_path") or {}
+    def facts(p: dict) -> str:
+        bits = []
+        t = (p.get("artifacts") or {}).get("tests") or 0
+        if t:
+            bits.append(f"{t} unit test{'s' if t != 1 else ''}")
+        n = len(p["related"].get("built_on_by") or [])
+        if n:
+            bits.append(f"{n} later project{'s' if n != 1 else ''} build{'s' if n == 1 else ''} on it")
+        return f' <span class="facts">({"; ".join(bits)}, from the manifest)</span>' if bits else ""
+
     items = "".join(
         f'<li><span class="pid">{e(it["id"])}</span> <a href="p/{e(BY_ID[it["id"]]["slug"])}.html">{e(BY_ID[it["id"]]["short_name"])}</a>'
-        f'<span class="why">{e(it["why"])}</span>'
-        f'<span class="chips">{chip("verification", BY_ID[it["id"]]["status"]["verification"])}{chip("inference", BY_ID[it["id"]]["inference"])}</span></li>'
+        f'<div class="why">{e(it["why"])}{facts(BY_ID[it["id"]])}</div>'
+        f'<div class="chips">{chip("verification", BY_ID[it["id"]]["status"]["verification"])}{chip("inference", BY_ID[it["id"]]["inference"])}</div></li>'
         for it in fp.get("items", []) if it["id"] in BY_ID)
     return f"""
 <section aria-labelledby="start" class="start">
   <h2 id="start">Start here</h2>
   <div class="paths">
     <div class="path"><h3>30 seconds</h3>
-      <p>The counts above, the <a href="#status-key">status key</a>, and one rule: every label on this site comes from a
+      <p>The counts above, the <a href="#status-key">status key</a>, and one rule: every status label on this site comes from a
       recorded check or a quoted sentence in the repository, and anything not stated there is shown as not documented.</p></div>
-    <div class="path"><h3>5 minutes</h3>
+    <div class="path"><h3>Suggested reading order</h3>
       <p class="small muted">{e(fp.get('about') or '')}</p>
       <ol class="featured">{items}</ol></div>
     <div class="path"><h3>Engineering inspection</h3>
       <ul>
-        <li><a href="../catalog/WALKTHROUGH.md">A 20-minute walkthrough</a> with four exercises that break a label and show the gate close</li>
+        <li><a href="../catalog/WALKTHROUGH.md">A short walkthrough</a> with exercises that break a label and show the validator catch it</li>
         <li><a href="../catalog/schema.md">How every field is derived</a>, the review log and accepted residual issues</li>
         <li><a href="../catalog/INVENTORY.md">Inventory reconciliation</a>: {DATA["counts"]["projects"]} project folders, numbering checked for gaps</li>
         <li><a href="../{e(RUN.get('log', ''))}">The recorded check run</a> behind every verification label</li>

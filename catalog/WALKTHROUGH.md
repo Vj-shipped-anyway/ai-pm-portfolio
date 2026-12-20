@@ -1,6 +1,6 @@
 # Catalog walkthrough: how the project explorer is built and kept honest
 
-This is a 20-minute guided tour of the catalog tooling, for the repository owner
+This is a short guided tour of the catalog tooling, for the repository owner
 or a reviewer who wants to change a label and know the change is safe. Each
 exercise was run on this branch, and the output shown is what it printed.
 
@@ -17,9 +17,12 @@ project folders (README, src/, tests/)      catalog/overrides.json (reviewed lab
 ```
 
 - **The manifest is the single source of truth.** The site never reads a README
-  directly, and no count on the site is typed by hand.
-- **Overrides are the only hand-entered labels.** Each one carries quoted evidence
-  from the repository (see `_about` at the top of the file).
+  directly. Every count on the site is computed from the manifest.
+- **Overrides are the only hand-entered labels.** Each label carries quoted evidence
+  from the repository (see `_about` at the top of the file). The file also holds two
+  kinds of editorial prose: `summary_note` lines and `_featured_path`, the
+  reading order on the explorer's front page. Neither is a label, and the
+  validator rejects any count typed into `_featured_path`.
 - **Verification labels come from a recorded run** of `tools/check_repo.py`,
   kept in `catalog/evidence/`. A label never comes from a judgement call.
 
@@ -29,12 +32,12 @@ Rebuild everything:
 python3 tools/build_catalog.py && python3 tools/build_explorer.py && python3 tools/validate_catalog.py
 ```
 
-Expected last line: `77 projects, 0 problem(s)`. The manifest is byte-identical
+Expected last line, on this branch: `77 projects, 0 problem(s)`. The manifest is byte-identical
 on Python 3.9, 3.12 and 3.13.
 
 ## Exercise 1: read one project's status
 
-Open `catalog/projects.json` and find project 47. Its `status` block reads:
+Open `catalog/projects.json` and find project 47. Its `status` block reads (abridged):
 
 ```
 "verification": "verified for stated scope",
@@ -63,17 +66,21 @@ The generator finds that wording, and the validator refuses to publish until a
 person has reviewed the label. A project that simulates a model step cannot
 quietly show up as "none".
 
-## Exercise 3: make a featured-path claim drift
+## Exercise 3: type a count into curated prose
 
-The "Start here" path on the explorer quotes unit-test counts. Change
-"41 unit tests" to "40 unit tests" in `_featured_path` in the overrides file:
+The "Start here" reading order shows unit-test counts and how many later
+projects build on each item; the explorer adds both from the manifest. In
+`_featured_path` in the overrides file, change project 47's text to end
+"with a fixed input contract and 51 unit tests.", then rebuild and validate:
 
 ```
-FAIL counts     featured 37: says 40 unit tests, manifest has 41
+FAIL featured   featured 47: hand-typed number 51; let the explorer add it from the manifest
+77 projects, 1 problem(s)
 ```
 
-**What to notice:** curated prose is checked against the manifest. If a
-project's tests change, the featured text has to change with it.
+**What to notice:** a number typed by hand goes stale when the project changes.
+The validator allows a number in curated prose only as a project reference
+("project 13"), and rejects count words such as "six".
 
 ## Exercise 4: edit a README without rebuilding
 
@@ -82,22 +89,24 @@ without rebuilding:
 
 ```
 FAIL fresh      catalog/projects.json is stale: run python3 tools/build_catalog.py
+77 projects, 1 problem(s)
 ```
 
 `python3 tools/build_catalog.py --check` gives the same answer with exit code 1.
-This is what CI runs, so a README change that is not reflected in the manifest
+CI runs the validator, which runs this check, so a README change that is not reflected in the manifest
 fails the pull request.
 
 ## What the validator checks
 
 | Check | Fails when |
 |---|---|
-| coverage, ids | a project folder is missing from the manifest (or listed twice), or an id is duplicated or does not match its folder |
-| fields | a required field or an allowed status value is missing |
+| coverage, ids | a project folder is missing from the manifest or listed twice, an entry has no folder, or an id is duplicated or does not match its folder |
+| fields | a required field is missing, or a status value is outside the allowed set |
 | paths, related | a linked file or a related-project id does not exist |
-| counts | a headline count or a quoted test count disagrees with the manifest |
+| counts | a headline count disagrees with a recount of the entries |
 | evidence | a "verified" or "partially tested" label has no ok line in the recorded check log |
-| inference | a stand-in model mention has no reviewed label, or "real model" has no run record |
+| inference | a stand-in model mention has no reviewed label; a fixture or model label has no evidence text; "real model" has no run record; a model client in code is not yet classified |
+| featured | the reading order names an unknown project, or its prose contains a hand-typed count |
 | fresh | the committed manifest differs from a fresh build |
 | site | a project has no page, or a local link or image on the site is broken |
 
@@ -109,3 +118,5 @@ fails the pull request.
 - It does not judge quality. It enforces that labels match evidence.
 - Extracting prose from READMEs has known gaps, which are listed under "Known
   residual issues" in `catalog/schema.md`.
+- Links from the explorer to `.md` and `.py` files are relative. On GitHub they
+  open in the file viewer; on a static host they open as plain text.

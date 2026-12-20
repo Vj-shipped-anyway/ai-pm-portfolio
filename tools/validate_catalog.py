@@ -15,6 +15,7 @@ Checks:
   inference   a fixture or model label carries evidence text; no project claims real
               inference without naming a recorded run
   fresh       rebuilding the manifest from the repo gives the same content (build_catalog --check)
+  featured    the Start here reading order names known ids and types no counts by hand
   site        when explorer/ exists: one page per project, and every local link on it resolves
 
 Exit 0 when every check passes.
@@ -106,13 +107,17 @@ def main() -> int:
         if p["inference"] == "unclassified":
             fail("inference", f"{pid}: model client found in code; classify by hand")
 
-    for it in data.get("featured_path", {}).get("items", []):
-        if it["id"] not in by_id:
-            fail("related", f"featured path names unknown id {it['id']}")
-        else:
-            for n in re.findall(r"(\d+) unit tests", it["why"]):
-                if int(n) != by_id[it["id"]]["artifacts"]["tests"]:
-                    fail("counts", f"featured {it['id']}: says {n} unit tests, manifest has {by_id[it['id']]['artifacts']['tests']}")
+    fp = data.get("featured_path", {})
+    number_words = r"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|hundred)\b"
+    for where, text in [("about", fp.get("about") or "")] + [(it["id"], it["why"]) for it in fp.get("items", [])]:
+        if where != "about" and where not in by_id:
+            fail("featured", f"featured path names unknown id {where}")
+        # Curated prose may name a project as "project NN"; any other number must come from the manifest.
+        for n in re.findall(r"\d+", re.sub(r"\b[Pp]roject (\d\d)\b", "", text)):
+            if True:
+                fail("featured", f"featured {where}: hand-typed number {n}; let the explorer add it from the manifest")
+        for w in re.findall(number_words, text, re.I):
+            fail("featured", f"featured {where}: hand-typed count '{w}'")
 
     c = data["counts"]
     recount = {
