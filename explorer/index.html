@@ -38,6 +38,27 @@
   <a href="#status-key">Status key</a>.</p>
 </section>
 
+
+<section aria-labelledby="start" class="start">
+  <h2 id="start">Start here</h2>
+  <div class="paths">
+    <div class="path"><h3>30 seconds</h3>
+      <p>The counts above, the <a href="#status-key">status key</a>, and one rule: every label on this site comes from a
+      recorded check or a quoted sentence in the repository, and anything not stated there is shown as not documented.</p></div>
+    <div class="path"><h3>5 minutes</h3>
+      <p class="small muted">A suggested five-minute path, selected to follow the flagship&#x27;s theme (entitlement-aware retrieval) and to show the step from case study to runnable tool. Curated, not ranked by any metric.</p>
+      <ol class="featured"><li><span class="pid">20</span> <a href="p/20-corpusgate-rag-entitlements.html">CorpusGate</a><span class="why">Entitlement-aware retrieval: the base the flagship workbench starts from. Read the problem, the measured leak counts and the stated limits.</span><span class="chips"><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span></span></li><li><span class="pid">37</span> <a href="p/37-entitlement-canary.html">Entitlement Canary (leak test for retrieval)</a><span class="why">The same idea as a pull-request check with 41 unit tests: a leak test for retrieval that blocks a change.</span><span class="chips"><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span></span></li><li><span class="pid">13</span> <a href="p/13-swapbrief-model-migration.html">SwapBrief</a><span class="why">A model-migration decision brief as a four-step case study.</span><span class="chips"><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span></span></li><li><span class="pid">47</span> <a href="p/47-swapbrief.html">SwapBrief CLI</a><span class="why">Project 13 turned into a command-line tool with a fixed input contract and 51 unit tests.</span><span class="chips"><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span></span></li><li><span class="pid">27</span> <a href="p/27-agentkit-reference-agent-and-playbook.html">AgentKit</a><span class="why">A reference agent build kit with approval gates, an audit trail and a kill switch; six later checks build on it; 242 unit tests.</span><span class="chips"><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span></span></li></ol></div>
+    <div class="path"><h3>Engineering inspection</h3>
+      <ul>
+        <li><a href="../catalog/schema.md">How every field is derived</a>, the review log and accepted residual issues</li>
+        <li><a href="../catalog/INVENTORY.md">Inventory reconciliation</a>: 77 project folders, numbering checked for gaps</li>
+        <li><a href="../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt">The recorded check run</a> behind every verification label</li>
+        <li><a href="../catalog/overrides.json">Hand-entered labels</a>, each with its quoted evidence</li>
+        <li>The <a href="../tools/build_catalog.py">generator</a>, <a href="../tools/build_explorer.py">site builder</a> and <a href="../tools/validate_catalog.py">validator</a></li>
+      </ul></div>
+  </div>
+</section>
+
 <section aria-labelledby="find" class="finder">
   <h2 id="find">Find a project</h2>
   <form class="filters" role="search" onsubmit="return false">

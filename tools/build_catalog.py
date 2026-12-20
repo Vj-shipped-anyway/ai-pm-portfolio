@@ -585,7 +585,12 @@ def build() -> dict:
         "real_model_inference": sum(p["inference"] in ("real self-hosted model", "hosted model API") for p in projects),
         "planned_on_roadmap": 0,
     }
+    featured = overrides.get("_featured_path", {})
+    ids = {p["id"] for p in projects}
+    featured_path = {"about": featured.get("about"),
+                     "items": [it for it in featured.get("items", []) if it["id"] in ids]}
     return {
+        "featured_path": featured_path,
         "schema": "catalog/schema.md",
         "repository": REPO_URL,
         "verification_run": check_meta,

@@ -122,6 +122,35 @@ def options(values, label_all) -> str:
         f'<option value="{e(v)}">{e(v)}</option>' for v in values)
 
 
+def start_here() -> str:
+    fp = DATA.get("featured_path") or {}
+    items = "".join(
+        f'<li><span class="pid">{e(it["id"])}</span> <a href="p/{e(BY_ID[it["id"]]["slug"])}.html">{e(BY_ID[it["id"]]["short_name"])}</a>'
+        f'<span class="why">{e(it["why"])}</span>'
+        f'<span class="chips">{chip("verification", BY_ID[it["id"]]["status"]["verification"])}{chip("inference", BY_ID[it["id"]]["inference"])}</span></li>'
+        for it in fp.get("items", []) if it["id"] in BY_ID)
+    return f"""
+<section aria-labelledby="start" class="start">
+  <h2 id="start">Start here</h2>
+  <div class="paths">
+    <div class="path"><h3>30 seconds</h3>
+      <p>The counts above, the <a href="#status-key">status key</a>, and one rule: every label on this site comes from a
+      recorded check or a quoted sentence in the repository, and anything not stated there is shown as not documented.</p></div>
+    <div class="path"><h3>5 minutes</h3>
+      <p class="small muted">{e(fp.get('about') or '')}</p>
+      <ol class="featured">{items}</ol></div>
+    <div class="path"><h3>Engineering inspection</h3>
+      <ul>
+        <li><a href="../catalog/schema.md">How every field is derived</a>, the review log and accepted residual issues</li>
+        <li><a href="../catalog/INVENTORY.md">Inventory reconciliation</a>: {DATA["counts"]["projects"]} project folders, numbering checked for gaps</li>
+        <li><a href="../{e(RUN.get('log', ''))}">The recorded check run</a> behind every verification label</li>
+        <li><a href="../catalog/overrides.json">Hand-entered labels</a>, each with its quoted evidence</li>
+        <li>The <a href="../tools/build_catalog.py">generator</a>, <a href="../tools/build_explorer.py">site builder</a> and <a href="../tools/validate_catalog.py">validator</a></li>
+      </ul></div>
+  </div>
+</section>"""
+
+
 def index_html() -> str:
     cats = []
     for p in PROJECTS:
@@ -162,6 +191,8 @@ def index_html() -> str:
   No project in this collection runs a language model; {sum(p['inference'] == 'fixture' for p in PROJECTS)} use stand-in output where a model would sit.
   <a href="#status-key">Status key</a>.</p>
 </section>
+
+{start_here()}
 
 <section aria-labelledby="find" class="finder">
   <h2 id="find">Find a project</h2>

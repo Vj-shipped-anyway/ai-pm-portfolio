@@ -106,6 +106,14 @@ def main() -> int:
         if p["inference"] == "unclassified":
             fail("inference", f"{pid}: model client found in code; classify by hand")
 
+    for it in data.get("featured_path", {}).get("items", []):
+        if it["id"] not in by_id:
+            fail("related", f"featured path names unknown id {it['id']}")
+        else:
+            for n in re.findall(r"(\d+) unit tests", it["why"]):
+                if int(n) != by_id[it["id"]]["artifacts"]["tests"]:
+                    fail("counts", f"featured {it['id']}: says {n} unit tests, manifest has {by_id[it['id']]['artifacts']['tests']}")
+
     c = data["counts"]
     recount = {
         "projects": len(projects),

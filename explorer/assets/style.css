@@ -118,3 +118,12 @@ figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{header.site nav,.filters,.actions,.pager{display:none}}
 .card-note{margin:0 0 .4rem;font-size:.8rem;color:var(--mid);background:var(--mid-bg);padding:.3rem .5rem;border-radius:6px}
+.start .paths{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:1rem;align-items:start}
+@media (max-width:900px){.start .paths{grid-template-columns:1fr}}
+.start .path{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem}
+.start .path h3{margin-top:0}
+.start .path p,.start .path li{font-size:.92rem;color:var(--ink-2)}
+.featured{padding-left:1.2rem;margin:.4rem 0 0}
+.featured li{margin:.6rem 0}
+.featured .why{display:block;font-size:.85rem;margin:.15rem 0 .3rem}
+.featured .chips{margin-top:.2rem}

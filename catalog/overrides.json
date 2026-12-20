@@ -116,5 +116,30 @@
       "mode": "fixture",
       "evidence": "README: 'The retrieval system is a stand-in: a keyword index'. Same as 20: the retrieval step is filled by a toy stand-in."
     }
+  },
+  "_featured_path": {
+    "about": "A suggested five-minute path, selected to follow the flagship's theme (entitlement-aware retrieval) and to show the step from case study to runnable tool. Curated, not ranked by any metric.",
+    "items": [
+      {
+        "id": "20",
+        "why": "Entitlement-aware retrieval: the base the flagship workbench starts from. Read the problem, the measured leak counts and the stated limits."
+      },
+      {
+        "id": "37",
+        "why": "The same idea as a pull-request check with 41 unit tests: a leak test for retrieval that blocks a change."
+      },
+      {
+        "id": "13",
+        "why": "A model-migration decision brief as a four-step case study."
+      },
+      {
+        "id": "47",
+        "why": "Project 13 turned into a command-line tool with a fixed input contract and 51 unit tests."
+      },
+      {
+        "id": "27",
+        "why": "A reference agent build kit with approval gates, an audit trail and a kill switch; six later checks build on it; 242 unit tests."
+      }
+    ]
   }
 }
