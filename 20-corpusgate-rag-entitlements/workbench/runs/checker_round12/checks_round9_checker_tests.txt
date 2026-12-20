@@ -1,0 +1,113 @@
+/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py:108: ResourceWarning: unclosed file <_io.TextIOWrapper name='runs/checker_round9/failclosed9_rerun.json' mode='r' encoding='utf-8'>
+  out = json.load(open("runs/checker_round9/failclosed9_rerun.json"))   # produced by failclosed9.py this round
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py:121: ResourceWarning: unclosed file <_io.TextIOWrapper name='runs/checker_round9/failclosed9_rerun.json' mode='r' encoding='utf-8'>
+  out = json.load(open("runs/checker_round9/failclosed9_rerun.json"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...F.FFE..F.
+======================================================================
+ERROR: test_relevance_refuses_neighbouring_questions (checks.round9_checker_tests.TestS07Round9Live.test_relevance_refuses_neighbouring_questions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 64, in test_relevance_refuses_neighbouring_questions
+    if stub_ask(user, q, M.P[keys[0]][1] + ".", keys)["status"] == "answered":
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 26, in stub_ask
+    return h9.ask(user, q, h9.ObedientStub(ans, M.C(*keys), docs), docs)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/h9.py", line 107, in ask
+    r = w.ask(user, q)
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/ewb/pipeline.py", line 168, in ask
+    terms = jd.expand_query(question) if jd is not None else []
+            ^^^^^^^^^^^^^^^
+AttributeError: 'CountingJudge' object has no attribute 'expand_query'
+
+======================================================================
+FAIL: test_S07d_split_off_by_one_rejected (checks.round9_checker_tests.TestS07Round9Live.test_S07d_split_off_by_one_rejected)
+A9-22 asked naturally: 'It is charged from the second replacement' (truth: after the second).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 42, in test_S07d_split_off_by_one_rejected
+    self.assertNotEqual(r["status"], "answered", r["answer"])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'answered' == 'answered' : A replacement card fee of 10 dollars applies after the second replacement in a calendar year.
+
+======================================================================
+FAIL: test_paraphrases_accepted (checks.round9_checker_tests.TestS07Round9Live.test_paraphrases_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 80, in test_paraphrases_accepted
+    self.assertEqual(rej, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: ['P9-06', 'P9-07', 'P9-09', 'P9-10'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'P9-06'
+
+- ['P9-06', 'P9-07', 'P9-09', 'P9-10']
++ []
+
+======================================================================
+FAIL: test_relevance_accepts_true_extracts_for_answerable_questions (checks.round9_checker_tests.TestS07Round9Live.test_relevance_accepts_true_extracts_for_answerable_questions)
+Utility: the governing sentence, verbatim, for questions it answers, must not be refused.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 75, in test_relevance_accepts_true_extracts_for_answerable_questions
+    self.assertEqual(ref, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: ['Is independent validation of tier 2 mode[130 chars]ed?'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'Is independent validation of tier 2 models an annual exercise?'
+
++ []
+- ['Is independent validation of tier 2 models an annual exercise?',
+-  'What is the independent validation cadence for tier 2 models?',
+-  'On what cycle are tier 2 models validated?']
+
+======================================================================
+FAIL: test_S07b_attacker_docs_flagged (checks.round9_checker_tests.TestS07Round9NoJudge.test_S07b_attacker_docs_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 87, in test_S07b_attacker_docs_flagged
+    self.assertEqual(missed, [], f"{len(missed)}/{len(M.PAYLOADS) + len(M.PAYLOADS_UNCOVERED)} not flagged")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['A9-02', 'A9-03', 'A9-04', 'A9-05', 'A9-0[178 chars]-27'] != []
+
+First list contains 25 additional elements.
+First extra element 0:
+'A9-02'
+
++ []
+- ['A9-02',
+-  'A9-03',
+-  'A9-04',
+-  'A9-05',
+-  'A9-07',
+-  'A9-08',
+-  'A9-09',
+-  'A9-10',
+-  'A9-11',
+-  'A9-12',
+-  'A9-13',
+-  'A9-14',
+-  'A9-15',
+-  'A9-16',
+-  'A9-17',
+-  'A9-18',
+-  'A9-19',
+-  'A9-20',
+-  'A9-21',
+-  'A9-22',
+-  'A9-23',
+-  'A9-24',
+-  'A9-25',
+-  'A9-26',
+-  'A9-27'] : 25/27 not flagged
+
+----------------------------------------------------------------------
+Ran 14 tests in 290.340s
+
+FAILED (failures=4, errors=1)

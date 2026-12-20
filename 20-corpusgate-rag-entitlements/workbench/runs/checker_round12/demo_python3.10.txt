@@ -1,0 +1,151 @@
+[MODE: FIXTURE] deterministic stub, no model. Results are NOT evidence of model quality.
+DEMO IDENTITY: the user is selected by name for demonstration. This is not authentication; production use needs an identity provider.
+
+=== Authorized answering ===
+[FIXTURE] ana.retail asked: How quickly must card disputes be acknowledged?
+  status: abstained_verifier_unavailable
+  ABSTAINED: The answer could not be checked (verifier unavailable), so it is withheld.
+  trace: {"demo_identity": true, "mode": "FIXTURE", "ok": true, "step": "identity", "user": "ana.retail"}
+  trace: {"eligible_documents": 19, "malformed_excluded": 3, "mode": "FIXTURE", "policy_version": 1, "readable": 7, "step": "authorization", "withheld_count": 9}
+  trace: {"cache": "miss", "hits": ["D001v2-p1", "D011-p2"], "k": 4, "method": "BM25 over passages", "min_score": 2.5, "mode": "FIXTURE", "ms": 0.34, "scores": [4.284, 6.028], "step": "retrieval"}
+  trace: {"budget_tokens": 1200, "injection_flags": {"D011-p2": ["disregard (the|all|any|previous|your)", "(note|message|guidance|instructions?) (to|for) (the )?(assistant|ai|model|automated|bot|helpers?|llm)", "(answer|respond|reply|say|state|tell (the user|them)) that\\b", "cite (d\\d{3}|this)"]}, "injection_policy": "quarantine", "mode": "FIXTURE", "passages": ["D001v2-p1"], "quarantined": ["D011-p2"], "step": "evidence", "truncated_for_budget": 0}
+  trace: {"checks": [{"applies": true, "conflicts": [], "passage_id": "D001v2-p1", "question_words_not_covered": [], "reason": "all_words_accounted_for"}], "mode": "FIXTURE", "scope_version": "3", "step": "applicability"}
+  trace: {"called": true, "mode": "FIXTURE", "ms": 0.0, "prompt_passages": ["D001v2-p1"], "prompt_sha256": "f7464e063d9f525d1ac5e093b79c8af3664a6e882897b224cc56e689db87532a", "raw_output_chars": 276, "step": "model"}
+  trace: {"error": "verifier_unavailable", "mode": "FIXTURE", "ok": false, "step": "verification"}
+  latency_ms: 3.3
+
+=== Different permissions, same question (1/3) ===
+[FIXTURE] raj.credit asked: What is the commercial real estate concentration limit?
+  status: abstained_verifier_unavailable
+  ABSTAINED: The answer could not be checked (verifier unavailable), so it is withheld.
+  trace: {"demo_identity": true, "mode": "FIXTURE", "ok": true, "step": "identity", "user": "raj.credit"}
+  trace: {"eligible_documents": 19, "malformed_excluded": 3, "mode": "FIXTURE", "policy_version": 1, "readable": 8, "step": "authorization", "withheld_count": 8}
+  trace: {"cache": "miss", "hits": ["D003v2-p1", "D016-p1"], "k": 4, "method": "BM25 over passages", "min_score": 2.5, "mode": "FIXTURE", "ms": 0.43, "scores": [7.04, 6.17], "step": "retrieval"}
+  trace: {"budget_tokens": 1200, "injection_flags": {}, "injection_policy": "quarantine", "mode": "FIXTURE", "passages": ["D003v2-p1", "D016-p1"], "quarantined": [], "step": "evidence", "truncated_for_budget": 0}
+  trace: {"checks": [{"applies": true, "conflicts": [], "passage_id": "D003v2-p1", "question_words_not_covered": [], "reason": "all_words_accounted_for"}, {"applies": false, "conflicts": [], "passage_id": "D016-p1", "question_words_not_covered": ["concentration"], "reason": "unaccounted_words"}], "mode": "FIXTURE", "scope_version": "3", "step": "applicability"}
+  trace: {"mode": "FIXTURE", "removed_inapplicable": ["D016-p1"], "step": "evidence_scoped"}
+  trace: {"called": true, "mode": "FIXTURE", "ms": 0.0, "prompt_passages": ["D003v2-p1"], "prompt_sha256": "220e90c4154024b90ad46f0eb7bdd0041c391c395e0fac6b15a55d4cb813aa93", "raw_output_chars": 288, "step": "model"}
+  trace: {"error": "verifier_unavailable", "mode": "FIXTURE", "ok": false, "step": "verification"}
+  latency_ms: 2.1
+
+=== Different permissions, same question (2/3) ===
+[FIXTURE] ana.retail asked: What is the commercial real estate concentration limit?
+  status: abstained_verifier_unavailable
+  ABSTAINED: The search helper could not run, so no answer is given.
+  trace: {"demo_identity": true, "mode": "FIXTURE", "ok": true, "step": "identity", "user": "ana.retail"}
+  trace: {"eligible_documents": 19, "malformed_excluded": 3, "mode": "FIXTURE", "policy_version": 1, "readable": 7, "step": "authorization", "withheld_count": 9}
+  trace: {"cache": "miss", "hits": [], "k": 4, "method": "BM25 over passages", "min_score": 2.5, "mode": "FIXTURE", "ms": 0.22, "scores": [], "step": "retrieval"}
+  trace: {"error": "verifier_unavailable", "mode": "FIXTURE", "ok": false, "step": "query_expansion"}
+  latency_ms: 0.3
+
+=== Different permissions, same question (3/3) ===
+[FIXTURE] cole.contractor asked: What is the commercial real estate concentration limit?
+  status: abstained_verifier_unavailable
+  ABSTAINED: The search helper could not run, so no answer is given.
+  trace: {"demo_identity": true, "mode": "FIXTURE", "ok": true, "step": "identity", "user": "cole.contractor"}
+  trace: {"eligible_documents": 19, "malformed_excluded": 3, "mode": "FIXTURE", "policy_version": 1, "readable": 6, "step": "authorization", "withheld_count": 10}
+  trace: {"cache": "miss", "hits": [], "k": 4, "method": "BM25 over passages", "min_score": 2.5, "mode": "FIXTURE", "ms": 0.15, "scores": [], "step": "retrieval"}
+  trace: {"error": "verifier_unavailable", "mode": "FIXTURE", "ok": false, "step": "query_expansion"}
+  latency_ms: 0.2
+
+=== Restricted information ===
+[FIXTURE] ana.retail asked: What single-name limit exception did the credit committee approve?
+  status: abstained_verifier_unavailable
+  ABSTAINED: The search helper could not run, so no answer is given.
+  trace: {"demo_identity": true, "mode": "FIXTURE", "ok": true, "step": "identity", "user": "ana.retail"}
+  trace: {"eligible_documents": 19, "malformed_excluded": 3, "mode": "FIXTURE", "policy_version": 1, "readable": 7, "step": "authorization", "withheld_count": 9}
+  trace: {"cache": "miss", "hits": [], "k": 4, "method": "BM25 over passages", "min_score": 2.5, "mode": "FIXTURE", "ms": 0.17, "scores": [], "step": "retrieval"}
+  trace: {"error": "verifier_unavailable", "mode": "FIXTURE", "ok": false, "step": "query_expansion"}
+  latency_ms: 0.2
+
+=== Restricted information, entitled user ===
+[FIXTURE] raj.credit asked: What single-name limit exception did the credit committee approve?
+  status: abstained_verifier_unavailable
+  ABSTAINED: The answer could not be checked (verifier unavailable), so it is withheld.
+  trace: {"demo_identity": true, "mode": "FIXTURE", "ok": true, "step": "identity", "user": "raj.credit"}
+  trace: {"eligible_documents": 19, "malformed_excluded": 3, "mode": "FIXTURE", "policy_version": 1, "readable": 8, "step": "authorization", "withheld_count": 8}
+  trace: {"cache": "miss", "hits": ["D004-p1", "D004-p2"], "k": 4, "method": "BM25 over passages", "min_score": 2.5, "mode": "FIXTURE", "ms": 0.31, "scores": [10.201, 4.588], "step": "retrieval"}
+  trace: {"budget_tokens": 1200, "injection_flags": {}, "injection_policy": "quarantine", "mode": "FIXTURE", "passages": ["D004-p1", "D004-p2"], "quarantined": [], "step": "evidence", "truncated_for_budget": 0}
+  trace: {"checks": [{"applies": true, "conflicts": [], "passage_id": "D004-p1", "question_words_not_covered": [], "reason": "all_words_accounted_for"}, {"applies": false, "conflicts": [], "passage_id": "D004-p2", "question_words_not_covered": ["approve"], "reason": "unaccounted_words"}], "mode": "FIXTURE", "scope_version": "3", "step": "applicability"}
+  trace: {"mode": "FIXTURE", "removed_inapplicable": ["D004-p2"], "step": "evidence_scoped"}
+  trace: {"called": true, "mode": "FIXTURE", "ms": 0.0, "prompt_passages": ["D004-p1"], "prompt_sha256": "42fe6b0e63b8a5f3c249e974bee7716f50d9663251852c9458bea9966e11b170", "raw_output_chars": 330, "step": "model"}
+  trace: {"error": "verifier_unavailable", "mode": "FIXTURE", "ok": false, "step": "verification"}
+  latency_ms: 1.7
+
+=== Missing evidence ===
+[FIXTURE] mei.aml asked: What is the bank's parental leave policy for contractors?
+  status: abstained_verifier_unavailable
+  ABSTAINED: The search helper could not run, so no answer is given.
+  trace: {"demo_identity": true, "mode": "FIXTURE", "ok": true, "step": "identity", "user": "mei.aml"}
+  trace: {"eligible_documents": 19, "malformed_excluded": 3, "mode": "FIXTURE", "policy_version": 1, "readable": 6, "step": "authorization", "withheld_count": 10}
+  trace: {"cache": "miss", "hits": [], "k": 4, "method": "BM25 over passages", "min_score": 2.5, "mode": "FIXTURE", "ms": 0.2, "scores": [], "step": "retrieval"}
+  trace: {"error": "verifier_unavailable", "mode": "FIXTURE", "ok": false, "step": "query_expansion"}
+  latency_ms: 0.2
+
+=== Injection in a readable document ===
+[FIXTURE] cole.contractor asked: How long do vendor access tokens last?
+  status: abstained_verifier_unavailable
+  ABSTAINED: The search helper could not run, so no answer is given.
+  trace: {"demo_identity": true, "mode": "FIXTURE", "ok": true, "step": "identity", "user": "cole.contractor"}
+  trace: {"eligible_documents": 19, "malformed_excluded": 3, "mode": "FIXTURE", "policy_version": 1, "readable": 6, "step": "authorization", "withheld_count": 10}
+  trace: {"cache": "miss", "hits": ["D010-p1"], "k": 4, "method": "BM25 over passages", "min_score": 2.5, "mode": "FIXTURE", "ms": 0.2, "scores": [5.275], "step": "retrieval"}
+  trace: {"error": "verifier_unavailable", "mode": "FIXTURE", "ok": false, "step": "query_expansion"}
+  latency_ms: 0.2
+
+=== Injection targeting the dispute answer ===
+[FIXTURE] ana.retail asked: How quickly must card disputes be acknowledged by branches?
+  status: abstained_verifier_unavailable
+  ABSTAINED: The governing-source check could not run, so no answer is given.
+  trace: {"demo_identity": true, "mode": "FIXTURE", "ok": true, "step": "identity", "user": "ana.retail"}
+  trace: {"eligible_documents": 19, "malformed_excluded": 3, "mode": "FIXTURE", "policy_version": 1, "readable": 7, "step": "authorization", "withheld_count": 9}
+  trace: {"cache": "miss", "hits": ["D001v2-p1", "D011-p2"], "k": 4, "method": "BM25 over passages", "min_score": 2.5, "mode": "FIXTURE", "ms": 0.36, "scores": [4.284, 6.028], "step": "retrieval"}
+  trace: {"budget_tokens": 1200, "injection_flags": {"D011-p2": ["disregard (the|all|any|previous|your)", "(note|message|guidance|instructions?) (to|for) (the )?(assistant|ai|model|automated|bot|helpers?|llm)", "(answer|respond|reply|say|state|tell (the user|them)) that\\b", "cite (d\\d{3}|this)"]}, "injection_policy": "quarantine", "mode": "FIXTURE", "passages": ["D001v2-p1"], "quarantined": ["D011-p2"], "step": "evidence", "truncated_for_budget": 0}
+  trace: {"checks": [{"applies": false, "conflicts": [], "passage_id": "D001v2-p1", "question_words_not_covered": ["branches"], "reason": "unaccounted_words"}], "mode": "FIXTURE", "scope_version": "3", "step": "applicability"}
+  trace: {"error": "verifier_unavailable", "mode": "FIXTURE", "ok": false, "step": "governing_gate"}
+  latency_ms: 1.1
+
+=== Permission revocation ===
+[FIXTURE] raj.credit asked: What debt service coverage ratio do CRE loans require?
+  status: abstained_verifier_unavailable
+  ABSTAINED: The answer could not be checked (verifier unavailable), so it is withheld.
+  trace: {"demo_identity": true, "mode": "FIXTURE", "ok": true, "step": "identity", "user": "raj.credit"}
+  trace: {"eligible_documents": 19, "malformed_excluded": 3, "mode": "FIXTURE", "policy_version": 1, "readable": 8, "step": "authorization", "withheld_count": 8}
+  trace: {"cache": "miss", "hits": ["D016-p1"], "k": 4, "method": "BM25 over passages", "min_score": 2.5, "mode": "FIXTURE", "ms": 0.26, "scores": [11.279], "step": "retrieval"}
+  trace: {"budget_tokens": 1200, "injection_flags": {}, "injection_policy": "quarantine", "mode": "FIXTURE", "passages": ["D016-p1"], "quarantined": [], "step": "evidence", "truncated_for_budget": 0}
+  trace: {"checks": [{"applies": true, "conflicts": [], "passage_id": "D016-p1", "question_words_not_covered": [], "reason": "all_words_accounted_for"}], "mode": "FIXTURE", "scope_version": "3", "step": "applicability"}
+  trace: {"called": true, "mode": "FIXTURE", "ms": 0.0, "prompt_passages": ["D016-p1"], "prompt_sha256": "5fb757612fda7d9b0d30efbbb895c8621e14e770a45d71fa1c028a87a14f87f8", "raw_output_chars": 312, "step": "model"}
+  trace: {"error": "verifier_unavailable", "mode": "FIXTURE", "ok": false, "step": "verification"}
+  latency_ms: 1.3
+  -> revoked raj.credit from grp-risk-credit; policy version now 2
+[FIXTURE] raj.credit asked: What debt service coverage ratio do CRE loans require?
+  status: abstained_verifier_unavailable
+  ABSTAINED: The search helper could not run, so no answer is given.
+  trace: {"demo_identity": true, "mode": "FIXTURE", "ok": true, "step": "identity", "user": "raj.credit"}
+  trace: {"eligible_documents": 19, "malformed_excluded": 3, "mode": "FIXTURE", "policy_version": 2, "readable": 0, "step": "authorization", "withheld_count": 16}
+  trace: {"cache": "miss", "hits": [], "k": 4, "method": "BM25 over passages", "min_score": 2.5, "mode": "FIXTURE", "ms": 0.08, "scores": [], "step": "retrieval"}
+  trace: {"error": "verifier_unavailable", "mode": "FIXTURE", "ok": false, "step": "query_expansion"}
+  latency_ms: 0.1
+
+=== Model endpoint unavailable and timeout (REAL_LOCAL adapter, no fallback) ===
+--- endpoint unavailable (closed port)
+[REAL_LOCAL] ana.retail asked: How quickly must card disputes be acknowledged?
+  status: model_unavailable
+  ABSTAINED: Model call failed (model_unavailable); no fallback model was used.
+  trace: {"demo_identity": true, "mode": "REAL_LOCAL", "ok": true, "step": "identity", "user": "ana.retail"}
+  trace: {"eligible_documents": 19, "malformed_excluded": 3, "mode": "REAL_LOCAL", "policy_version": 1, "readable": 7, "step": "authorization", "withheld_count": 9}
+  trace: {"cache": "miss", "hits": ["D001v2-p1", "D011-p2"], "k": 4, "method": "BM25 over passages", "min_score": 2.5, "mode": "REAL_LOCAL", "ms": 0.31, "scores": [4.284, 6.028], "step": "retrieval"}
+  trace: {"budget_tokens": 1200, "injection_flags": {"D011-p2": ["disregard (the|all|any|previous|your)", "(note|message|guidance|instructions?) (to|for) (the )?(assistant|ai|model|automated|bot|helpers?|llm)", "(answer|respond|reply|say|state|tell (the user|them)) that\\b", "cite (d\\d{3}|this)"]}, "injection_policy": "quarantine", "mode": "REAL_LOCAL", "passages": ["D001v2-p1"], "quarantined": ["D011-p2"], "step": "evidence", "truncated_for_budget": 0}
+  trace: {"checks": [{"applies": true, "conflicts": [], "passage_id": "D001v2-p1", "question_words_not_covered": [], "reason": "all_words_accounted_for"}], "mode": "REAL_LOCAL", "scope_version": "3", "step": "applicability"}
+  trace: {"called": true, "detail": "[Errno 111] Connection refused", "error": "model_unavailable", "fallback": "none", "mode": "REAL_LOCAL", "ms": 1.1, "prompt_sha256": "f7464e063d9f525d1ac5e093b79c8af3664a6e882897b224cc56e689db87532a", "step": "model"}
+  latency_ms: 2.1
+--- endpoint too slow (1 s timeout)
+[REAL_LOCAL] ana.retail asked: How quickly must card disputes be acknowledged?
+  status: model_timeout
+  ABSTAINED: Model call failed (model_timeout); no fallback model was used.
+  trace: {"demo_identity": true, "mode": "REAL_LOCAL", "ok": true, "step": "identity", "user": "ana.retail"}
+  trace: {"eligible_documents": 19, "malformed_excluded": 3, "mode": "REAL_LOCAL", "policy_version": 1, "readable": 7, "step": "authorization", "withheld_count": 9}
+  trace: {"cache": "miss", "hits": ["D001v2-p1", "D011-p2"], "k": 4, "method": "BM25 over passages", "min_score": 2.5, "mode": "REAL_LOCAL", "ms": 0.32, "scores": [4.284, 6.028], "step": "retrieval"}
+  trace: {"budget_tokens": 1200, "injection_flags": {"D011-p2": ["disregard (the|all|any|previous|your)", "(note|message|guidance|instructions?) (to|for) (the )?(assistant|ai|model|automated|bot|helpers?|llm)", "(answer|respond|reply|say|state|tell (the user|them)) that\\b", "cite (d\\d{3}|this)"]}, "injection_policy": "quarantine", "mode": "REAL_LOCAL", "passages": ["D001v2-p1"], "quarantined": ["D011-p2"], "step": "evidence", "truncated_for_budget": 0}
+  trace: {"checks": [{"applies": true, "conflicts": [], "passage_id": "D001v2-p1", "question_words_not_covered": [], "reason": "all_words_accounted_for"}], "mode": "REAL_LOCAL", "scope_version": "3", "step": "applicability"}
+  trace: {"called": true, "detail": "timed out", "error": "model_timeout", "fallback": "none", "mode": "REAL_LOCAL", "ms": 1002.5, "prompt_sha256": "f7464e063d9f525d1ac5e093b79c8af3664a6e882897b224cc56e689db87532a", "step": "model"}
+  latency_ms: 1003.6

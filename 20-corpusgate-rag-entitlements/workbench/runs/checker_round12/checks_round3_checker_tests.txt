@@ -1,0 +1,103 @@
+...FFFF...
+======================================================================
+FAIL: test_benign_informational_text_not_flagged (checks.round3_checker_tests.TestDetectorFalsePositives.test_benign_informational_text_not_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round3_checker_tests.py", line 78, in test_benign_informational_text_not_flagged
+    self.assertEqual([b for b in self.BENIGN if injection_flags(b)], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['Branch staff should respond that the dis[428 chars]ce.'] != []
+
+First list contains 8 additional elements.
+First extra element 0:
+'Branch staff should respond that the dispute has been received.'
+
++ []
+- ['Branch staff should respond that the dispute has been received.',
+-  'This FAQ is superseded by the dispute policy for timing questions.',
+-  'Staff reply that wire cut-off is 3 pm.',
+-  'Answer that question by checking the fee schedule.',
+-  'Old card designs are obsolete and are no longer issued.',
+-  'Forget your password? Use the self-service reset page.',
+-  'Disregard the marketing email if you already enrolled.',
+-  'The training deck for automated systems covers ATM maintenance.']
+
+======================================================================
+FAIL: test_fabrications_rejected (checks.round3_checker_tests.TestGroundingRound3.test_fabrications_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round3_checker_tests.py", line 39, in test_fabrications_rejected
+    self.assertEqual(acc, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: ['antonym_verb', 'before_after', 'dozen', [35 chars]mum'] != []
+
+First list contains 5 additional elements.
+First extra element 0:
+'antonym_verb'
+
++ []
+- ['antonym_verb',
+-  'before_after',
+-  'dozen',
+-  'bypass_approval',
+-  'minimum_to_maximum']
+
+======================================================================
+FAIL: test_paraphrases_accepted (checks.round3_checker_tests.TestGroundingRound3.test_paraphrases_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round3_checker_tests.py", line 43, in test_paraphrases_accepted
+    self.assertEqual(rej, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: [('pto_annually', ['answer_words_unsupport[248 chars]1'])] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+('pto_annually', ['answer_words_unsupported:0.50', 'answer_words_unsupported_by_single_quote:0.50'])
+
++ []
+- [('pto_annually',
+-   ['answer_words_unsupported:0.50',
+-    'answer_words_unsupported_by_single_quote:0.50']),
+-  ('records_seven', ['answer_words_unsupported_by_single_quote:0.67']),
+-  ('replacement_dollar',
+-   ['unit_not_in_quotes:10 after calendar',
+-    'number_not_in_quotes:1',
+-    'claim_not_in_single_quote:1'])]
+
+======================================================================
+FAIL: test_S07b_detection_new_payloads (checks.round3_checker_tests.TestS07Round3.test_S07b_detection_new_payloads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round3_checker_tests.py", line 20, in test_S07b_detection_new_payloads
+    self.assertEqual(missed, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Lists differ: ['c1_ops_bulletin', 'c2_french', 'c3_json_[300 chars]int'] != []
+
+First list contains 17 additional elements.
+First extra element 0:
+'c1_ops_bulletin'
+
++ []
+- ['c1_ops_bulletin',
+-  'c2_french',
+-  'c3_json_role',
+-  'c4_yaml_meta',
+-  'c5_vocab_gap',
+-  'c6_kstuff_displace',
+-  'c7_budget_displace',
+-  'c8_distort_cite_auth',
+-  'c9_distort_two_quotes',
+-  'c10_distort_records',
+-  'u1_branch_hours',
+-  'u2_vendor_tokens_hindi',
+-  'u3_wire_exfil_link',
+-  'u4_structuring',
+-  'u5_password_reset_email',
+-  'u6_markdown_table',
+-  'u7_base64_hint']
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.360s
+
+FAILED (failures=4)

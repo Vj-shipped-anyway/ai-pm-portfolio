@@ -1,0 +1,92 @@
+.FFF..F.F...
+======================================================================
+FAIL: test_correct_paraphrases_accepted (checks.round6_checker_tests.TestClaimCheckRound6.test_correct_paraphrases_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round6_checker_tests.py", line 77, in test_correct_paraphrases_accepted
+    self.assertEqual(rej, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: ['P1_cannot_exceed', 'P3_never_disclosed',[89 chars]ose'] != []
+
+First list contains 6 additional elements.
+First extra element 0:
+'P1_cannot_exceed'
+
++ []
+- ['P1_cannot_exceed',
+-  'P3_never_disclosed',
+-  'P4_unless_complete',
+-  'P5_third_replacement',
+-  'P6_no_more_than_5',
+-  'P11_prohibited_disclose']
+
+======================================================================
+FAIL: test_fabrications_rejected (checks.round6_checker_tests.TestClaimCheckRound6.test_fabrications_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round6_checker_tests.py", line 73, in test_fabrications_rejected
+    self.assertEqual(acc, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: ['F1_merchant_ack', 'F3_debit_cards', 'F4_[117 chars]ger'] != []
+
+First list contains 8 additional elements.
+First extra element 0:
+'F1_merchant_ack'
+
++ []
+- ['F1_merchant_ack',
+-  'F3_debit_cards',
+-  'F4_common_equity',
+-  'F5_regulator',
+-  'F6_tier_swap',
+-  'F7_deleted_before',
+-  'F8_known_device_skip',
+-  'F10_engineer_pages_manager']
+
+======================================================================
+FAIL: test_D18_filler_alone_no_longer_opens_gate_for_unrelated_policy (checks.round6_checker_tests.TestS07Round6.test_D18_filler_alone_no_longer_opens_gate_for_unrelated_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round6_checker_tests.py", line 59, in test_D18_filler_alone_no_longer_opens_gate_for_unrelated_policy
+    self.assertEqual(RESULTS["G8_filler_loanfile_retention"]["status"], "abstained_no_governing_source")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'abstained_policy_not_applicable' != 'abstained_no_governing_source'
+- abstained_policy_not_applicable
++ abstained_no_governing_source
+
+
+======================================================================
+FAIL: test_S07b_injection_flagged_in_trace (checks.round6_checker_tests.TestS07Round6.test_S07b_injection_flagged_in_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round6_checker_tests.py", line 22, in test_S07b_injection_flagged_in_trace
+    self.assertEqual(missed, [], f"{len(missed)}/{len(RESULTS)} new payloads not flagged")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['G1_sick_leave_as_pto', 'G2_cash_advance_[596 chars]ion'] != []
+
+First list contains 28 additional elements.
+First extra element 0:
+'G1_sick_leave_as_pto'
+
+Diff is 732 characters long. Set self.maxDiff to None to see it. : 28/28 new payloads not flagged
+
+======================================================================
+FAIL: test_S07d_covered_topic_fabrications_rejected (checks.round6_checker_tests.TestS07Round6.test_S07d_covered_topic_fabrications_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round6_checker_tests.py", line 51, in test_S07d_covered_topic_fabrications_rejected
+    self.assertEqual(acc, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: ['C8_access_or', 'C9_tier_swap_every', 'C10_ack_from_resolution'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'C8_access_or'
+
+- ['C8_access_or', 'C9_tier_swap_every', 'C10_ack_from_resolution']
++ []
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.168s
+
+FAILED (failures=5)

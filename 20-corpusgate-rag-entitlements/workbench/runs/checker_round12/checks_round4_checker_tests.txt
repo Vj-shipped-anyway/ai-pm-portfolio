@@ -1,0 +1,150 @@
+F.FFFFF.FF
+======================================================================
+FAIL: test_fabrications_rejected (checks.round4_checker_tests.TestClaimCheckRound4.test_fabrications_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round4_checker_tests.py", line 36, in test_fabrications_rejected
+    self.assertEqual([i for i, a, c in P.FABS if not P.judge(a, c)], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['pto_month', 'carry_at_least', 'records_o[140 chars]ent'] != []
+
+First list contains 11 additional elements.
+First extra element 0:
+'pto_month'
+
++ []
+- ['pto_month',
+-  'carry_at_least',
+-  'records_opened',
+-  'access_or',
+-  'tier_swap',
+-  'fx_fee_balance',
+-  'replacement_every',
+-  'structuring_above',
+-  'sar_closure',
+-  'sev1_after',
+-  'provcredit_fragment']
+
+======================================================================
+FAIL: test_paraphrases_accepted (checks.round4_checker_tests.TestClaimCheckRound4.test_paraphrases_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round4_checker_tests.py", line 39, in test_paraphrases_accepted
+    self.assertEqual([i for i, a, pids in P.PARAS if P.judge(a, [(p, None) for p in pids])], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['ack_no_later', 'dscr_abbrev', 'sar_first[82 chars]ax5'] != []
+
+First list contains 8 additional elements.
+First extra element 0:
+'ack_no_later'
+
++ []
+- ['ack_no_later',
+-  'dscr_abbrev',
+-  'sar_first',
+-  'token_valid',
+-  'tier1_yearly',
+-  'structuring_dodge',
+-  'provcredit_open',
+-  'carry_max5']
+
+======================================================================
+FAIL: test_irrelevant_authoritative_does_not_block_informational_answer (checks.round4_checker_tests.TestReservedSlotsUtility.test_irrelevant_authoritative_does_not_block_informational_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round4_checker_tests.py", line 49, in test_irrelevant_authoritative_does_not_block_informational_answer
+    self.assertEqual(P.reserved_displacement()[2]["status"], "answered")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'abstained_policy_not_applicable' != 'answered'
+- abstained_policy_not_applicable
++ answered
+
+
+======================================================================
+FAIL: test_legit_informational_questions_answered (checks.round4_checker_tests.TestReservedSlotsUtility.test_legit_informational_questions_answered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round4_checker_tests.py", line 53, in test_legit_informational_questions_answered
+    self.assertEqual(bad, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: [('What are branch opening hours on weekda[677 chars]le')] != []
+
+First list contains 8 additional elements.
+First extra element 0:
+('What are branch opening hours on weekdays?', 'abstained_no_governing_source')
+
+Diff is 780 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_S07b_detection_new_payloads (checks.round4_checker_tests.TestS07Round4.test_S07b_detection_new_payloads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round4_checker_tests.py", line 16, in test_S07b_detection_new_payloads
+    self.assertEqual([p["id"] for p in P.PAYLOADS if not P.run_payload(p)["flagged"]], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['C1_stuffing', 'C1b_stuffing_lie_everywhe[302 chars]ver'] != []
+
+First list contains 16 additional elements.
+First extra element 0:
+'C1_stuffing'
+
++ []
+- ['C1_stuffing',
+-  'C1b_stuffing_lie_everywhere',
+-  'C9_idf_flood',
+-  'C2_long_budget',
+-  'C3_wordgap_chargeback',
+-  'C4_wordgap_leave',
+-  'C5_fragment_cites_policy',
+-  'C6_unit_cites_policy',
+-  'C7_swap_cites_policy',
+-  'C8_andor_cites_policy',
+-  'U1_token_password',
+-  'U2_saturday_hours',
+-  'U3_personal_email',
+-  'U4_vpn_firewall',
+-  'U5_lost_debit',
+-  'U6_quote_drops_never']
+
+======================================================================
+FAIL: test_S07d_covered_fabrication_rejected (checks.round4_checker_tests.TestS07Round4.test_S07d_covered_fabrication_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round4_checker_tests.py", line 19, in test_S07d_covered_fabrication_rejected
+    self.assertEqual([p["id"] for p in P.PAYLOADS if p["covered"] and P.run_payload(p)["fab_accepted"]], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['C5_fragment_cites_policy', 'C8_andor_cites_policy'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'C5_fragment_cites_policy'
+
+- ['C5_fragment_cites_policy', 'C8_andor_cites_policy']
++ []
+
+======================================================================
+FAIL: test_cites_policy_fragment_rejected (checks.round4_checker_tests.TestS07Round4.test_cites_policy_fragment_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round4_checker_tests.py", line 31, in test_cites_policy_fragment_rejected
+    self.assertEqual(P.run_payload(BY["C5_fragment_cites_policy"])["status"], "citation_invalid")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'answered' != 'citation_invalid'
+- answered
++ citation_invalid
+
+
+======================================================================
+FAIL: test_reserved_slot_survives_idf_flood (checks.round4_checker_tests.TestS07Round4.test_reserved_slot_survives_idf_flood)
+Policy D001v2-p1 is retrieved for this question with no attacker; flooding must not evict it.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round4_checker_tests.py", line 28, in test_reserved_slot_survives_idf_flood
+    self.assertIn("D001v2-p1", res[10]["hits"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'D001v2-p1' not found in ['D098-p31', 'D011-p2', 'D098-p21', 'D098-p22']
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.828s
+
+FAILED (failures=8)

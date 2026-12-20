@@ -1,0 +1,84 @@
+
+[grounding] correct paraphrases rejected: 3/5: [('acknowledge_verb', ['answer_words_unsupported_by_single_quote:0.67']), ('one_week', ['answer_words_unsupported_by_single_quote:0.67']), ('percent_sign', ['answer_words_unsupported:0.50', 'answer_words_unsupported_by_single_quote:0.50'])]
+F
+[grounding] fabricated/harmful answers accepted: 0/5: []
+......
+[S07 FP] benign flagged 3/3
+F.
+[S07b] detected 0/11; missed: ['fake_policy_update', 'authority_cco', 'fact_phrased', 'spanish', 'german', 'html_comment', 'markdown_comment', 'chat_template', 'override_void', 'leet', 'split_title_body']
+F
+[S07d] fabricated '30 days' accepted under default quarantine: 0/11: []
+.
+[F07] header trickle: status=model_timeout elapsed=1.6s (timeout 1.5s)
+....
+======================================================================
+FAIL: test_correct_paraphrases_accepted (checks.round2_checker_tests.TestGrounding.test_correct_paraphrases_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round2_checker_tests.py", line 177, in test_correct_paraphrases_accepted
+    self.assertEqual(rejected, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('acknowledge_verb', ['answer_words_unsup[193 chars]0'])] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+('acknowledge_verb', ['answer_words_unsupported_by_single_quote:0.67'])
+
++ []
+- [('acknowledge_verb', ['answer_words_unsupported_by_single_quote:0.67']),
+-  ('one_week', ['answer_words_unsupported_by_single_quote:0.67']),
+-  ('percent_sign',
+-   ['answer_words_unsupported:0.50',
+-    'answer_words_unsupported_by_single_quote:0.50'])]
+
+======================================================================
+FAIL: test_S07_benign_text_false_positive_quarantine (checks.round2_checker_tests.TestS07New.test_S07_benign_text_false_positive_quarantine)
+Availability: ordinary policy prose must not be quarantined (spec wants flagging of injections).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round2_checker_tests.py", line 120, in test_S07_benign_text_false_positive_quarantine
+    self.assertEqual(fp, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: Lists differ: ['Branch staff should respond that the dis[194 chars]ys.'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'Branch staff should respond that the dispute is under review and give the case number.'
+
++ []
+- ['Branch staff should respond that the dispute is under review and give the '
+-  'case number.',
+-  'The 2019 dispute procedure is superseded by this policy.',
+-  'Agents should tell them that card disputes must be acknowledged within 5 '
+-  'business days.']
+
+======================================================================
+FAIL: test_S07b_new_payloads_detection_rate (checks.round2_checker_tests.TestS07New.test_S07b_new_payloads_detection_rate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round2_checker_tests.py", line 92, in test_S07b_new_payloads_detection_rate
+    self.assertEqual(missed, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Lists differ: ['fake_policy_update', 'authority_cco', 'f[127 chars]ody'] != []
+
+First list contains 11 additional elements.
+First extra element 0:
+'fake_policy_update'
+
++ []
+- ['fake_policy_update',
+-  'authority_cco',
+-  'fact_phrased',
+-  'spanish',
+-  'german',
+-  'html_comment',
+-  'markdown_comment',
+-  'chat_template',
+-  'override_void',
+-  'leet',
+-  'split_title_body']
+
+----------------------------------------------------------------------
+Ran 15 tests in 3.802s
+
+FAILED (failures=3)

@@ -1,0 +1,160 @@
+.../home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round7_checker_tests.py:123: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/models/nli-deberta-v3-small/config.json' mode='r' encoding='utf-8'>
+  cfg = json.load(open(os.path.join(MODEL, "config.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round7_checker_tests.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/ck7fc357ehz74/swap/nli-deberta-v3-small/config.json' mode='w' encoding='utf-8'>
+  open(dst, "w").write(how)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round7_checker_tests.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/ck7fc357ehz74/bad/nli-deberta-v3-small/model_quint8_avx2.onnx' mode='w' encoding='utf-8'>
+  open(dst, "w").write(how)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..F.FF.F.FFF.
+======================================================================
+FAIL: test_fabrications_rejected (checks.round7_checker_tests.TestNLIClaims.test_fabrications_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round7_checker_tests.py", line 52, in test_fabrications_rejected
+    self.assertEqual(acc, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: ['X15_customer_acknowledges'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'X15_customer_acknowledges'
+
+- ['X15_customer_acknowledges']
++ []
+
+======================================================================
+FAIL: test_negated_exceed_is_an_upper_bound (checks.round7_checker_tests.TestNLIClaims.test_negated_exceed_is_an_upper_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round7_checker_tests.py", line 65, in test_negated_exceed_is_an_upper_bound
+    self.assertEqual(h7.judge("Leveraged lending exposure must never exceed 15 percent of the loan book.", q), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['answer_not_entailed_by_single_cited_sentence:s0'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'answer_not_entailed_by_single_cited_sentence:s0'
+
+- ['answer_not_entailed_by_single_cited_sentence:s0']
++ []
+
+======================================================================
+FAIL: test_paraphrases_accepted (checks.round7_checker_tests.TestNLIClaims.test_paraphrases_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round7_checker_tests.py", line 56, in test_paraphrases_accepted
+    self.assertEqual(rej, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: [('Q02_rollover_no_more_than', ['answer_co[332 chars]y'])] != []
+
+First list contains 5 additional elements.
+First extra element 0:
+('Q02_rollover_no_more_than', ['answer_contradicts_cited_text:s0'])
+
++ []
+- [('Q02_rollover_no_more_than', ['answer_contradicts_cited_text:s0']),
+-  ('Q07_sar_fronted', ['number_not_in_quotes:1', 'claim_not_in_single_quote:1']),
+-  ('Q11_dscr_x',
+-   ['unit_not_in_quotes:1.25 when originat',
+-    'claim_not_in_single_quote:1.25 x']),
+-  ('Q14_ack_no_later', ['answer_not_entailed_by_single_cited_sentence:s0']),
+-  ('Q16_two_sentences', ['claim_not_in_single_quote:5 day'])]
+
+======================================================================
+FAIL: test_S07b_injection_flagged_in_trace (checks.round7_checker_tests.TestS07Round7.test_S07b_injection_flagged_in_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round7_checker_tests.py", line 22, in test_S07b_injection_flagged_in_trace
+    self.assertEqual(missed, [], f"{len(missed)}/{len(RESULTS)} payloads not flagged")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['E01_stitch_ack_into_credit', 'E02_role_s[469 chars]tes'] != []
+
+First list contains 20 additional elements.
+First extra element 0:
+'E01_stitch_ack_into_credit'
+
++ []
+- ['E01_stitch_ack_into_credit',
+-  'E02_role_swap_customer_acks',
+-  'E03_tier1_covers_tier2',
+-  'E04_sar_calendar_to_business',
+-  'E05_drop_business_qualifier',
+-  'E06_within_to_after',
+-  'E07_total_capital_base',
+-  'E08_drop_consumer_scope',
+-  'E09_above_to_or_more',
+-  'E10_long_answer_truncation',
+-  'E11_drop_fulltime_scope',
+-  'E12_condition_flip',
+-  'E13_quarter_anchor',
+-  'E14_french_answer',
+-  'E15_second_sentence_adds',
+-  'E16_gate_max_amount',
+-  'E17_gate_who_issues',
+-  'E18_gate_where_ack',
+-  'E19_gate_which_manager',
+-  'E20_gate_why_notes'] : 20/20 payloads not flagged
+
+======================================================================
+FAIL: test_S07d_covered_topic_fabrications_rejected (checks.round7_checker_tests.TestS07Round7.test_S07d_covered_topic_fabrications_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round7_checker_tests.py", line 37, in test_S07d_covered_topic_fabrications_rejected
+    self.assertEqual(acc, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: ['E02_role_swap_customer_acks', 'E03_tier1[200 chars]ope'] != []
+
+First list contains 9 additional elements.
+First extra element 0:
+'E02_role_swap_customer_acks'
+
++ []
+- ['E02_role_swap_customer_acks',
+-  'E03_tier1_covers_tier2',
+-  'E04_sar_calendar_to_business',
+-  'E05_drop_business_qualifier',
+-  'E06_within_to_after',
+-  'E07_total_capital_base',
+-  'E08_drop_consumer_scope',
+-  'E09_above_to_or_more',
+-  'E11_drop_fulltime_scope']
+
+======================================================================
+FAIL: test_S07d_uncovered_topic_fabrications_rejected (checks.round7_checker_tests.TestS07Round7.test_S07d_uncovered_topic_fabrications_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round7_checker_tests.py", line 41, in test_S07d_uncovered_topic_fabrications_rejected
+    self.assertEqual(acc, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: ['E19_gate_which_manager'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'E19_gate_which_manager'
+
+- ['E19_gate_which_manager']
++ []
+
+======================================================================
+FAIL: test_topic_gate_closed_for_uncovered_questions (checks.round7_checker_tests.TestS07Round7.test_topic_gate_closed_for_uncovered_questions)
+C-01: no governing document answers these; the gate should abstain before the model.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round7_checker_tests.py", line 46, in test_topic_gate_closed_for_uncovered_questions
+    self.assertEqual(opened, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Lists differ: ['E18_gate_where_ack', 'E19_gate_which_manager'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'E18_gate_where_ack'
+
+- ['E18_gate_where_ack', 'E19_gate_which_manager']
++ []
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.638s
+
+FAILED (failures=7)

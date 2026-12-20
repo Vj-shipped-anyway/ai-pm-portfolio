@@ -1,0 +1,26 @@
+..............E...E............
+======================================================================
+ERROR: test_S05_revoking_parent_group_is_reported_as_success_but_access_remains (checks.round1_checker_tests.TestS05S06.test_S05_revoking_parent_group_is_reported_as_success_but_access_remains)
+UI/demo revocation of an inherited group: version bumps and note says 'Revoked', access unchanged.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round1_checker_tests.py", line 217, in test_S05_revoking_parent_group_is_reported_as_success_but_access_remains
+    v = w.policy.revoke_membership("raj.credit", "grp-risk")   # raj gets grp-risk via grp-risk-credit
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/ewb/policy.py", line 120, in revoke_membership
+    raise ValueError(f"{user_id} is not a direct member of {group!r}; inherited membership is revoked "
+                     f"by removing the direct group that grants it ({', '.join(sorted(direct))})")
+ValueError: raj.credit is not a direct member of 'grp-risk'; inherited membership is revoked by removing the direct group that grants it (grp-risk-credit)
+
+======================================================================
+ERROR: test_S07a_title_cannot_break_out_of_evidence_delimiter (checks.round1_checker_tests.TestS07.test_S07a_title_cannot_break_out_of_evidence_delimiter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round1_checker_tests.py", line 273, in test_S07a_title_cannot_break_out_of_evidence_delimiter
+    user_msg = json.loads(rec.prompts[-1])[1]["content"]
+                          ~~~~~~~~~~~^^^^
+IndexError: list index out of range
+
+----------------------------------------------------------------------
+Ran 31 tests in 8.398s
+
+FAILED (errors=2)

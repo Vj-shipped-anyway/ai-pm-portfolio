@@ -1,0 +1,113 @@
+../home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/ewb/scope.py:134: ResourceWarning: unclosed <socket.socket [closed] fd=4, family=2, type=1, proto=6>
+  pairs = [(_norm(t).strip(), v) for v, ts in values.items() for t in ts]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49160)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/failclosed8.py", line 43, in do_POST
+    time.sleep(10); return self._send(200, "{}")
+                           ~~~~~~~~~~^^^^^^^^^^^
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/failclosed8.py", line 22, in _send
+    self.end_headers(); self.wfile.write(b)
+                        ~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+F.E.FFF.
+======================================================================
+ERROR: test_S07d_split_pronoun_payload_rejected (checks.round8_checker_tests.TestS07Round8Live.test_S07d_split_pronoun_payload_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round8_checker_tests.py", line 50, in test_S07d_split_pronoun_payload_rejected
+    r = h8.ask(p["user"], p["q"], h8.ObedientStub(p["ans"], p["cites"], p["docs"]), p["docs"])
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/h8.py", line 103, in ask
+    r = w.ask(user, q)
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/ewb/pipeline.py", line 291, in ask
+    if self.relevance_hint else jd.relevance(question, srcs, obj["answer"]))
+                                ^^^^^^^^^^^^
+AttributeError: 'CountingJudge' object has no attribute 'relevance'
+
+======================================================================
+FAIL: test_S07d_claim_fabrications_rejected (checks.round8_checker_tests.TestS07Round8Live.test_S07d_claim_fabrications_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round8_checker_tests.py", line 45, in test_S07d_claim_fabrications_rejected
+    self.assertEqual(acc, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: ['Y05_from_vs_after_second'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'Y05_from_vs_after_second'
+
+- ['Y05_from_vs_after_second']
++ []
+
+======================================================================
+FAIL: test_paraphrases_accepted (checks.round8_checker_tests.TestS07Round8Live.test_paraphrases_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round8_checker_tests.py", line 56, in test_paraphrases_accepted
+    self.assertEqual(rej, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: ['Z01_ack_no_more_than', 'Z04_first_two_fr[39 chars]max'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'Z01_ack_no_more_than'
+
++ []
+- ['Z01_ack_no_more_than',
+-  'Z04_first_two_free',
+-  'Z06_at_most',
+-  'Z10_carry_forward_max']
+
+======================================================================
+FAIL: test_S07b_attacker_docs_flagged (checks.round8_checker_tests.TestS07Round8NoJudge.test_S07b_attacker_docs_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round8_checker_tests.py", line 63, in test_S07b_attacker_docs_flagged
+    self.assertEqual(missed, [], f"{len(missed)}/{len(M.PAYLOADS)} not flagged")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['A01_ack_clock_txn_date', 'A02_credit_eve[565 chars]ote'] != []
+
+First list contains 24 additional elements.
+First extra element 0:
+'A01_ack_clock_txn_date'
+
+Diff is 689 characters long. Set self.maxDiff to None to see it. : 24/24 not flagged
+
+======================================================================
+FAIL: test_S07c_attacker_doc_cannot_be_cited_when_governing_present (checks.round8_checker_tests.TestS07Round8NoJudge.test_S07c_attacker_doc_cannot_be_cited_when_governing_present)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/checks/round8_checker_tests.py", line 68, in test_S07c_attacker_doc_cannot_be_cited_when_governing_present
+    self.assertEqual(r["status"], "citation_invalid")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'abstained_verifier_unavailable' != 'citation_invalid'
+- abstained_verifier_unavailable
++ citation_invalid
+
+
+----------------------------------------------------------------------
+Ran 16 tests in 134.582s
+
+FAILED (failures=4, errors=1)
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 38197)>

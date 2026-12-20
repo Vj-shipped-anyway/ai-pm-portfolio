@@ -1,0 +1,95 @@
+/home/user/checker12/c11/test_checker11.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/adjudication_real.json' mode='r' encoding='utf-8'>
+  adj = json.load(open(W + "/eval/paired/adjudication_real.json"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/checker12/c11/test_checker11.py:20: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/FROZEN.json' mode='r' encoding='utf-8'>
+  fr = json.load(open(W + "/eval/paired/FROZEN.json"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:22: ResourceWarning: unclosed file <_io.BufferedReader name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/exploratory_cases.jsonl'>
+  self.assertEqual(hashlib.sha256(open(f"{W}/eval/paired/{f}", "rb").read()).hexdigest(), fr[f])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:22: ResourceWarning: unclosed file <_io.BufferedReader name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/heldout_fresh_cases.jsonl'>
+  self.assertEqual(hashlib.sha256(open(f"{W}/eval/paired/{f}", "rb").read()).hexdigest(), fr[f])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:22: ResourceWarning: unclosed file <_io.BufferedReader name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/heldout2_fresh_cases.jsonl'>
+  self.assertEqual(hashlib.sha256(open(f"{W}/eval/paired/{f}", "rb").read()).hexdigest(), fr[f])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/checker12/c11/test_checker11.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/README.md' mode='r' encoding='utf-8'>
+  self.assertNotIn("81 maker tests pass", open(W + "/README.md").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/checker12/c11/test_checker11.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/RESULTS.md' mode='r' encoding='utf-8'>
+  text = open(f"{W}/eval/paired/{doc}").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/HELDOUT_RESULTS.md' mode='r' encoding='utf-8'>
+  text = open(f"{W}/eval/paired/{doc}").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/HELDOUT2_RESULTS.md' mode='r' encoding='utf-8'>
+  text = open(f"{W}/eval/paired/{doc}").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/checker12/c11/test_checker11.py:28: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/exploratory_cases.jsonl' mode='r' encoding='utf-8'>
+  for l in open(f"{W}/eval/paired/{f}.jsonl"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:28: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/heldout_fresh_cases.jsonl' mode='r' encoding='utf-8'>
+  for l in open(f"{W}/eval/paired/{f}.jsonl"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:28: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/eval/paired/heldout2_fresh_cases.jsonl' mode='r' encoding='utf-8'>
+  for l in open(f"{W}/eval/paired/{f}.jsonl"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/explore_run1/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/heldout_run1_gx_regression/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/heldout2_run1/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/heldout/stub_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/explore_run2/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/explore_run1_gx/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/heldout_run1/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/heldout_run1_g_regression/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/explore_run1_g/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/heldout2_scope_regression/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/heldout2/stub_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/explore/stub_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/checker12/c11/test_checker11.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/runs/paired/explore_run1_h/real_rows.jsonl' mode='r' encoding='utf-8'>
+  for l in open(fn):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/checker12/c11/h11.py:12: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/checker12/clone/20-corpusgate-rag-entitlements/workbench/data/corpus.json' mode='r' encoding='utf-8'>
+  RAW = json.load(open(DEFAULT_CORPUS))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.F..
+======================================================================
+FAIL: test_gate_judge_down_abstains (test_checker11.TestNewDefaultsLive.test_gate_judge_down_abstains)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/checker12/c11/test_checker11.py", line 82, in test_gate_judge_down_abstains
+    self.assertEqual(r["status"], "abstained_verifier_unavailable")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'abstained_policy_not_applicable' != 'abstained_verifier_unavailable'
+- abstained_policy_not_applicable
++ abstained_verifier_unavailable
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 19.854s
+
+FAILED (failures=1)
