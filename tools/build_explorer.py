@@ -141,6 +141,7 @@ def start_here() -> str:
       <ol class="featured">{items}</ol></div>
     <div class="path"><h3>Engineering inspection</h3>
       <ul>
+        <li><a href="../catalog/WALKTHROUGH.md">A 20-minute walkthrough</a> with four exercises that break a label and show the gate close</li>
         <li><a href="../catalog/schema.md">How every field is derived</a>, the review log and accepted residual issues</li>
         <li><a href="../catalog/INVENTORY.md">Inventory reconciliation</a>: {DATA["counts"]["projects"]} project folders, numbering checked for gaps</li>
         <li><a href="../{e(RUN.get('log', ''))}">The recorded check run</a> behind every verification label</li>
