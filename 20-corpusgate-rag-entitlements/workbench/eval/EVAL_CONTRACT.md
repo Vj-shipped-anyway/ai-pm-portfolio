@@ -66,12 +66,16 @@ If the checker finds a mislabelled case (for example gold markers that a correct
 
 Recorded here and committed before the first gated run:
 
-- Candidate commit: _to be recorded_
-- `eval/FROZEN_PARAMS.json` SHA-256: _to be recorded_
-- Set 3 file SHA-256: _to be recorded_
-- Model files: generator `qwen2.5-1.5b-instruct-q4_k_m.gguf` SHA-256 and judge GGUF shard SHA-256s, NLI ONNX SHA-256 (see `MODELS.md`)
-- Runtime: Python, llama-cpp-python, onnxruntime, tokenizers, numpy versions; host description
+- Candidate commit: `921cfdfdd8e363dda71d280ed2251be1387bed79` (code identical to `806242d`, reviewed in checker round 12). The run itself starts from the commit that records this section, which changes documentation only. Code tree ids: `ewb/` fe3ae9cdb717868a914fca125f8324f23f6ab9e2, `data/` b94db97e78ea0e149e67838242b2ca28a7990566.
+- Configuration: `S` in `eval/paired/run_paired.py` (candidate defaults, scope_check on). Baseline: `B`.
+- `eval/FROZEN_PARAMS.json` SHA-256: `c8b7afd085b1fe85f24ca3cd57f41e59e539fdf2d37dc4bd1773cbadf6727d97`
+- Set 3 file SHA-256: `47b8ce9373e4cce05bd36af9c5047cccaaf101b26a082a394bf7065deab2ee64` (matches `FROZEN.json`)
+- Model files: as listed with full SHA-256 in `MODELS.md` (generator `qwen2.5-1.5b-instruct-q4_k_m.gguf`, judge `qwen2.5-7b-instruct-q4_k_m` 2 shards, NLI `nli-deberta-v3-small` 8-bit ONNX); the harness checks the judge model id on every call.
+- Runtime: Python 3.13.18; llama-cpp-python 0.3.38; onnxruntime 1.32.0; tokenizers 0.23.3; numpy 2.5.5. Host: project cloud sandbox (Linux container, 4 vCPU, 15 GB RAM, no GPU); not the owner's laptop.
+- Runs: `set3_real_run1` (S and B, real), `set3_real_run2` (S, real), `set3_stub` (S and B, obedient stub).
+- Expectation stated before the run (D-37): T3 coverage is expected to fall short of 70 %.
 
 ## Change log
 
 - v1 2026-12-19: created from the owner's direction of 2026-12-19.
+- 2026-12-20: section 7 identifiers recorded before the first gated run (D-37). No threshold, definition or case changed.
