@@ -586,7 +586,6 @@ def build() -> dict:
         "planned_on_roadmap": 0,
     }
     featured = overrides.get("_featured_path", {})
-    ids = {p["id"] for p in projects}
     featured_path = {"about": featured.get("about"),
                      "items": list(featured.get("items", []))}
     return {

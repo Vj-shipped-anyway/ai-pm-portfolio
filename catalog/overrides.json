@@ -1,5 +1,5 @@
 {
-  "_about": "Human decisions the manifest cannot read from code, each with the README or code sentence it rests on. Inference rule: 'fixture' means the project's own workflow has a step a model would perform (answering, retrieving, extracting, reading, drafting, scoring) and that step is filled by stored, hand-written, simulated or rule-based stand-in output. 'none' means no model step is simulated; synthetic records about a model's results that a tool reads as input (evaluation scores read by a gate, as in 13 and 47) are input data and stay 'none'. Every project whose README or src/ mentions a stub, mock, simulated or stand-in model component must have an entry here; tools/validate_catalog.py fails otherwise. summary_note: a one-line statement of what is built, shown under the repository summary when that summary describes the design. _featured_path: curated reading order for the explorer's Start here section; it is editorial prose, not a label, and must contain no counts (the explorer adds test counts and dependants from the manifest; tools/validate_catalog.py enforces this). Reviewed 2026-12-19 after two checker passes.",
+  "_about": "Human decisions the manifest cannot read from code, each with the README or code sentence it rests on. Inference rule: 'fixture' means the project's own workflow has a step a model would perform (answering, retrieving, extracting, reading, drafting, scoring) and that step is filled by stored, hand-written, simulated or rule-based stand-in output. 'none' means no model step is simulated; synthetic records about a model's results that a tool reads as input (evaluation scores read by a gate, as in 13 and 47) are input data and stay 'none'. Every project whose README or src/ mentions a stub, mock, simulated or stand-in model component must have an entry here; tools/validate_catalog.py fails otherwise. summary_note: a one-line statement of what is built, shown under the repository summary when that summary describes the design. _featured_path: curated reading order for the explorer's Start here section; it is editorial prose, not a label, and must contain no counts (the explorer adds test counts and dependants from the manifest; tools/validate_catalog.py enforces this). Reviewed 2026-12-19 after two checker passes; _featured_path reviewed 2026-12-20 after checker pass 4 and its re-check.",
   "01": {
     "inference": {
       "mode": "fixture",
@@ -118,7 +118,7 @@
     }
   },
   "_featured_path": {
-    "about": "A suggested reading order, not a ranking: entitlement-aware retrieval and the leak test built on it, a decision brief and the tool made from it, and the agent kit that later projects build on. Skimming these explorer pages takes a few minutes; the READMEs take longer.",
+    "about": "A suggested reading order, not a ranking: entitlement-aware retrieval and the leak test built on it, a decision brief and the tool made from it, and the agent kit that other projects name as a source. Skimming these explorer pages takes a few minutes; the READMEs take longer.",
     "items": [
       {
         "id": "20",

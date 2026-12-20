@@ -22,7 +22,7 @@ project folders (README, src/, tests/)      catalog/overrides.json (reviewed lab
   from the repository (see `_about` at the top of the file). The file also holds two
   kinds of editorial prose: `summary_note` lines and `_featured_path`, the
   reading order on the explorer's front page. Neither is a label, and the
-  validator rejects any count typed into `_featured_path`.
+  validator rejects digits and number words before a counted noun (such as "six checks") typed into `_featured_path`.
 - **Verification labels come from a recorded run** of `tools/check_repo.py`,
   kept in `catalog/evidence/`. A label never comes from a judgement call.
 
@@ -52,6 +52,8 @@ Open `catalog/projects.json` and find project 47. Its `status` block reads (abri
 and the project has unit tests. The `verification_scope` sentence says exactly
 what was checked. It does not mean real data or a real model.
 
+Exercises 2 to 4 show the validator's output; a rebuild prints its own `wrote ...` lines first.
+
 ## Exercise 2: remove a reviewed label and watch the gate close
 
 In a scratch copy, delete the `"37"` entry from `catalog/overrides.json`, then rebuild and validate:
@@ -68,8 +70,8 @@ quietly show up as "none".
 
 ## Exercise 3: type a count into curated prose
 
-The "Start here" reading order shows unit-test counts and how many later
-projects build on each item; the explorer adds both from the manifest. In
+The "Start here" reading order shows unit-test counts and how many other
+projects name each item as a source; the explorer adds both from the manifest. In
 `_featured_path` in the overrides file, change project 47's text to end
 "with a fixed input contract and 51 unit tests.", then rebuild and validate:
 
@@ -79,8 +81,9 @@ FAIL featured   featured 47: hand-typed number 51; let the explorer add it from 
 ```
 
 **What to notice:** a number typed by hand goes stale when the project changes.
-The validator allows a number in curated prose only as a project reference
-("project 13"), and rejects count words such as "six".
+The validator allows a number in curated prose only as a reference to a real
+project ("project 13") or a named identifier such as "ISO 20022", and rejects
+count words before a counted noun, such as "six checks".
 
 ## Exercise 4: edit a README without rebuilding
 
@@ -119,4 +122,4 @@ fails the pull request.
 - Extracting prose from READMEs has known gaps, which are listed under "Known
   residual issues" in `catalog/schema.md`.
 - Links from the explorer to `.md` and `.py` files are relative. On GitHub they
-  open in the file viewer; on a static host they open as plain text.
+  open in the file viewer; on a static host or from disk they open as plain text.

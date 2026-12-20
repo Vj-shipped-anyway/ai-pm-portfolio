@@ -131,7 +131,7 @@ def start_here() -> str:
             bits.append(f"{t} unit test{'s' if t != 1 else ''}")
         n = len(p["related"].get("built_on_by") or [])
         if n:
-            bits.append(f"{n} later project{'s' if n != 1 else ''} build{'s' if n == 1 else ''} on it")
+            bits.append(f"named as a source by {n} other project{'s' if n != 1 else ''}")
         return f' <span class="facts">({"; ".join(bits)}, from the manifest)</span>' if bits else ""
 
     items = "".join(
@@ -145,7 +145,7 @@ def start_here() -> str:
   <div class="paths">
     <div class="path"><h3>30 seconds</h3>
       <p>The counts above, the <a href="#status-key">status key</a>, and one rule: every status label on this site comes from a
-      recorded check or a quoted sentence in the repository, and anything not stated there is shown as not documented.</p></div>
+      recorded check, a quoted sentence or the files in the repository, and anything not stated there is shown as not documented.</p></div>
     <div class="path"><h3>Suggested reading order</h3>
       <p class="small muted">{e(fp.get('about') or '')}</p>
       <ol class="featured">{items}</ol></div>
@@ -157,7 +157,8 @@ def start_here() -> str:
         <li><a href="../{e(RUN.get('log', ''))}">The recorded check run</a> behind every verification label</li>
         <li><a href="../catalog/overrides.json">Hand-entered labels</a>, each with its quoted evidence</li>
         <li>The <a href="../tools/build_catalog.py">generator</a>, <a href="../tools/build_explorer.py">site builder</a> and <a href="../tools/validate_catalog.py">validator</a></li>
-      </ul></div>
+      </ul>
+      <p class="small muted">These files open in GitHub's file viewer; opened from disk they show as plain text.</p></div>
   </div>
 </section>"""
 

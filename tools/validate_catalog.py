@@ -13,9 +13,11 @@ Checks:
   evidence    the verification log named in the manifest exists, and every project marked
               verified or partially tested has an "ok" line in it
   inference   a fixture or model label carries evidence text; no project claims real
-              inference without naming a recorded run
+              inference without naming a recorded run; a stand-in model mention has a reviewed
+              label; a model client found in code is classified by hand
   fresh       rebuilding the manifest from the repo gives the same content (build_catalog --check)
-  featured    the Start here reading order names known ids and types no counts by hand
+  featured    the Start here reading order names known projects, once each, and types no counts
+              by hand (digits, or number words before a counted noun)
   site        when explorer/ exists: one page per project, and every local link on it resolves
 
 Exit 0 when every check passes.
@@ -60,6 +62,44 @@ class Links(HTMLParser):
         for k, v in attrs:
             if k in ("href", "src") and v:
                 self.refs.append(v)
+
+
+# Curated prose in the featured path may not type a count by hand: the explorer adds test counts and
+# dependants from the manifest. Allowed numbers: project references ("project 13", "projects 13 and 20")
+# that name real projects and are not followed by a counted noun, and named identifiers below.
+COUNT_NOUN = r"(?:unit\s+)?(?:tests?|checks?|projects?|cases?|steps?|scripts?|items?|records?|rules?|users?|documents?|queries|lines?|files?|pages?|minutes?|seconds?|hours?|days?)\b"
+NUMBER_WORD = (r"(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
+               r"sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
+               r"hundreds?|thousands?|dozens?|several|many)(?:-(?:one|two|three|four|five|six|seven|eight|nine))?")
+IDENTIFIERS = [r"\bISO\s+\d+", r"\bPython\s+\d+(?:\.\d+)*", r"\bSR\s+\d+-\d+", r"\bBCBS\s+\d+"]
+
+
+def check_featured(fp: dict, by_id: dict) -> None:
+    seen = set()
+    entries = [("about", fp.get("about") or "")]
+    for it in fp.get("items", []):
+        iid = str(it.get("id"))
+        if iid not in by_id:
+            fail("featured", f"featured path names unknown id {iid}")
+        if iid in seen:
+            fail("featured", f"featured path lists {iid} twice")
+        seen.add(iid)
+        if not (it.get("why") or "").strip():
+            fail("featured", f"featured {iid}: no text")
+        entries.append((iid, it.get("why") or ""))
+    for where, text in entries:
+        rest = text
+        for m in re.finditer(r"\b[Pp]rojects?\s+(\d\d(?:(?:,\s*|\s+and\s+)\d\d)*)\b(?!\s+" + COUNT_NOUN + ")", text):
+            for ref in re.findall(r"\d\d", m.group(1)):
+                if ref not in by_id:
+                    fail("featured", f"featured {where}: names unknown project {ref}")
+            rest = rest.replace(m.group(0), " ")
+        for pat in IDENTIFIERS:
+            rest = re.sub(pat, " ", rest)
+        for n in re.findall(r"\d+", rest):
+            fail("featured", f"featured {where}: hand-typed number {n}; let the explorer add it from the manifest")
+        for m in re.finditer(r"\b(" + NUMBER_WORD + r")\s+(?:\w+\s+){0,2}?" + COUNT_NOUN, rest, re.I):
+            fail("featured", f"featured {where}: hand-typed count '{m.group(0)}'")
 
 
 def main() -> int:
@@ -107,17 +147,7 @@ def main() -> int:
         if p["inference"] == "unclassified":
             fail("inference", f"{pid}: model client found in code; classify by hand")
 
-    fp = data.get("featured_path", {})
-    number_words = r"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|hundred)\b"
-    for where, text in [("about", fp.get("about") or "")] + [(it["id"], it["why"]) for it in fp.get("items", [])]:
-        if where != "about" and where not in by_id:
-            fail("featured", f"featured path names unknown id {where}")
-        # Curated prose may name a project as "project NN"; any other number must come from the manifest.
-        for n in re.findall(r"\d+", re.sub(r"\b[Pp]roject (\d\d)\b", "", text)):
-            if True:
-                fail("featured", f"featured {where}: hand-typed number {n}; let the explorer add it from the manifest")
-        for w in re.findall(number_words, text, re.I):
-            fail("featured", f"featured {where}: hand-typed count '{w}'")
+    check_featured(data.get("featured_path", {}), by_id)
 
     c = data["counts"]
     recount = {
