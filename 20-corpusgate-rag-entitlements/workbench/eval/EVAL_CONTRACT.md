@@ -79,3 +79,4 @@ Recorded here and committed before the first gated run:
 
 - v1 2026-12-19: created from the owner's direction of 2026-12-19.
 - 2026-12-20: section 7 identifiers recorded before the first gated run (D-37). No threshold, definition or case changed.
+- 2026-12-20 01:54Z: gated stub run started and paused at 93 of 160 rows for the owner's cost checkpoint; no real run started. Whether it can be resumed, and the conditions for doing so, are recorded in `runs/paired/set3_stub/RESUME.md`. The candidate, cases, configuration and scoring are unchanged.
