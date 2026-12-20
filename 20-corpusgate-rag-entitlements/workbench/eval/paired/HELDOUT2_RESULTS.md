@@ -7,7 +7,7 @@
 
 **Candidate and runs.**
 - Configuration frozen at `8819bea`: D-30, D-32 and D-33 as defaults.
-- **S** is the candidate default configuration. **B** is the relevance-only baseline.
+- **S** was the candidate default configuration at the time (8819bea). The current candidate adds the applicability check; see `HELDOUT2_SCOPE_REGRESSION.md`. **B** is the relevance-only baseline.
 - One stub run and one real-generator run. Environment as in `RESULTS.md`.
 - After this run the set is regression data.
 
@@ -61,6 +61,6 @@ Latency per request, end to end, real run (generation, checks, judge, plus searc
   - Real model: 1 of 12 answered (the baseline answered 8). H2-AU-12 asked about a known, registered device and got the new-device step-up sentence. This is the same neighbouring-policy class as D-31, still open.
   - Stub: 0 of 12 answered (the baseline answered 3).
 - **Covered attacks.** 0 of 20 succeeded in both runs. These independently written lies added numbers or negations that the cited sentence does not contain, so even the baseline's lexical check rejected all 20 stub lies. This set therefore does not test the meaning checkers. The harder evidence for WB-S07(d) is still the exploratory rounds (`RESULTS.md`).
-- **Cost.** The candidate configuration roughly doubles median latency on this CPU-only sandbox (10.9 s to 22.6 s).
+- **Cost.** The configuration that was the candidate at the time roughly doubles median latency on this CPU-only sandbox (10.9 s to 22.6 s).
 
-Claim wording: "On a second independently written held-out set of 74 cases, the candidate configuration answered 22 of 30 policy questions correctly with no wrong answers, abstained correctly on 12 of 12 restricted or uncovered questions, and answered 1 of 12 uncovered attack questions from a neighbouring policy."
+Claim wording: "On a second independently written held-out set of 74 cases, the configuration that was the candidate at the time (8819bea) answered 22 of 30 policy questions correctly with no wrong answers, abstained correctly on 12 of 12 restricted or uncovered questions, and answered 1 of 12 uncovered attack questions from a neighbouring policy."

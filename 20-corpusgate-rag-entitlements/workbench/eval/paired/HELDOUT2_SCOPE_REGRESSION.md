@@ -24,4 +24,4 @@ Ten cases changed:
 
 The trade-off is with the owner; the decision is pending. The thresholds have not been changed.
 
-Latency percentiles use `summarize.pct()` for both columns (nearest rank, sorted index 70 of 75 rows). An earlier version of this table gave 40.6 s for the S p95 (index 69); corrected after checker round 12 (F12-03).
+Latency percentiles use `summarize.pct()` for both columns (nearest rank, sorted index 70 of 74 rows). An earlier version of this table gave 40.6 s for the S p95 (index 69); corrected after checker round 12 (F12-03).

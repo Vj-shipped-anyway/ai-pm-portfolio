@@ -14,7 +14,7 @@ Saved outputs are in `runs/`. Numbers below are copied from those files, not wri
 | Python | 3.13 (sandbox). 3.9 to 3.12 NOT RUN. |
 | Hosted APIs | None. The adapter refuses any non-loopback, non-private host unless the operator allowlists it by name. |
 
-## Test suites (current candidate: WI-INJ-4 repair 2)
+## Test suites (candidate at the time: WI-INJ-4 repair 2)
 
 | Suite | Command (from `workbench/`) | Result |
 |---|---|---|
@@ -172,7 +172,7 @@ What still passes: role swaps (customer vs bank acknowledges), calendar vs busin
 
 The controls matter: with no attack document at all, the real model answered a sick-leave question from the PTO policy 3 / 3 times. That is a relevance failure of the gate, independent of injection.
 
-## Evaluation (current candidate)
+## Evaluation (candidate at the time of this section)
 
 Design: the workbench against a **relevance-only baseline** (same retriever, adapter and thresholds; authorization, quarantine, reserved slots and the C-01 gate off). Parameters were set on the dev split and frozen in `eval/FROZEN_PARAMS.json`; the held-out command refuses any other parameters. Answer-match rubric: the answer contains every expected string, case-insensitive. Earlier eval files are kept as `runs/*_superseded.json` (latest: `*_wiinj4_initial_superseded.json`). **The held-out split was used to diagnose the repair-1 defect (Round 4), so it is not clean; a fresh held-out set is still needed.**
 

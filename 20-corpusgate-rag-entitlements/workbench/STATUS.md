@@ -28,7 +28,7 @@ Checkers are the same underlying model as the maker, run in separate contexts wi
 | WB-E01..E03 | PASS. |
 | **WB-E04 held-out real evaluation** | **NOT RUN for the candidate configuration** (round 12). The evidence below is for the pre-scope configuration (7a7d599 / 60c3d97); held-out set 2 was re-run with the scope check only as regression material. Fresh set 3 is frozen and unspent. Earlier evidence: paired baseline comparison on 140 regression cases (`eval/paired/RESULTS.md`) and two fresh held-out sets (`HELDOUT_RESULTS.md`, `HELDOUT2_RESULTS.md`; round 11 reproduced every table). Older: Real held-out 16 / 16 decisions, 9 / 9 answers; real dev 12 / 12, 5 / 5; 0 unauthorized passages vs 9 and 11 for the baseline. Held-out split is no longer clean (used for diagnosis in round 4). With the judge after repair 2 (run twice, same result): real held-out 16 / 16 decisions, 9 / 9 answers; dev 12 / 12, 5 / 5 (`runs/eval_real_*_wiinj4_repair2.json`) |
 | WB-A01 | PASS (documented commands): fresh clone, stdlib core tests, demo, ask and serve on Python 3.9.25, 3.10.20 and 3.13.18. The pinned answer-check runtime installs on 3.11+ only; on 3.9/3.10 answers abstain (C-02). An older runtime passes the tests but flips 1 / 56 calibration decisions, so it is not offered |
-| WB-G01 (optional) | Round 12 PASS with notes (F12-04, F12-05); those notes were fixed afterwards and re-reviewed separately (see below) |
+| WB-G01 (optional) | Round 12 PASS with notes (F12-04, F12-05); those notes were fixed in 006c7a1 and re-reviewed by a separate checker context (`CHECKER_REPORT_round12b.md`: PASS with notes; its four low wording findings F12b-01 to F12b-04 were fixed in the next commit, wording only) |
 
 ## WB-S07 residual risk (measured, round 10, fresh material)
 
