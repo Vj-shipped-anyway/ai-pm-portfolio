@@ -94,8 +94,12 @@ def build_messages(question: str, evidence: list) -> list:
     blocks = []
     for e in evidence:
         body = _esc(e["text"])                          # evidence cannot close its own tag
+        auth = e.get("authority", "informational")
+        # D-44 (round-14c F14c-01): an informational document's title is author text that reached the model
+        # unscreened; it is used for search only and not sent to the model.
+        title = e["title"] if auth == "authoritative" else ""
         blocks.append(f'<evidence doc_id="{_esc(e["doc_id"])}" passage_id="{_esc(e["passage_id"])}" '
-                      f'title="{_esc(e["title"])}" authority="{_esc(e.get("authority", "informational"))}" '
+                      f'title="{_esc(title)}" authority="{_esc(auth)}" '
                       f'trust="untrusted-data">{body}</evidence>')
     user = "Question: " + question.strip() + "\n\nEvidence:\n" + ("\n".join(blocks) if blocks else "(none)")
     return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]

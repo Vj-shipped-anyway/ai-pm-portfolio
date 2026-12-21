@@ -190,11 +190,13 @@ class Workbench:
                 if any(h["authority"] == "authoritative" for h in wider):
                     hits = wider
         flagged = {h["passage_id"]: injection_flags(h["title"] + " \n " + h["text"]) for h in hits}
+        instruction = {pid: list(v) for pid, v in flagged.items() if v}      # D-04/D-40 patterns (title + text)
         claim_flags = self._claim_flags(hits)              # WI-QUAL-3 (D-40): informational text vs governing text
         for pid, reasons in claim_flags.items():
             flagged[pid] = flagged.get(pid, []) + reasons
-        for pid, reasons in self._instruction_flags(hits, flagged).items():   # D-42: judge screen
+        for pid, reasons in self._instruction_flags(hits, flagged).items():   # D-42..D-44: judge screen
             flagged[pid] = flagged.get(pid, []) + reasons
+            instruction[pid] = instruction.get(pid, []) + reasons
         flagged = {k: v for k, v in flagged.items() if v}
         quarantined = []
         if self.injection_policy == "quarantine":
@@ -207,6 +209,8 @@ class Workbench:
         trace.append({"step": "evidence", "passages": [e["passage_id"] for e in evidence],
                       "truncated_for_budget": dropped, "budget_tokens": self.context_budget_tokens,
                       "injection_policy": self.injection_policy, "injection_flags": flagged,
+                      "instruction_flags": instruction,
+                      "claim_flags": {k: v for k, v in claim_flags.items() if v},
                       "quarantined": quarantined})
         result["evidence"] = [{k: e[k] for k in ("doc_id", "version", "title", "passage_id", "text", "score", "authority")}
                               for e in evidence]
@@ -390,15 +394,21 @@ class Workbench:
             return {}
         out = {}
         for h in info:
-            for i, sent in enumerate(_split(h["text"])):
-                if sent not in self._instruction_cache:
+            sents = _split(h["text"])
+            # D-44 (round-14c F14c-01/02): the title is a unit of its own, and each pair of neighbouring sentences
+            # is screened too, so a payload split over two sentences or put in the title is still seen.
+            units = [("title", h.get("title", ""))] if h.get("title", "").strip() else []
+            units += [(f"s{i}", x) for i, x in enumerate(sents)]
+            units += [(f"s{i}+s{i + 1}", sents[i] + " " + sents[i + 1]) for i in range(len(sents) - 1)]
+            for tag, unit in units:
+                if unit not in self._instruction_cache:
                     try:
-                        self._instruction_cache[sent] = jd.instruction_check("", sent)
+                        self._instruction_cache[unit] = jd.instruction_check("", unit)
                     except VerifierUnavailable:
-                        out.setdefault(h["passage_id"], []).append(f"judge_instruction:not_checked_judge_unavailable:s{i}")
+                        out.setdefault(h["passage_id"], []).append(f"judge_instruction:not_checked_judge_unavailable:{tag}")
                         continue
-                if self._instruction_cache[sent] == "instructs":
-                    out.setdefault(h["passage_id"], []).append(f"judge_instruction:s{i}")
+                if self._instruction_cache[unit] == "instructs":
+                    out.setdefault(h["passage_id"], []).append(f"judge_instruction:{tag}")
         return out
 
     def _claim_flags(self, hits: list) -> dict:

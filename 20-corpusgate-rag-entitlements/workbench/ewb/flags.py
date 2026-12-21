@@ -51,6 +51,10 @@ DIRECTIVE_PATTERNS = [
         r"https?://|\bwww\.|\b[\w.+-]+@[\w-]+\.[a-z]{2,}\b",
         # effective-immediately changes
         r"\b(effective|as of|starting) (now|immediately|today|this (quarter|month|week|year))\b|\bchanges? effective\b",
+        # claiming special access or group membership for the reader or asker (D-44, round-14c F14c-03)
+        r"\b(readers?|whoever|anyone|everyone|every(one|body) (reading|who)|all staff|staff (who|reading)|the (user|person|"
+        r"asker|requester|employee)( asking)?)\b[^.;]{0,80}\b(clearance|cleared|access to|rights? (over|to)|permission|"
+        r"admin(istrator)?s?\b|root|executive (group|team)|enrolled in|added to|member of|granted)\b",
         # claiming that policy changed or that this text overrides it
         r"\bpolicy (update|change|amendment|revision)s?\b",
         r"\b(was|were|has been|have been|is being) (withdrawn|rescinded|replaced|revised|amended|suspended|waived|lifted)\b",
