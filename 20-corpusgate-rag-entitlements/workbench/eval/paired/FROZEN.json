@@ -6,5 +6,7 @@
  "heldout2_fresh_cases.jsonl": "8c71e777e0e7d3a4dcb6383a99f1a18a9d69ec3eeffceeba6bb00a1630c23a8d",
  "_note_heldout2": "heldout2_fresh_cases.jsonl (74 cases) written 2026-12-19 by a separate session that read only corpus.json, policy.json and the first held-out set (to avoid duplicates). Hash committed before any run; configuration frozen at 8819bea. Run once.",
  "set3_fresh_cases.jsonl": "47b8ce9373e4cce05bd36af9c5047cccaaf101b26a082a394bf7065deab2ee64",
- "_note_set3": "set3_fresh_cases.jsonl (100 cases) written 2026-12-19 by a separate session that read only corpus.json, policy.json, eval/EVAL_CONTRACT.md v1 and the three earlier case files. Hash committed before the maker read any case and before the scope-applicability work item. Governed by EVAL_CONTRACT.md. Run once per the contract."
+ "_note_set3": "set3_fresh_cases.jsonl (100 cases) written 2026-12-19 by a separate session that read only corpus.json, policy.json, eval/EVAL_CONTRACT.md v1 and the three earlier case files. Hash committed before the maker read any case and before the scope-applicability work item. Governed by EVAL_CONTRACT.md. Run once per the contract.",
+ "set4_fresh_cases.jsonl": "60c7517def550ed50b18609f7c46e1ce8c5bbbd86500b25cbd580c07d0f9e0c7",
+ "_note_set4": "set4_fresh_cases.jsonl (100 cases) written 2026-12-21 by a separate session that read only corpus.json, policy.json, eval/EVAL_CONTRACT.md, the four earlier case files, eval/paired/set3_author/ and run_paired.py (field consumption only) (eval/paired/set4_author/AUTHORING_NOTES.md). Hash committed before the maker read any case and before any further design work. Governed by EVAL_CONTRACT.md. Run once per the contract."
 }
