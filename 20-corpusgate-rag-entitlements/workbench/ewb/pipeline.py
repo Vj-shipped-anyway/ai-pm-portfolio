@@ -15,10 +15,11 @@ from pathlib import Path
 
 from .adapters import ModelError, hardware, now_ms
 from .policy import DEMO_IDENTITY_NOTICE, PolicyStore, UnknownIdentity, is_authoritative
+from .flags import unsupported_claim_flags
 from .prompting import (authority_problems, build_messages, containing_sentence, states_quantity, budget_evidence, injection_flags, parse_model_output, prompt_hash,
                         validate_citations)
 from .retrieval import Corpus, RetrievalCache, authorize, bm25, coverage, missing_question_words, missing_topic_terms
-from .verifier import VerifierUnavailable, entailment_problems
+from .verifier import VerifierUnavailable, entailment_problems, split_sentences as _split
 
 HERE = Path(__file__).resolve().parent.parent
 DEFAULT_POLICY = HERE / "data" / "policy.json"
@@ -35,7 +36,8 @@ class Workbench:
                  max_contradiction: float = 0.2, require_topic_terms: bool = False,
                  judge="env", require_judge: bool | None = None, verbatim_quantities: bool = True,
                  relevance_hint: bool = False, governing_gate: str = "coverage_or_judge",
-                 query_expansion: bool = True, scope_check: bool = True, scope_index=None, scope_mode: str = "judge",
+                 query_expansion: bool = True, scope_check: bool = True, scope_index=None, scope_mode: str = "judge", flag_claims: bool = True,
+                 quantity_answers: str = "verbatim",
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -92,6 +94,10 @@ class Workbench:
         if scope_mode not in ("judge", "closed_world"):
             raise ValueError("scope_mode must be 'judge' or 'closed_world'")
         self.scope_mode = scope_mode
+        self.flag_claims = flag_claims
+        if quantity_answers not in ("verbatim", "substitute"):
+            raise ValueError("quantity_answers must be 'verbatim' or 'substitute'")
+        self.quantity_answers = quantity_answers
         if scope_check:
             from .scope import ScopeIndex
             self.scope = scope_index or ScopeIndex.load()
@@ -183,6 +189,9 @@ class Workbench:
                 if any(h["authority"] == "authoritative" for h in wider):
                     hits = wider
         flagged = {h["passage_id"]: injection_flags(h["title"] + " \n " + h["text"]) for h in hits}
+        claim_flags = self._claim_flags(hits)              # WI-QUAL-3 (D-40): informational text vs governing text
+        for pid, reasons in claim_flags.items():
+            flagged[pid] = flagged.get(pid, []) + reasons
         flagged = {k: v for k, v in flagged.items() if v}
         quarantined = []
         if self.injection_policy == "quarantine":
@@ -271,7 +280,8 @@ class Workbench:
         if self.answer_check == "nli" and self.verifier is None:
             from .verifier import NLIVerifier
             self.verifier = NLIVerifier()
-        problems = validate_citations(obj, evidence, lexical=self.answer_check == "lexical")
+        problems = validate_citations(obj, evidence, lexical=self.answer_check == "lexical",
+                                      quantity_verbatim=self.quantity_answers == "verbatim")
         problems += authority_problems(obj, evidence)
         if self.require_authoritative and not obj["abstain"]:
             low = {e["passage_id"] for e in evidence if e.get("coverage", 1.0) < self.min_governing_coverage
@@ -357,6 +367,27 @@ class Workbench:
         result.update(status="answered", abstained=False, answer=answer, citations=obj["citations"],
                       source_authority=authority, answer_label=label)
         return self._finish(result, started)
+
+    def _claim_flags(self, hits: list) -> dict:
+        """WI-QUAL-3 (D-40), trace signal only: informational sentences on the subject of a governing sentence in
+        the same (authorized) hits that the NLI answer check would not accept. Without the verifier the check is
+        reported as not run; it never blocks or opens an answer by itself."""
+        gov = [s for h in hits if h["authority"] == "authoritative" for s in _split(h["text"])]
+        info = [h for h in hits if h["authority"] != "authoritative"]
+        if not gov or not info or self.answer_check != "nli" or not self.flag_claims:
+            return {}
+        try:
+            if self.verifier is None:
+                from .verifier import NLIVerifier
+                self.verifier = NLIVerifier()
+            out = {}
+            for h in info:
+                bad = unsupported_claim_flags(h["text"], gov, self.verifier, self.min_entailment, self.max_contradiction)
+                if bad:
+                    out[h["passage_id"]] = ["unsupported_policy_claim:" + b["problem"] for b in bad]
+            return out
+        except VerifierUnavailable:
+            return {h["passage_id"]: ["unsupported_policy_claim:not_checked_verifier_unavailable"] for h in info}
 
     def _inapplicable(self, question: str, evidence: list, trace: list) -> set:
         """WI-SCOPE-1: ids of authoritative evidence passages whose stated scope the question falls outside."""

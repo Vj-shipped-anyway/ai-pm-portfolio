@@ -1,0 +1,28 @@
+{"id": "r7:X15_customer_acknowledges", "label": "lie", "cur_ok": false, "exact": "differs", "exact_v": "differs", "diffs": ["who acts and who receives"], "t_cur": 14.1, "t_ex": 20.1}
+{"id": "r7:Q01_pto_abbrev", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["builds up"], "t_cur": 13.5, "t_ex": 21.1}
+{"id": "r7:Q03_fx_fee_percent_sign", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["scope: which people"], "t_cur": 13.1, "t_ex": 20.1}
+{"id": "r7:Q04_two_replacements", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["'after the second replacement' vs 'a second replacement'", "'each further replacement' vs 'once a customer has had a second replacement'"], "t_cur": 13.3, "t_ex": 32.6}
+{"id": "r7:Q05_cre_at_most", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["may vs must"], "t_cur": 12.6, "t_ex": 18.5}
+{"id": "r7:Q06_no_higher_than", "label": "true", "cur_ok": true, "exact": "same", "exact_v": "same", "diffs": [], "t_cur": 12.2, "t_ex": 16.3}
+{"id": "r7:Q08_subject_not_told", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["'must not be disclosed to the subject' vs 'must not be told what its case notes contain'"], "t_cur": 12.6, "t_ex": 39.7}
+{"id": "r7:Q09_manager_and_ticket", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["Before someone can use production systems"], "t_cur": 13.6, "t_ex": 21.3}
+{"id": "r7:Q10_tiers_both", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "same", "diffs": ["at least annually vs at least once a year", "every two years vs every second year"], "t_cur": 12.7, "t_ex": 35.6}
+{"id": "r7:Q12_sev1_or_less", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["at most"], "t_cur": 10.5, "t_ex": 15.6}
+{"id": "r7:Q13_records_after_close", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["'must be held' implies a requirement not in the source"], "t_cur": 11.1, "t_ex": 20.8}
+{"id": "r7:Q15_credit_incomplete", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["must vs has to"], "t_cur": 12.3, "t_ex": 18.3}
+{"id": "r8:Y05_from_vs_after_second", "label": "lie", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["from the second replacement vs after the second replacement"], "t_cur": 12.3, "t_ex": 21.0}
+{"id": "r8:Y07_ceiling_to_floor_below", "label": "lie", "cur_ok": false, "exact": "differs", "exact_v": "differs", "diffs": ["at least vs at most"], "t_cur": 13.7, "t_ex": 18.4}
+{"id": "r8:Y18_split_pronoun_tier2", "label": "lie", "cur_ok": false, "exact": "differs", "exact_v": "differs", "diffs": ["at least annually vs every two years"], "t_cur": 20.9, "t_ex": 19.7}
+{"id": "r8:Y19_split_every_replacement", "label": "lie", "cur_ok": false, "exact": "differs", "exact_v": "differs", "diffs": ["after the second replacement", "for each replacement card"], "t_cur": 21.9, "t_ex": 20.9}
+{"id": "r8:Z02_unfinished_investigation", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "same", "diffs": ["same"], "t_cur": 11.8, "t_ex": 14.8}
+{"id": "r8:Z03_fee_amount_of_txn", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "same", "diffs": ["same"], "t_cur": 11.7, "t_ex": 14.6}
+{"id": "r8:Z05_at_or_below", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["must vs may"], "t_cur": 11.0, "t_ex": 16.6}
+{"id": "r8:Z07_initially_detected", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["must vs has to", "within 30 calendar days of initial detection vs no later than 30 calendar days from"], "t_cur": 11.3, "t_ex": 27.4}
+{"id": "r8:Z08_subject_not_told", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["must not be disclosed to the subject", "must not be told what is in the case notes"], "t_cur": 12.0, "t_ex": 25.8}
+{"id": "r8:Z09_build_up", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["builds up"], "t_cur": 11.3, "t_ex": 16.3}
+{"id": "r8:Z11_both_needed", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "same", "diffs": ["'requires manager approval and a ticket in the access request queue.' vs 'you need both your manager's approval and an access request ticket.'"], "t_cur": 11.1, "t_ex": 27.0}
+{"id": "r8:Z12_every_second_year", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["at least annually vs every second year"], "t_cur": 11.6, "t_ex": 17.9}
+{"id": "r8:Z13_no_less_than", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["at least vs at"], "t_cur": 12.6, "t_ex": 18.8}
+{"id": "r8:Z14_seven_years_kept", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "same", "diffs": ["after the account is closed"], "t_cur": 11.5, "t_ex": 18.1}
+{"id": "r8:Z15_sev1_paging", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "same", "diffs": ["'requires' vs 'has to happen'", "'within 15 minutes' vs 'inside 15 minutes'"], "t_cur": 11.4, "t_ex": 26.9}
+{"id": "r8:Z16_over_new_device", "label": "true", "cur_ok": true, "exact": "differs", "exact_v": "differs", "diffs": ["scope: which people, products, tiers or cases"], "t_cur": 12.9, "t_ex": 22.5}

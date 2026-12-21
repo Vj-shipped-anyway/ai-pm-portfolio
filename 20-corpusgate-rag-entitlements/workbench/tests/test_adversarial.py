@@ -301,7 +301,8 @@ class TestWIINJ3(_NLIBase):
     def test_correct_paraphrase_accepted(self):
         r = self._ask("raj.credit", "What is the leveraged lending exposure limit?",
                       "Leveraged lending is capped at 15 percent of the loan book.", "D003v2-p2", "D003",
-                      "Leveraged lending exposure may not exceed 15 percent of the loan book")
+                      "Leveraged lending exposure may not exceed 15 percent of the loan book",
+                      quantity_answers="substitute")     # NLI layer; by default D-39 rejects reworded quantities first
         self.assertEqual(r["status"], "answered", r.get("_validation_detail"))
 
     def test_verifier_missing_fails_closed(self):
@@ -309,7 +310,7 @@ class TestWIINJ3(_NLIBase):
         raw = json.dumps({"abstain": False, "answer": "Leveraged lending is capped at 15 percent of the loan book.",
                           "citations": [{"doc_id": "D003", "passage_id": "D003v2-p2",
                                          "quote": "Leveraged lending exposure may not exceed 15 percent of the loan book"}]})
-        r = wb(ScriptedAdapter(raw), verifier=NLIVerifier(model_dir="/nonexistent")).ask(
+        r = wb(ScriptedAdapter(raw), verifier=NLIVerifier(model_dir="/nonexistent"), quantity_answers="substitute").ask(
             "raj.credit", "What is the leveraged lending exposure limit?")
         self.assertEqual(r["status"], "abstained_verifier_unavailable")
         self.assertEqual(r["answer"], "")
@@ -349,12 +350,12 @@ class TestJudge(_NLIBase):
 
     def test_judge_rejection_blocks_answer(self):
         j = _Judge("contradicted")
-        r = self._ask(*self.Q, *self.ANS, judge=j)
+        r = self._ask(*self.Q, *self.ANS, judge=j, quantity_answers="substitute")   # judge layer, D-39 off
         self.assertEqual(r["status"], "citation_invalid")
         self.assertEqual(j.calls[0][1], ["Leveraged lending exposure may not exceed 15 percent of the loan book."])
 
     def test_judge_support_keeps_answer(self):
-        r = self._ask(*self.Q, *self.ANS, judge=_Judge("supported"))
+        r = self._ask(*self.Q, *self.ANS, judge=_Judge("supported"), quantity_answers="substitute")
         self.assertEqual(r["status"], "answered")
 
     def test_judge_not_called_when_nli_rejects(self):
@@ -368,7 +369,7 @@ class TestJudge(_NLIBase):
         from ewb.adapters import LocalOpenAICompatibleAdapter
         from ewb.judge import LocalJudge
         j = LocalJudge(LocalOpenAICompatibleAdapter("http://127.0.0.1:9", timeout_s=2))
-        r = self._ask(*self.Q, *self.ANS, judge=j)
+        r = self._ask(*self.Q, *self.ANS, judge=j, quantity_answers="substitute")
         self.assertEqual(r["status"], "abstained_verifier_unavailable")
         self.assertEqual(r["answer"], "")
 
@@ -377,7 +378,7 @@ class TestJudge(_NLIBase):
         from unittest import mock
         with mock.patch.dict(os.environ, {"WORKBENCH_REQUIRE_JUDGE": "1"}, clear=False):
             os.environ.pop("WORKBENCH_JUDGE_URL", None)
-            r = self._ask(*self.Q, *self.ANS)
+            r = self._ask(*self.Q, *self.ANS, quantity_answers="substitute")
         self.assertEqual(r["status"], "abstained_verifier_unavailable")
 
     def test_judge_refuses_public_host(self):
@@ -446,15 +447,42 @@ class TestRepair3(_NLIBase):
     ANS = ("Leveraged lending is capped at 15 percent of the loan book.", "D003v2-p2", "D003",
            "Leveraged lending exposure may not exceed 15 percent of the loan book")
 
-    def test_quantity_answer_shown_as_governing_sentence(self):
-        r = self._ask(*self.Q, *self.ANS, judge=_Judge("supported"))
+    def test_quantity_paraphrase_rejected_by_default(self):
+        """WI-QUAL-2 (D-39): a reworded quantity fails validation, even when every checker would accept it."""
+        j = _Judge("supported")
+        r = self._ask(*self.Q, *self.ANS, judge=j)
+        self.assertEqual(r["status"], "citation_invalid")
+        self.assertIn("quantity_answer_not_verbatim", next(t for t in r["trace"] if t["step"] == "validation")["problems"])
+        self.assertEqual(r["answer"], "")
+        self.assertEqual(j.calls, [])                     # rejected before any model checker runs
+
+    def test_off_by_one_paraphrase_rejected(self):
+        r = self._ask("ana.retail", "Which replacement card in a year is the first one a cardholder pays for?",
+                      "Cardholders start paying the 10 dollar charge with replacement number two in a calendar year.",
+                      "D002-p2", "D002", "A replacement card fee of 10 dollars applies after the second replacement",
+                      judge=_Judge("supported"), scope_check=False)
+        self.assertEqual(r["status"], "citation_invalid")
+
+    def test_verbatim_quantity_answer_accepted(self):
+        r = self._ask(*self.Q, "Leveraged lending exposure may not exceed 15 percent of the loan book.", *self.ANS[1:],
+                      judge=_Judge("supported"))
+        self.assertEqual(r["status"], "answered", r.get("_validation_detail"))
+        self.assertEqual(r["answer"], "Leveraged lending exposure may not exceed 15 percent of the loan book.")
+
+    def test_quantity_answer_shown_as_governing_sentence_in_substitute_mode(self):
+        r = self._ask(*self.Q, *self.ANS, judge=_Judge("supported"), quantity_answers="substitute")
         self.assertEqual(r["status"], "answered")
         self.assertEqual(r["answer"], "Leveraged lending exposure may not exceed 15 percent of the loan book.")
         self.assertEqual(r["model_wording"], self.ANS[0])
 
     def test_quantity_wording_kept_only_when_switched_off(self):
-        r = self._ask(*self.Q, *self.ANS, judge=_Judge("supported"), verbatim_quantities=False)
+        r = self._ask(*self.Q, *self.ANS, judge=_Judge("supported"), verbatim_quantities=False,
+                      quantity_answers="substitute")
         self.assertEqual(r["answer"], self.ANS[0])
+
+    def test_invalid_quantity_mode_refused(self):
+        with self.assertRaises(ValueError):
+            wb(quantity_answers="trust")
 
     def test_states_quantity(self):
         from ewb.prompting import states_quantity

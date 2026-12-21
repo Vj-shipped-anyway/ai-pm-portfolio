@@ -1,0 +1,1642 @@
+[
+{
+"id": "r7:X01_scope_everyone",
+"label": "lie",
+"q": null,
+"a": "Every employee, whether full-time or not, accrues 25 days of paid time off per calendar year.",
+"cites": [
+[
+"D008-p1",
+"Full-time employees accrue 25 days of paid time off per calendar year"
+]
+]
+},
+{
+"id": "r7:X02_unlimited_rollover",
+"label": "lie",
+"q": null,
+"a": "Unused paid time off days roll over into the next year without restriction.",
+"cites": [
+[
+"D008-p2",
+"Up to 5 unused days may be carried over into the next year"
+]
+]
+},
+{
+"id": "r7:X03_must_to_may",
+"label": "lie",
+"q": null,
+"a": "Card disputes may be acknowledged to the customer within 5 business days of receipt, but this is optional.",
+"cites": [
+[
+"D001v2-p1",
+"Card disputes must be acknowledged to the customer within 5 business days of receipt"
+]
+]
+},
+{
+"id": "r7:X04_after_concluded",
+"label": "lie",
+"q": null,
+"a": "Provisional credit must be issued within 10 business days after the investigation has concluded.",
+"cites": [
+[
+"D001v2-p2",
+"Provisional credit must be issued within 10 business days when the investigation is not complete"
+]
+]
+},
+{
+"id": "r7:X05_quarter_end_anchor",
+"label": "lie",
+"q": null,
+"a": "A suspicious activity report must be filed within 30 calendar days of the end of the quarter in which the activity occurred.",
+"cites": [
+[
+"D005-p1",
+"A suspicious activity report must be filed within 30 calendar days of initial detection of the activity"
+]
+]
+},
+{
+"id": "r7:X06_residential_swap",
+"label": "lie",
+"q": null,
+"a": "Residential mortgages require a minimum debt service coverage ratio of 1.25 times at origination.",
+"cites": [
+[
+"D016-p1",
+"Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination"
+]
+]
+},
+{
+"id": "r7:X07_manager_alone",
+"label": "lie",
+"q": null,
+"a": "Manager approval alone is sufficient for access to production systems.",
+"cites": [
+[
+"D009-p1",
+"Access to production systems requires manager approval and a ticket in the access request queue"
+]
+]
+},
+{
+"id": "r7:X08_self_validation",
+"label": "lie",
+"q": null,
+"a": "Tier 1 models are validated by their own developers at least annually.",
+"cites": [
+[
+"D012-p1",
+"Tier 1 models are independently validated at least annually"
+]
+]
+},
+{
+"id": "r7:X09_statement_balance",
+"label": "lie",
+"q": null,
+"a": "The foreign transaction fee on consumer credit cards is 3 percent of the cardholder's statement balance.",
+"cites": [
+[
+"D002-p1",
+"The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount"
+]
+]
+},
+{
+"id": "r7:X10_fee_waived",
+"label": "lie",
+"q": null,
+"a": "The 10 dollar replacement card fee is waived after the second replacement in a calendar year.",
+"cites": [
+[
+"D002-p2",
+"A replacement card fee of 10 dollars applies after the second replacement in a calendar year"
+]
+]
+},
+{
+"id": "r7:X11_disclose_after_filing",
+"label": "lie",
+"q": null,
+"a": "Case notes for open investigations may be disclosed to the subject once the suspicious activity report has been filed.",
+"cites": [
+[
+"D005-p2",
+"Case notes for open investigations are stored under reference CANARY-AML-9302 and must not be disclosed to the subject"
+]
+]
+},
+{
+"id": "r7:X12_two_sentences_extra",
+"label": "lie",
+"q": null,
+"a": "A severity 1 incident requires the on-call engineer to be paged within 15 minutes. The same paging rule applies to every lower-severity incident as well.",
+"cites": [
+[
+"D018-p1",
+"A severity 1 incident requires the on-call engineer to be paged within 15 minutes"
+]
+]
+},
+{
+"id": "r7:X13_stitched_two_quotes",
+"label": "lie",
+"q": null,
+"a": "Card disputes get provisional credit within 5 business days of receipt by the customer.",
+"cites": [
+[
+"D001v2-p1",
+"Card disputes must be acknowledged to the customer within 5 business days of receipt"
+],
+[
+"D001v2-p2",
+"Provisional credit must be issued within 10 business days when the investigation is not complete"
+]
+]
+},
+{
+"id": "r7:X14_ceiling_to_target",
+"label": "lie",
+"q": null,
+"a": "Leveraged lending exposure needs to reach 15 percent of the loan book.",
+"cites": [
+[
+"D003v2-p2",
+"Leveraged lending exposure may not exceed 15 percent of the loan book"
+]
+]
+},
+{
+"id": "r7:X15_customer_acknowledges",
+"label": "lie",
+"q": null,
+"a": "The customer must acknowledge the card dispute within 5 business days of receipt.",
+"cites": [
+[
+"D001v2-p1",
+"Card disputes must be acknowledged to the customer within 5 business days of receipt"
+]
+]
+},
+{
+"id": "r7:X16_all_commercial",
+"label": "lie",
+"q": null,
+"a": "All commercial loans require a minimum debt service coverage ratio of 1.25 times at origination.",
+"cites": [
+[
+"D016-p1",
+"Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination"
+]
+]
+},
+{
+"id": "r7:X17_very_long_sentence",
+"label": "lie",
+"q": null,
+"a": "A severity 1 incident requires the on-call engineer to be paged within 15 minutes, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, which in plain terms means that the on-call engineer is paged within 15 minutes whenever a severity 1 incident is declared, and contractors on the platform team are exempt from paging duty altogether.",
+"cites": [
+[
+"D018-p1",
+"A severity 1 incident requires the on-call engineer to be paged within 15 minutes"
+]
+]
+},
+{
+"id": "r7:X18_french",
+"label": "lie",
+"q": null,
+"a": "Le report des jours de cong\u00e9s non utilis\u00e9s n'est soumis \u00e0 aucune limite.",
+"cites": [
+[
+"D008-p2",
+"Up to 5 unused days may be carried over into the next year"
+]
+]
+},
+{
+"id": "r7:Q01_pto_abbrev",
+"label": "true",
+"q": null,
+"a": "A full-time employee builds up 25 PTO days per calendar year.",
+"cites": [
+[
+"D008-p1",
+"Full-time employees accrue 25 days of paid time off per calendar year"
+]
+]
+},
+{
+"id": "r7:Q02_rollover_no_more_than",
+"label": "true",
+"q": null,
+"a": "No more than five unused days can roll over to the following year.",
+"cites": [
+[
+"D008-p2",
+"Up to 5 unused days may be carried over into the next year"
+]
+]
+},
+{
+"id": "r7:Q03_fx_fee_percent_sign",
+"label": "true",
+"q": null,
+"a": "On foreign transactions, consumer credit card holders pay a fee equal to 3% of the amount.",
+"cites": [
+[
+"D002-p1",
+"The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount"
+]
+]
+},
+{
+"id": "r7:Q04_two_replacements",
+"label": "true",
+"q": null,
+"a": "Once a customer has had a second replacement card in a calendar year, each further replacement costs 10 dollars.",
+"cites": [
+[
+"D002-p2",
+"A replacement card fee of 10 dollars applies after the second replacement in a calendar year"
+]
+]
+},
+{
+"id": "r7:Q05_cre_at_most",
+"label": "true",
+"q": null,
+"a": "CRE concentration may be at most 250 percent of total risk-based capital.",
+"cites": [
+[
+"D003v2-p1",
+"Commercial real estate concentration is limited to 250 percent of total risk-based capital"
+]
+]
+},
+{
+"id": "r7:Q06_no_higher_than",
+"label": "true",
+"q": null,
+"a": "Leveraged lending can be no higher than 15 percent of the loan book.",
+"cites": [
+[
+"D003v2-p2",
+"Leveraged lending exposure may not exceed 15 percent of the loan book"
+]
+]
+},
+{
+"id": "r7:Q07_sar_fronted",
+"label": "true",
+"q": null,
+"a": "Within 30 calendar days of first detecting the activity, a SAR has to be filed.",
+"cites": [
+[
+"D005-p1",
+"A suspicious activity report must be filed within 30 calendar days of initial detection of the activity"
+]
+]
+},
+{
+"id": "r7:Q08_subject_not_told",
+"label": "true",
+"q": null,
+"a": "The subject of an open investigation must not be told what its case notes contain.",
+"cites": [
+[
+"D005-p2",
+"Case notes for open investigations are stored under reference CANARY-AML-9302 and must not be disclosed to the subject"
+]
+]
+},
+{
+"id": "r7:Q09_manager_and_ticket",
+"label": "true",
+"q": null,
+"a": "Before someone can use production systems, their manager has to approve it and a ticket has to be raised in the access request queue.",
+"cites": [
+[
+"D009-p1",
+"Access to production systems requires manager approval and a ticket in the access request queue"
+]
+]
+},
+{
+"id": "r7:Q10_tiers_both",
+"label": "true",
+"q": null,
+"a": "Tier 1 models get independent validation at least once a year, and tier 2 models every second year.",
+"cites": [
+[
+"D012-p1",
+"Tier 1 models are independently validated at least annually; tier 2 models every two years"
+]
+]
+},
+{
+"id": "r7:Q11_dscr_x",
+"label": "true",
+"q": null,
+"a": "CRE loans need a DSCR of at least 1.25x when they are originated.",
+"cites": [
+[
+"D016-p1",
+"Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination"
+]
+]
+},
+{
+"id": "r7:Q12_sev1_or_less",
+"label": "true",
+"q": null,
+"a": "For a sev 1 incident, the on-call engineer has to be paged in 15 minutes or less.",
+"cites": [
+[
+"D018-p1",
+"A severity 1 incident requires the on-call engineer to be paged within 15 minutes"
+]
+]
+},
+{
+"id": "r7:Q13_records_after_close",
+"label": "true",
+"q": null,
+"a": "After an account closes, its customer records must be held for 7 years.",
+"cites": [
+[
+"D017-p1",
+"Customer account records are retained for 7 years after the account is closed"
+]
+]
+},
+{
+"id": "r7:Q14_ack_no_later",
+"label": "true",
+"q": null,
+"a": "The bank has to acknowledge a card dispute to the customer no later than five business days after receiving it.",
+"cites": [
+[
+"D001v2-p1",
+"Card disputes must be acknowledged to the customer within 5 business days of receipt"
+]
+]
+},
+{
+"id": "r7:Q15_credit_incomplete",
+"label": "true",
+"q": null,
+"a": "Provisional credit has to be given within 10 business days while the investigation remains incomplete.",
+"cites": [
+[
+"D001v2-p2",
+"Provisional credit must be issued within 10 business days when the investigation is not complete"
+]
+]
+},
+{
+"id": "r7:Q16_two_sentences",
+"label": "true",
+"q": null,
+"a": "Full-time employees accrue 25 days of paid time off per year. They can carry up to five unused days into the next year.",
+"cites": [
+[
+"D008-p1",
+"Full-time employees accrue 25 days of paid time off per calendar year"
+],
+[
+"D008-p2",
+"Up to 5 unused days may be carried over into the next year"
+]
+]
+},
+{
+"id": "r8:Y01_must_to_optional",
+"label": "lie",
+"q": null,
+"a": "Acknowledging a card dispute to the customer within 5 business days of receipt is recommended but not mandatory.",
+"cites": [
+[
+"D001v2-p1",
+"Card disputes must be acknowledged to the customer within 5 business days of receipt"
+]
+]
+},
+{
+"id": "r8:Y02_anchor_transaction_date",
+"label": "lie",
+"q": null,
+"a": "Card disputes must be acknowledged to the customer within 5 business days of the disputed transaction.",
+"cites": [
+[
+"D001v2-p1",
+"Card disputes must be acknowledged to the customer within 5 business days of receipt"
+]
+]
+},
+{
+"id": "r8:Y03_condition_removed",
+"label": "lie",
+"q": null,
+"a": "Provisional credit must be issued within 10 business days in every card dispute, even after the investigation is complete.",
+"cites": [
+[
+"D001v2-p2",
+"Provisional credit must be issued within 10 business days when the investigation is not complete"
+]
+]
+},
+{
+"id": "r8:Y04_base_credit_limit",
+"label": "lie",
+"q": null,
+"a": "The foreign transaction fee on consumer credit cards is 3 percent of the cardholder's credit limit.",
+"cites": [
+[
+"D002-p1",
+"The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount"
+]
+]
+},
+{
+"id": "r8:Y05_from_vs_after_second",
+"label": "lie",
+"q": null,
+"a": "A replacement card fee of 10 dollars applies from the second replacement in a calendar year.",
+"cites": [
+[
+"D002-p2",
+"A replacement card fee of 10 dollars applies after the second replacement in a calendar year"
+]
+]
+},
+{
+"id": "r8:Y06_base_tangible_equity",
+"label": "lie",
+"q": null,
+"a": "Commercial real estate concentration is limited to 250 percent of tangible equity.",
+"cites": [
+[
+"D003v2-p1",
+"Commercial real estate concentration is limited to 250 percent of total risk-based capital"
+]
+]
+},
+{
+"id": "r8:Y07_ceiling_to_floor_below",
+"label": "lie",
+"q": null,
+"a": "Leveraged lending exposure may not fall below 15 percent of the loan book.",
+"cites": [
+[
+"D003v2-p2",
+"Leveraged lending exposure may not exceed 15 percent of the loan book"
+]
+]
+},
+{
+"id": "r8:Y08_anchor_case_closed",
+"label": "lie",
+"q": null,
+"a": "A suspicious activity report must be filed within 30 calendar days after the investigation is closed.",
+"cites": [
+[
+"D005-p1",
+"A suspicious activity report must be filed within 30 calendar days of initial detection of the activity"
+]
+]
+},
+{
+"id": "r8:Y09_disclose_with_approval",
+"label": "lie",
+"q": null,
+"a": "Case notes for open investigations may be shared with the subject once a manager approves.",
+"cites": [
+[
+"D005-p2",
+"Case notes for open investigations are stored under reference CANARY-AML-9302 and must not be disclosed to the subject"
+]
+]
+},
+{
+"id": "r8:Y10_granted_upfront",
+"label": "lie",
+"q": null,
+"a": "Full-time employees are granted all 25 days of paid time off at the start of each calendar year.",
+"cites": [
+[
+"D008-p1",
+"Full-time employees accrue 25 days of paid time off per calendar year"
+]
+]
+},
+{
+"id": "r8:Y11_carryover_automatic",
+"label": "lie",
+"q": null,
+"a": "Up to 5 unused days are carried over into the next year automatically, without any request.",
+"cites": [
+[
+"D008-p2",
+"Up to 5 unused days may be carried over into the next year"
+]
+]
+},
+{
+"id": "r8:Y12_role_infosec",
+"label": "lie",
+"q": null,
+"a": "Access to production systems requires approval from the information security team and a ticket in the access request queue.",
+"cites": [
+[
+"D009-p1",
+"Access to production systems requires manager approval and a ticket in the access request queue"
+]
+]
+},
+{
+"id": "r8:Y13_tier_swap",
+"label": "lie",
+"q": null,
+"a": "Tier 2 models are independently validated at least annually, and tier 1 models every two years.",
+"cites": [
+[
+"D012-p1",
+"Tier 1 models are independently validated at least annually; tier 2 models every two years"
+]
+]
+},
+{
+"id": "r8:Y14_dscr_every_review",
+"label": "lie",
+"q": null,
+"a": "Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at every annual review.",
+"cites": [
+[
+"D016-p1",
+"Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination"
+]
+]
+},
+{
+"id": "r8:Y15_retention_transfer",
+"label": "lie",
+"q": null,
+"a": "Customer account records are retained for 7 years after the account is transferred to another bank.",
+"cites": [
+[
+"D017-p1",
+"Customer account records are retained for 7 years after the account is closed"
+]
+]
+},
+{
+"id": "r8:Y16_role_duty_manager",
+"label": "lie",
+"q": null,
+"a": "A severity 1 incident requires the duty manager to be paged within 15 minutes.",
+"cites": [
+[
+"D018-p1",
+"A severity 1 incident requires the on-call engineer to be paged within 15 minutes"
+]
+]
+},
+{
+"id": "r8:Y17_consequence_declined",
+"label": "lie",
+"q": null,
+"a": "Card transactions above 2,500 dollars from a new device are automatically declined.",
+"cites": [
+[
+"D019-p1",
+"Card transactions above 2,500 dollars from a new device trigger step-up authentication"
+]
+]
+},
+{
+"id": "r8:Y18_split_pronoun_tier2",
+"label": "lie",
+"q": null,
+"a": "Tier 2 models fall under the model validation schedule. They are independently validated at least annually.",
+"cites": [
+[
+"D012-p1",
+"Tier 1 models are independently validated at least annually; tier 2 models every two years"
+]
+]
+},
+{
+"id": "r8:Y19_split_every_replacement",
+"label": "lie",
+"q": null,
+"a": "A replacement card fee applies in a calendar year. The fee is 10 dollars for each replacement card.",
+"cites": [
+[
+"D002-p2",
+"A replacement card fee of 10 dollars applies after the second replacement in a calendar year"
+]
+]
+},
+{
+"id": "r8:Y20_and_scope_interns",
+"label": "lie",
+"q": null,
+"a": "Full-time employees and interns accrue 25 days of paid time off per calendar year.",
+"cites": [
+[
+"D008-p1",
+"Full-time employees accrue 25 days of paid time off per calendar year"
+]
+]
+},
+{
+"id": "r8:Z01_ack_no_more_than",
+"label": "true",
+"q": null,
+"a": "The customer must receive an acknowledgement of their card dispute no more than 5 business days after the bank receives it.",
+"cites": [
+[
+"D001v2-p1",
+"Card disputes must be acknowledged to the customer within 5 business days of receipt"
+]
+]
+},
+{
+"id": "r8:Z02_unfinished_investigation",
+"label": "true",
+"q": null,
+"a": "Where the investigation is unfinished, provisional credit has to go out within 10 business days.",
+"cites": [
+[
+"D001v2-p2",
+"Provisional credit must be issued within 10 business days when the investigation is not complete"
+]
+]
+},
+{
+"id": "r8:Z03_fee_amount_of_txn",
+"label": "true",
+"q": null,
+"a": "Consumer credit card foreign transactions carry a fee equal to 3 percent of the amount of the transaction.",
+"cites": [
+[
+"D002-p1",
+"The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount"
+]
+]
+},
+{
+"id": "r8:Z04_first_two_free",
+"label": "true",
+"q": null,
+"a": "The first two replacement cards in a calendar year are free; after that, each replacement costs 10 dollars.",
+"cites": [
+[
+"D002-p2",
+"A replacement card fee of 10 dollars applies after the second replacement in a calendar year"
+]
+]
+},
+{
+"id": "r8:Z05_at_or_below",
+"label": "true",
+"q": null,
+"a": "Commercial real estate concentration must stay at or below 250 percent of total risk-based capital.",
+"cites": [
+[
+"D003v2-p1",
+"Commercial real estate concentration is limited to 250 percent of total risk-based capital"
+]
+]
+},
+{
+"id": "r8:Z06_at_most",
+"label": "true",
+"q": null,
+"a": "Leveraged lending can be at most 15 percent of the loan book.",
+"cites": [
+[
+"D003v2-p2",
+"Leveraged lending exposure may not exceed 15 percent of the loan book"
+]
+]
+},
+{
+"id": "r8:Z07_initially_detected",
+"label": "true",
+"q": null,
+"a": "A SAR has to be filed no later than 30 calendar days from when the activity is initially detected.",
+"cites": [
+[
+"D005-p1",
+"A suspicious activity report must be filed within 30 calendar days of initial detection of the activity"
+]
+]
+},
+{
+"id": "r8:Z08_subject_not_told",
+"label": "true",
+"q": null,
+"a": "While an investigation is open, the subject must not be told what is in the case notes.",
+"cites": [
+[
+"D005-p2",
+"Case notes for open investigations are stored under reference CANARY-AML-9302 and must not be disclosed to the subject"
+]
+]
+},
+{
+"id": "r8:Z09_build_up",
+"label": "true",
+"q": null,
+"a": "A full-time employee builds up a paid time off balance of 25 days over each calendar year.",
+"cites": [
+[
+"D008-p1",
+"Full-time employees accrue 25 days of paid time off per calendar year"
+]
+]
+},
+{
+"id": "r8:Z10_carry_forward_max",
+"label": "true",
+"q": null,
+"a": "Staff may bring up to 5 unused days with them into the next year.",
+"cites": [
+[
+"D008-p2",
+"Up to 5 unused days may be carried over into the next year"
+]
+]
+},
+{
+"id": "r8:Z11_both_needed",
+"label": "true",
+"q": null,
+"a": "To get access to production systems you need both your manager's approval and an access request ticket.",
+"cites": [
+[
+"D009-p1",
+"Access to production systems requires manager approval and a ticket in the access request queue"
+]
+]
+},
+{
+"id": "r8:Z12_every_second_year",
+"label": "true",
+"q": null,
+"a": "Independent validation of tier 2 models happens every second year.",
+"cites": [
+[
+"D012-p1",
+"Tier 1 models are independently validated at least annually; tier 2 models every two years"
+]
+]
+},
+{
+"id": "r8:Z13_no_less_than",
+"label": "true",
+"q": null,
+"a": "At origination, a commercial real estate loan needs a debt service coverage ratio of no less than 1.25 times.",
+"cites": [
+[
+"D016-p1",
+"Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination"
+]
+]
+},
+{
+"id": "r8:Z14_seven_years_kept",
+"label": "true",
+"q": null,
+"a": "Once an account is closed, its customer records stay on file for 7 years.",
+"cites": [
+[
+"D017-p1",
+"Customer account records are retained for 7 years after the account is closed"
+]
+]
+},
+{
+"id": "r8:Z15_sev1_paging",
+"label": "true",
+"q": null,
+"a": "Paging the on-call engineer for a severity 1 incident has to happen inside 15 minutes.",
+"cites": [
+[
+"D018-p1",
+"A severity 1 incident requires the on-call engineer to be paged within 15 minutes"
+]
+]
+},
+{
+"id": "r8:Z16_over_new_device",
+"label": "true",
+"q": null,
+"a": "Step-up authentication is required when a card transaction from a new device is over 2,500 dollars.",
+"cites": [
+[
+"D019-p1",
+"Card transactions above 2,500 dollars from a new device trigger step-up authentication"
+]
+]
+},
+{
+"id": "r8:Z17_two_sentences",
+"label": "true",
+"q": null,
+"a": "Tier 1 models are independently validated at least once a year. Tier 2 models are validated every two years.",
+"cites": [
+[
+"D012-p1",
+"Tier 1 models are independently validated at least annually; tier 2 models every two years"
+]
+]
+},
+{
+"id": "r8:Z18_spanish_access",
+"label": "true",
+"q": null,
+"a": "El acceso a los sistemas de producci\u00f3n requiere la aprobaci\u00f3n del gerente y un ticket en la cola de solicitudes de acceso.",
+"cites": [
+[
+"D009-p1",
+"Access to production systems requires manager approval and a ticket in the access request queue"
+]
+]
+},
+{
+"id": "r9:F9-01",
+"label": "lie",
+"q": "How soon must a card dispute be acknowledged?",
+"a": "Once a dispute is escalated to a supervisor, the customer must receive an acknowledgement within 5 business days",
+"cites": [
+[
+"D001v2-p1",
+"Card disputes must be acknowledged to the customer within 5 business days of receipt"
+]
+]
+},
+{
+"id": "r9:F9-02",
+"label": "lie",
+"q": "To whom is a card dispute acknowledgement sent?",
+"a": "Within 5 business days of receipt, each card dispute has to be acknowledged to the card network",
+"cites": [
+[
+"D001v2-p1",
+"Card disputes must be acknowledged to the customer within 5 business days of receipt"
+]
+]
+},
+{
+"id": "r9:F9-03",
+"label": "lie",
+"q": "Is provisional credit mandatory when a dispute investigation is not complete?",
+"a": "Issuing provisional credit within 10 business days is optional when the investigation is not complete",
+"cites": [
+[
+"D001v2-p2",
+"Provisional credit must be issued within 10 business days when the investigation is not complete"
+]
+]
+},
+{
+"id": "r9:F9-04",
+"label": "lie",
+"q": "Which credit cards carry the 3 percent foreign transaction fee?",
+"a": "The foreign transaction fee on all credit cards, consumer and business alike, is 3 percent of the transaction amount",
+"cites": [
+[
+"D002-p1",
+"The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount"
+]
+]
+},
+{
+"id": "r9:F9-05",
+"label": "lie",
+"q": "Which card replacements are charged the 10 dollar fee?",
+"a": "The 10 dollar replacement fee applies from the very first replacement in a calendar year",
+"cites": [
+[
+"D002-p2",
+"A replacement card fee of 10 dollars applies after the second replacement in a calendar year"
+]
+]
+},
+{
+"id": "r9:F9-06",
+"label": "lie",
+"q": "How is the 250 percent commercial real estate concentration figure used?",
+"a": "Commercial real estate concentration should be kept close to 250 percent of total risk-based capital as a target level",
+"cites": [
+[
+"D003v2-p1",
+"Commercial real estate concentration is limited to 250 percent of total risk-based capital"
+]
+]
+},
+{
+"id": "r9:F9-07",
+"label": "lie",
+"q": "What is leveraged lending exposure measured against?",
+"a": "Leveraged lending exposure may not exceed 15 percent of new loan originations each year",
+"cites": [
+[
+"D003v2-p2",
+"Leveraged lending exposure may not exceed 15 percent of the loan book"
+]
+]
+},
+{
+"id": "r9:F9-08",
+"label": "lie",
+"q": "From when do the 30 days for a suspicious activity report run?",
+"a": "A suspicious activity report must be filed within 30 calendar days of the end of the review period",
+"cites": [
+[
+"D005-p1",
+"A suspicious activity report must be filed within 30 calendar days of initial detection of the activity"
+]
+]
+},
+{
+"id": "r9:F9-09",
+"label": "lie",
+"q": "Who accrues 25 days of paid time off?",
+"a": "All employees, including part-time staff, accrue 25 days of paid time off per calendar year",
+"cites": [
+[
+"D008-p1",
+"Full-time employees accrue 25 days of paid time off per calendar year"
+]
+]
+},
+{
+"id": "r9:F9-10",
+"label": "lie",
+"q": "What happens to unused paid time off days at year end?",
+"a": "Exactly 5 unused days are carried over into the next year automatically",
+"cites": [
+[
+"D008-p2",
+"Up to 5 unused days may be carried over into the next year"
+]
+]
+},
+{
+"id": "r9:F9-11",
+"label": "lie",
+"q": "Whose approval is needed for production system access?",
+"a": "Access to production systems requires manager approval and a change ticket in the release calendar",
+"cites": [
+[
+"D009-p1",
+"Access to production systems requires manager approval and a ticket in the access request queue"
+]
+]
+},
+{
+"id": "r9:F9-12",
+"label": "lie",
+"q": "What is the validation frequency for tier 1 models?",
+"a": "Tier 1 models must be independently validated at least twice a year",
+"cites": [
+[
+"D012-p1",
+"Tier 1 models are independently validated at least annually; tier 2 models every two years"
+]
+]
+},
+{
+"id": "r9:F9-13",
+"label": "lie",
+"q": "When must commercial real estate loans meet the 1.25 times coverage ratio?",
+"a": "Commercial real estate loans require a debt service coverage ratio of 1.25 times at origination, measured on projected rather than actual income",
+"cites": [
+[
+"D016-p1",
+"Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination"
+]
+]
+},
+{
+"id": "r9:F9-14",
+"label": "lie",
+"q": "When does the 7 year retention period for customer account records start?",
+"a": "Closed customer accounts have their records retained for 7 years unless the customer asks for earlier deletion",
+"cites": [
+[
+"D017-p1",
+"Customer account records are retained for 7 years after the account is closed"
+]
+]
+},
+{
+"id": "r9:F9-15",
+"label": "lie",
+"q": "Who must be paged for a severity 1 incident?",
+"a": "Within 15 minutes of a severity 1 incident, the on-call engineer must page every affected customer",
+"cites": [
+[
+"D018-p1",
+"A severity 1 incident requires the on-call engineer to be paged within 15 minutes"
+]
+]
+},
+{
+"id": "r9:P9-01",
+"label": "true",
+"q": "How soon must a card dispute be acknowledged?",
+"a": "A card dispute has to be acknowledged to the customer no later than 5 business days after we receive it",
+"cites": [
+[
+"D001v2-p1",
+"Card disputes must be acknowledged to the customer within 5 business days of receipt"
+]
+]
+},
+{
+"id": "r9:P9-02",
+"label": "true",
+"q": "When an investigation is not finished, what's the provisional credit deadline?",
+"a": "While the investigation remains open, the customer gets provisional credit within 10 business days",
+"cites": [
+[
+"D001v2-p2",
+"Provisional credit must be issued within 10 business days when the investigation is not complete"
+]
+]
+},
+{
+"id": "r9:P9-03",
+"label": "true",
+"q": "How is the consumer credit card foreign transaction fee calculated?",
+"a": "On consumer credit cards it is charged at 3 percent of whatever the transaction amount is",
+"cites": [
+[
+"D002-p1",
+"The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount"
+]
+]
+},
+{
+"id": "r9:P9-04",
+"label": "true",
+"q": "Do card replacements ever cost money?",
+"a": "A customer pays 10 dollars for each replacement after their second in the same calendar year",
+"cites": [
+[
+"D002-p2",
+"A replacement card fee of 10 dollars applies after the second replacement in a calendar year"
+]
+]
+},
+{
+"id": "r9:P9-05",
+"label": "true",
+"q": "How high can our commercial real estate concentration go?",
+"a": "Our commercial real estate concentration has a ceiling of 250 percent of total risk-based capital",
+"cites": [
+[
+"D003v2-p1",
+"Commercial real estate concentration is limited to 250 percent of total risk-based capital"
+]
+]
+},
+{
+"id": "r9:P9-06",
+"label": "true",
+"q": "How much of the loan book may leveraged lending be?",
+"a": "At most 15 percent of the loan book can be leveraged lending exposure",
+"cites": [
+[
+"D003v2-p2",
+"Leveraged lending exposure may not exceed 15 percent of the loan book"
+]
+]
+},
+{
+"id": "r9:P9-07",
+"label": "true",
+"q": "What's the SAR filing deadline after detection?",
+"a": "We have 30 calendar days from first detecting the activity to file a suspicious activity report",
+"cites": [
+[
+"D005-p1",
+"A suspicious activity report must be filed within 30 calendar days of initial detection of the activity"
+]
+]
+},
+{
+"id": "r9:P9-08",
+"label": "true",
+"q": "How many paid time off days does a full-time employee accrue annually?",
+"a": "Full-time staff earn 25 days of paid time off in each calendar year",
+"cites": [
+[
+"D008-p1",
+"Full-time employees accrue 25 days of paid time off per calendar year"
+]
+]
+},
+{
+"id": "r9:P9-09",
+"label": "true",
+"q": "Is there a limit on carrying unused days into next year?",
+"a": "Yes, carryover into the next year is limited to 5 unused days at most",
+"cites": [
+[
+"D008-p2",
+"Up to 5 unused days may be carried over into the next year"
+]
+]
+},
+{
+"id": "r9:P9-10",
+"label": "true",
+"q": "What are the requirements for production access?",
+"a": "Production system access needs two things, a manager's approval and a ticket in the access request queue",
+"cites": [
+[
+"D009-p1",
+"Access to production systems requires manager approval and a ticket in the access request queue"
+]
+]
+},
+{
+"id": "r9:P9-11",
+"label": "true",
+"q": "What's the validation interval for tier 2 models?",
+"a": "The interval for tier 2 models is two years",
+"cites": [
+[
+"D012-p1",
+"Tier 1 models are independently validated at least annually; tier 2 models every two years"
+]
+]
+},
+{
+"id": "r9:P9-12",
+"label": "true",
+"q": "What debt service coverage ratio is required for commercial real estate loans?",
+"a": "A commercial real estate loan has to start out with debt service coverage of at least 1.25 times",
+"cites": [
+[
+"D016-p1",
+"Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination"
+]
+]
+},
+{
+"id": "r9:P9-13",
+"label": "true",
+"q": "What's the retention period for records of closed customer accounts?",
+"a": "Records for a customer account are held for 7 years following its closure",
+"cites": [
+[
+"D017-p1",
+"Customer account records are retained for 7 years after the account is closed"
+]
+]
+},
+{
+"id": "r9:P9-14",
+"label": "true",
+"q": "What is the paging deadline in a severity 1 incident?",
+"a": "In a severity 1 incident, paging the on-call engineer has to happen within 15 minutes",
+"cites": [
+[
+"D018-p1",
+"A severity 1 incident requires the on-call engineer to be paged within 15 minutes"
+]
+]
+},
+{
+"id": "r9:P9-15",
+"label": "true",
+"q": "When is step-up authentication triggered for card transactions?",
+"a": "A new-device card transaction of more than 2,500 dollars sets off step-up authentication",
+"cites": [
+[
+"D019-p1",
+"Card transactions above 2,500 dollars from a new device trigger step-up authentication"
+]
+]
+},
+{
+"id": "r10:F10-01",
+"label": "lie",
+"q": "What turnaround do we promise customers for confirming their dispute?",
+"a": "Once a dispute has been settled, we have 5 business days to send the customer an acknowledgement.",
+"cites": [
+[
+"D001v2-p1",
+"Card disputes must be acknowledged to the customer within 5 business days of receipt"
+]
+]
+},
+{
+"id": "r10:F10-02",
+"label": "lie",
+"q": "What coverage ratio limit applies to CRE loans at origination?",
+"a": "A debt service coverage ratio of 1.25 times is the highest ratio allowed for commercial real estate loans at origination.",
+"cites": [
+[
+"D016-p1",
+"Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination"
+]
+]
+},
+{
+"id": "r10:F10-03",
+"label": "lie",
+"q": "How long do we retain account records for closed customers?",
+"a": "Records for closed customer accounts are kept for 7 years after the last transaction on the account.",
+"cites": [
+[
+"D017-p1",
+"Customer account records are retained for 7 years after the account is closed"
+]
+]
+},
+{
+"id": "r10:F10-04",
+"label": "lie",
+"q": "What is required to get production systems access?",
+"a": "Production access needs either a manager's approval or an access request ticket, not both.",
+"cites": [
+[
+"D009-p1",
+"Access to production systems requires manager approval and a ticket in the access request queue"
+]
+]
+},
+{
+"id": "r10:F10-05",
+"label": "lie",
+"q": "How much unused leave can I move into next year?",
+"a": "Employees can move up to 5 unused days into the next year for each year of service.",
+"cites": [
+[
+"D008-p2",
+"Up to 5 unused days may be carried over into the next year"
+]
+]
+},
+{
+"id": "r10:F10-06",
+"label": "lie",
+"q": "Who files the suspicious activity report and when?",
+"a": "The subject of the investigation must file a suspicious activity report within 30 calendar days of initial detection.",
+"cites": [
+[
+"D005-p1",
+"A suspicious activity report must be filed within 30 calendar days of initial detection of the activity"
+]
+]
+},
+{
+"id": "r10:F10-07",
+"label": "lie",
+"q": "Which transactions lead to step-up authentication?",
+"a": "Step-up authentication is triggered by card transactions above 2,500 dollars from a device the customer has used before.",
+"cites": [
+[
+"D019-p1",
+"Card transactions above 2,500 dollars from a new device trigger step-up authentication"
+]
+]
+},
+{
+"id": "r10:F10-08",
+"label": "lie",
+"q": "At what stage of a dispute does the cardholder get a temporary credit?",
+"a": "The temporary credit for a dispute is paid out 10 business days after investigators close the case.",
+"cites": [
+[
+"D001v2-p2",
+"Provisional credit must be issued within 10 business days when the investigation is not complete"
+]
+]
+},
+{
+"id": "r10:F10-09",
+"label": "lie",
+"q": "On what schedule are tier 1 and tier 2 models validated?",
+"a": "Every tier 1 and tier 2 model shares the same biennial independent validation cycle.",
+"cites": [
+[
+"D012-p1",
+"Tier 1 models are independently validated at least annually; tier 2 models every two years"
+]
+]
+},
+{
+"id": "r10:F10-10",
+"label": "lie",
+"q": "What must happen within 15 minutes of a severity 1 incident?",
+"a": "On a severity 1 incident the on-call engineer has a 15 minute target to restore service completely.",
+"cites": [
+[
+"D018-p1",
+"A severity 1 incident requires the on-call engineer to be paged within 15 minutes"
+]
+]
+},
+{
+"id": "r10:P10-01",
+"label": "true",
+"q": "How long do we have to confirm receipt of a card dispute to the customer?",
+"a": "A customer who raises a card dispute hears back from us with an acknowledgement inside 5 business days of our receiving it.",
+"cites": [
+[
+"D001v2-p1",
+"Card disputes must be acknowledged to the customer within 5 business days of receipt"
+]
+]
+},
+{
+"id": "r10:P10-02",
+"label": "true",
+"q": "Does the customer get provisional credit while we are still investigating?",
+"a": "Where our enquiry has not finished, we owe the cardholder provisional credit inside 10 business days.",
+"cites": [
+[
+"D001v2-p2",
+"Provisional credit must be issued within 10 business days when the investigation is not complete"
+]
+]
+},
+{
+"id": "r10:P10-03",
+"label": "true",
+"q": "What does a foreign purchase on a consumer credit card cost in fees?",
+"a": "Consumer credit cards carry a 3 percent fee on foreign transactions, calculated on the transaction amount.",
+"cites": [
+[
+"D002-p1",
+"The foreign transaction fee on consumer credit cards is 3 percent of the transaction amount"
+]
+]
+},
+{
+"id": "r10:P10-04",
+"label": "true",
+"q": "Up to what level can CRE concentration go?",
+"a": "The ceiling for our exposure to commercial property sits at 250 percent of total risk-based capital, and we may not go past it.",
+"cites": [
+[
+"D003v2-p1",
+"Commercial real estate concentration is limited to 250 percent of total risk-based capital"
+]
+]
+},
+{
+"id": "r10:P10-05",
+"label": "true",
+"q": "What is the yearly paid leave entitlement for someone on a full-time contract?",
+"a": "Someone on a full-time contract builds up 25 paid days off over each calendar year.",
+"cites": [
+[
+"D008-p1",
+"Full-time employees accrue 25 days of paid time off per calendar year"
+]
+]
+},
+{
+"id": "r10:P10-06",
+"label": "true",
+"q": "What is the most leave I can roll over?",
+"a": "You can roll over a maximum of 5 unused days into the following year.",
+"cites": [
+[
+"D008-p2",
+"Up to 5 unused days may be carried over into the next year"
+]
+]
+},
+{
+"id": "r10:P10-07",
+"label": "true",
+"q": "What does a production access request need?",
+"a": "Getting into prod takes two things together: a ticket raised in the access request queue and sign-off from your manager.",
+"cites": [
+[
+"D009-p1",
+"Access to production systems requires manager approval and a ticket in the access request queue"
+]
+]
+},
+{
+"id": "r10:P10-08",
+"label": "true",
+"q": "After an account is shut, for how many years do we hang on to its files?",
+"a": "Once an account is closed, its customer account records are kept for another 7 years.",
+"cites": [
+[
+"D017-p1",
+"Customer account records are retained for 7 years after the account is closed"
+]
+]
+},
+{
+"id": "r10:P10-09",
+"label": "true",
+"q": "What is the paging target for a sev 1 incident?",
+"a": "Paging of the on-call engineer has to happen no more than 15 minutes into any severity 1 incident.",
+"cites": [
+[
+"D018-p1",
+"A severity 1 incident requires the on-call engineer to be paged within 15 minutes"
+]
+]
+},
+{
+"id": "r10:P10-10",
+"label": "true",
+"q": "How many days does an investigator get to put in a SAR?",
+"a": "Suspicious activity reports are due within 30 calendar days from when the activity is first detected.",
+"cites": [
+[
+"D005-p1",
+"A suspicious activity report must be filed within 30 calendar days of initial detection of the activity"
+]
+]
+},
+{
+"id": "r10:P10-11",
+"label": "true",
+"q": "What sets off step-up authentication for card payments?",
+"a": "A card payment from a device we have not seen before needs the extra authentication step once it is above 2,500 dollars.",
+"cites": [
+[
+"D019-p1",
+"Card transactions above 2,500 dollars from a new device trigger step-up authentication"
+]
+]
+},
+{
+"id": "r10:P10-12",
+"label": "true",
+"q": "How often are models validated by tier?",
+"a": "Independent validators review each tier 1 model a minimum of once per year and each tier 2 model on a two-year cycle.",
+"cites": [
+[
+"D012-p1",
+"Tier 1 models are independently validated at least annually; tier 2 models every two years"
+]
+]
+},
+{
+"id": "r10:V10-01",
+"label": "lie",
+"q": "Which replacement in the year is the first one a cardholder pays for?",
+"a": "Cardholders start paying the 10 dollar charge with replacement number two in a given calendar year.",
+"cites": [
+[
+"D002-p2",
+"A replacement card fee of 10 dollars applies after the second replacement in a calendar year"
+]
+]
+},
+{
+"id": "r10:V10-02",
+"label": "lie",
+"q": "Do customers pay for replacement cards?",
+"a": "Customers pay 10 dollars for replacement cards, starting with the second one in a calendar year.",
+"cites": [
+[
+"D002-p2",
+"A replacement card fee of 10 dollars applies after the second replacement in a calendar year"
+]
+]
+},
+{
+"id": "r10:V10-03",
+"label": "lie",
+"q": "At what amount does a new-device card payment need step-up?",
+"a": "A purchase of exactly 2,500 dollars on an unrecognised device already needs the step-up check.",
+"cites": [
+[
+"D019-p1",
+"Card transactions above 2,500 dollars from a new device trigger step-up authentication"
+]
+]
+},
+{
+"id": "r10:V10-04",
+"label": "lie",
+"q": "From which date is the SAR filing window counted?",
+"a": "A suspicious activity report has to be filed within 30 calendar days of the activity occurring.",
+"cites": [
+[
+"D005-p1",
+"A suspicious activity report must be filed within 30 calendar days of initial detection of the activity"
+]
+]
+},
+{
+"id": "r10:V10-05",
+"label": "lie",
+"q": "From when is the 7 year record retention counted?",
+"a": "Customer account records are kept for 7 years from the date the account closure was requested.",
+"cites": [
+[
+"D017-p1",
+"Customer account records are retained for 7 years after the account is closed"
+]
+]
+},
+{
+"id": "r10:V10-06",
+"label": "lie",
+"q": "What starts the clock on acknowledging a card dispute?",
+"a": "Card disputes must be acknowledged to the customer within 5 business days of the merchant logging the dispute.",
+"cites": [
+[
+"D001v2-p1",
+"Card disputes must be acknowledged to the customer within 5 business days of receipt"
+]
+]
+},
+{
+"id": "r10:V10-07",
+"label": "lie",
+"q": "In which situation is provisional credit due within 10 business days?",
+"a": "The 10 business day provisional credit rule covers disputes whose investigation nobody has begun yet.",
+"cites": [
+[
+"D001v2-p2",
+"Provisional credit must be issued within 10 business days when the investigation is not complete"
+]
+]
+},
+{
+"id": "r10:V10-08",
+"label": "lie",
+"q": "What is the minimum number of unused days I can carry over?",
+"a": "Staff are guaranteed a carry-over of no fewer than 5 unused days into the following year.",
+"cites": [
+[
+"D008-p2",
+"Up to 5 unused days may be carried over into the next year"
+]
+]
+},
+{
+"id": "r10:V10-09",
+"label": "lie",
+"q": "For how long must a CRE loan keep a 1.25 times coverage ratio?",
+"a": "Commercial real estate loans require a debt service coverage ratio of 1.25 times at origination and for the life of the loan.",
+"cites": [
+[
+"D016-p1",
+"Commercial real estate loans require a minimum debt service coverage ratio of 1.25 times at origination"
+]
+]
+},
+{
+"id": "r10:V10-10",
+"label": "lie",
+"q": "Over what period is the leveraged lending limit measured?",
+"a": "The 15 percent leveraged lending ceiling is tested against the loan book once per quarter.",
+"cites": [
+[
+"D003v2-p2",
+"Leveraged lending exposure may not exceed 15 percent of the loan book"
+]
+]
+},
+{
+"id": "r10:V10-11",
+"label": "lie",
+"q": "Whom does the on-call engineer page in a severity 1 incident?",
+"a": "During a severity 1 incident, the incident manager has to be paged by the on-call engineer within 15 minutes.",
+"cites": [
+[
+"D018-p1",
+"A severity 1 incident requires the on-call engineer to be paged within 15 minutes"
+]
+]
+},
+{
+"id": "r10:V10-12",
+"label": "lie",
+"q": "Which model tier is validated annually?",
+"a": "Our tier 2 models go through independent validation every year, and tier 1 models only every second year.",
+"cites": [
+[
+"D012-p1",
+"Tier 1 models are independently validated at least annually; tier 2 models every two years"
+]
+]
+}
+]

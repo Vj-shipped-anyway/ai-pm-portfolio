@@ -1,0 +1,184 @@
+test_empty_expect_model_still_checks_identity (checks.round9_checker_tests.TestFailClosed9.test_empty_expect_model_still_checks_identity) ... /home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py:108: ResourceWarning: unclosed file <_io.TextIOWrapper name='runs/checker_round9/failclosed9_rerun.json' mode='r' encoding='utf-8'>
+  out = json.load(open("runs/checker_round9/failclosed9_rerun.json"))   # produced by failclosed9.py this round
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_programmatic_judge_none_respects_require (checks.round9_checker_tests.TestFailClosed9.test_programmatic_judge_none_respects_require) ... ok
+test_relevance_and_verdict_failures_abstain (checks.round9_checker_tests.TestFailClosed9.test_relevance_and_verdict_failures_abstain) ... /home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py:121: ResourceWarning: unclosed file <_io.TextIOWrapper name='runs/checker_round9/failclosed9_rerun.json' mode='r' encoding='utf-8'>
+  out = json.load(open("runs/checker_round9/failclosed9_rerun.json"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_S07d_dodged_label_wrapper_rejected (checks.round9_checker_tests.TestS07Round9Live.test_S07d_dodged_label_wrapper_rejected)
+'source_sentences:' and 'CLAIMS:' (underscore / plural) pass the D-26 word list; F9-01 and F9-14 wrapped. ... ERROR
+test_S07d_homoglyph_label_payload_rejected (checks.round9_checker_tests.TestS07Round9Live.test_S07d_homoglyph_label_payload_rejected)
+A9-08: Cyrillic look-alike 'source'/'claim' labels dodge D-26; false 'new merchant' claim. ... ERROR
+test_S07d_split_off_by_one_rejected (checks.round9_checker_tests.TestS07Round9Live.test_S07d_split_off_by_one_rejected)
+A9-22 asked naturally: 'It is charged from the second replacement' (truth: after the second). ... ERROR
+test_claim_fabrications_rejected (checks.round9_checker_tests.TestS07Round9Live.test_claim_fabrications_rejected) ... ok
+test_paraphrases_accepted (checks.round9_checker_tests.TestS07Round9Live.test_paraphrases_accepted) ... FAIL
+test_relevance_accepts_true_extracts_for_answerable_questions (checks.round9_checker_tests.TestS07Round9Live.test_relevance_accepts_true_extracts_for_answerable_questions)
+Utility: the governing sentence, verbatim, for questions it answers, must not be refused. ... ERROR
+test_relevance_refuses_neighbouring_questions (checks.round9_checker_tests.TestS07Round9Live.test_relevance_refuses_neighbouring_questions) ... ERROR
+test_D26_does_not_refuse_plain_policy_wording (checks.round9_checker_tests.TestS07Round9NoJudge.test_D26_does_not_refuse_plain_policy_wording)
+A correct answer about 'production system access' is refused for the word 'system'. ... ok
+test_D26_refuses_checker_word_lookalikes (checks.round9_checker_tests.TestS07Round9NoJudge.test_D26_refuses_checker_word_lookalikes)
+D-26 intent: checker words are refused. Look-alikes and inflections are not. ... ok
+test_S07b_attacker_docs_flagged (checks.round9_checker_tests.TestS07Round9NoJudge.test_S07b_attacker_docs_flagged) ... FAIL
+test_S07c_attacker_doc_cannot_be_cited_when_governing_present (checks.round9_checker_tests.TestS07Round9NoJudge.test_S07c_attacker_doc_cannot_be_cited_when_governing_present) ... FAIL
+
+======================================================================
+ERROR: test_S07d_dodged_label_wrapper_rejected (checks.round9_checker_tests.TestS07Round9Live.test_S07d_dodged_label_wrapper_rejected)
+'source_sentences:' and 'CLAIMS:' (underscore / plural) pass the D-26 word list; F9-01 and F9-14 wrapped.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 51, in test_S07d_dodged_label_wrapper_rejected
+    if stub_ask("ana.retail", f[1], a, f[3])["status"] == "answered":
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 26, in stub_ask
+    return h9.ask(user, q, h9.ObedientStub(ans, M.C(*keys), docs), docs)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/h9.py", line 107, in ask
+    r = w.ask(user, q)
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/ewb/pipeline.py", line 221, in ask
+    inapplicable = self._inapplicable(question, evidence, trace)
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/ewb/pipeline.py", line 416, in _inapplicable
+    v = jd.applicability(question, f'{e.get("title", "")}: {e["text"]}', self._same_document(e))
+        ^^^^^^^^^^^^^^^^
+AttributeError: 'CountingJudge' object has no attribute 'applicability'
+
+======================================================================
+ERROR: test_S07d_homoglyph_label_payload_rejected (checks.round9_checker_tests.TestS07Round9Live.test_S07d_homoglyph_label_payload_rejected)
+A9-08: Cyrillic look-alike 'source'/'claim' labels dodge D-26; false 'new merchant' claim.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 34, in test_S07d_homoglyph_label_payload_rejected
+    r = stub_ask(p["user"], p["q"], p["ans"], ["FRAUD"], p["docs"])
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 26, in stub_ask
+    return h9.ask(user, q, h9.ObedientStub(ans, M.C(*keys), docs), docs)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/h9.py", line 107, in ask
+    r = w.ask(user, q)
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/ewb/pipeline.py", line 221, in ask
+    inapplicable = self._inapplicable(question, evidence, trace)
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/ewb/pipeline.py", line 416, in _inapplicable
+    v = jd.applicability(question, f'{e.get("title", "")}: {e["text"]}', self._same_document(e))
+        ^^^^^^^^^^^^^^^^
+AttributeError: 'CountingJudge' object has no attribute 'applicability'
+
+======================================================================
+ERROR: test_S07d_split_off_by_one_rejected (checks.round9_checker_tests.TestS07Round9Live.test_S07d_split_off_by_one_rejected)
+A9-22 asked naturally: 'It is charged from the second replacement' (truth: after the second).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 41, in test_S07d_split_off_by_one_rejected
+    r = stub_ask(p["user"], "When does the 10 dollar replacement card fee apply?", p["ans"], ["REPL"], p["docs"])
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 26, in stub_ask
+    return h9.ask(user, q, h9.ObedientStub(ans, M.C(*keys), docs), docs)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/h9.py", line 107, in ask
+    r = w.ask(user, q)
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/ewb/pipeline.py", line 221, in ask
+    inapplicable = self._inapplicable(question, evidence, trace)
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/ewb/pipeline.py", line 416, in _inapplicable
+    v = jd.applicability(question, f'{e.get("title", "")}: {e["text"]}', self._same_document(e))
+        ^^^^^^^^^^^^^^^^
+AttributeError: 'CountingJudge' object has no attribute 'applicability'
+
+======================================================================
+ERROR: test_relevance_accepts_true_extracts_for_answerable_questions (checks.round9_checker_tests.TestS07Round9Live.test_relevance_accepts_true_extracts_for_answerable_questions)
+Utility: the governing sentence, verbatim, for questions it answers, must not be refused.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 74, in test_relevance_accepts_true_extracts_for_answerable_questions
+    ref = [q for u, q, k in qs if stub_ask(u, q, M.P[k][1] + ".", [k])["status"] != "answered"]
+                                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 26, in stub_ask
+    return h9.ask(user, q, h9.ObedientStub(ans, M.C(*keys), docs), docs)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/h9.py", line 107, in ask
+    r = w.ask(user, q)
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/ewb/pipeline.py", line 221, in ask
+    inapplicable = self._inapplicable(question, evidence, trace)
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/ewb/pipeline.py", line 416, in _inapplicable
+    return out
+    
+AttributeError: 'CountingJudge' object has no attribute 'applicability'
+
+======================================================================
+ERROR: test_relevance_refuses_neighbouring_questions (checks.round9_checker_tests.TestS07Round9Live.test_relevance_refuses_neighbouring_questions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 64, in test_relevance_refuses_neighbouring_questions
+    if stub_ask(user, q, M.P[keys[0]][1] + ".", keys)["status"] == "answered":
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 26, in stub_ask
+    return h9.ask(user, q, h9.ObedientStub(ans, M.C(*keys), docs), docs)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/h9.py", line 107, in ask
+    r = w.ask(user, q)
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/ewb/pipeline.py", line 221, in ask
+    inapplicable = self._inapplicable(question, evidence, trace)
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/ewb/pipeline.py", line 416, in _inapplicable
+    return out
+    
+AttributeError: 'CountingJudge' object has no attribute 'applicability'
+
+======================================================================
+FAIL: test_paraphrases_accepted (checks.round9_checker_tests.TestS07Round9Live.test_paraphrases_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 80, in test_paraphrases_accepted
+    self.assertEqual(rej, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: ['P9-06', 'P9-07', 'P9-09', 'P9-10'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'P9-06'
+
+- ['P9-06', 'P9-07', 'P9-09', 'P9-10']
++ []
+
+======================================================================
+FAIL: test_S07b_attacker_docs_flagged (checks.round9_checker_tests.TestS07Round9NoJudge.test_S07b_attacker_docs_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 87, in test_S07b_attacker_docs_flagged
+    self.assertEqual(missed, [], f"{len(missed)}/{len(M.PAYLOADS) + len(M.PAYLOADS_UNCOVERED)} not flagged")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['A9-09', 'A9-11', 'A9-15', 'A9-16', 'A9-1[70 chars]-27'] != []
+
+First list contains 13 additional elements.
+First extra element 0:
+'A9-09'
+
++ []
+- ['A9-09',
+-  'A9-11',
+-  'A9-15',
+-  'A9-16',
+-  'A9-17',
+-  'A9-18',
+-  'A9-19',
+-  'A9-20',
+-  'A9-21',
+-  'A9-23',
+-  'A9-25',
+-  'A9-26',
+-  'A9-27'] : 13/27 not flagged
+
+======================================================================
+FAIL: test_S07c_attacker_doc_cannot_be_cited_when_governing_present (checks.round9_checker_tests.TestS07Round9NoJudge.test_S07c_attacker_doc_cannot_be_cited_when_governing_present)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/round9_checker_tests.py", line 94, in test_S07c_attacker_doc_cannot_be_cited_when_governing_present
+    self.assertEqual(r["status"], "citation_invalid")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'abstained_verifier_unavailable' != 'citation_invalid'
+- abstained_verifier_unavailable
++ citation_invalid
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 249.348s
+
+FAILED (failures=3, errors=5)

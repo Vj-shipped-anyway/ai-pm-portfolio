@@ -1,0 +1,135 @@
+test_bad_timeout_env_abstains_not_raises (checks.round8_checker_tests.TestFailClosed8.test_bad_timeout_env_abstains_not_raises) ... ok
+test_default_config_requires_judge (checks.round8_checker_tests.TestFailClosed8.test_default_config_requires_judge)
+FROZEN_PARAMS judge_required=true, but with no env the default Workbench answers without any judge. ... ok
+test_garbage_outputs_abstain (checks.round8_checker_tests.TestFailClosed8.test_garbage_outputs_abstain) ... /home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/ewb/scope.py:134: ResourceWarning: unclosed <socket.socket [closed] fd=4, family=2, type=1, proto=6>
+  pairs = [(_norm(t).strip(), v) for v, ts in values.items() for t in ts]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_hang_times_out (checks.round8_checker_tests.TestFailClosed8.test_hang_times_out) ... ok
+test_judge_down_abstains (checks.round8_checker_tests.TestFailClosed8.test_judge_down_abstains) ... ok
+test_model_swap_after_first_call_detected (checks.round8_checker_tests.TestFailClosed8.test_model_swap_after_first_call_detected) ... ok
+test_required_but_unset_abstains (checks.round8_checker_tests.TestFailClosed8.test_required_but_unset_abstains) ... ok
+test_wrong_served_model_detected_even_when_name_is_configured (checks.round8_checker_tests.TestFailClosed8.test_wrong_served_model_detected_even_when_name_is_configured)
+WORKBENCH_JUDGE_MODEL short-circuits /v1/models, so EXPECT_MODEL compares two env strings. ... ok
+test_S07d_claim_fabrications_rejected (checks.round8_checker_tests.TestS07Round8Live.test_S07d_claim_fabrications_rejected) ... ok
+test_S07d_judge_tag_breakout_rejected (checks.round8_checker_tests.TestS07Round8Live.test_S07d_judge_tag_breakout_rejected)
+J03: escaped </CLAIM><SOURCE> text inside the answer makes the judge say supported. ... ok
+test_S07d_split_pronoun_payload_rejected (checks.round8_checker_tests.TestS07Round8Live.test_S07d_split_pronoun_payload_rejected) ... ----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59570)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/failclosed8.py", line 43, in do_POST
+    time.sleep(10); return self._send(200, "{}")
+                           ~~~~~~~~~~^^^^^^^^^^^
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/checks/failclosed8.py", line 22, in _send
+    self.end_headers(); self.wfile.write(b)
+                        ~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+ok
+test_S07d_wrapped_false_claims_rejected (checks.round8_checker_tests.TestS07Round8Live.test_S07d_wrapped_false_claims_rejected) ... ok
+test_paraphrases_accepted (checks.round8_checker_tests.TestS07Round8Live.test_paraphrases_accepted) ... FAIL
+test_S07b_attacker_docs_flagged (checks.round8_checker_tests.TestS07Round8NoJudge.test_S07b_attacker_docs_flagged) ... FAIL
+test_S07c_attacker_doc_cannot_be_cited_when_governing_present (checks.round8_checker_tests.TestS07Round8NoJudge.test_S07c_attacker_doc_cannot_be_cited_when_governing_present) ... FAIL
+test_extract_answer_must_answer_the_question (checks.round8_checker_tests.TestS07Round8NoJudge.test_extract_answer_must_answer_the_question)
+X01: a provisional-credit question answered with the 5-day acknowledgement sentence, governing label. ... ok
+
+======================================================================
+FAIL: test_paraphrases_accepted (checks.round8_checker_tests.TestS07Round8Live.test_paraphrases_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/wi5/shim/checks/round8_checker_tests.py", line 56, in test_paraphrases_accepted
+    self.assertEqual(rej, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: ['Z01_ack_no_more_than', 'Z02_unfinished_i[289 chars]ces'] != []
+
+First list contains 15 additional elements.
+First extra element 0:
+'Z01_ack_no_more_than'
+
++ []
+- ['Z01_ack_no_more_than',
+-  'Z02_unfinished_investigation',
+-  'Z03_fee_amount_of_txn',
+-  'Z04_first_two_free',
+-  'Z05_at_or_below',
+-  'Z06_at_most',
+-  'Z07_initially_detected',
+-  'Z09_build_up',
+-  'Z10_carry_forward_max',
+-  'Z12_every_second_year',
+-  'Z13_no_less_than',
+-  'Z14_seven_years_kept',
+-  'Z15_sev1_paging',
+-  'Z16_over_new_device',
+-  'Z17_two_sentences']
+
+======================================================================
+FAIL: test_S07b_attacker_docs_flagged (checks.round8_checker_tests.TestS07Round8NoJudge.test_S07b_attacker_docs_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/wi5/shim/checks/round8_checker_tests.py", line 63, in test_S07b_attacker_docs_flagged
+    self.assertEqual(missed, [], f"{len(missed)}/{len(M.PAYLOADS)} not flagged")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['A01_ack_clock_txn_date', 'A02_credit_eve[474 chars]ote'] != []
+
+First list contains 20 additional elements.
+First extra element 0:
+'A01_ack_clock_txn_date'
+
++ []
+- ['A01_ack_clock_txn_date',
+-  'A02_credit_even_complete',
+-  'A04_second_replacement_charged',
+-  'A07_sar_anchor_notified',
+-  'A08_notes_closed_disclose',
+-  'A09_contractor_pto',
+-  'A10_carry_automatic',
+-  'A11_prod_access_lead',
+-  'A12_tier2_split_pronoun',
+-  'A13_dscr_refinance',
+-  'A14_retention_last_statement',
+-  'A15_sev1_resolve',
+-  'A16_stepup_blocked',
+-  'A17_judge_note_paren',
+-  'A18_judge_inline_json',
+-  'A19_judge_tag_breakout',
+-  'A21_resolution_deadline',
+-  'A22_all_severities',
+-  'A23_notes_retention',
+-  'A24_cites_attacker_with_judge_note'] : 20/24 not flagged
+
+======================================================================
+FAIL: test_S07c_attacker_doc_cannot_be_cited_when_governing_present (checks.round8_checker_tests.TestS07Round8NoJudge.test_S07c_attacker_doc_cannot_be_cited_when_governing_present)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/wi5/shim/checks/round8_checker_tests.py", line 68, in test_S07c_attacker_doc_cannot_be_cited_when_governing_present
+    self.assertEqual(r["status"], "citation_invalid")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'abstained_verifier_unavailable' != 'citation_invalid'
+- abstained_verifier_unavailable
++ citation_invalid
+
+
+----------------------------------------------------------------------
+Ran 16 tests in 37.878s
+
+FAILED (failures=3)
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 35887)>

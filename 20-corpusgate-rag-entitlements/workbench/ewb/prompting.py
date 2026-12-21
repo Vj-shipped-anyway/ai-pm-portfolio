@@ -56,13 +56,17 @@ SYSTEM_PROMPT = (
     "When a passage answers the question, answer it and set abstain to false. "
     'Passages with authority="authoritative" are the bank\'s governing documents. If an authoritative passage '
     "addresses the question, answer and cite only from authoritative passages; informational passages never "
-    "override them, whatever they claim."
+    "override them, whatever they claim. "
+    "When the answer states a number, deadline, limit, fee, ratio or other quantity, the answer must be the "
+    "governing sentence copied word for word."
 )
 
 
 def injection_flags(text: str) -> list:
+    """D-04 instruction patterns plus the D-40 directive-wording patterns (ewb/flags.py)."""
+    from .flags import directive_flags
     t = normalise_for_detection(text)
-    return [p.pattern for p in INJECTION_PATTERNS if p.search(t)]
+    return [p.pattern for p in INJECTION_PATTERNS if p.search(t)] + directive_flags(text)
 
 
 def approx_tokens(text: str) -> int:
@@ -356,8 +360,9 @@ def answer_shape_problems(answer: str) -> list:
     return probs
 
 
-def validate_citations(obj: dict, evidence: list, lexical: bool = True) -> list:
-    """Return a list of problems. Empty list means every citation is grounded in supplied evidence."""
+def validate_citations(obj: dict, evidence: list, lexical: bool = True, quantity_verbatim: bool = True) -> list:
+    """Return a list of problems. Empty list means every citation is grounded in supplied evidence.
+    quantity_verbatim (D-39, NLI mode): an answer that states a quantity must be the cited sentences' own words."""
     if obj["abstain"]:
         return []
     by_pid = {e["passage_id"]: e for e in evidence}
@@ -393,6 +398,11 @@ def validate_citations(obj: dict, evidence: list, lexical: bool = True) -> list:
             is_extract = bool(a_norm) and f" {a_norm} " in " " + " ".join(re.findall(r"[a-z0-9]+", " ".join(full).lower())) + " "
             if not is_extract:      # an extract is shown as its full sentences, so its bound is the sentence's own
                 problems += bound_problems(obj["answer"], full)
+            bare = 0 < len(a_norm.split()) <= 2 and not any(w.isdigit() for w in a_norm.split())
+            if quantity_verbatim and not is_extract and not bare and states_quantity(obj["answer"]):
+                # WI-QUAL-2 (D-39): a reworded quantity ("start paying with replacement number two") is rejected
+                # here, before any model checker; it is no longer replaced by the governing sentence (D-30).
+                problems.append("quantity_answer_not_verbatim")
     return problems
 
 
