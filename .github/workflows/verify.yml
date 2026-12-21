@@ -40,3 +40,6 @@ jobs:
 
       - name: Check project 02
         run: python tools/check_repo.py 02
+
+      - name: Check the project catalog and explorer
+        run: python tools/validate_catalog.py

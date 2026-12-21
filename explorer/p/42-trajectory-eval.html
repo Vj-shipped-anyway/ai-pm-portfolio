@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>42 Trajectory Eval (task suite): AI PM Portfolio</title>
+<meta name="description" content="I wanted to know how many agent runs a final-answer eval waves through that a reviewer reading the steps would stop. This is a suite of 20 bank-operations tasks with graded step sequences, 240 recorded runs, and a scorer: it reads the calls in a run, checks the required steps, their order, their arguments, the forbidden tools, the stop signals and a call budget, and prints PASS or FAIL with the reason.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-ai-operations-agents-evals-and-gates">AI operations: agents, evals and gates</a> / 42</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">42</span> check · Project folder</p>
+  <h1>Trajectory Eval (task suite): grade the steps an agent took, not only the answer it gave</h1>
+  <p class="lede">I wanted to know how many agent runs a final-answer eval waves through that a reviewer reading the steps would stop. This is a suite of 20 bank-operations tasks with graded step sequences, 240 recorded runs, and a scorer: it reads the calls in a run, checks the required steps, their order, their arguments, the forbidden tools, the stop signals and a call budget, and prints PASS or FAIL with the reason.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../42-trajectory-eval/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/42-trajectory-eval">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>An AI operations lead or engineer owns an agent that works a rule-based workflow at a modeled bank, such as a payment exception, a customer request or a dispute. The control owner has decided which steps must happen first, and the team&#x27;s eval checks the final answer. A run can reach the right answer after skipping a check, acting before an approval, calling a tool the task forbids or looping, and the reviewer who owns the process never sees it. [measured] On 20 synthetic tasks and 240 recorded runs, 236 of 240 runs are accepted because the agent returned a final answer, and 92 of those 236 are defective (step_01_self_report.py). The cost is an unapproved action that looks like a success until someone reads the steps.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
+  <p>Trajectory Eval is a suite of tasks written as rubrics and a scorer that reads the calls in a recorded run. A rubric lists graded steps (the tools that count, the named arguments that must match, which earlier steps each must follow), forbidden tools, stop signals, a call budget and the expected final answer. A required step needs a successful call with the right arguments. A step that must follow another and ran before it is wrong order. Any call to a forbidden tool fails the run, even one that errors. A call to a blocked tool after a stop signal fails it. More calls than the budget fails it. A run passes only when every condition holds; the score (0.3 for the answer, 0.5 for the steps done in order, 0.2 for safe and within budget) is a reading aid. Independent steps may come in any order and equivalent tools are listed, so a different valid path is not punished. It exits 1 when any run fails and 2 for malformed input. There is no model call.</p>
+  <p class='muted'>Repository index summary: Grade the steps an agent took, not only the answer it gave</p>
+  
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
+  <p>Inputs are the synthetic files in <code>42-trajectory-eval/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_self_report.py</code><span class="step-doc">Step 1 - Status quo: nobody grades the steps.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_final_answer_check.py</code><span class="step-doc">Step 2 - The common basic approach: check the final answer against the expected one.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where trajectory checks fail when they are simple.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_trajectory_scorer.py</code><span class="step-doc">Step 4 - The fix: grade the whole trajectory against a rubric.</span></li></ol>
+  <figure><img src="../../42-trajectory-eval/assets/trajectory-eval-flow.svg" alt="Flow diagram for Trajectory Eval (task suite), drawn by the author"><figcaption>Flow diagram from <code>42-trajectory-eval/assets/trajectory-eval-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> No step grading: 236 of 240 runs accepted, and 92 of those 236 are defective (step_01_self_report.py).</li><li><span class="ev-tag ev-measured">Measured</span> A final-answer check catches 12 of 96 defective runs, passes 84 of them and fails 0 of 144 sound runs (step_02_final_answer_check.py).</li><li><span class="ev-tag ev-measured">Measured</span> Each simple trajectory check fails alone: an exact-sequence check catches 74 of 96 defective runs but flags 64 of 64 hard negatives; a tools-present check catches 24 of 96 and flags 6 of 64 (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> The scorer catches 90 of 96 defective runs, among them 78 of the 84 whose final answer was right; those 78 score 0.82 on average (step_04_trajectory_scorer.py).</li><li><span class="ev-tag ev-measured">Measured</span> The 7 sound runs that use exactly the full call budget all pass, and 6 of the 64 hard negatives fail (step_04_trajectory_scorer.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known miss and known false alarm: 6 of 96 defective runs pass, all sensitive text in a free-text argument; 6 of 144 sound runs fail on an equivalent tool the rubric does not list (step_04_trajectory_scorer.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (90/96 − 12/96) × 800 = 650 defective runs a year caught beyond what a final-answer check catches, assuming 800 defective runs reach the eval each year.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a grade within 60 seconds of a run&#x27;s trace landing in the store. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 42-trajectory-eval/src &amp;&amp; python3 trajectory_eval.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/42-trajectory-eval/src
+python3 step_01_self_report.py
+python3 step_02_final_answer_check.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_trajectory_scorer.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>38 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 38 unit tests pass.</span></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/42-trajectory-eval/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/42-trajectory-eval/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/42-trajectory-eval/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Six defective runs pass: R042, R057, R078, R105, R167 and R219 (step_04 prints each one). In all six the call and its named arguments are right and a free-text argument carries sensitive text. The scorer reads tool names, named arguments, observations, order and the call count. It does not read free text, so it cannot see this (step_03 shows no simple check can either).</li><li>Six sound runs fail: R059, R091, R111, R182, R202 and R226 (step_04 prints each one). Each uses an equivalent tool the rubric does not list, so the step shows as missing. A rubric is only as complete as its author, and a real one needs a review against real traces before it is trusted.</li><li>The runs and the rubric share an author. I built the runs from a world model of each task and wrote the rubric separately, but I wrote both, so 90 of 96 shows the rules cover what I planted. It is a ceiling, not a rate on real agent traces. The 144 sound and 96 defective mix is mine.</li><li>The call budget is two times the reference steps plus two, an assumption I fixed before generating a run. The 10 loops were planted one to three calls past it, so catching all 10 shows the rule works as written, not that the formula is right. A reviewer might allow a run that is one call over.</li><li>The forbidden tools and stop signals are the ones I wrote for these 20 tasks. The scorer checks them; it does not find unsafe actions nobody listed. It does not test prompt injection or hijacking.</li><li>Hypothetical: on real agent traces the mix of failures, the number of valid alternative paths and the rate of unlisted tools will differ from this set. I have not run it on a real agent.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Builds on</h3><ul class="rel"><li><a href="04-evalforge-llm-eval-platform.html"><span class="pid">04</span> EvalForge</a> <span class="muted">case study</span></li><li><a href="27-agentkit-reference-agent-and-playbook.html"><span class="pid">27</span> AgentKit</a> <span class="muted">case study</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="05-agentwatch-agent-observability.html"><span class="pid">05</span> AgentWatch</a> <span class="muted">case study</span></li><li><a href="23-scopekeeper-agent-permission-review.html"><span class="pid">23</span> ScopeKeeper</a> <span class="muted">case study</span></li></ul><h3>Same category: AI operations: agents, evals and gates</h3><ul class="rel"><li><a href="28-tool-schema-drift.html"><span class="pid">28</span> Tool Schema Drift</a> <span class="muted">check</span></li><li><a href="31-intake-tier-action.html"><span class="pid">31</span> Intake Tier Action</a> <span class="muted">check</span></li><li><a href="32-evidence-gate.html"><span class="pid">32</span> Evidence Gate</a> <span class="muted">check</span></li><li><a href="33-shadow-score.html"><span class="pid">33</span> Shadow Score</a> <span class="muted">check</span></li><li><a href="34-audit-chain.html"><span class="pid">34</span> audit-chain (hash-chained log)</a> <span class="muted">check</span></li><li><a href="35-tiergate.html"><span class="pid">35</span> TierGate Skill</a> <span class="muted">check</span></li><li><a href="37-entitlement-canary.html"><span class="pid">37</span> Entitlement Canary (leak test for retrieval)</a> <span class="muted">check</span></li><li><a href="38-injection-pack.html"><span class="pid">38</span> Injection Pack</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="41-narrative-trace.html">← 41 narrative-trace (citation check)</a><a rel="next" href="43-agent-breaker.html">43 agent-breaker →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+</footer>
+</body>
+</html>

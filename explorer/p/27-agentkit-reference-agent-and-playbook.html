@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27 AgentKit: AI PM Portfolio</title>
+<meta name="description" content="A portfolio prototype of the reusable pieces behind an agent that takes over a rule-based operations workflow, with human approval gates, scoped tools, an audit trail and a shadow-mode scorecard, built from a build brief and shipped with the hand-off playbook an engineer follows to production. Aligned to the human-oversight and ongoing-monitoring themes of the NIST AI RMF.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-find-the-work-and-hand-it-off">Find the work and hand it off</a> / 27</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">27</span> case study · Four-step walkthrough + Streamlit app</p>
+  <h1>AgentKit — A Reference Agent Build and Delivery Playbook for a Rule-Based Operations Workflow</h1>
+  <p class="lede">A portfolio prototype of the reusable pieces behind an agent that takes over a rule-based operations workflow, with human approval gates, scoped tools, an audit trail and a shadow-mode scorecard, built from a build brief and shipped with the hand-off playbook an engineer follows to production. Aligned to the human-oversight and ongoing-monitoring themes of the NIST AI RMF.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../27-agentkit-reference-agent-and-playbook/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/27-agentkit-reference-agent-and-playbook">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>A modeled bank&#x27;s payment exception queue (wire repair) holds 600 returned or exception payments in 30 days. A worker reads the reason, looks up the original payment, copies fields through a spreadsheet, matches the names, screens the party against a watch list, judges any ambiguous match, drafts a correction, gets a second person to approve it, resubmits, writes a case note and closes the case. [modeled] The recorded touch time is 268.1 hours, 26.8 minutes a case; that is the size of the pool, from the generator&#x27;s per-step minutes, not a saving. A happy-path script does the steps without controls: [measured] it resubmits 515 payments with no approval, fails silently on 52 cases, leaves a log line for 18.7% of its decisions, and nobody had compared it with the people (82.9% agreement once measured).</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
+  <p>AgentKit, built from a build brief: a brief loader that checks the exact build-brief/v1 keys and the rules across them (a brief cannot drop the person from S07 or S09, and a pack with a resubmit must carry the S09 four-eyes entry) and derives the config and the acceptance tests; a tool registry where every tool declares read or write and its allowed actions and every call is checked against the brief before it runs; an orchestrator with retries, idempotency keys, two gates that are always a person, a rule that S10 resubmit cannot run without an S09 approval from a person for that exact correction, a kill switch and a fallback to the human queue; an append-only, hash-chained audit log with a completeness check; a shadow harness that replays historical cases and scores the agent against the recorded human outcome; a runbook skeleton drafted from the brief; and a delivery playbook with entry criteria, exit criteria and an artifact for each of eight gates.</p>
+  <p class='muted'>Repository index summary: A tested stdlib package behind a rule-based operations agent: build-brief validation, scoped tools, approval gates, an append-only audit trail, a kill switch and a shadow-mode scorecard, plus an eight-gate hand-off playbook; the drafting step is a stub, not a model</p>
+  
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  <p class="note">Where a step below mentions a model, it uses stand-in output: no model runs in this project (see Technology and model use).</p>
+  <p>Inputs are the synthetic files in <code>27-agentkit-reference-agent-and-playbook/data/</code>; outputs are what each script prints
+  . Each step's docstring summary, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_manual_handling.py</code><span class="step-doc">Step 1 - Before AgentKit: the human-only baseline on the 600 historical cases.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_script_without_controls.py</code><span class="step-doc">Step 2 - The basic approach: an RPA-style script that follows the happy path with no controls.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Six named deficiencies, measured on the step 2 script.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_agentkit.py</code><span class="step-doc">Step 4 - The fix: run AgentKit from the brief on the same 600 cases, in shadow mode.</span></li></ol>
+  <figure><img src="../../27-agentkit-reference-agent-and-playbook/assets/agentkit-flow.svg" alt="Flow diagram for AgentKit, drawn by the author"><figcaption>Flow diagram from <code>27-agentkit-reference-agent-and-playbook/assets/agentkit-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> Shadow agreement: 522 of 548 proposals (95.26%) (step_04). The kit proposed an outcome for 548 cases, deferred 40 to a person for an ambiguous match, and sent 12 back to the human queue.</li><li><span class="ev-tag ev-measured">Measured</span> Routes: 134 auto, 454 to a person (S07 40, S09 388, escalation 26), 12 back to the human queue (step_04).</li><li><span class="ev-tag ev-measured">Measured</span> Scope: 0 out-of-scope calls executed, 4 of 4 attempted calls blocked in the fault-injection run (step_04). The script made 1,040 calls outside the brief&#x27;s scope, 515 of them writes (step_03).</li><li><span class="ev-tag ev-measured">Measured</span> Approvals: 0 resubmissions without a person&#x27;s approval; 1,164 unapproved attempts blocked in the enforcement run (step_04; the approver is a scripted double). The script sent 515 resubmits and none carried an approval (step_03).</li><li><span class="ev-tag ev-measured">Measured</span> Faults: 12 of 12 transient timeouts and malformed answers recovered by retry; 5 of 5 persistent failures sent to the human queue, 0 proceeded without a watch-list screen; 3 answers lost after a write caused 0 double payments (step_04). Kill-switch drill: 25 of 25 next cases went back to the human queue, 0 tool calls while engaged.</li><li><span class="ev-tag ev-measured">Measured</span> Audit completeness 1.000 on four runs, hash chain intact (step_04). The script has a log line for 515 of 2,753 decisions (step_03).</li><li><span class="ev-tag ev-measured">Measured</span> Acceptance: 8 of the brief&#x27;s 9 criteria pass (step_04). AC-06, cases the kit finished on its own that differ from the recorded human outcome, fails at 11.2% against a limit of 1%.</li><li><span class="ev-tag ev-measured">Measured</span> Known miss, left in on purpose: 15 of the 134 cases the kit finished on its own differ from the recorded outcome (9 ambiguous names scored as a mismatch and returned, 6 closed accounts whose advice carried a successor account). 6 wrong proposals reach a person at S09 (5 affiliate names and 1 watch-list variant the screen missed), and 5 look-alikes a person had cleared were escalated (step_04).</li><li><span class="ev-tag ev-modeled">Modeled</span> Modeled touch time with the kit&#x27;s routes: 4.9 minutes a case against 26.8 (step_04), assuming a reviewer spends only the generator&#x27;s S09 minutes, every S07 is followed by an S09, and escalated and queued cases keep their full manual minutes. Not a saving claim.</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (21.2% − 2.5%) × 1,800 = 336 fewer wrong or unsafe outcomes taken without a person per quarter, assuming 600 cases per 30 days and flat volume.</li><li><span class="ev-tag ev-measured">Measured</span> 242 unit tests pass: each skill, scope enforcement, gate enforcement, idempotency, the kill switch, audit completeness, brief validation and fault injection (a tool timeout, malformed tool output, a duplicate delivery).</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design, never run: the delivery playbook, the approval service, limited rollout, model-backed drafting.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>yes, <code>src/app.py</code>, importing pandas, plotly, streamlit</dd>
+    
+    <dt>Model inference</dt><dd><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><br><span class="small">README: &#x27;The drafting step is a stub, a deterministic template that stands in for a language model; it is labeled STUB in code.&#x27;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/27-agentkit-reference-agent-and-playbook/src
+python3 step_01_manual_handling.py
+python3 step_02_script_without_controls.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_agentkit.py</code></pre><p>The step scripts use the Python standard library only; the Streamlit app needs <code>src/requirements.txt</code> (streamlit&gt;=1.32,&lt;1.40, pandas&gt;=2.0, numpy&gt;=1.24, plotly&gt;=5.18).</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>242 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 242 unit tests pass.</span></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/27-agentkit-reference-agent-and-playbook/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/27-agentkit-reference-agent-and-playbook/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/27-agentkit-reference-agent-and-playbook/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>A real reviewer&#x27;s catch rate is not measured.</li><li>Design response ( [hypothetical] designed from this miss, not built, not tested, so not held-out evidence): send RX02 name</li><li>The kit shows the match score and the screening result there, and how many a real reviewer would catch is not measured ( [hypothetical]).</li><li>The design response ( [hypothetical] not built, not tested) is to send name mismatches and closed-account returns that carry an advised account to a person.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Built on by</h3><ul class="rel"><li><a href="30-payment-mandate-check.html"><span class="pid">30</span> Payment Mandate Check</a> <span class="muted">check</span></li><li><a href="34-audit-chain.html"><span class="pid">34</span> audit-chain (hash-chained log)</a> <span class="muted">check</span></li><li><a href="36-payment-repair.html"><span class="pid">36</span> payment-repair (AgentKit extension)</a> <span class="muted">check</span></li><li><a href="42-trajectory-eval.html"><span class="pid">42</span> Trajectory Eval (task suite)</a> <span class="muted">check</span></li><li><a href="43-agent-breaker.html"><span class="pid">43</span> agent-breaker</a> <span class="muted">check</span></li><li><a href="54-runbook-dryrun.html"><span class="pid">54</span> runbook-dryrun</a> <span class="muted">check</span></li></ul><h3>Same category: Find the work and hand it off</h3><ul class="rel"><li><a href="26-stepscout-task-mining-agent-candidates.html"><span class="pid">26</span> StepScout</a> <span class="muted">case study</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="26-stepscout-task-mining-agent-candidates.html">← 26 StepScout</a><a rel="next" href="28-tool-schema-drift.html">28 Tool Schema Drift →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+</footer>
+</body>
+</html>

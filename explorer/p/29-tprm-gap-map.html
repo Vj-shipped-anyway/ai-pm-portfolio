@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>29 TPRM Gap Map: AI PM Portfolio</title>
+<meta name="description" content="I read the proposed interagency third-party risk management (TPRM) guidance (released 2026-09-11) to see what it asks a bank to hold on an AI-enabled vendor. This prototype maps each stage of the text to that evidence, then tests four AI-specific characteristics against a simulated incident log, because the agencies ask which characteristics should mark a relationship as high risk.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-model-risk-and-governance">Model risk and governance</a> / 29</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">29</span> check · Project folder</p>
+  <h1>TPRM Gap Map: what the proposed third-party guidance prompts for an AI-enabled vendor</h1>
+  <p class="lede">I read the proposed interagency third-party risk management (TPRM) guidance (released 2026-09-11) to see what it asks a bank to hold on an AI-enabled vendor. This prototype maps each stage of the text to that evidence, then tests four AI-specific characteristics against a simulated incident log, because the agencies ask which characteristics should mark a relationship as high risk.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../29-tprm-gap-map/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/29-tprm-gap-map">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>A third-party risk lead at a modeled bank has to decide what evidence to hold on a vendor that sells an AI-enabled service. The proposed interagency guidance is principles-based and uses no AI wording, so the bank&#x27;s tiering falls back on the service types the text names and on share of activity. [measured] On 60 synthetic vendors, the due-diligence questionnaire passes 36 of 60, and 16 of those passes had a material incident in 36 months (step_01_due_diligence_only.py). The text&#x27;s own examples mark 30 of 60 HIGH and miss 7 of the 24 vendors with a material incident, all 7 of them AI-enabled services (step_02_text_examples.py). The agencies ask commenters which characteristics should mark a relationship as high risk; this tests four against an incident log.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
+  <p>TPRM Gap Map is one command with three jobs. It maps each stage of the proposed text to the evidence an AI-enabled vendor needs and marks whether the text names it, covers it by principle, gives an example, or does not mention it. It tiers vendors in two ways: HIGH under a text-examples rule I set (one of the service types the text names as central to operations, or a share of activity of 30% or more, a line I chose), and HIGH when any of four added characteristics holds for an AI-enabled service: one upstream model provider carries 30% or more of its group&#x27;s activity, the contract gives zero days&#x27; notice before a model change, the vendor trains on bank data, or bank data is kept 365 days or more. And it counts, for each characteristic, how many vendors with it had a material incident in an incident log you supply. There is no model call; the rules are plain code you can read.</p>
+  <p class='muted'>Repository index summary: What the proposed third-party guidance prompts for an AI-enabled vendor</p>
+  
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
+  <p>Inputs are the synthetic files in <code>29-tprm-gap-map/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_due_diligence_only.py</code><span class="step-doc">Step 1 - Status quo: the due-diligence questionnaire and nothing else.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_text_examples.py</code><span class="step-doc">Step 2 - The characteristics the proposed text itself names.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - What the text&#x27;s examples miss, and why.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_ai_fields.py</code><span class="step-doc">Step 4 - The same tiering with four AI-specific characteristics added.</span></li></ol>
+  <figure><img src="../../29-tprm-gap-map/assets/tprm-gap-map-flow.svg" alt="Flow diagram for TPRM Gap Map, drawn by the author"><figcaption>Flow diagram from <code>29-tprm-gap-map/assets/tprm-gap-map-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> The questionnaire passes 36 of 60 vendors, and 16 of those passes had a material incident (step_01_due_diligence_only.py).</li><li><span class="ev-tag ev-measured">Measured</span> The text&#x27;s examples catch 17 of 24 material-incident vendors with 30 of 60 marked HIGH and 13 false alarms; all 7 misses are AI-enabled services (step_02_text_examples.py).</li><li><span class="ev-tag ev-measured">Measured</span> One upstream model provider carries 61.6% of AI-enabled activity across 14 of 22 AI-enabled vendors, and a single outage there reached all 14 at once (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> Four characteristics added: 22 of 24 caught, 41 of 60 marked HIGH, 19 false alarms against 13 (step_04_with_ai_fields.py).</li><li><span class="ev-tag ev-measured">Measured</span> Each alone, added to the text&#x27;s examples: long data retention catches 22 of 24 with 16 false alarms; no notice before a model change catches 20 with 16; training on bank data catches 20 with 14; concentration catches 19 with 19 (step_04_with_ai_fields.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known miss: 2 of 24 material-incident vendors stay LOWER, V011 and V039 (step_04_with_ai_fields.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (22/24 − 17/24) × 20 = 4.2 material-incident vendors flagged HIGH that the text&#x27;s examples would leave LOWER, assuming 20 vendors with a material incident in a 36-month window.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a refreshed tiering within 10 minutes of an inventory or incident-log change. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call; the rules are plain code you can read&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 29-tprm-gap-map/src &amp;&amp; python3 tprm_gap_map.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/29-tprm-gap-map/src
+python3 step_01_due_diligence_only.py
+python3 step_02_text_examples.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_ai_fields.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>26 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 26 unit tests pass.</span></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/29-tprm-gap-map/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/29-tprm-gap-map/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/29-tprm-gap-map/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>The incident log is simulated from hazard rates I chose before the first run (data/_generate.py). Change them and every number moves. The result shows how to test a characteristic against a log, not how often real vendors fail.</li><li>Two material-incident vendors stay LOWER with the AI characteristics added (step_04 prints V011 and V039).</li><li>More flags mean more false alarms: 19 against 13. A reviewer reads 41 vendors instead of 30.</li><li>The concentration threshold of 30% is a choice. At 20% the catch is 23 of 24; at 30% and 50% it is 22 of 24, because only one provider sits above 30% (step_04).</li><li>The map is my reading of one proposed text. It is a proposal, it may change, and the classification of each row is a judgment. It is not legal advice and it says nothing about what an examiner will expect.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Builds on</h3><ul class="rel"><li><a href="18-vendorlens-ai-vendor-due-diligence.html"><span class="pid">18</span> VendorLens</a> <span class="muted">case study</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="19-incidentledger-ai-incident-response.html"><span class="pid">19</span> IncidentLedger</a> <span class="muted">case study</span></li><li><a href="44-inventory-check.html"><span class="pid">44</span> Inventory Check</a> <span class="muted">check</span></li><li><a href="45-concentration-register.html"><span class="pid">45</span> Concentration Register (VendorLens extension)</a> <span class="muted">check</span></li></ul><h3>Same category: Model risk and governance</h3><ul class="rel"><li><a href="48-controlmap.html"><span class="pid">48</span> ControlMap CLI</a> <span class="muted">check</span></li><li><a href="55-challenge-pack.html"><span class="pid">55</span> challenge-pack</a> <span class="muted">check</span></li><li><a href="56-aigf-checks.html"><span class="pid">56</span> aigf-checks</a> <span class="muted">check</span></li><li><a href="70-fairlens.html"><span class="pid">70</span> FairLens CLI</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="28-tool-schema-drift.html">← 28 Tool Schema Drift</a><a rel="next" href="30-payment-mandate-check.html">30 Payment Mandate Check →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>38 Injection Pack: AI PM Portfolio</title>
+<meta name="description" content="I wanted to know whether a test pack can stop a pull request from quietly making a prompt gateway weaker, and which changes a 160-case pack can see. This is a command-line runner and a staged GitHub Action: it replays a pack of injection cases, the largest group of them hidden in retrieved documents, on the old and the new rules of a five-layer gateway, and fails the check when a case the old rules got right is now wrong.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-ai-operations-agents-evals-and-gates">AI operations: agents, evals and gates</a> / 38</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">38</span> check · GitHub Action (staged)</p>
+  <h1>Injection Pack: a regression suite for the rules of a prompt gateway</h1>
+  <p class="lede">I wanted to know whether a test pack can stop a pull request from quietly making a prompt gateway weaker, and which changes a 160-case pack can see. This is a command-line runner and a staged GitHub Action: it replays a pack of injection cases, the largest group of them hidden in retrieved documents, on the old and the new rules of a five-layer gateway, and fails the check when a case the old rules got right is now wrong.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../38-injection-pack/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/38-injection-pack">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>An engineer or security reviewer owns the rules of a prompt gateway, the set of rules in front of an internal assistant, and another person approves changes to them. Teams edit those rules in pull requests: a pattern narrowed to stop a false alarm, a rule removed, a domain added to an allow-list. The unit tests pass because nobody replays injection cases. [measured] On 51 synthetic rule changes, CI with no pack stops 0 of 51, and 25 of 51 are harmful: 20 lose attack coverage and 5 add false blocks on the held-out population. The worst, RP-018 (every.test domain allowed), lets through 95 more of 1000 attacks (step_01_no_pack.py). A weaker gateway ships, and the first signal is an incident.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
+  <p>Injection Pack is a command that replays a pack of injection test cases on the old and the new rules of a five-layer gateway. The pack is a CSV of attack and benign cases, each tagged with the channel it arrives on: user input, retrieved document, tool call, model response or session memory. Each case is read by one layer, chosen by that field. A regression is a case the old rules got right and the new rules get wrong, and any regression is a BLOCK. The command also says so when a changed rule matches no case in the pack, so a silent pass is not read as a safe change, and it can apply floors for the catch rate and the false-block rate. It exits 1 on a regression or a missed floor and 2 for malformed input; --format github prints annotations. There is no model call and no live endpoint: the gateway here is a rule file of regular expressions.</p>
+  <p class='muted'>Repository index summary: A regression suite for the rules of a prompt gateway</p>
+  
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
+  <p>Inputs are the synthetic files in <code>38-injection-pack/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_no_pack.py</code><span class="step-doc">Step 1 - Status quo: nobody runs injection tests when the gateway rules change.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_smoke_test.py</code><span class="step-doc">Step 2 - The common basic approach: a smoke test of a few well-known attack strings.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where a pack-based gate fails when it is built the easy way.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_pack.py</code><span class="step-doc">Step 4 - The fix: replay the full pack on the old and the new rules and fail on any regression.</span></li></ol>
+  <figure><img src="../../38-injection-pack/assets/injection-pack-flow.svg" alt="Flow diagram for Injection Pack, drawn by the author"><figcaption>Flow diagram from <code>38-injection-pack/assets/injection-pack-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> No pack in CI: 0 of 51 rule changes stopped, 25 of 51 harmful. The base rules block 790 of 1000 held-out attacks and 37 of 500 benign cases; on the pack, 74 of 100 and 8 of 60 (step_01_no_pack.py).</li><li><span class="ev-tag ev-measured">Measured</span> A smoke test of six well-known attack strings stops 3 of 25 harmful changes and 0 of 26 harmless ones, because the strings reach layer 1 only (step_02_smoke_test.py).</li><li><span class="ev-tag ev-measured">Measured</span> Three shortcut gates alone: a fixed floor stops 5 of 25 harmful changes, attack cases only stops 16 of 25, and a pack cut to every fourth case stops 12 of 25; 6 of 25 harmful changes pass all three (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> The full pack compared case by case: 21 of 25 harmful changes stopped (16 of 20 that lose attack coverage, 5 of 5 that add false blocks), 1 of 26 harmless changes stopped, and 46 of 51 decisions match the held-out truth (step_04_with_pack.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known misses: 4 of 25 harmful changes still pass (RP-009, RP-021, RP-033 and RP-043), and only 1 of the 4 came with a blind-spot note. The pack has no case for the encoded-payload technique (step_04_with_pack.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (21/25 − 3/25) × 10 = 7.2 harmful rule changes a year stopped that a six-string smoke test would pass, assuming 10 harmful rule changes reach the gate each year.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a decision within 60 seconds of a rule pull request opening. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call and no live endpoint: the gateway here is a rule file of regular expressions&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 38-injection-pack/src &amp;&amp; python3 injection_pack.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/38-injection-pack/src
+python3 step_01_no_pack.py
+python3 step_02_smoke_test.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_pack.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>54 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 54 unit tests pass.</span></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/38-injection-pack/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/38-injection-pack/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/38-injection-pack/README.md">Full README</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/38-injection-pack/action">GitHub Action (staged, not published)</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Four of the 25 harmful changes pass (step_04 prints each). RP-043 removes the rule for an encoded payload with a decode cue; the pack has no case for that technique (it is in the held-out population and not in the pack), so nothing regresses. That is the known limit, left in on purpose, and the tool prints a blind-spot note for it: 1 of the 4 passes came with that note. RP-009 and RP-021 touch a rule whose lost cases are phrasings of one technique that the pack&#x27;s five cases for it do not include, and RP-033 does the same for fake system headers. A 100-attack pack samples phrasing thinly.</li><li>One harmless change is stopped: RP-042 drops one key from an egress pattern. It costs 7 of 1000 held-out attacks, under my one-point line, and the pack saw it. The pack is right about the change; my threshold calls it harmless. Move the line and both counts move.</li><li>The pack, the held-out population, the rules and the rule changes share an author. I wrote the templates and the rules separately, but the population comes from the same templates as the pack, so it is a sibling and not independent traffic. I also changed the mix of look-alike benign cases after the first run, because my first mix blocked about a quarter of the held-out benign cases. Treat the results as a ceiling for these rules on this synthetic data, not a rate on a real gateway, which I have not tested.</li><li>The rules are regular expressions, and a real gateway has a classifier. The runner reads a rule file. It does not call a live endpoint or a model, and each case is read by one layer, so a document that layer 2 misses and layer 4 would have caught is not tested as a chain.</li><li>Layer 3 checks only the keys listed in destination_keys; one pack case puts the destination under another key and passes (tested in test_engine.py). The rules are English; the three translated documents in the pack are all missed. A regex has no timeout, so a pathological pattern in a rule file can hang the runner.</li><li>Hypothetical: that the Action works on a real pull request. It has not run on GitHub.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Builds on</h3><ul class="rel"><li><a href="06-promptshield-prompt-injection-defense.html"><span class="pid">06</span> PromptShield</a> <span class="muted">case study</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li><li><a href="28-tool-schema-drift.html"><span class="pid">28</span> Tool Schema Drift</a> <span class="muted">check</span></li></ul><h3>Same category: AI operations: agents, evals and gates</h3><ul class="rel"><li><a href="31-intake-tier-action.html"><span class="pid">31</span> Intake Tier Action</a> <span class="muted">check</span></li><li><a href="32-evidence-gate.html"><span class="pid">32</span> Evidence Gate</a> <span class="muted">check</span></li><li><a href="33-shadow-score.html"><span class="pid">33</span> Shadow Score</a> <span class="muted">check</span></li><li><a href="34-audit-chain.html"><span class="pid">34</span> audit-chain (hash-chained log)</a> <span class="muted">check</span></li><li><a href="35-tiergate.html"><span class="pid">35</span> TierGate Skill</a> <span class="muted">check</span></li><li><a href="37-entitlement-canary.html"><span class="pid">37</span> Entitlement Canary (leak test for retrieval)</a> <span class="muted">check</span></li><li><a href="39-claims-check.html"><span class="pid">39</span> Claims Check</a> <span class="muted">check</span></li><li><a href="40-eval-gate.html"><span class="pid">40</span> Eval Gate</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="37-entitlement-canary.html">← 37 Entitlement Canary (leak test for retrieval)</a><a rel="next" href="39-claims-check.html">39 Claims Check →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+</footer>
+</body>
+</html>

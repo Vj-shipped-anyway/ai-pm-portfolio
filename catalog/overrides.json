@@ -1,0 +1,145 @@
+{
+  "_about": "Human decisions the manifest cannot read from code, each with the README or code sentence it rests on. Inference rule: 'fixture' means the project's own workflow has a step a model would perform (answering, retrieving, extracting, reading, drafting, scoring) and that step is filled by stored, hand-written, simulated or rule-based stand-in output. 'none' means no model step is simulated; synthetic records about a model's results that a tool reads as input (evaluation scores read by a gate, as in 13 and 47) are input data and stay 'none'. Every project whose README or src/ mentions a stub, mock, simulated or stand-in model component must have an entry here; tools/validate_catalog.py fails otherwise. summary_note: a one-line statement of what is built, shown under the repository summary when that summary describes the design. _featured_path: curated reading order for the explorer's Start here section; it is editorial prose, not a label, and must contain no counts (the explorer adds test counts and dependants from the manifest; tools/validate_catalog.py enforces this). Reviewed 2026-12-19 after two checker passes; _featured_path reviewed 2026-12-20 after checker pass 4 and its re-check.",
+  "01": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "src/step_02_with_llm.py: 'this script uses MOCK LLM RESPONSES ... written by hand'; README: 'The scores are fixed mock values in this repo' (verifier)."
+    }
+  },
+  "03": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "README: 'I wrote the leases, the ground-truth CSV, and the mock extraction outputs'; src/step_02_deployed_lease_nlp.py: 'Mock outputs of the deployed vendor-model-over-OCR pipeline.'"
+    },
+    "summary_note": "Built: verification runs over hand-written mock extraction outputs; no extraction model runs (README: 'I wrote the leases, the ground-truth CSV, and the mock extraction outputs')."
+  },
+  "14": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "src/step_04_with_policyneedle.py: 'Every reader here is a STUB, not a model.'"
+    }
+  },
+  "27": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "README: 'The drafting step is a stub, a deterministic template that stands in for a language model; it is labeled STUB in code.'"
+    }
+  },
+  "63": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "src/step_01_no_check.py: 'A stub extractor reads 120 synthetic call notes and proposes actions.'"
+    }
+  },
+  "67": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "README: 'two commands and four stub readers to try them on'."
+    }
+  },
+  "68": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "README section 'The extraction is a stub'."
+    }
+  },
+  "69": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "src/step_02_draft_only.py: 'the drafts are stored stand-ins written by data/_generate.py, not model output'."
+    }
+  },
+  "77": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "README: 'It scores two rule-based stand-ins, not a model, and there is no model call.'"
+    }
+  },
+  "06": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "src/step_01_no_defense.py: 'does NOT actually call a foundation model. It simulates the deterministic \"raw LLM\" behavior'; raw_llm_response(): 'Simulates a defenseless LLM endpoint'."
+    }
+  },
+  "10": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "README: 'why AI-drafted CRE underwriting memos silently break'; 'The six memos, the 40-row comp table, and the stats feed are invented.' The copilot's drafts are stored synthetic text."
+    },
+    "summary_note": "Built: the comp check is a name lookup against data/sot_comps.csv; vendor data feeds (CoStar, Reonomy, Cherre) are designed, not connected (README: 'Here is what the prototype does and does not prove')."
+  },
+  "17": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "src/step_01_model_card_only.py: 'THE MODEL IS A STUB, NOT A TRAINED MODEL'; README: 'The scorecard is a stub, not a trained model'."
+    }
+  },
+  "20": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "README: 'The retriever is a stub (plain TF-IDF), not a model'; the retrieval step a vector model would perform is filled by TF-IDF. Relabelled 2026-12-19 after checker finding N1."
+    }
+  },
+  "07": {
+    "summary_note": "Built: the step scripts read the CSVs in data/ and make no network calls; reconciliation against vendor billing APIs is designed, not built (README: 'The step scripts read the CSVs in data/ and make no network calls').",
+    "inference": {
+      "mode": "none",
+      "evidence": "Reviewed 2026-12-19: 'Simulate the API-key tenancy model' refers to a billing data model, not an AI model; no model step is simulated."
+    }
+  },
+  "13": {
+    "inference": {
+      "mode": "none",
+      "evidence": "Reviewed 2026-12-19: README 'simulated evaluation results, not measurements of any real model'. The tool consumes evaluation records as input data; no model step in its own workflow is filled by stand-in output."
+    }
+  },
+  "25": {
+    "inference": {
+      "mode": "none",
+      "evidence": "Reviewed 2026-12-19: the 'stub rules-path quality numbers' describe a fallback rules engine, not a model; no model step is simulated."
+    }
+  },
+  "47": {
+    "inference": {
+      "mode": "none",
+      "evidence": "Reviewed 2026-12-19: README 'There is no model call'. Like 13, it reads graded evaluation results as input data."
+    }
+  },
+  "04": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "README: the gate reads 'pass rates and kappas stored in data/eval_runs.csv; no assistant or judge model runs', and the LLM-as-judge step uses 'the canned scoring in the synthetic data'. The judge step a model would perform is filled by canned scores, as with 01's mock verifier."
+    }
+  },
+  "37": {
+    "inference": {
+      "mode": "fixture",
+      "evidence": "README: 'The retrieval system is a stand-in: a keyword index'. Same as 20: the retrieval step is filled by a toy stand-in."
+    }
+  },
+  "_featured_path": {
+    "about": "A suggested reading order, not a ranking: entitlement-aware retrieval and the leak test built on it, a decision brief and the tool made from it, and the agent kit that other projects name as a source. Skimming these explorer pages takes a few minutes; the READMEs take longer.",
+    "items": [
+      {
+        "id": "20",
+        "why": "Entitlement-aware retrieval on synthetic data. Read the problem, the leak counts measured on synthetic data with a TF-IDF stand-in retriever, and the stated limits."
+      },
+      {
+        "id": "37",
+        "why": "A leak test for retrieval, built to fail a CI step on a leak. The GitHub Action is staged and has not run on GitHub; the retriever it tests is a stand-in."
+      },
+      {
+        "id": "13",
+        "why": "A model-migration go/no-go brief, walked through in step scripts on simulated evaluation data. No model is called."
+      },
+      {
+        "id": "47",
+        "why": "Project 13 turned into a command-line tool with a fixed input contract."
+      },
+      {
+        "id": "27",
+        "why": "A reference agent build kit with approval gates, an audit trail and a kill switch."
+      }
+    ]
+  }
+}

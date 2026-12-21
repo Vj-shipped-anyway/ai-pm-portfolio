@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>45 Concentration Register (VendorLens extension): AI PM Portfolio</title>
+<meta name="description" content="I wanted to know how much of the critical estate goes dark when one cloud provider or one region fails, and I did not trust a count of services per provider to tell me. This is a command-line tool that reads a register of services and the dependencies between them, takes each provider and each region out in turn, and prints how many critical services are left standing, next to what a direct count would have said.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-cloud-and-cost">Cloud and cost</a> / 45</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">45</span> check · Command line</p>
+  <h1>Concentration Register (VendorLens extension): which critical services sit on one cloud provider or one region</h1>
+  <p class="lede">I wanted to know how much of the critical estate goes dark when one cloud provider or one region fails, and I did not trust a count of services per provider to tell me. This is a command-line tool that reads a register of services and the dependencies between them, takes each provider and each region out in turn, and prints how many critical services are left standing, next to what a direct count would have said.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../45-concentration-register/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/45-concentration-register">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>A technology risk team (modeled here, not a real one) keeps a register of critical services with the provider and region each one runs in, and the reviewer who has to say whether the estate is concentrated reads a count per provider. That count says nothing about what depends on a provider or what a standby would carry, so a provider that hosts one service can sit under most of the others. [measured] In the synthetic register of 64 services, 25 of them critical, a provider and region are listed for 55 of 64 and 96 hard dependencies are listed, yet the process measures 0 of 12 outage scenarios, while 4 of 12 would lose more than 30% of the critical services (step_01_status_quo.py). The first time anyone adds it up may be an outage.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
+  <p>Concentration Register is a command that reads a services file (provider, region, criticality, an optional standby) and an optional dependencies file (each row hard or soft), then runs one outage scenario per provider and per provider-region. A service is lost when its placement is hit and no second placement survives, or when a hard dependency is lost; a soft dependency does not take a service down. It prints the critical services lost per scenario next to the direct count, flags any scenario above the limit (30% by default, my assumption, because the guidance I read names no number), lists critical services with no placement as a lower-bound warning, and names standbys that share the primary&#x27;s provider and region. It exits 1 when a scenario is over the limit and 2 for malformed input. There is no model call; the loss is plain set propagation you can read.</p>
+  <p class='muted'>Repository index summary: Which critical services sit on one cloud provider or one region</p>
+  
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
+  <p>Inputs are the synthetic files in <code>45-concentration-register/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_status_quo.py</code><span class="step-doc">Step 1 - Status quo: a register that says where each service runs and measures nothing about it.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_direct_share.py</code><span class="step-doc">Step 2 - The common basic approach: count critical services by provider and by region.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where the direct share fails, and the one limit left in on purpose.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_register_model.py</code><span class="step-doc">Step 4 - The fix: follow hard dependencies and standbys (concentration_register.py).</span></li></ol>
+  <figure><img src="../../45-concentration-register/assets/concentration-register-flow.svg" alt="Flow diagram for Concentration Register (VendorLens extension), drawn by the author"><figcaption>Flow diagram from <code>45-concentration-register/assets/concentration-register-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> Status quo: 0 of 12 outage scenarios measured. The register lists a provider and region for 55 of 64 services and 96 hard dependencies, and 4 of 12 scenarios truly lose more than 30% of critical services (step_01_status_quo.py).</li><li><span class="ev-tag ev-measured">Measured</span> A direct share by provider flags 1 of 12 scenarios (P:CP-1, 36.0%) and so catches 1 of the 4 that truly cross the limit; it counts 44 critical pairs, 31 real and 13 that survive on a standby (step_02_direct_share.py).</li><li><span class="ev-tag ev-measured">Measured</span> The misses are dependency-driven: P:CP-3 shows 12.0% and loses 52.0%, and R:CP-1/R1 shows 24.0% and loses 52.0%. Counting a soft dependency as hard flags 5 of 12 scenarios, 1 of them not over in truth (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> Together: 4 of the 4 scenarios that truly cross 30% flagged, 0 false flags, and 64 of the 74 lost pairs found, all of them real (step_04_with_register_model.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known miss: 10 of 74 lost pairs are not found (recall 86.5%). Supplying what the register lacks, one thing at a time, takes the misses from 10 to 4 to 2 to 0 (step_04_with_register_model.py).</li><li><span class="ev-tag ev-measured">Measured</span> The limit changes the answer: at a 40% limit 3 scenarios truly cross it and the tool flags 2; at 50% it flags 1 of 3 (step_04_with_register_model.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (4/4 − 1/4) × 4 = 3 over-limit scenarios a review finds that a direct count would miss, assuming 4 truly over-limit scenarios in one register.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: the concentration view refreshed within 10 minutes of a register export landing. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call; the loss is plain set propagation you can read&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 45-concentration-register/src &amp;&amp; python3 concentration_register.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/45-concentration-register/src
+python3 step_01_status_quo.py
+python3 step_02_direct_share.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_register_model.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>31 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 31 unit tests pass.</span></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/45-concentration-register/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/45-concentration-register/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/45-concentration-register/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>It understates and never overstates: 10 of the 74 lost pairs are missed (recall 86.5%). Supplying what the register lacks, one thing at a time, takes the misses from 10 to 4 (true placement of the 3 critical services with no placement), to 2 (the 6 unlisted hard dependencies), to 0 (the 1 standby that does not take over). The last step landing on 0 is also a check that the generator&#x27;s loss and the tool&#x27;s loss agree where the register is complete (step_04).</li><li>The understatement can move a decision. P:CP-1 is 48.0% by the tool against 60.0% in truth, and R:CP-1/R1 is 40.0% against 52.0%. At a 40% limit 3 scenarios truly cross it and the tool flags 2; at a 50% limit it flags 1 of 3 (step_04).</li><li>Same author. I wrote the world and the rules. The two propagation routines are separate code, but they share the idea, so agreement where the register is complete is by construction. The numbers are a ceiling for these rules on data I drew, not a rate on a real bank.</li><li>The failover result rests on one service. The generator makes a warm standby fail to take over with probability 0.30; this draw produced 1 among 15 and I kept it (see data/README.md).</li><li>A region outage is a whole region of one provider. Partial failures, a single availability zone and a provider-wide control-plane event are not modeled.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Builds on</h3><ul class="rel"><li><a href="18-vendorlens-ai-vendor-due-diligence.html"><span class="pid">18</span> VendorLens</a> <span class="muted">case study</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="44-inventory-check.html"><span class="pid">44</span> Inventory Check</a> <span class="muted">check</span></li><li><a href="65-failover-scorecard.html"><span class="pid">65</span> Failover Scorecard (KillSwitch extension)</a> <span class="muted">check</span></li></ul><h3>Same category: Cloud and cost</h3><ul class="rel"><li><a href="46-plan-guard.html"><span class="pid">46</span> plan-guard (plan JSON policy checks)</a> <span class="muted">check</span></li><li><a href="64-cost-gate.html"><span class="pid">64</span> Cost Gate</a> <span class="muted">check</span></li><li><a href="71-tag-chargeback.html"><span class="pid">71</span> Tag Chargeback</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="44-inventory-check.html">← 44 Inventory Check</a><a rel="next" href="46-plan-guard.html">46 plan-guard (plan JSON policy checks) →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+</footer>
+</body>
+</html>

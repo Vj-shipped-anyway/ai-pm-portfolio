@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>77 spread-extraction-eval (synthetic statements): AI PM Portfolio</title>
+<meta name="description" content="I wanted to know what happens when the financial statements a credit analyst spreads arrive in a layout the extractor was not written for, and whether the usual single accuracy number would tell me. This is a seeded generator of 120 statements in six layouts, a field-level scorer and a drift gate that names the layout that slipped.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-commercial-and-business-banking">Commercial and business banking</a> / 77</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">77</span> check · Project folder</p>
+  <h1>spread-extraction-eval (synthetic statements): where extraction drifts across layouts</h1>
+  <p class="lede">I wanted to know what happens when the financial statements a credit analyst spreads arrive in a layout the extractor was not written for, and whether the usual single accuracy number would tell me. This is a seeded generator of 120 statements in six layouts, a field-level scorer and a drift gate that names the layout that slipped.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../77-spread-extraction-eval/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/77-spread-extraction-eval">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>The owner of an extraction step in a lending workflow, and the reviewer who decides whether a new model or prompt may replace the old one, are asked to trust an accuracy number. The extractor was tuned and tested on the layouts someone had to hand, and statements arrive in others: figures in thousands, parentheses for losses, relabelled lines, a balance sheet printed in two halves, a column of note numbers. [measured] On 120 synthetic statements in 6 layouts, a pilot on the layout the extractor was written against finds 880 of 880 values right, and 100 of 120 statements (83.3%) sit in layouts the pilot never touched (step_01_pilot_only.py). The failure arrives as a wrong figure in a spread, found by a person later.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
+  <p>spread-extraction-eval is a seeded generator and a scorer, with a gate, that run the same documents and the same scoring on any extractor. The generator writes 120 statements (an income statement and a balance sheet as plain text) in six layouts with the true value of 22 fields in 2 periods. The scorer reads a predictions file, marks each value right within half a dollar, groups the result by an explicit layout column and names the class of each wrong value (missing, scale, sign, wrong period, compound, wrong line, other). A tie-out check needs no truth: it tests ten accounting identities on the predictions alone. The gate fails a layout that sits under a floor, or too far under the best layout, and ignores a layout with too few statements. It exits 1 when the gate fails and 2 for malformed input. It scores two rule-based stand-ins, not a model, and there is no model call.</p>
+  <p class='muted'>Repository index summary: Where extraction drifts across layouts</p>
+  
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  <p class="note">Where a step below mentions a model, it uses stand-in output: no model runs in this project (see Technology and model use).</p>
+  <p>Inputs are the synthetic files in <code>77-spread-extraction-eval/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_pilot_only.py</code><span class="step-doc">Step 1 - The status quo: a pilot on the one layout the extractor was written against.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_pooled_accuracy.py</code><span class="step-doc">Step 2 - The common basic approach: one pooled field accuracy on a mixed, labeled sample.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - What the pooled number hides.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_layout_scorer.py</code><span class="step-doc">Step 4 - The fix: field-level scoring by layout, an error taxonomy and a drift gate.</span></li></ol>
+  <figure><img src="../../77-spread-extraction-eval/assets/spread-extraction-eval-flow.svg" alt="Flow diagram for spread-extraction-eval (synthetic statements), drawn by the author"><figcaption>Flow diagram from <code>77-spread-extraction-eval/assets/spread-extraction-eval-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> A pilot on one layout reads 880 of 880 values right while 100 of 120 statements (83.3%) sit in layouts it never touched (step_01_pilot_only.py).</li><li><span class="ev-tag ev-measured">Measured</span> One pooled number: fixed_label 43.2%, alias_aware 94.7%, a gain of 51.5 points (step_02_pooled_accuracy.py).</li><li><span class="ev-tag ev-measured">Measured</span> Behind the 94.7%: best layout 100.0%, worst 68.4% (note_column), a spread of 31.6 points. A random audit of 10 statements holds no note_column statement in 146 of 1000 draws (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> The gate passes alias_aware on the 5 development layouts and fails it on all 6, naming note_column, where 7 of 22 fields fall below 100.0%. fixed_label fails 4 of the 5 development layouts: 0.0% on thousands_parens and wrapped_footnotes, 18.2% on relabelled, 72.7% on side_by_side (step_04_layout_scorer.py).</li><li><span class="ev-tag ev-measured">Measured</span> Hard negatives stay quiet: 24 development statements carry a negative value, alias_aware reads all 24 with every field right, and the tie-out check raises 0 false alarms (step_04_layout_scorer.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known limit: the tie-out check passes 15 of the 100 statements fixed_label reads wrong, all in thousands_parens, because that extractor ignores the &quot;in thousands&quot; header and swaps the columns and both mistakes keep every identity true (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (136 + 142) / 20 × 600 = 8,340 wrong values a year held out of the spread by a layout-level gate, assuming 600 statements a year arrive in a layout that has drifted.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a gate result within 10 minutes of a predictions file landing. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    
+    <dt>Model inference</dt><dd><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><br><span class="small">README: &#x27;It scores two rule-based stand-ins, not a model, and there is no model call.&#x27;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 77-spread-extraction-eval/src &amp;&amp; python3 spread_eval.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/77-spread-extraction-eval/src
+python3 step_01_pilot_only.py
+python3 step_02_pooled_accuracy.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_layout_scorer.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>71 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 71 unit tests pass.</span></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/77-spread-extraction-eval/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/77-spread-extraction-eval/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/77-spread-extraction-eval/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>The tie-out check passes 15 of the 100 statements fixed_label reads wrong, all in thousands_parens (step_03 and step_04 print it). That extractor ignores the &quot;in thousands&quot; header and swaps the two columns, and both mistakes keep every accounting identity true. Only a labeled sample sees it. I left this in on purpose.</li><li>The data and the rules share an author. I wrote the generator and both extractors. alias_aware reaches 100.0% on five layouts because I fixed it against the error classes fixed_label printed on them. note_column was held out in the sense that no rule was written for it; I still designed it knowing what the rules look like. Treat every number as a ceiling for these rules, not a rate on real statements.</li><li>The stand-ins are rules, not a model. A model drifts for other reasons: it can invent a figure, it can differ between runs, it can read a scanned page worse than a clean one. Nothing here measures any model. What carries over is the scoring and the gate.</li><li>A value is right when it is within half a dollar of the truth. A wrong tax line counts the same as a wrong revenue line; there is no materiality weighting. The tie-out check uses the same half-dollar tolerance, so statements that &quot;may not sum due to rounding&quot; would raise false alarms.</li><li>Left out to fit the build: scanned or noisy input, multi-page statements, a cash-flow statement, consolidated against parent accounts, multiple currencies, labels in other languages, restated prior-year figures, confidence intervals on the accuracies, and a hosted app. The generator has 22 fields in 2 statements and 6 layouts, which is the part that fit.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Linked from its README</h3><ul class="rel"><li><a href="40-eval-gate.html"><span class="pid">40</span> Eval Gate</a> <span class="muted">check</span></li><li><a href="51-memo-tieout.html"><span class="pid">51</span> Memo Tieout</a> <span class="muted">check</span></li><li><a href="68-kyb-packet-check.html"><span class="pid">68</span> KYB Packet Check</a> <span class="muted">check</span></li></ul><h3>Same category: Commercial and business banking</h3><ul class="rel"><li><a href="63-call-notes-actions.html"><span class="pid">63</span> call-notes-actions (grounding check)</a> <span class="muted">check</span></li><li><a href="67-credit-policy-needle.html"><span class="pid">67</span> Credit Policy Needle</a> <span class="muted">check</span></li><li><a href="69-smb-faq-abstain.html"><span class="pid">69</span> smb-faq-abstain (HalluGuard re-skin)</a> <span class="muted">check</span></li><li><a href="75-chargeback-packet.html"><span class="pid">75</span> chargeback-packet (merchant dispute evidence)</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="76-name-match-eval.html">← 76 name-match-eval</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+</footer>
+</body>
+</html>

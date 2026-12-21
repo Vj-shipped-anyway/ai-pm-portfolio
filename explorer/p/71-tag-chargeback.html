@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>71 Tag Chargeback: AI PM Portfolio</title>
+<meta name="description" content="I wanted to know how much of a bank&#x27;s monthly cloud bill can be charged to the team that caused it when the only evidence is tags that people typed, and what a tag check cannot see. This is a command-line tool: it reads a billing export, a cost-center registry, an account map and a tag policy, allocates each line by rule, reports tag compliance, and lists the spend nobody owns. It exits 1 when too much is unowned.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-cloud-and-cost">Cloud and cost</a> / 71</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">71</span> check · Command line</p>
+  <h1>Tag Chargeback: who pays for the cloud bill when the tags are typed by hand</h1>
+  <p class="lede">I wanted to know how much of a bank&#x27;s monthly cloud bill can be charged to the team that caused it when the only evidence is tags that people typed, and what a tag check cannot see. This is a command-line tool: it reads a billing export, a cost-center registry, an account map and a tag policy, allocates each line by rule, reports tag compliance, and lists the spend nobody owns. It exits 1 when too much is unowned.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../71-tag-chargeback/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/71-tag-chargeback">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>The person in cloud finance who produces the monthly chargeback, and the platform engineer who is asked to fix the tags, share one problem: a cloud bill arrives by account and by service, and the only evidence of who owns a line is a tag someone typed. A report that groups by the tag as written looks complete and leaves money with no one to bill. [measured] On a synthetic month of 1,284 lines and $781,113.30 of net spend, chargeback by account puts 55.8% on the planted owner and 7.2% on another team, and parks 37.0% in a central pool (step_01_no_allocation.py). Grouping by the tag as written gives 34 distinct values for a registry of 14; 64.0% reaches the owner, 9.2% sits in buckets that are not cost centers and 23.1% is &quot;Unallocated&quot; (step_02_exact_tag_report.py).</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
+  <p>Tag Chargeback is a command that reads a billing export, a cost-center registry, an account map and a tag policy, and allocates each line by rule, first match wins. zero_cost: a line that costs nothing has nothing to allocate. tag: the cost-center tag, or a listed alias, names an active cost center; case and spaces are repaired and reported as tag_repaired, and a tag that is present but unknown, closed or contradictory is refused and never overridden by a later rule. shared_split: a listed shared service is split in proportion to what the other rules allocated. inherit: the same resource has tagged lines that agree. account_default: the account is dedicated to one active cost center. Otherwise the line is unallocated with a reason. It reports tag compliance twice, strict and after repair, lists the unallocated spend by reason, and exits 1 when the unallocated share is above the limit and 2 for malformed input. Money is held in integer millionths of a dollar, so allocated plus unallocated equals the bill. There is no model call.</p>
+  <p class='muted'>Repository index summary: Who pays for the cloud bill when the tags are typed by hand</p>
+  
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
+  <p>Inputs are the synthetic files in <code>71-tag-chargeback/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_no_allocation.py</code><span class="step-doc">Step 1 - Status quo: the invoice arrives by account, and the account&#x27;s owner pays.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_exact_tag_report.py</code><span class="step-doc">Step 2 - The common basic approach: group the bill by the cost-center tag, exactly as written.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - What each rule adds, what the account-default rule costs, and the miss no rule can see.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_tool.py</code><span class="step-doc">Step 4 - The fix: the allocation tool on the full bill, scored against the planted owners.</span></li></ol>
+  <figure><img src="../../71-tag-chargeback/assets/tag-chargeback-flow.svg" alt="Flow diagram for Tag Chargeback, drawn by the author"><figcaption>Flow diagram from <code>71-tag-chargeback/assets/tag-chargeback-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> Chargeback by account: 55.8% of net spend on the planted owner, 7.2% on another team, 37.0% in a central pool with no owner (step_01_no_allocation.py).</li><li><span class="ev-tag ev-measured">Measured</span> Grouping by the tag as written: 64.0% on the owner, 3.7% on another cost center, 9.2% in phantom buckets and 23.1% &quot;Unallocated&quot; (step_02_exact_tag_report.py).</li><li><span class="ev-tag ev-measured">Measured</span> Each rule adds correct spend: exact tag 64.0%, alias and format repair 75.5%, inherit from the same resource 78.2%, account default 83.6%, shared split 89.9% (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> The full tool puts $702,526.86 (89.9%) on the planted owner, $37,705.69 (4.8%) on the wrong team and leaves $40,880.75 (5.2%) for a person, inside the 10.0% limit; allocated plus unallocated equals the bill to the cent (step_04_with_tool.py).</li><li><span class="ev-tag ev-measured">Measured</span> Coverage costs accuracy: wrong spend rises from 3.7% to 4.8%, and the account default places $59,311.25, of which $16,668.39 (28.1%) belongs to another team (step_02_exact_tag_report.py, step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known misses: 24 lines ($20,618.63) carry a valid tag for the wrong cost center and are charged as tagged, and 36 lines ($16,460.42) belong to another team&#x27;s untagged resource inside a dedicated account (step_04_with_tool.py prints each).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (89.9% − 64.0%) × $10,000,000 = $2,590,000 a year of cloud spend placed on the owner that a plain tag report would not, assuming $10,000,000 of annual cloud spend goes through the chargeback.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a monthly allocation of a 100-million-line export within 30 minutes. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 71-tag-chargeback/src &amp;&amp; python3 tag_chargeback.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/71-tag-chargeback/src
+python3 step_01_no_allocation.py
+python3 step_02_exact_tag_report.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_tool.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>42 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 42 unit tests pass.</span></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/71-tag-chargeback/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/71-tag-chargeback/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/71-tag-chargeback/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Coverage costs accuracy. The plain tag report charged $29,223.99 (3.7%) to the wrong cost center; the tool charges $37,705.69 (4.8%). It finds an owner for far more spend and is wrong about more of it (step_02, step_04).</li><li>What is left for a person: conflicting_tags $12,362.31, no_owner_found $10,431.25, unknown_cost_center $9,320.29, closed_cost_center $8,766.90 (step_04). A present tag that is bad is refused, not overridden by the account default, so these need a human.</li><li>The data and the rules share an author. I planted the defects and wrote the rules, so 89.9% is a ceiling for these rules on this mix, not a rate on a real bill. The mix itself is my guess. Four planted kinds are hard on purpose, and the rules miss all of them.</li><li>Not covered: bills that span months, commitment amortization, tags on resources that bill under another resource id, and any cost center hierarchy. Matching ignores case and spaces and nothing else.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Builds on</h3><ul class="rel"><li><a href="07-inferencelens-inference-finops.html"><span class="pid">07</span> InferenceLens</a> <span class="muted">case study</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li><li><a href="12-valueledger-ai-benefit-tracking.html"><span class="pid">12</span> ValueLedger</a> <span class="muted">case study</span></li><li><a href="24-portfolioboard-ai-program-portfolio.html"><span class="pid">24</span> PortfolioBoard</a> <span class="muted">case study</span></li></ul><h3>Same category: Cloud and cost</h3><ul class="rel"><li><a href="45-concentration-register.html"><span class="pid">45</span> Concentration Register (VendorLens extension)</a> <span class="muted">check</span></li><li><a href="46-plan-guard.html"><span class="pid">46</span> plan-guard (plan JSON policy checks)</a> <span class="muted">check</span></li><li><a href="64-cost-gate.html"><span class="pid">64</span> Cost Gate</a> <span class="muted">check</span></li><li><a href="65-failover-scorecard.html"><span class="pid">65</span> Failover Scorecard (KillSwitch extension)</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="70-fairlens.html">← 70 FairLens CLI</a><a rel="next" href="72-scam-friction-sim.html">72 scam-friction-sim (real-time payments) →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+</footer>
+</body>
+</html>

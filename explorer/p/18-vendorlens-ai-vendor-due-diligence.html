@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 VendorLens: AI PM Portfolio</title>
+<meta name="description" content="A portfolio prototype for scoring AI vendors on what can be checked: each questionnaire answer weighed against a document or the contract, the upstream model provider mapped for concentration, exit readiness scored, and a review cadence set by tier. Aligned to the interagency third-party risk guidance in SR 23-4 and the model-risk guidance in SR 26-2 (which replaced SR 11-7 in April 2026), and to the NIST AI RMF.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-govern-the-intake">Govern the intake</a> / 18</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">18</span> case study · Four-step walkthrough + Streamlit app</p>
+  <h1>VendorLens — AI Vendor Due Diligence Scored on Evidence, Concentration and Exit</h1>
+  <p class="lede">A portfolio prototype for scoring AI vendors on what can be checked: each questionnaire answer weighed against a document or the contract, the upstream model provider mapped for concentration, exit readiness scored, and a review cadence set by tier. Aligned to the interagency third-party risk guidance in SR 23-4 and the model-risk guidance in SR 26-2 (which replaced SR 11-7 in April 2026), and to the NIST AI RMF.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../18-vendorlens-ai-vendor-due-diligence/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/18-vendorlens-ai-vendor-due-diligence">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>A modeled bank has 40 AI vendors. Due diligence is a 20-question yes, partial or no questionnaire, and a vendor passes at 85% yes. [measured] 29 of 40 vendors pass, including 6 of the 10 that are truly high risk. [measured] 27 of those 29 passes have a missing, stale or out-of-scope document. Many vendors run on the same upstream model provider, and [measured] 0 of 20 questions ask which one. Nobody asks how the bank would leave.</p>
+  <h3>Intended user</h3><p>Built for the third-party risk manager who has to decide which AI vendors get a deep review.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
+  <p>VendorLens, a scoring layer on the vendor record: an evidence-adjusted control score (each answer earns full credit only if a valid document or the contract backs it); a concentration flag when one upstream provider carries more than 40% of the estate&#x27;s critical use cases; an exit-readiness score; and a risk class (HIGH, MEDIUM, LOW) weighted by criticality and data access, with a review cadence by tier. Every score comes with its reasons.</p>
+  <p class='muted'>Repository index summary: Scores 40 synthetic AI vendors on what can be checked: each answer against a document or the contract, upstream model-provider concentration, exit readiness, review cadence by tier</p>
+  
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
+  <p>Inputs are the synthetic files in <code>18-vendorlens-ai-vendor-due-diligence/data/</code>; outputs are what each script prints
+  . Each step's docstring summary, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_status_quo.py</code><span class="step-doc">Step 1 - Before VendorLens: a questionnaire and one review cycle for every AI vendor.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_questionnaire_checklist.py</code><span class="step-doc">Step 2 - The basic approach: a questionnaire checklist.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where the questionnaire breaks: six named deficiencies, each with a count.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_vendorlens.py</code><span class="step-doc">Step 4 - With VendorLens: score AI vendor risk on evidence, concentration and exit.</span></li></ol>
+  <figure><img src="../../18-vendorlens-ai-vendor-due-diligence/assets/vendorlens-flow.svg" alt="Flow diagram for VendorLens, drawn by the author"><figcaption>Flow diagram from <code>18-vendorlens-ai-vendor-due-diligence/assets/vendorlens-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> Questionnaire: 29 of 40 pass (72.5%); 6 of 10 truly high-risk vendors pass (step_02). 79 of 800 answers were over-claimed (said better than the truth); 70 of those sit on vendors that pass.</li><li><span class="ev-tag ev-measured">Measured</span> Evidence: 27 of 29 passes have at least one missing, stale or out-of-scope document; 222 of 380 yes answers on evidence-backed questions, counted on passing vendors (58.4%), have no valid document (step_03). 15 yes answers on audit rights or model-change notice are contradicted by the vendor&#x27;s own contract.</li><li><span class="ev-tag ev-measured">Measured</span> Concentration: MP-1 carries 42.9% of 56 critical use cases across 14 vendors, HHI 3282 (step_03, step_04). 10 of those 14 vendors pass the questionnaire on their own.</li><li><span class="ev-tag ev-measured">Measured</span> HIGH detection: VendorLens rates 8 vendors HIGH and 5 are truly high risk (precision 62.5%, recall 50.0%); a failed questionnaire is 4 of 11 (precision 36.4%, recall 40.0%) (step_04). At the same queue size of 11, VendorLens&#x27;s top 11 hold 6 of 10 truly high-risk vendors against 4.</li><li><span class="ev-tag ev-measured">Measured</span> Exit: 6 vendors ready, 17 partial, 17 not ready; 9 of 10 critical vendors not ready (step_04). [modeled] Modeled: 26 of 40 would take longer to exit than the allowed window (8 of 10 critical), assuming 180 days with no exit clause and 1.5 times the stated days for an untested plan.</li><li><span class="ev-tag ev-measured">Measured</span> Known limit: 5 of 10 truly high-risk vendors are not rated HIGH, and 3 vendors rated HIGH are not truly high (step_04). MP-1 is shown at 42.9% and is really 53.6% because 5 vendors do not disclose their provider. That understatement is by construction.</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (0.125 − 0.100) × 120 = 3.0 more high-risk vendors found, assuming 120 vendors in a bank&#x27;s AI estate.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a scored decision with reasons on every in-scope vendor before onboarding and at each scheduled review. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>yes, <code>src/app.py</code>, importing pandas, plotly, streamlit</dd>
+    
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;The answers are produced by a seeded script, not by a vendor or a model, and no model is used anywhere in this repo&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/18-vendorlens-ai-vendor-due-diligence/src
+python3 step_01_status_quo.py
+python3 step_02_questionnaire_checklist.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_vendorlens.py</code></pre><p>The step scripts use the Python standard library only; the Streamlit app needs <code>src/requirements.txt</code> (streamlit&gt;=1.32,&lt;1.40, pandas&gt;=2.0, numpy&gt;=1.24, plotly&gt;=5.18).</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>none</dd>
+    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; no unit tests.</span></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/18-vendorlens-ai-vendor-due-diligence/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/18-vendorlens-ai-vendor-due-diligence/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/18-vendorlens-ai-vendor-due-diligence/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Weights and lines are mine. The weights, the HIGH line and the 40% concentration line are assumptions, not regulatory values and not legal advice. The sensitivity table is the honest answer to &quot;why those numbers&quot;.</li><li>Evidence authenticity is not verified. A document counts as valid if it exists, is recent and covers the AI service. The data has no field for a forged or inaccurate report, so this limit cannot be measured here. Two of the vendors rated LOW (V-32 and V-19) are truly high risk and pass the questionnaire.</li><li>Undisclosed providers understate concentration, by construction. 5 of 40 vendors do not name their provider. MP-1 is shown at 42.9% and is really 53.6%, 10.7 points higher, and the HHI is 3282 where the truth is 3546. A real bank would not know the second number. The mitigation is a contract term that requires disclosure of the upstream provider, which is [hypothetical] designed in the PRD, never tested.</li><li>Small test set. At 40 vendors, one vendor moves a rate by 2.5 points.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Built on by</h3><ul class="rel"><li><a href="29-tprm-gap-map.html"><span class="pid">29</span> TPRM Gap Map</a> <span class="muted">check</span></li><li><a href="45-concentration-register.html"><span class="pid">45</span> Concentration Register (VendorLens extension)</a> <span class="muted">check</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="07-inferencelens-inference-finops.html"><span class="pid">07</span> InferenceLens</a> <span class="muted">case study</span></li><li><a href="13-swapbrief-model-migration.html"><span class="pid">13</span> SwapBrief</a> <span class="muted">case study</span></li><li><a href="15-schemawatch-tool-schema-drift.html"><span class="pid">15</span> SchemaWatch</a> <span class="muted">case study</span></li><li><a href="16-controlmap-ai-obligation-crosswalk.html"><span class="pid">16</span> ControlMap</a> <span class="muted">case study</span></li><li><a href="25-killswitch-ai-fallback-drills.html"><span class="pid">25</span> KillSwitch</a> <span class="muted">case study</span></li></ul><h3>Same category: Govern the intake</h3><ul class="rel"><li><a href="11-tiergate-ai-usecase-intake.html"><span class="pid">11</span> TierGate</a> <span class="muted">case study</span></li><li><a href="24-portfolioboard-ai-program-portfolio.html"><span class="pid">24</span> PortfolioBoard</a> <span class="muted">case study</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="17-fairlens-credit-model-fairness.html">← 17 FairLens</a><a rel="next" href="19-incidentledger-ai-incident-response.html">19 IncidentLedger →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+</footer>
+</body>
+</html>

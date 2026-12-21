@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>39 Claims Check: AI PM Portfolio</title>
+<meta name="description" content="I wanted to know how many of the numbers I tag as measured in my own READMEs are printed by a script, and how many were typed once and never checked again. This is a command-line check and a staged GitHub Action: it reads the numbers after each green circle in a README and fails when one is not printed, as a whole number, in the output of your scripts.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-ai-operations-agents-evals-and-gates">AI operations: agents, evals and gates</a> / 39</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">39</span> check · GitHub Action (staged)</p>
+  <h1>Claims Check: fail the build when a README number is not printed by a script</h1>
+  <p class="lede">I wanted to know how many of the numbers I tag as measured in my own READMEs are printed by a script, and how many were typed once and never checked again. This is a command-line check and a staged GitHub Action: it reads the numbers after each green circle in a README and fails when one is not printed, as a whole number, in the output of your scripts.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../39-claims-check/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/39-claims-check">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>A README author publishes numbers next to code, and a reviewer approves the pull request that edits them. A figure that was right when it was typed goes stale when the script moves on, and CI stays green because nothing compares the two. A grep for the number does not fix it: it passes any number that is a piece of a longer one, and it reads a wrapped bullet one line at a time. [measured] On 284 planted green bullets across 40 synthetic projects, 98 cite a number no script prints, the current CI stops 0 of 98, and a reviewer would compare 301 numbers by hand (step_01_no_check.py). A grep for each number catches 38 of 98 and flags 19 of 186 fine bullets (step_02_grep_for_the_number.py).</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
+  <p>Claims Check is a command that reads a README and the files holding what your scripts printed. It takes the numbers after each green circle, per paragraph, list item or table row, joins a bullet that wraps onto a second line, and skips fenced code, code spans, link targets and URLs. It then looks each number up as a whole number: 12 is not supported by a line that prints 112, and 40 is not supported by 40.3. A claim written &quot;a of b&quot; must be printed as a pair on one line. A number with fewer than two digits is skipped and counted. The result is PASS, FAIL or NOTHING CHECKED. The command exits 1 when a number is not printed and 2 when an input cannot be read, and --format github prints annotations. There is no model call and nothing is run; the rules are plain code you can read.</p>
+  <p class='muted'>Repository index summary: Fail the build when a README number is not printed by a script</p>
+  
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
+  <p>Inputs are the synthetic files in <code>39-claims-check/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_no_check.py</code><span class="step-doc">Step 1 - Status quo: nothing ties the numbers in a README to the output of its scripts.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_grep_for_the_number.py</code><span class="step-doc">Step 2 - The common check: look for each number in the output.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where each change to the check helps, costs, or leaves a gap.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_claims_check.py</code><span class="step-doc">Step 4 - The fix: claims-check with its default settings.</span></li></ol>
+  <figure><img src="../../39-claims-check/assets/claims-check-flow.svg" alt="Flow diagram for Claims Check, drawn by the author"><figcaption>Flow diagram from <code>39-claims-check/assets/claims-check-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> No check: 0 of 98 wrong bullets stopped, and a reviewer would compare 301 numbers by hand (step_01_no_check.py).</li><li><span class="ev-tag ev-measured">Measured</span> A grep for each number catches 38 of 98 wrong bullets and flags 19 of 186 fine ones. It misses all 14 bullets whose number is a piece of a longer one, all 8 rounded figures, all 12 broken pairs and all 8 bullets that wrap onto a second line (step_02_grep_for_the_number.py).</li><li><span class="ev-tag ev-measured">Measured</span> Each change adds catches: reading claims first moves it to 46 of 98 with 0 of 186 false alarms, whole numbers to 68 of 98, and pairs to 80 of 98 (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> With all three changes a person opens 88 of 284 bullets, and 80 of 88 are real problems. It catches 80 of 98 wrong bullets and flags 8 of 186 fine ones (step_04_with_claims_check.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known passes: a wrong number that equals another printed number passes (coincidence 10 of 10), and so do wrong one-digit numbers (single_digit 8); 16 one-digit numbers are skipped (step_04_with_claims_check.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (80/98 − 38/98) × 30 = 12.9 wrong green bullets a year caught that a grep would pass, assuming 30 wrong green bullets are written each year.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a result within 30 seconds of the evidence landing, from evidence captured in the same CI job. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call and nothing is run; the rules are plain code you can read&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 39-claims-check/src &amp;&amp; python3 claims_check.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/39-claims-check/src
+python3 step_01_no_check.py
+python3 step_02_grep_for_the_number.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_claims_check.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>48 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 48 unit tests pass.</span></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/39-claims-check/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/39-claims-check/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/39-claims-check/README.md">Full README</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/39-claims-check/action">GitHub Action (staged, not published)</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Numbers of one digit are skipped, 16 of them in this set, so a wrong small count passes (step_04). Checking them as well catches every wrong one and flags every bullet that carries a stray small numeral (step_03), which is why the default is two digits.</li><li>The pair rule has a price: it flags 8 of 186 fine bullets, the ones whose two numbers are printed on separate lines (step_04). Print &quot;a of b&quot; in the script, or pass --no-pairs.</li><li>A wrong number that equals another number the scripts print passes. All 10 such bullets pass (step_04); the row count and the seed are the usual accomplices. The tool checks that a number was printed, not what it was printed next to.</li><li>The data and the rules share an author. I planted the wrong bullets and wrote the rules, so 80 of 98 shows that the rules cover what I planted. Treat it as a ceiling, not a rate on READMEs I have not seen. I have run it on this README (a test does that) and on nothing else.</li><li>Evidence can be stale. If CI does not rerun the scripts, a number passes against last month&#x27;s output. The tool reads files; it does not run anything.</li><li>A rounded figure is flagged on purpose: write the number as the script prints it. The day in a printed date supports a claim of the same number, and so does any other printed number of the same value.</li><li>Markdown paragraphs, lists and tables are read. HTML is not parsed. A number inside a Markdown link&#x27;s text is a claim; a number inside a code span or a link target is not.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Built on by</h3><ul class="rel"><li><a href="41-narrative-trace.html"><span class="pid">41</span> narrative-trace (citation check)</a> <span class="muted">check</span></li><li><a href="51-memo-tieout.html"><span class="pid">51</span> Memo Tieout</a> <span class="muted">check</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li><li><a href="56-aigf-checks.html"><span class="pid">56</span> aigf-checks</a> <span class="muted">check</span></li></ul><h3>Same category: AI operations: agents, evals and gates</h3><ul class="rel"><li><a href="28-tool-schema-drift.html"><span class="pid">28</span> Tool Schema Drift</a> <span class="muted">check</span></li><li><a href="31-intake-tier-action.html"><span class="pid">31</span> Intake Tier Action</a> <span class="muted">check</span></li><li><a href="32-evidence-gate.html"><span class="pid">32</span> Evidence Gate</a> <span class="muted">check</span></li><li><a href="33-shadow-score.html"><span class="pid">33</span> Shadow Score</a> <span class="muted">check</span></li><li><a href="34-audit-chain.html"><span class="pid">34</span> audit-chain (hash-chained log)</a> <span class="muted">check</span></li><li><a href="35-tiergate.html"><span class="pid">35</span> TierGate Skill</a> <span class="muted">check</span></li><li><a href="37-entitlement-canary.html"><span class="pid">37</span> Entitlement Canary (leak test for retrieval)</a> <span class="muted">check</span></li><li><a href="38-injection-pack.html"><span class="pid">38</span> Injection Pack</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="38-injection-pack.html">← 38 Injection Pack</a><a rel="next" href="40-eval-gate.html">40 Eval Gate →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+</footer>
+</body>
+</html>

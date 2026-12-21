@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 PolicyNeedle: AI PM Portfolio</title>
+<meta name="description" content="A portfolio prototype for finding the clause a policy-manual assistant misses in a 100-to-300 page manual before launch, not after the answer has reached a customer. Built on the needle-in-a-haystack idea and aligned to the NIST AI RMF &#x27;Measure&#x27; function; SR 11-7 ongoing monitoring is the model-risk guidance the work is compared with in a bank.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-test-before-launch">Test before launch</a> / 14</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">14</span> case study · Four-step walkthrough + Streamlit app</p>
+  <h1>PolicyNeedle — Long-Context Fidelity Probes for Policy-Manual Assistants</h1>
+  <p class="lede">A portfolio prototype for finding the clause a policy-manual assistant misses in a 100-to-300 page manual before launch, not after the answer has reached a customer. Built on the needle-in-a-haystack idea and aligned to the NIST AI RMF &#x27;Measure&#x27; function; SR 11-7 ongoing monitoring is the model-risk guidance the work is compared with in a bank.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../14-policyneedle-long-context-fidelity/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/14-policyneedle-long-context-fidelity">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>A bank&#x27;s assistant answers questions from a policy manual of 100 to 300 pages. The short document a team tests on holds one version of each clause and no sibling products. The long manual holds amendments at the back, exceptions in footnotes, fee tables, rules that need two sections, and near-duplicate clauses for neighboring products. A reader that fails on any of these still writes a confident answer. [modeled] Modeled launch volume: 8 policy-grounded assistants launched or re-launched per year at a large bank (my assumption, range 4-12).</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
+  <p>PolicyNeedle: a generator that builds synthetic manuals at three lengths (40, 120 and 240 pages) with facts planted at five depths in six forms; a question set with exact expected answers and an audit that checks each question matches only the blocks it was built around; a harness that accepts any reader(document_text, question) -&gt; answer_text function and scores normalized exact match; a per-slice pass matrix, fault localization and a CI-style gate. The four readers shipped are stubs, not models: a truncating reader, a keyword-window reader, a recency reader and a full-scan control.</p>
+  <p class='muted'>Repository index summary: Synthetic policy manuals with facts planted at controlled depth in six forms (plain, superseded, exception, table, two-section, sibling distractor), a plug-in reader interface, a per-slice sweep and a CI-style gate</p>
+  
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  <p class="note">Where a step below mentions a model, it uses stand-in output: no model runs in this project (see Technology and model use).</p>
+  <p>Inputs are the synthetic files in <code>14-policyneedle-long-context-fidelity/data/</code>; outputs are what each script prints
+  . Each step's docstring summary, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_short_document_test.py</code><span class="step-doc">Step 1 - Before: the short-document spot test.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_fixed_needle_test.py</code><span class="step-doc">Step 2 - Basic approach: a long-document test with one fixed needle position.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where this still breaks: six named deficiencies, each with a depth-by-length grid.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_policyneedle.py</code><span class="step-doc">Step 4 - The fix: PolicyNeedle, the full sweep, fault localization, a CI-style gate.</span></li></ol>
+  <figure><img src="../../14-policyneedle-long-context-fidelity/assets/policyneedle-flow.svg" alt="Flow diagram for PolicyNeedle, drawn by the author"><figcaption>Flow diagram from <code>14-policyneedle-long-context-fidelity/assets/policyneedle-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> Short-document spot test (step_01): 10 of 10 pass for all four readers, including the three that carry a known fault.</li><li><span class="ev-tag ev-measured">Measured</span> Fixed-needle test (step_02): 3 of 9 for the truncating stub, 9 of 9 for the other three. It flags 1 of 3 faulty stubs.</li><li><span class="ev-tag ev-measured">Measured</span> Six deficiencies exposed (step_03): the truncating stub fails below a depth that moves with length (40 pages: 100% only; 120 pages: 50% and deeper; 240 pages: 25% and deeper) and fails every superseded clause; the keyword-window stub fails 5 of 6 forms at every depth; the recency stub fails 4 of 6.</li><li><span class="ev-tag ev-measured">Measured</span> PolicyNeedle (step_04): 190 of 190 known fault cells flagged, 0 missed, 0 false flags across all four readers. The gate returns FAIL for the three faulty stubs and PASS for the control. The control answers 270 of 270 probes correctly.</li><li><span class="ev-tag ev-measured">Measured</span> Known limit left in: 5 probe types cannot be scored by exact match (paraphrased, unit-converted, verbose or hedged, multi-value and free-text answers). The control&#x27;s correct answers, wrapped in one sentence, score 0 of 270.</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (100% − 0%) × 8 assistants per year = 8 launches a year whose long-document faults are caught before launch (range 4-12), if each launch carries at least one such fault.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>yes, <code>src/app.py</code>, importing numpy, pandas, plotly, streamlit</dd>
+    
+    <dt>Model inference</dt><dd><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><br><span class="small">src/step_04_with_policyneedle.py: &#x27;Every reader here is a STUB, not a model.&#x27;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/14-policyneedle-long-context-fidelity/src
+python3 step_01_short_document_test.py
+python3 step_02_fixed_needle_test.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_policyneedle.py</code></pre><p>The step scripts use the Python standard library only; the Streamlit app needs <code>src/requirements.txt</code> (streamlit&gt;=1.32,&lt;1.40, pandas&gt;=2.0, numpy&gt;=1.24, plotly&gt;=5.18).</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>none</dd>
+    <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; no unit tests.</span></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/14-policyneedle-long-context-fidelity/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/14-policyneedle-long-context-fidelity/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/14-policyneedle-long-context-fidelity/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>The catch rates describe the harness against stubs with known faults. They do not describe any real model. 100% versus 0% is what you get when one test is built to expose the planted faults and the other contains none of the structures they need. It shows the harness can see what the short test cannot. It does not estimate how many real assistants carry such faults.</li><li>The multiplication assumes every launch carries at least one fault of the kinds modeled. That is the optimistic case. [modeled] If one launch in four does, the figure is 2 a year.</li><li>The known limit applies. Exact-match scoring would flag a correct but wordy assistant as broken (the control wrapped in a sentence scores 0 of 270). Until a tolerant scorer replaces it, the catch rate is a property of the stubs.</li><li>Sending the 90 questions for a manual in one session with the manual cached would cut it; that is a design option, not measured here.</li><li>Review routing is designed, not built.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Built on by</h3><ul class="rel"><li><a href="67-credit-policy-needle.html"><span class="pid">67</span> Credit Policy Needle</a> <span class="muted">check</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="01-halluguard-bank-chatbot-safety.html"><span class="pid">01</span> HalluGuard</a> <span class="muted">case study</span></li><li><a href="03-leaseguard-cre-lease-verification.html"><span class="pid">03</span> LeaseGuard</a> <span class="muted">case study</span></li><li><a href="04-evalforge-llm-eval-platform.html"><span class="pid">04</span> EvalForge</a> <span class="muted">case study</span></li></ul><h3>Same category: Test before launch</h3><ul class="rel"><li><a href="13-swapbrief-model-migration.html"><span class="pid">13</span> SwapBrief</a> <span class="muted">case study</span></li><li><a href="15-schemawatch-tool-schema-drift.html"><span class="pid">15</span> SchemaWatch</a> <span class="muted">case study</span></li><li><a href="17-fairlens-credit-model-fairness.html"><span class="pid">17</span> FairLens</a> <span class="muted">case study</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="13-swapbrief-model-migration.html">← 13 SwapBrief</a><a rel="next" href="15-schemawatch-tool-schema-drift.html">15 SchemaWatch →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+</footer>
+</body>
+</html>

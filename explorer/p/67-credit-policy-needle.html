@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>67 Credit Policy Needle: AI PM Portfolio</title>
+<meta name="description" content="I wanted to know whether an assistant that answers from a 300-page credit policy finds the exception that changes the answer, and where in the document it stops finding it. This is a small command-line tool that lists the clauses that read as exceptions and scores an assistant&#x27;s answers by form of exception and depth, plus four stub readers to try it against: a control and three with a planted fault.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-commercial-and-business-banking">Commercial and business banking</a> / 67</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">67</span> check · Project folder</p>
+  <h1>Credit Policy Needle: where an assistant loses the exception clause</h1>
+  <p class="lede">I wanted to know whether an assistant that answers from a 300-page credit policy finds the exception that changes the answer, and where in the document it stops finding it. This is a small command-line tool that lists the clauses that read as exceptions and scores an assistant&#x27;s answers by form of exception and depth, plus four stub readers to try it against: a control and three with a planted fault.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../67-credit-policy-needle/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/67-credit-policy-needle">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>The owner of an assistant that answers credit staff from a long policy, and the model risk or policy reviewer who signs off its test set, read a pass rate on the questions they have. A credit policy states a limit in one clause and loosens it for some applicants in another, and an assistant can state the limit with confidence and leave out the exception. [measured] In a modeled test of 3 manuals and 210 questions, a plain-rule set of 30 questions catches 1 of 3 faulty readers. The two it misses pass 30 of 30 and then answer 90 of 180 and 120 of 180 exception questions correctly, and none of the 105 planted exception clauses is touched by a plain-rule question (step_01_plain_rule_questions.py). A short test set shows nothing about the exception.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
+  <p>Credit Policy Needle is a small command-line tool with two commands and four stub readers to try them on. audit lists the clauses of a manual that read as exceptions: a numbered clause or register entry that carries a cue word such as except, notwithstanding or does not apply and a limit or a clause reference, and not a clause that says no exception is permitted. It says which of them cite a clause without naming its rule, because a search on the rule&#x27;s own words will not return those. score compares an assistant&#x27;s answers with exact expected answers after normalizing them, sorts the result into cells of form, manual length and depth, flags a cell that passes under 90%, and prints PASS or FAIL. It is FAIL when the overall pass is under 98.0%, or any form-by-length slice or any depth band is under 90%. Those lines are mine. score exits 1 on FAIL and 2 for unreadable input. There is no model call; the stub readers are plain code with faults I planted.</p>
+  <p class='muted'>Repository index summary: Where an assistant loses the exception clause</p>
+  
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  <p class="note">Where a step below mentions a model, it uses stand-in output: no model runs in this project (see Technology and model use).</p>
+  <p>Inputs are the synthetic files in <code>67-credit-policy-needle/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_plain_rule_questions.py</code><span class="step-doc">Step 1 - Status quo: the question set most teams start with asks what the policy says.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_exception_beside_rule.py</code><span class="step-doc">Step 2 - The common basic approach: add exception questions, with the exception beside the rule.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where each reader fails when the exception is somewhere else.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_gate.py</code><span class="step-doc">Step 4 - The fix: audit the exception clauses, then gate the sweep.</span></li></ol>
+  <figure><img src="../../67-credit-policy-needle/assets/credit-policy-needle-flow.svg" alt="Flow diagram for Credit Policy Needle, drawn by the author"><figcaption>Flow diagram from <code>67-credit-policy-needle/assets/credit-policy-needle-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> A plain-rule question set catches 1 of 3 faulty readers; the other two pass 30 of 30 (step_01_plain_rule_questions.py).</li><li><span class="ev-tag ev-measured">Measured</span> Twelve exception questions with the exception beside the rule, asked at depth 50%, flag 2 of 3 faulty readers; the retrieval reader passes 12 of 12 (step_02_exception_beside_rule.py).</li><li><span class="ev-tag ev-measured">Measured</span> The full sweep of 210 questions: the control passes 210, the truncating reader 56, the base-only reader 120 and the retrieval reader 150. The retrieval reader passes 30 of 30 with the exception beside the rule, 0 of 45 with it elsewhere and 0 of 15 when a far clause cancels it (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> The gate fails 3 of 3 faulty readers and passes the control with 0 cells flagged. The cells it flags for each faulty reader are the cells the fault should hit: 84 of 84, 90 of 90 and 60 of 60, with 0 other flags (step_04_with_gate.py).</li><li><span class="ev-tag ev-measured">Measured</span> The audit lists 90 of 105 planted exception clauses, and lists 45 of the 60 that do not name their rule (step_04_with_gate.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known misses: the audit misses 15 of 15 restated limits and lists 12 of 36 look-alikes by mistake, and a reader that never opens an exception passes 90 of 90 questions where the exception does not apply (step_03_deficiencies_exposed.py, step_04_with_gate.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (3/3 − 1/3) × 6 = 4 faulty assistant releases caught that a plain-rule question set would pass, assuming 6 such releases reach the test.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a sweep result within 30 minutes of a release candidate being tagged. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    
+    <dt>Model inference</dt><dd><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><br><span class="small">README: &#x27;two commands and four stub readers to try them on&#x27;.</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 67-credit-policy-needle/src &amp;&amp; python3 credit_policy_needle.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/67-credit-policy-needle/src
+python3 step_01_plain_rule_questions.py
+python3 step_02_exception_beside_rule.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_gate.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>50 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 50 unit tests pass.</span></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/67-credit-policy-needle/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/67-credit-policy-needle/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/67-credit-policy-needle/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>The audit misses 15 of 15 restated limits, which carry no exception wording (&quot;For an applicant with..., the limit in clause X is...&quot;), and lists 12 of 36 look-alikes by mistake: pointers such as &quot;Reviewers cite clause X, except for files closed with no decision&quot; (step 4 prints both)</li><li>A reader that never opens an exception passes 90 of 90 questions where the exception does not apply. A score on answers alone cannot tell it from a reader that read the exception and judged it did not apply; only the paired question where the exception does apply fails it (step 3 prints this as the known limit, and step 4 does not remove it)</li><li>The data, the readers and the checks share an author. I planted the exceptions, wrote the stub readers and wrote the audit rules. The control passes 210 of 210 because I wrote it to, and each faulty reader fails where I wrote it to. Treat the results as a ceiling for these rules on this wording, not a rate on a real policy manual, which I have not tested. The agreement between the cells the gate flags and the cells I predicted from the planted offsets shows the gate sees what was planted. It does not show the faults are realistic.</li><li>The retrieval reader is blunt on purpose: it reads only blocks that hold every word of the product name and the attribute phrase. A real retriever is softer and will sometimes find a far exception.</li><li>Exceptions here only loosen a limit, carry one numeric condition, and nest one level. Not covered: exceptions that tighten, several exceptions stacked on one rule, amendments, tables, or conditions that are not numbers. Matching is exact on a normalized answer, so a correct answer wrapped in a sentence scores as wrong; I have not measured how many answers that would affect.</li><li>The audit reads English cue words and clause numbers in the form &quot;7.12&quot; with register entries &quot;R-3&quot;. A manual numbered another way needs the patterns changed.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Builds on</h3><ul class="rel"><li><a href="14-policyneedle-long-context-fidelity.html"><span class="pid">14</span> PolicyNeedle</a> <span class="muted">case study</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="04-evalforge-llm-eval-platform.html"><span class="pid">04</span> EvalForge</a> <span class="muted">case study</span></li><li><a href="40-eval-gate.html"><span class="pid">40</span> Eval Gate</a> <span class="muted">check</span></li></ul><h3>Same category: Commercial and business banking</h3><ul class="rel"><li><a href="51-memo-tieout.html"><span class="pid">51</span> Memo Tieout</a> <span class="muted">check</span></li><li><a href="63-call-notes-actions.html"><span class="pid">63</span> call-notes-actions (grounding check)</a> <span class="muted">check</span></li><li><a href="68-kyb-packet-check.html"><span class="pid">68</span> KYB Packet Check</a> <span class="muted">check</span></li><li><a href="69-smb-faq-abstain.html"><span class="pid">69</span> smb-faq-abstain (HalluGuard re-skin)</a> <span class="muted">check</span></li><li><a href="75-chargeback-packet.html"><span class="pid">75</span> chargeback-packet (merchant dispute evidence)</a> <span class="muted">check</span></li><li><a href="77-spread-extraction-eval.html"><span class="pid">77</span> spread-extraction-eval (synthetic statements)</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="66-deprecation-impact.html">← 66 Deprecation Impact</a><a rel="next" href="68-kyb-packet-check.html">68 KYB Packet Check →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+</footer>
+</body>
+</html>

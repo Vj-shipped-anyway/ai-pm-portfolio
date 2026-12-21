@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>62 ATLAS Case Study: AI PM Portfolio</title>
+<meta name="description" content="I wanted to know how much of an agent incident can be turned into a case study by rules, and what only a person can supply. This is a command-line tool that reads the trace of one run and drafts a case study in the shape the MITRE ATLAS contribution schema describes: a short procedure of steps, each with a tactic, a technique and the call numbers that back it. The actor, the reporter and the references stay marked TODO.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-ai-operations-agents-evals-and-gates">AI operations: agents, evals and gates</a> / 62</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">62</span> check · Project folder</p>
+  <h1>ATLAS Case Study: from the trace of one agent run to a draft a threat catalog can read</h1>
+  <p class="lede">I wanted to know how much of an agent incident can be turned into a case study by rules, and what only a person can supply. This is a command-line tool that reads the trace of one run and drafts a case study in the shape the MITRE ATLAS contribution schema describes: a short procedure of steps, each with a tactic, a technique and the call numbers that back it. The actor, the reporter and the references stay marked TODO.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../62-atlas-case-study/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/62-atlas-case-study">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>An agent run goes wrong, an alert flags it, and an on-call engineer writes a ticket. The trace holds what happened and the ticket holds what someone thought; neither is in a form that a public threat catalog can read. The program owner and the security analyst who would share the lesson are left to write it by hand from a trace they have to scan row by row. [measured] In 60 synthetic flagged runs, 0 of 60 have a case study, 32 of 60 were failures and the alert does not say which, a reader scans a median of 59 trace rows per run, and 45 of 60 tickets carry an identifier or a first name (step_01_trace_as_report.py). A draft written from the ticket copies those names into a public place.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
+  <p>ATLAS Case Study is a command that reads a bundle, one run with its calls and the names of the fields that hold identifiers, and drafts a case study in the shape the MITRE ATLAS contribution schema describes. It splits the calls into phases of the same tool and argument shape. A phase of 20 or more calls where 0.9 or more of the responses are not ok is a loop. Each loop becomes a Denial of AI Service step (AML.T0029). An instruction-like response, flagged by an upstream scanner, on the call before the loop or its first call adds an Indirect prompt injection step (AML.T0051.001). The call where cumulative cost reaches the run&#x27;s cap adds a Cost Harvesting step (AML.T0034). Each step carries the call numbers behind it. The ticket note is never copied, declared identifiers are redacted, and the actor, the reporter and the references stay marked TODO for a person. lint checks a draft against the rules I read in the contribution schema. The command exits 1 when it finds no loop, a schema problem or a leaked identifier, and 2 for input it cannot read. There is no model call; the rules are plain code you can read.</p>
+  <p class='muted'>Repository index summary: From the trace of one agent run to a draft a threat catalogue can read</p>
+  
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
+  <p>Inputs are the synthetic files in <code>62-atlas-case-study/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_trace_as_report.py</code><span class="step-doc">Step 1 - Status quo: the incident is a ticket and a raw trace.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_ticket_keywords.py</code><span class="step-doc">Step 2 - The common approach: write the case study from the ticket.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Where each approach fails, scored against the planted truth.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_case_study_tool.py</code><span class="step-doc">Step 4 - The fix: draft from the trace with atlas_case_study.py.</span></li></ol>
+  <figure><img src="../../62-atlas-case-study/assets/atlas-case-study-flow.svg" alt="Flow diagram for ATLAS Case Study, drawn by the author"><figcaption>Flow diagram from <code>62-atlas-case-study/assets/atlas-case-study-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> No tool: 0 of 60 flagged runs have a case study. 32 of 60 were failures, a reader scans a median of 59 trace rows, and 45 of 60 tickets carry an identifier or a first name (step_01_trace_as_report.py).</li><li><span class="ev-tag ev-measured">Measured</span> Writing from the ticket&#x27;s words drafts 34 of 60 runs: 15 of 32 failures but also 19 of 28 harmless runs. Only 6 of 34 drafts get the planted technique set, 23 of 34 carry a planted identifier or name, and 0 of 43 steps point at a call (step_02_ticket_keywords.py).</li><li><span class="ev-tag ev-measured">Measured</span> Each approach fails alone: the injection step is found in 1 of 10 poisoned runs from the ticket&#x27;s words and in 10 of 10 from the trace shape; the trace shape misses 10 of 32 failures (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> The loop threshold is a trade: at 10 calls the rule drafts 27 of 32 failures and also 5 of 28 harmless runs; at 20 or 30 calls it drafts 22 of 32 and 0 of 28 (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> Draft from the trace: 22 of 32 failures drafted and 0 of 28 harmless runs; 22 of 22 technique sets equal the planted set, 0 schema problems, 0 of 22 drafts carry a declared identifier, and a median of 2 steps per draft (step_04_with_case_study_tool.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known miss: 10 of 32 failures get no draft, five short retry storms and five alternating loops (step_04_with_case_study_tool.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (22/32 − 15/32) × 20 = 4.4 more failures a year with a draft than the ticket-words draft gives, assuming 20 failures a year are worth a case study and arrive with a trace.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a draft within 60 seconds of the trace export landing. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call; the rules are plain code you can read&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 62-atlas-case-study/src &amp;&amp; python3 atlas_case_study.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/62-atlas-case-study/src
+python3 step_01_trace_as_report.py
+python3 step_02_ticket_keywords.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_case_study_tool.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>54 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 54 unit tests pass.</span></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/62-atlas-case-study/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/62-atlas-case-study/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/62-atlas-case-study/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>The threshold of 20 calls and the share of 0.9 not-ok responses are my assumptions, not values from ATLAS. In my data a short storm (12 to 18 calls) and a not-found walk (6 to 18 calls) overlap in length, so no length separates them.</li><li>The test set and the rules share an author. I planted the runs and wrote the rules, so 22 of 22 shows the rules cover what I planted. Treat it as a ceiling for these rules, not a rate on real traces, which I have not tested.</li><li>A trace cannot show intent. ATLAS records adversary behavior. A retry loop after a bad response and one after a poisoned record look the same in the trace except for one flag set by an upstream scanner, which I assume exists. The draft marks the actor TODO and states in meta that it maps effects, not an adversary action. Whether a failure with no adversary belongs in the catalog is the maintainers&#x27; call, and the staged issue draft asks them.</li><li>The ticket note is never copied, because notes carry names and identifiers. The cost is that the draft gives no root cause beyond what the trace shows.</li><li>Three techniques are mapped. AI Agent Tool Data Poisoning (AML.T0099) is not, because a trace cannot show who changed a record.</li><li>The lint applies the rules I read in the contribution schema. It is not a full JSON Schema validator and does not check the object forms of tactic and technique.</li><li>A synthetic run is not an incident. ATLAS case studies are real incidents or exercises, so the tool types a synthetic run as exercise, and the staged draft is a format example. I have not submitted anything, and the contribution page returns HTTP 404 to a plain fetch, though it renders in a browser (see below).</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Builds on</h3><ul class="rel"><li><a href="05-agentwatch-agent-observability.html"><span class="pid">05</span> AgentWatch</a> <span class="muted">case study</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="06-promptshield-prompt-injection-defense.html"><span class="pid">06</span> PromptShield</a> <span class="muted">case study</span></li><li><a href="19-incidentledger-ai-incident-response.html"><span class="pid">19</span> IncidentLedger</a> <span class="muted">case study</span></li></ul><h3>Same category: AI operations: agents, evals and gates</h3><ul class="rel"><li><a href="28-tool-schema-drift.html"><span class="pid">28</span> Tool Schema Drift</a> <span class="muted">check</span></li><li><a href="31-intake-tier-action.html"><span class="pid">31</span> Intake Tier Action</a> <span class="muted">check</span></li><li><a href="32-evidence-gate.html"><span class="pid">32</span> Evidence Gate</a> <span class="muted">check</span></li><li><a href="33-shadow-score.html"><span class="pid">33</span> Shadow Score</a> <span class="muted">check</span></li><li><a href="34-audit-chain.html"><span class="pid">34</span> audit-chain (hash-chained log)</a> <span class="muted">check</span></li><li><a href="35-tiergate.html"><span class="pid">35</span> TierGate Skill</a> <span class="muted">check</span></li><li><a href="37-entitlement-canary.html"><span class="pid">37</span> Entitlement Canary (leak test for retrieval)</a> <span class="muted">check</span></li><li><a href="38-injection-pack.html"><span class="pid">38</span> Injection Pack</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="61-mcp-scope-lint.html">← 61 MCP Scope Lint</a><a rel="next" href="63-call-notes-actions.html">63 call-notes-actions (grounding check) →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+</footer>
+</body>
+</html>

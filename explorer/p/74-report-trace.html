@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>74 report-trace: AI PM Portfolio</title>
+<meta name="description" content="I wanted to know what it takes to answer &quot;where does this number come from?&quot; for one cell of a filed report, and which ways a number drifts away from its source rows after filing. This is a small command-line tool that records, for every cell, the rule and the exact source rows behind it, then checks each cell against the source as it stands today and prints the path back.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
+  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-data">Data</a> / 74</nav>
+<article class="project">
+<header class="p-head">
+  <p class="card-meta"><span class="pid">74</span> check · Project folder</p>
+  <h1>report-trace: lineage for report cells</h1>
+  <p class="lede">I wanted to know what it takes to answer &quot;where does this number come from?&quot; for one cell of a filed report, and which ways a number drifts away from its source rows after filing. This is a small command-line tool that records, for every cell, the rule and the exact source rows behind it, then checks each cell against the source as it stands today and prints the path back.</p>
+  <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <div class="actions"><a class="btn" href="../../74-report-trace/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/74-report-trace">Source code</a></div>
+</header>
+
+<div class="p-body">
+<section aria-labelledby="h-problem"><h2 id="h-problem">Problem and intended user</h2>
+  <p>The person who owns a recurring report has to answer &quot;where does this number come from?&quot; for any cell, and the reviewer has to believe the answer. [measured] On a synthetic filed report of 71 cells (48 leaf, 23 derived) over a loan table, 0 of 71 cells carry a recorded path to source rows. A reviewer reads 3724 rows of the loan table to find the loans behind one cell, where a leaf cell has a median of 15.5 rows behind it and at most 467, and a first guess at the rule from the column label reproduces the filed value on 5 of 48 leaf cells (step_01_no_trace.py). The table has also moved since filing, so even a right guess can disagree with the filed number, and nothing tells a logged adjustment from an unlogged one.</p>
+  <h3>Intended user</h3><p class="undoc">Not documented as a separate field in the README.</p>
+</section>
+
+<section aria-labelledby="h-what"><h2 id="h-what">Product as designed</h2>
+  <p class="muted small">The README's product description. Parts of it may be designed rather than built. The next section lists what the scripts in this folder run; the limitations section and the README say what is not built.</p>
+  <p>report-trace has three commands. build runs at filing: it applies the cell rules in the report spec to the source rows and writes a lineage file holding, for every cell, the rule, the source rows behind it with the fields the rule reads, the logged adjustments and the filed value. verify checks every cell against that file and a current copy of the source. A leaf cell gets one verdict: TRACED, ADJUSTED (the value is its rows plus a logged adjustment), UNEXPLAINED (an amount no row and no adjustment accounts for) or SOURCE_CHANGED (a row changed or vanished, or a row that fits the rule now exists that the filing never saw). Fields the rule does not read, such as a servicer note, and loans booked after the as-of date are not changes. A derived cell, a total or a ratio, is checked by footing its filed inputs: FOOTS or DOES_NOT_FOOT. It also lists open loans that sit in no cell and logged adjustments that match no leaf cell. trace prints the path from one cell to its rows. It exits 1 when a cell needs a person and 2 on malformed input. There is no model call; the rules are plain code you can read.</p>
+  <p class='muted'>Repository index summary: Lineage from a report cell back to its source rows</p>
+  
+</section>
+
+<section aria-labelledby="h-flow"><h2 id="h-flow">What the code runs</h2>
+  
+  <p>Inputs are the synthetic files in <code>74-report-trace/data/</code>; outputs are what each script prints
+  and what the tool writes. Each step's docstring summary, read from the code:</p>
+  <ol class="flow" aria-label="Step scripts in order"><li><span class="step-n">Step 1</span><span class="step-role">Status quo</span><code>src/step_01_no_trace.py</code><span class="step-doc">Step 1 - Status quo: a filed number with no recorded path back to its source rows.</span></li><li><span class="step-n">Step 2</span><span class="step-role">Common approach</span><code>src/step_02_mapping_sheet.py</code><span class="step-doc">Step 2 - The common approach: a cell mapping sheet, re-run against the loan table.</span></li><li><span class="step-n">Step 3</span><span class="step-role">Where it fails</span><code>src/step_03_deficiencies_exposed.py</code><span class="step-doc">Step 3 - Deficiencies exposed: where the mapping sheet fails, and what the next obvious fix gets wrong.</span></li><li><span class="step-n">Step 4</span><span class="step-role">With the fix</span><code>src/step_04_with_lineage.py</code><span class="step-doc">Step 4 - The fix: row-level lineage captured at filing, checked against the source today.</span></li></ol>
+  <figure><img src="../../74-report-trace/assets/report-trace-flow.svg" alt="Flow diagram for report-trace, drawn by the author"><figcaption>Flow diagram from <code>74-report-trace/assets/report-trace-flow.svg</code>, drawn by the author. The step list above is read from the code.</figcaption></figure>
+</section>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
+  <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> No recorded path: 0 of 71 filed cells point to a source row, and a reviewer reads 3724 rows to find the loans behind one cell (step_01_no_trace.py).</li><li><span class="ev-tag ev-measured">Measured</span> A mapping sheet re-run against today&#x27;s table flags 31 of 48 leaf cells, finds 15 of 18 planted problems, passes 3 of 3 offsetting changes, raises 16 flags on cells that are not problems and names no row (step_02_mapping_sheet.py).</li><li><span class="ev-tag ev-measured">Measured</span> Comparing every column of every row to the filing snapshot, the next fix people try, finds offsetting 3 of 3, restated 5 of 5 and removed 3 of 3, but finds 0 of 3 late arrivals, flags 4 of 4 cells where only a note changed, and leaves 7 open loans in no cell unflagged (step_03_deficiencies_exposed.py).</li><li><span class="ev-tag ev-measured">Measured</span> Row-level lineage: 21 of 21 planted problems found, 0 false alarms on 46 cells that are fine or only explained by the log (step_04_with_lineage.py).</li><li><span class="ev-tag ev-measured">Measured</span> The rows it names are exactly the planted rows on 14 of 14 cells with a source change: a reviewer reads 18 rows instead of 611, and all 7 open loans in no cell are found (step_04_with_lineage.py).</li><li><span class="ev-tag ev-measured">Measured</span> Known miss: 4 of 4 cells holding a wrong source row verify as TRACED. The row is real and unchanged, so nothing in the lineage disagrees (step_04_with_lineage.py).</li><li><span class="ev-tag ev-modeled">Modeled</span> Utility: (611 − 18) / 14 × 100 = 4,236 rows a year a reviewer does not have to read, assuming 100 cells a year need a source change explained.</li><li><span class="ev-tag ev-hypothetical">Hypothetical</span> Design target: a lineage capture added to a filing run at under 10 percent of its run time. Designed in ARCHITECTURE.md, never built or timed.</li></ul>
+</section>
+
+<section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
+  <dl class="facts">
+    <dt>Language</dt><dd>Python</dd>
+    <dt>Third-party imports, scripts and tool</dt><dd>none (standard library only)</dd>
+    <dt>Streamlit app</dt><dd>no</dd>
+    
+    <dt>Model inference</dt><dd><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><br><span class="small">no model client imported in src/; README: &quot;There is no model call; the rules are plain code you can read&quot;</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="h-run"><h2 id="h-run">Run it</h2><p>One command, from the repository root:</p><pre><code>cd 74-report-trace/src &amp;&amp; python3 report_trace.py --demo</code></pre><p>The four-step walkthrough:</p><pre><code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio
+cd ai-pm-portfolio/74-report-trace/src
+python3 step_01_no_trace.py
+python3 step_02_mapping_sheet.py
+python3 step_03_deficiencies_exposed.py
+python3 step_04_with_lineage.py</code></pre><p>The step scripts use the Python standard library only.</p></section>
+
+<section aria-labelledby="h-tests"><h2 id="h-tests">Tests and evidence</h2>
+  <dl class="facts">
+    <dt>Unit tests</dt><dd>51 test functions in <code>tests/</code></dd>
+    <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 51 unit tests pass.</span></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+  </dl>
+  
+  <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/74-report-trace/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/74-report-trace/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/74-report-trace/README.md">Full README</a></li></ul>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>The data and the rules share an author. I planted the problems and wrote the checks, so 21 of 21 shows the rules cover what I planted. The set includes cases built to trip them (offsetting changes that keep the sum, a note edited on a reported row, rows booked after the as-of date, adjustments that are logged and exact) and one case built to beat them, the wrong source row. Treat the result as a ceiling for these rules, not a rate on a real report.</li><li>The source has to be a position table that is corrected in place, with later loans appended. A live ledger that moves every day would flag every cell. Lineage needs a frozen or versioned source.</li><li>A row whose days past due was corrected into another bucket flags the cell it left and not the cell it joined. That case is covered by a unit test, not by the planted set.</li><li>Cells are sums of balances and ratios in basis points. No counts, no joins, no rounding tolerance. A join that double counts a loan is not modeled. An adjustment aimed at a derived cell is reported as unmatched.</li><li>The capture here is a reference implementation of the aggregation, run after the fact on a snapshot. It has not been put inside a real job.</li></ul></section>
+
+<section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Builds on</h3><ul class="rel"><li><a href="09-lineagelog-ai-decision-audit.html"><span class="pid">09</span> LineageLog</a> <span class="muted">case study</span></li></ul><h3>Linked from its README</h3><ul class="rel"><li><a href="34-audit-chain.html"><span class="pid">34</span> audit-chain (hash-chained log)</a> <span class="muted">check</span></li><li><a href="51-memo-tieout.html"><span class="pid">51</span> Memo Tieout</a> <span class="muted">check</span></li></ul><h3>Same category: Data</h3><ul class="rel"><li><a href="53-feature-contract.html"><span class="pid">53</span> feature-contract (schema check)</a> <span class="muted">check</span></li></ul></section>
+</div>
+</article>
+<nav class="pager" aria-label="Previous and next project"><a rel="prev" href="73-iso20022-map-check.html">← 73 ISO 20022 Map Check</a><a rel="next" href="75-chargeback-packet.html">75 chargeback-packet (merchant dispute evidence) →</a></nav>
+
+</main>
+<footer class="site">
+  <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
+  (checks recorded on candidate
+  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+</footer>
+</body>
+</html>
