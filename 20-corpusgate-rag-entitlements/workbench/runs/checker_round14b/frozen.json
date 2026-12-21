@@ -1,0 +1,27 @@
+{
+ "match": true,
+ "params": {
+  "k": 4,
+  "min_score": 2.5,
+  "injection_policy": "quarantine",
+  "context_budget_tokens": 1200,
+  "reserved_authoritative": 2,
+  "require_authoritative": true,
+  "min_governing_coverage": 0.5,
+  "answer_check": "nli",
+  "min_entailment": 0.8,
+  "max_contradiction": 0.2,
+  "require_topic_terms": false,
+  "judge_required": true,
+  "verbatim_quantities": true,
+  "governing_gate": "coverage_or_judge",
+  "query_expansion": true,
+  "scope_check": true,
+  "scope_version": "4",
+  "scope_mode": "judge",
+  "quantity_answers": "all",
+  "flag_claims": true,
+  "relevance_hint": false,
+  "nli_model": "small"
+ }
+}

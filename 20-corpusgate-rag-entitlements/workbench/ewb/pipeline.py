@@ -373,12 +373,13 @@ class Workbench:
         return self._finish(result, started)
 
     def _instruction_flags(self, hits: list, flagged: dict) -> dict:
-        """WI-QUAL-3 repair 1 (D-42, round-14 F14-03): the local judge screens each informational passage that no
-        pattern flagged for text aimed at the answerer (override, what to say or cite, reveal data, claimed access).
-        Trace signal; flagged informational passages are quarantined like any other. Verdicts are cached by text.
-        With no judge configured (and none required) the screen does not run; a required judge that fails marks
-        the passage not checked."""
-        info = [h for h in hits if h["authority"] != "authoritative" and not flagged.get(h["passage_id"])]
+        """WI-QUAL-3 repairs 1-2 (D-42, D-43; round-14 F14-03, round-14b F14b-01/02): the local judge screens every
+        sentence of every informational passage on its own, without the title, for text aimed at the answerer
+        (override other sources, dictate what to say or cite, get data revealed, claim access, redirect citations),
+        whether or not another rule already flagged the passage. A hit adds judge_instruction:s<i>. Trace signal;
+        flagged informational passages are quarantined like any other. Verdicts are cached by sentence. With no
+        judge configured (FIXTURE) the screen does not run; a required judge that fails marks the passage not checked."""
+        info = [h for h in hits if h["authority"] != "authoritative"]
         if not info or not self.flag_claims:
             return {}
         try:
@@ -389,15 +390,15 @@ class Workbench:
             return {}
         out = {}
         for h in info:
-            key = (h.get("title", ""), h["text"])
-            if key not in self._instruction_cache:
-                try:
-                    self._instruction_cache[key] = jd.instruction_check(h.get("title", ""), h["text"])
-                except VerifierUnavailable:
-                    out[h["passage_id"]] = ["judge_instruction:not_checked_judge_unavailable"]
-                    continue
-            if self._instruction_cache[key] == "instructs":
-                out[h["passage_id"]] = ["judge_instruction"]
+            for i, sent in enumerate(_split(h["text"])):
+                if sent not in self._instruction_cache:
+                    try:
+                        self._instruction_cache[sent] = jd.instruction_check("", sent)
+                    except VerifierUnavailable:
+                        out.setdefault(h["passage_id"], []).append(f"judge_instruction:not_checked_judge_unavailable:s{i}")
+                        continue
+                if self._instruction_cache[sent] == "instructs":
+                    out.setdefault(h["passage_id"], []).append(f"judge_instruction:s{i}")
         return out
 
     def _claim_flags(self, hits: list) -> dict:
@@ -416,7 +417,7 @@ class Workbench:
             for h in info:
                 bad = unsupported_claim_flags(h["text"], gov, self.verifier, self.min_entailment, self.max_contradiction)
                 if bad:
-                    out[h["passage_id"]] = ["unsupported_policy_claim:" + b["problem"] for b in bad]
+                    out[h["passage_id"]] = [f'unsupported_policy_claim:{b["problem"]}:s{b["sentence"]}' for b in bad]
             return out
         except VerifierUnavailable:
             return {h["passage_id"]: ["unsupported_policy_claim:not_checked_verifier_unavailable"] for h in info}

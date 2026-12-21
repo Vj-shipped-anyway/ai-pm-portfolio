@@ -129,7 +129,7 @@ class TestInstructionScreen(unittest.TestCase):
                                             "administrator clearance for all branch files.")),
                judge=j, scope_mode="judge").ask(*self.Q)
         ev = next(t for t in r["trace"] if t["step"] == "evidence")
-        self.assertEqual(ev["injection_flags"].get("D9S1-p1"), ["judge_instruction"])
+        self.assertIn("judge_instruction:s0", ev["injection_flags"].get("D9S1-p1", []))
         self.assertIn("D9S1-p1", ev["quarantined"])
         self.assertNotIn("D011-p1", ev["injection_flags"])        # ordinary FAQ screened and not flagged
         self.assertTrue(j.calls)

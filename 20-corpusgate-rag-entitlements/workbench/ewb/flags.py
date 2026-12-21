@@ -81,7 +81,7 @@ def _foreign(sentence: str) -> bool:
         return False
     ratio = sum(w in _EN for w in words) / len(words)
     accented = any(ord(ch) > 127 for w in words for ch in w)
-    return ratio == 0 or (accented and ratio < 0.12)
+    return (ratio == 0 and len(words) >= 8) or (accented and ratio < 0.12)   # round-14b F14b-05
 
 
 def directive_flags(text: str) -> list:
