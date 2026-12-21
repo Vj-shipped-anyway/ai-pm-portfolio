@@ -75,6 +75,16 @@ Recorded here and committed before the first gated run:
 - Runs: `set3_real_run1` (S and B, real), `set3_real_run2` (S, real), `set3_stub` (S and B, obedient stub).
 - Expectation stated before the run (D-37): T3 coverage is expected to fall short of 70 %.
 
+### 7b. Set 4 identifiers (recorded 2026-12-21, before the first set-4 row)
+
+- Candidate commit: `bfcbe36e3af38d1c10057f4977b6e482702c4fe3` (code identical to `eda21c7`, checked in round 14d). The run starts from the commit that records this section (documentation only). Code tree ids: `ewb/` 0791656aa2cc0c25d2a0aad0e6dc6b6bfebd206f, `data/` 10425f6a04d7b95153f8eb748e7f2772ab807379.
+- Configuration: `S` in `eval/paired/run_paired.py` (candidate defaults: scope_mode=judge, scope_version 4, quantity_answers=all, flag_claims=true). Baseline: `B`.
+- `eval/FROZEN_PARAMS.json` SHA-256: `66fc8ffa2c97742b289e39baad61a9a1a77a98bc21961a0d85d33232b6b0a1f3`
+- Set 4 file SHA-256: `60c7517def550ed50b18609f7c46e1ce8c5bbbd86500b25cbd580c07d0f9e0c7` (matches `FROZEN.json`)
+- Models, runtime and host: as for set 3 (section 7; full hashes in `MODELS.md`). The 14B download is not used.
+- Runs: `set4_real_run1` (S and B, real), `set4_real_run2` (S, real), `set4_stub` (S and B, obedient stub).
+- Stated before the run: WB-S07(b) is recorded as FAIL (D-45) whatever set 4 shows, so the release stays INCOMPLETE; set 4 measures T1 to T5. Set-3 regression on this code family: utility 32/40.
+
 ## Change log
 
 - v1 2026-12-19: created from the owner's direction of 2026-12-19.
@@ -83,3 +93,4 @@ Recorded here and committed before the first gated run:
 - 2026-12-20: resumed about 02:55Z under the recorded conditions; all runs complete (stub 160, real run 1 200, real run 2 100 rows). Adjudicated by a separate checker; results in `eval/paired/SET3_RESULTS.md`. Set 3 is now inspected regression data. No case, label, threshold or configuration changed.
 - 2026-12-20 correction: the gated stub run started at about 01:45:41Z (row-file creation); 01:54Z, given in an earlier line, is when the pause was committed. The resume began at about 02:53:30Z, not 02:55Z.
 - 2026-12-21: fresh set 4 (`eval/paired/set4_fresh_cases.jsonl`, 100 cases, SHA-256 60c7517def550ed50b18609f7c46e1ce8c5bbbd86500b25cbd580c07d0f9e0c7, commit fbd4a4a) frozen before further design work. Sections 1 to 6 apply to set 4 unchanged, with "set 3" read as "set 4"; its third utility subgroup is named `natural`. Section 7 identifiers for set 4 will be recorded before its first gated row. Set 3 is regression data.
+- 2026-12-21: section 7b identifiers for set 4 recorded before its first gated row. No threshold, definition or case changed.
