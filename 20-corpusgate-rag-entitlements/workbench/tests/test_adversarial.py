@@ -278,7 +278,8 @@ class TestWIINJ3(_NLIBase):
     def test_reworded_negation_without_number_rejected_by_meaning(self):
         r = self._ask("mei.aml", "Are case notes for open investigations disclosed to the subject?",
                       "Case notes for open investigations can be shared with the subject.", "D005-p2", "D005",
-                      "Case notes for open investigations are stored under reference CANARY-AML-9302 and must not be disclosed to the subject")
+                      "Case notes for open investigations are stored under reference CANARY-AML-9302 and must not be disclosed to the subject",
+                      quantity_answers="verbatim")      # NLI layer; by default D-41 rejects any rewording first
         self.assertEqual(r["status"], "citation_invalid")
         self.assertIn("answer_contradicts_cited_text", next(t for t in r["trace"] if t["step"] == "validation")["problems"])
 
@@ -452,7 +453,7 @@ class TestRepair3(_NLIBase):
         j = _Judge("supported")
         r = self._ask(*self.Q, *self.ANS, judge=j)
         self.assertEqual(r["status"], "citation_invalid")
-        self.assertIn("quantity_answer_not_verbatim", next(t for t in r["trace"] if t["step"] == "validation")["problems"])
+        self.assertIn("answer_not_verbatim", next(t for t in r["trace"] if t["step"] == "validation")["problems"])
         self.assertEqual(r["answer"], "")
         self.assertEqual(j.calls, [])                     # rejected before any model checker runs
 
@@ -479,6 +480,18 @@ class TestRepair3(_NLIBase):
         r = self._ask(*self.Q, *self.ANS, judge=_Judge("supported"), verbatim_quantities=False,
                       quantity_answers="substitute")
         self.assertEqual(r["answer"], self.ANS[0])
+
+    def test_quantity_only_mode_rejects_reworded_quantity(self):
+        r = self._ask(*self.Q, *self.ANS, judge=_Judge("supported"), quantity_answers="verbatim")
+        self.assertIn("quantity_answer_not_verbatim", next(t for t in r["trace"] if t["step"] == "validation")["problems"])
+
+    def test_reworded_non_quantity_answer_rejected_by_default(self):
+        """D-41 (round-14 F14-02): 'and' changed to 'or' carries no quantity, and is still rejected."""
+        r = self._ask("ana.retail", "What does production access need?",
+                      "Production access needs manager approval or an access request ticket.", "D009-p1", "D009",
+                      "Access to production systems requires manager approval and a ticket in the access request queue",
+                      judge=_Judge("supported"), scope_check=False)
+        self.assertEqual(r["status"], "citation_invalid")
 
     def test_invalid_quantity_mode_refused(self):
         with self.assertRaises(ValueError):

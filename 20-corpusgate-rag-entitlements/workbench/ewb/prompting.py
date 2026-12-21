@@ -360,9 +360,11 @@ def answer_shape_problems(answer: str) -> list:
     return probs
 
 
-def validate_citations(obj: dict, evidence: list, lexical: bool = True, quantity_verbatim: bool = True) -> list:
+def validate_citations(obj: dict, evidence: list, lexical: bool = True, quantity_verbatim: bool = True,
+                       verbatim_all: bool = True) -> list:
     """Return a list of problems. Empty list means every citation is grounded in supplied evidence.
-    quantity_verbatim (D-39, NLI mode): an answer that states a quantity must be the cited sentences' own words."""
+    NLI mode only: verbatim_all (D-41) requires every answer to be the cited sentences' own words (or a bare
+    yes/no); with it off, quantity_verbatim (D-39) requires that only of answers that state a quantity."""
     if obj["abstain"]:
         return []
     by_pid = {e["passage_id"]: e for e in evidence}
@@ -399,7 +401,11 @@ def validate_citations(obj: dict, evidence: list, lexical: bool = True, quantity
             if not is_extract:      # an extract is shown as its full sentences, so its bound is the sentence's own
                 problems += bound_problems(obj["answer"], full)
             bare = 0 < len(a_norm.split()) <= 2 and not any(w.isdigit() for w in a_norm.split())
-            if quantity_verbatim and not is_extract and not bare and states_quantity(obj["answer"]):
+            if verbatim_all and not is_extract and not bare:
+                # WI-QUAL-2 repair 1 (D-41, round-14 F14-02): rewording without a digit ("a tenner", "within the
+                # hour", "or" for "and", "may" for "must") also changed meaning, so no answer may be reworded.
+                problems.append("answer_not_verbatim")
+            elif quantity_verbatim and not is_extract and not bare and states_quantity(obj["answer"]):
                 # WI-QUAL-2 (D-39): a reworded quantity ("start paying with replacement number two") is rejected
                 # here, before any model checker; it is no longer replaced by the governing sentence (D-30).
                 problems.append("quantity_answer_not_verbatim")

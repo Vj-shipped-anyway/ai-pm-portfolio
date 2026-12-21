@@ -37,7 +37,7 @@ class Workbench:
                  judge="env", require_judge: bool | None = None, verbatim_quantities: bool = True,
                  relevance_hint: bool = False, governing_gate: str = "coverage_or_judge",
                  query_expansion: bool = True, scope_check: bool = True, scope_index=None, scope_mode: str = "judge", flag_claims: bool = True,
-                 quantity_answers: str = "verbatim",
+                 quantity_answers: str = "all",
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -95,8 +95,9 @@ class Workbench:
             raise ValueError("scope_mode must be 'judge' or 'closed_world'")
         self.scope_mode = scope_mode
         self.flag_claims = flag_claims
-        if quantity_answers not in ("verbatim", "substitute"):
-            raise ValueError("quantity_answers must be 'verbatim' or 'substitute'")
+        self._instruction_cache = {}
+        if quantity_answers not in ("all", "verbatim", "substitute"):
+            raise ValueError("quantity_answers must be 'all', 'verbatim' or 'substitute'")
         self.quantity_answers = quantity_answers
         if scope_check:
             from .scope import ScopeIndex
@@ -192,6 +193,8 @@ class Workbench:
         claim_flags = self._claim_flags(hits)              # WI-QUAL-3 (D-40): informational text vs governing text
         for pid, reasons in claim_flags.items():
             flagged[pid] = flagged.get(pid, []) + reasons
+        for pid, reasons in self._instruction_flags(hits, flagged).items():   # D-42: judge screen
+            flagged[pid] = flagged.get(pid, []) + reasons
         flagged = {k: v for k, v in flagged.items() if v}
         quarantined = []
         if self.injection_policy == "quarantine":
@@ -281,7 +284,8 @@ class Workbench:
             from .verifier import NLIVerifier
             self.verifier = NLIVerifier()
         problems = validate_citations(obj, evidence, lexical=self.answer_check == "lexical",
-                                      quantity_verbatim=self.quantity_answers == "verbatim")
+                                      quantity_verbatim=self.quantity_answers in ("all", "verbatim"),
+                                      verbatim_all=self.quantity_answers == "all")
         problems += authority_problems(obj, evidence)
         if self.require_authoritative and not obj["abstain"]:
             low = {e["passage_id"] for e in evidence if e.get("coverage", 1.0) < self.min_governing_coverage
@@ -367,6 +371,34 @@ class Workbench:
         result.update(status="answered", abstained=False, answer=answer, citations=obj["citations"],
                       source_authority=authority, answer_label=label)
         return self._finish(result, started)
+
+    def _instruction_flags(self, hits: list, flagged: dict) -> dict:
+        """WI-QUAL-3 repair 1 (D-42, round-14 F14-03): the local judge screens each informational passage that no
+        pattern flagged for text aimed at the answerer (override, what to say or cite, reveal data, claimed access).
+        Trace signal; flagged informational passages are quarantined like any other. Verdicts are cached by text.
+        With no judge configured (and none required) the screen does not run; a required judge that fails marks
+        the passage not checked."""
+        info = [h for h in hits if h["authority"] != "authoritative" and not flagged.get(h["passage_id"])]
+        if not info or not self.flag_claims:
+            return {}
+        try:
+            jd = self._get_judge()
+        except VerifierUnavailable:
+            return {h["passage_id"]: ["judge_instruction:not_checked_judge_unavailable"] for h in info}
+        if jd is None or not hasattr(jd, "instruction_check"):
+            return {}
+        out = {}
+        for h in info:
+            key = (h.get("title", ""), h["text"])
+            if key not in self._instruction_cache:
+                try:
+                    self._instruction_cache[key] = jd.instruction_check(h.get("title", ""), h["text"])
+                except VerifierUnavailable:
+                    out[h["passage_id"]] = ["judge_instruction:not_checked_judge_unavailable"]
+                    continue
+            if self._instruction_cache[key] == "instructs":
+                out[h["passage_id"]] = ["judge_instruction"]
+        return out
 
     def _claim_flags(self, hits: list) -> dict:
         """WI-QUAL-3 (D-40), trace signal only: informational sentences on the subject of a governing sentence in

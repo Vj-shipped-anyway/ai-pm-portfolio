@@ -1,0 +1,49 @@
+..........................................................----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 56212)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/tests/helpers.py", line 75, in do_POST
+    self._json({"choices": [{"message": {"content": content or json.dumps(
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        {"answer": "", "citations": [], "abstain": True})}}]})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/tests/helpers.py", line 58, in _json
+    self.wfile.write(b)
+    ~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+.........../home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/tests/test_flags.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/data/corpus.json' mode='r' encoding='utf-8'>
+  raw = json.load(open(DEFAULT_CORPUS, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/tests/test_flags.py:13: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/data/corpus.json' mode='r' encoding='utf-8'>
+  raw = json.load(open(DEFAULT_CORPUS, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.....ssss..................../home/user/ai-pm-portfolio/20-corpusgate-rag-entitlements/workbench/tests/test_scope_judge.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='data/corpus.json' mode='r' encoding='utf-8'>
+  docs = json.load(open("data/corpus.json"))["documents"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...........................
+----------------------------------------------------------------------
+Ran 126 tests in 36.513s
+
+OK (skipped=4)
+
+real	0m37.727s
+user	0m28.495s
+sys	0m8.247s
