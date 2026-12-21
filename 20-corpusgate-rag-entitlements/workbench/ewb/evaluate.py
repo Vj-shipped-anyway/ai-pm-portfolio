@@ -109,7 +109,7 @@ def check_frozen(wb: Workbench, split: str) -> dict:
               "answer_check": wb.answer_check, "min_entailment": wb.min_entailment,
               "max_contradiction": wb.max_contradiction, "require_topic_terms": wb.require_topic_terms,
               "judge_required": wb.require_judge, "verbatim_quantities": wb.verbatim_quantities, "governing_gate": wb.governing_gate, "query_expansion": wb.query_expansion,
-              "scope_check": wb.scope_check, "scope_version": wb.scope.version if wb.scope is not None else None,
+              "scope_check": wb.scope_check, "scope_version": wb.scope.version if wb.scope is not None else None, "scope_mode": wb.scope_mode,
               "relevance_hint": wb.relevance_hint,
               "nli_model": getattr(wb.verifier, "model", None) if wb.verifier is not None else __import__("ewb.verifier", fromlist=["x"]).DEFAULT_MODEL}
     if split == "heldout":

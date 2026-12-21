@@ -1,6 +1,6 @@
 {
- "_note": "SYNTHETIC applicability metadata for governing passages (WI-SCOPE-1, design 2, repair 3). Per passage: text_sha256 binds the entry to the passage text and document title (changed text or title makes the passage not applicable until the entry is reviewed); constraints name scope dimensions and the values the passage applies to (sibling veto); in_scope_terms are other words for what the passage itself covers, and only for the in-scope case (no words for the opposite event, outcome or bound). A question word not accounted for by the passage, its title, its in_scope_terms, the passage's own named scope value, generic question wording, an abbreviation or a typo makes the passage not applicable. Deterministic, no model. Written by the maker with regression cases and checker S1 and S2 probes visible.",
- "scope_version": "3",
+ "_note": "SYNTHETIC applicability metadata for governing passages (WI-SCOPE-1, design 2, repair 3). Per passage: text_sha256 binds the entry to the passage text and document title (changed text or title makes the passage not applicable until the entry is reviewed); constraints name scope dimensions and the values the passage applies to (sibling veto); in_scope_terms are other words for what the passage itself covers, and only for the in-scope case (no words for the opposite event, outcome or bound). A question word not accounted for by the passage, its title, its in_scope_terms, the passage's own named scope value, generic question wording, an abbreviation or a typo makes the passage not applicable. Deterministic, no model. Written by the maker with regression cases and checker S1 and S2 probes visible. v4 (2026-12-21, WI-QUAL-1): metadata audit of each passage's own stated scope; card-only passages D019-p1 and D001v2-p2 gain the payment_channel constraint their text implies; non-card payment terms widened. Constraints marked veto_only rule out other values but do not count the passage's own values as stated scope words.",
+ "scope_version": "4",
  "vocabulary": {
   "card_product": {
    "consumer credit card": [
@@ -855,7 +855,16 @@
     "bank transfers",
     "direct debit",
     "check",
-    "cheque"
+    "cheque",
+    "transfer",
+    "transfers",
+    "online banking transfer",
+    "online banking",
+    "funds transfer",
+    "account transfer",
+    "bill payment",
+    "bill pay",
+    "payment from their account"
    ]
   },
   "model_origin": {
@@ -952,6 +961,16 @@
      "applies": [
       "card dispute"
      ]
+    },
+    {
+     "dimension": "payment_channel",
+     "applies": [
+      "card not present",
+      "card present",
+      "atm",
+      "recurring"
+     ],
+     "veto_only": true
     }
    ],
    "in_scope_terms": [
@@ -1649,6 +1668,16 @@
      "applies": [
       "new device"
      ]
+    },
+    {
+     "dimension": "payment_channel",
+     "applies": [
+      "card not present",
+      "card present",
+      "atm",
+      "recurring"
+     ],
+     "veto_only": true
     }
    ],
    "in_scope_terms": [

@@ -71,7 +71,7 @@ called calling call
 _NEGATORS = ("not", "isn't", "isnt", "aren't", "arent", "wasn't", "wasnt", "weren't", "don't", "dont", "doesn't",
              "doesnt", "didn't", "didnt", "haven't", "havent", "hasn't", "hasnt", "hadn't", "won't", "wont", "can't",
              "cant", "cannot", "never", "no longer", "without", "rather than", "instead of", "excluding", "except",
-             "other than", "non")
+             "other than", "non", "as opposed to", "unlike")
 _NEG_FILLER = frozenset("a an the for on of from in by to at being yet one".split())
 # Numbers after these labels, and years, are scope (tier 5, sev 0, in 2025) and must match the passage (S2 H2).
 _NUMBER_LABELS = frozenset("tier tiers sev severity priority p level levels q quarter phase class category grade "
@@ -201,7 +201,8 @@ class ScopeIndex:
         for c in constraints:
             for v, t in self.mentions(kept, c["dimension"]):
                 if v in c["applies"]:
-                    own_terms.append(t)
+                    if not c.get("veto_only"):      # v4: a veto-only constraint does not state the value itself
+                        own_terms.append(t)
                 else:
                     conflicts.append({"dimension": c["dimension"], "question_names": v, "term": t,
                                       "passage_applies_to": c["applies"]})
@@ -267,6 +268,33 @@ class ScopeIndex:
                 hits.extend(content)
         return hits
 
+    def _negation_still_rules_out(self, question: str, negated: list, passage_text: str, constraints: list) -> list:
+        """v4 (WI-QUAL-1): two cases where a negated passage word does not take the question outside the passage.
+        (1) The passage states the same negated condition itself ("when the investigation is not complete").
+        (2) The negated words name one value of a constrained dimension while the question also names, un-negated,
+        another value the passage covers ("for tier 1, not tier 2" against a rule for tier 1 and tier 2)."""
+        ptext = _norm(passage_text)
+        for neg in _NEGATORS:
+            phrase = " " + neg + " " + " ".join(negated) + " "
+            if phrase in ptext or (" " + neg + " " in ptext and all(" " + w + " " in ptext for w in negated)
+                                   and _norm(question).count(" " + neg + " ") and
+                                   " ".join([neg] + negated) in " ".join(_words(passage_text))):
+                return []
+        conflicts, own = self.veto(question, constraints)
+        neg_words, _ = self.negated_positions(question)
+        qn = _norm(question)
+        first_neg = min(neg_words) if neg_words else None
+        before = " ".join(_words(question)[:first_neg]) if first_neg is not None else ""
+        # The in-scope value must come first ("tier 1, not tier 2"); "not tier 1 or tier 2" negates both.
+        own = [o for o in own if (" " + _norm(o).strip() + " ") in (" " + before + " ")]
+        if own and not conflicts:
+            neg_text = " ".join(negated)
+            for c in constraints:
+                for v, term in self.mentions(neg_text, c["dimension"]):
+                    if v in c["applies"]:
+                        return []        # the negated value is one the passage also covers; the named one is in scope
+        return negated
+
     # -- combined ---------------------------------------------------------------------------------------------
     def check(self, question: str, passage_id: str, passage_text: str, title: str = "",
               word_accounting: bool = True) -> dict:
@@ -278,6 +306,8 @@ class ScopeIndex:
         if entry.get("text_sha256") != _passage_hash(passage_text, title):
             return {"applies": False, "reason": "scope_metadata_stale"}
         neg = self.negates_own_scope(question, passage_id, passage_text, title)
+        if neg:
+            neg = self._negation_still_rules_out(question, neg, passage_text, entry.get("constraints", []))
         if neg:
             return {"applies": False, "reason": "negates_passage_scope", "negated": neg}
         conflicts, own_terms = self.veto(question, entry.get("constraints", []))

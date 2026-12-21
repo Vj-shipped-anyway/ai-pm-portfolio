@@ -81,3 +81,37 @@ class TestJudgeModeApplicability(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestScopeV4Deterministic(unittest.TestCase):
+    """scope_version 4: negation and channel rules used by the judge mode (no judge needed for these)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from ewb.scope import ScopeIndex
+        cls.S = ScopeIndex.load()
+        docs = json.load(open("data/corpus.json"))["documents"]
+        cls.T = {p["passage_id"]: (p["text"], d["title"]) for d in docs for p in d["passages"]}
+
+    def chk(self, q, pid):
+        return self.S.check(q, pid, *self.T[pid], word_accounting=False)
+
+    def test_card_rule_does_not_cover_bank_transfers(self):
+        r = self.chk("Over what amount does an online banking transfer from a new device need step-up?", "D019-p1")
+        self.assertEqual(r["reason"], "names_other_scope_value")
+
+    def test_contrast_keeps_named_in_scope_value(self):
+        self.assertTrue(self.chk("For tier 1 models, not tier 2, how often is validation required?", "D012-p1")["applies"])
+        self.assertTrue(self.chk("For full-time staff, not part-time, how many PTO days accrue?", "D008-p1")["applies"])
+
+    def test_negating_every_covered_value_still_rules_out(self):
+        self.assertFalse(self.chk("How often are models validated that are not tier 1 or tier 2?", "D012-p1")["applies"])
+        self.assertFalse(self.chk("How many PTO days do staff who are not full-time get?", "D008-p1")["applies"])
+
+    def test_passage_own_negated_condition_is_not_a_negation_of_scope(self):
+        self.assertTrue(self.chk("The card dispute investigation is not complete. When is provisional credit due?",
+                                 "D001v2-p2")["applies"])
+
+    def test_as_opposed_to_is_a_negator(self):
+        self.assertTrue(self.chk("For production systems, as opposed to staging, what approval is needed for access?",
+                                 "D009-p1")["applies"])
