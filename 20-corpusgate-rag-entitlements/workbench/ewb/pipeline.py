@@ -35,7 +35,7 @@ class Workbench:
                  max_contradiction: float = 0.2, require_topic_terms: bool = False,
                  judge="env", require_judge: bool | None = None, verbatim_quantities: bool = True,
                  relevance_hint: bool = False, governing_gate: str = "coverage_or_judge",
-                 query_expansion: bool = True, scope_check: bool = True, scope_index=None,
+                 query_expansion: bool = True, scope_check: bool = True, scope_index=None, scope_mode: str = "judge",
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -86,6 +86,12 @@ class Workbench:
         # WI-SCOPE-1 (D-35): a governing passage only backs an answer when the question stays inside the passage's
         # stated scope (product, population, event, channel, severity...), per data/scope.json. Deterministic.
         self.scope_check = scope_check
+        # WI-QUAL-1 (D-38): "judge" (default) keeps the deterministic binding, negation and sibling veto, then asks the
+        # local judge whether the governing sentence governs the question's case; "closed_world" is D-35's word
+        # accounting (set 3: coverage 35 %).
+        if scope_mode not in ("judge", "closed_world"):
+            raise ValueError("scope_mode must be 'judge' or 'closed_world'")
+        self.scope_mode = scope_mode
         if scope_check:
             from .scope import ScopeIndex
             self.scope = scope_index or ScopeIndex.load()
@@ -202,7 +208,13 @@ class Workbench:
 
         relevant_governing = self._governing_covers(question, evidence)
         judge_opened = set()
-        inapplicable = self._inapplicable(question, evidence, trace)
+        try:
+            inapplicable = self._inapplicable(question, evidence, trace)
+        except VerifierUnavailable as e:
+            trace.append({"step": "applicability", "ok": False, "error": "verifier_unavailable"})
+            result.update(status="abstained_verifier_unavailable", _verifier_error=str(e),
+                          abstain_reason="The policy-applicability check could not run, so no answer is given.")
+            return self._finish(result, started)
         relevant_governing = [e for e in relevant_governing if e["passage_id"] not in inapplicable]
         if self.require_authoritative and not relevant_governing and self.governing_gate == "coverage_or_judge":
             try:
@@ -354,15 +366,30 @@ class Workbench:
         for e in evidence:
             if e["authority"] != "authoritative":
                 continue
-            r = self.scope.check(question, e["passage_id"], e["text"], e.get("title", ""))
+            r = self.scope.check(question, e["passage_id"], e["text"], e.get("title", ""),
+                                 word_accounting=(self.scope_mode == "closed_world"))
+            if r["applies"] and self.scope_mode == "judge":
+                jd = self._get_judge()          # raises VerifierUnavailable: fail closed
+                if jd is None:
+                    raise VerifierUnavailable("judge_required_for_applicability")
+                v = jd.applicability(question, f'{e.get("title", "")}: {e["text"]}', self._same_document(e))
+                r = {"applies": v == "governs", "reason": "judge_" + v}
             if not r["applies"]:
                 out.add(e["passage_id"])
             detail.append({"passage_id": e["passage_id"], "applies": r["applies"], "reason": r["reason"],
                            "conflicts": [{k: c[k] for k in ("dimension", "question_names", "passage_applies_to")}
                                          for c in r.get("conflicts", [])],
                            "question_words_not_covered": r.get("unaccounted", [])})
-        trace.append({"step": "applicability", "scope_version": self.scope.version, "checks": detail})
+        trace.append({"step": "applicability", "scope_version": self.scope.version, "scope_mode": self.scope_mode,
+                      "checks": detail})
         return out
+
+    def _same_document(self, e: dict) -> list:
+        """Other passages of the same document version (same access list) as context for the applicability judge."""
+        for d in self.corpus.documents:
+            if d.get("doc_id") == e.get("doc_id") and d.get("version") == e.get("version"):
+                return [p["text"] for p in d.get("passages", []) if p["passage_id"] != e["passage_id"]]
+        return []
 
     def _get_judge(self):
         from .judge import JudgeUnavailable, LocalJudge

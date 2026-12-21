@@ -34,6 +34,9 @@ class ScriptedAdapter(FixtureAdapter):
 
 
 def wb(adapter=None, **kw):
+    # Offline tests of the deterministic layers keep D-35's word accounting unless a test asks for the judge mode
+    # (WI-QUAL-1, D-38); judge-mode behaviour is tested with a stub judge in tests/test_scope_judge.py.
+    kw.setdefault("scope_mode", "closed_world")
     return Workbench(adapter or FixtureAdapter(), **kw)
 
 

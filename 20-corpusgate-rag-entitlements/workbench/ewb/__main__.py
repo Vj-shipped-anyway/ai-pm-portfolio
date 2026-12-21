@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 
 from .adapters import FIXTURE, REAL_LOCAL, build_adapter
@@ -19,7 +20,8 @@ def banner(wb: Workbench) -> str:
     if d["mode"] == REAL_LOCAL:
         return (f"[MODE: REAL_LOCAL] endpoint={d['endpoint']} host_location={d['host_location']} "
                 f"model={d.get('model_id') or '(read from /v1/models on first call)'}")
-    return "[MODE: FIXTURE] deterministic stub, no model. Results are NOT evidence of model quality."
+    note = " Applicability: deterministic word accounting (D-35), not the candidate's judge check (D-38)." if wb.scope_mode == "closed_world" else ""
+    return "[MODE: FIXTURE] deterministic stub, no model. Results are NOT evidence of model quality." + note
 
 
 def show(r: dict) -> str:
@@ -105,7 +107,12 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     try:
-        wb = Workbench(build_adapter(args.mode))
+        adapter = build_adapter(args.mode)
+        # FIXTURE mode has no model at all. Without a configured local judge, the applicability check falls back to
+        # D-35's deterministic word accounting so the scripted walkthrough still shows every behaviour. REAL_LOCAL
+        # always uses the candidate setting (judge mode, D-38) and fails closed without a judge.
+        fixture_scope = args.mode == FIXTURE and not os.environ.get("WORKBENCH_JUDGE_URL")
+        wb = Workbench(adapter, scope_mode="closed_world") if fixture_scope else Workbench(adapter)
     except ValueError as err:
         print(f"[MODE: {args.mode}] refused: {err}", file=sys.stderr)
         return 2

@@ -268,8 +268,10 @@ class ScopeIndex:
         return hits
 
     # -- combined ---------------------------------------------------------------------------------------------
-    def check(self, question: str, passage_id: str, passage_text: str, title: str = "") -> dict:
-        """{'applies': bool, 'reason': str, ...}. Deterministic; no model."""
+    def check(self, question: str, passage_id: str, passage_text: str, title: str = "",
+              word_accounting: bool = True) -> dict:
+        """{'applies': bool, 'reason': str, ...}. Deterministic; no model. word_accounting=False (WI-QUAL-1, D-38)
+        runs only the metadata binding, own-scope negation and sibling veto; the judge then decides the rest."""
         entry = self.passages.get(passage_id)
         if entry is None:
             return {"applies": False, "reason": "no_scope_metadata"}
@@ -281,6 +283,8 @@ class ScopeIndex:
         conflicts, own_terms = self.veto(question, entry.get("constraints", []))
         if conflicts:
             return {"applies": False, "reason": "names_other_scope_value", "conflicts": conflicts}
+        if not word_accounting:
+            return {"applies": True, "reason": "no_deterministic_conflict"}
         words = self.unexplained(question, passage_id, passage_text, title, own_terms)
         if not words:
             return {"applies": True, "reason": "all_words_accounted_for"}

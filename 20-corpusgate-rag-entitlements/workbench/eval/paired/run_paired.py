@@ -133,6 +133,11 @@ class RecordingJudge:
     def expand_query(self, question):
         return self._t(self.inner.expand_query, question)
 
+    def applicability(self, question, rule, same_document):
+        # The rule is sent as "<title>: <text>"; the audit checks the passage text and every context sentence.
+        self.sources += [rule.split(": ", 1)[-1]] + list(same_document)
+        return self._t(self.inner.applicability, question, rule, same_document)
+
     @property
     def last_scope(self):
         return getattr(self.inner, "last_scope", None)
@@ -180,6 +185,9 @@ def make(config, adapter, corpus):
     j = RecordingJudge(real_judge())
     if config == "S":
         return Workbench(adapter, verifier=verifier(), judge=j, **common), j
+    if config == "SC":   # candidate as of 921cfdf: closed-world word accounting (D-35), evaluated on set 3
+        return Workbench(adapter, verifier=verifier(), judge=j, scope_mode="closed_world",
+                         **dict(common, scope_check=True)), j
     return Workbench(adapter, answer_check="nli", verifier=verifier(), judge=j, require_judge=True,
                      verbatim_quantities=config in ("JV", "JHV", "JVG", "JVGX"), query_expansion=(config == "JVGX"), relevance_hint=config in ("JH", "JHV"),
                      governing_gate="coverage_or_judge" if config in ("JVG", "JVGX") else "coverage",
