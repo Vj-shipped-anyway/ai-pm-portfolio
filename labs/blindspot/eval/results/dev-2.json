@@ -1,0 +1,287 @@
+{
+ "summary": {
+  "split": "dev",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "questions": 6,
+  "stated": 16,
+  "unstated": 20,
+  "right": 9,
+  "wrong": 0,
+  "invented": 0,
+  "notFound": 7,
+  "droppedRight": 1,
+  "droppedWrong": 0,
+  "allCorrect": 1,
+  "failed": 0,
+  "medianMs": 9644
+ },
+ "rows": [
+  {
+   "q": "Loan is at 62% of value, income covers debt 1.4 times, no missed payments. Not in a flood zone. Can I extend?",
+   "want": {
+    "ltv": 62,
+    "cover": 1.4,
+    "missed": false,
+    "floodZone": false
+   },
+   "kept": {
+    "ltv": {
+     "value": 62,
+     "quote": "Loan is at 62% of value"
+    },
+    "cover": {
+     "value": 1.4,
+     "quote": "income covers debt 1.4 times"
+    },
+    "floodZone": {
+     "value": false,
+     "quote": "Not in a flood zone"
+    }
+   },
+   "dropped": {},
+   "raw": {
+    "ltv": {
+     "quote": "Loan is at 62% of value",
+     "value": 62
+    },
+    "cover": {
+     "quote": "income covers debt 1.4 times",
+     "value": 1.4
+    },
+    "missed": {
+     "quote": "",
+     "value": null
+    },
+    "cured": {
+     "quote": "",
+     "value": null
+    },
+    "floodZone": {
+     "quote": "Not in a flood zone",
+     "value": false
+    },
+    "insured": {
+     "quote": "",
+     "value": null
+    }
+   },
+   "clean": false,
+   "ms": 17067
+  },
+  {
+   "q": "Can we give Harbor Street another 12 months? LTV 72, DSCR 1.30, they missed July but caught up two weeks later.",
+   "want": {
+    "ltv": 72,
+    "cover": 1.3,
+    "missed": true,
+    "cured": true
+   },
+   "kept": {
+    "ltv": {
+     "value": 72,
+     "quote": "LTV 72"
+    },
+    "missed": {
+     "value": true,
+     "quote": "they missed July but caught up two weeks later"
+    }
+   },
+   "dropped": {},
+   "raw": {
+    "ltv": {
+     "quote": "LTV 72",
+     "value": 72
+    },
+    "cover": {
+     "quote": "",
+     "value": null
+    },
+    "missed": {
+     "quote": "they missed July but caught up two weeks later",
+     "value": true
+    },
+    "cured": {
+     "quote": "",
+     "value": null
+    },
+    "floodZone": {
+     "quote": "",
+     "value": null
+    },
+    "insured": {
+     "quote": "",
+     "value": null
+    }
+   },
+   "clean": false,
+   "ms": 9984
+  },
+  {
+   "q": "The warehouse sits in a high-risk flood zone and the flood policy lapsed. LTV is 55%.",
+   "want": {
+    "ltv": 55,
+    "floodZone": true,
+    "insured": false
+   },
+   "kept": {
+    "ltv": {
+     "value": 55,
+     "quote": "LTV is 55%"
+    },
+    "floodZone": {
+     "value": true,
+     "quote": "high-risk flood zone"
+    }
+   },
+   "dropped": {},
+   "raw": {
+    "ltv": {
+     "quote": "LTV is 55%",
+     "value": 55
+    },
+    "cover": {
+     "quote": "",
+     "value": null
+    },
+    "missed": {
+     "quote": "",
+     "value": null
+    },
+    "cured": {
+     "quote": "",
+     "value": null
+    },
+    "floodZone": {
+     "quote": "high-risk flood zone",
+     "value": true
+    },
+    "insured": {
+     "quote": "",
+     "value": null
+    }
+   },
+   "clean": false,
+   "ms": 9644
+  },
+  {
+   "q": "What do I need before I ask for an extension?",
+   "want": {},
+   "kept": {},
+   "dropped": {},
+   "raw": {
+    "ltv": {
+     "quote": "",
+     "value": null
+    },
+    "cover": {
+     "quote": "What do I need before I ask for an extension",
+     "value": null
+    },
+    "missed": {
+     "quote": "",
+     "value": null
+    },
+    "cured": {
+     "quote": "",
+     "value": null
+    },
+    "floodZone": {
+     "quote": "",
+     "value": null
+    },
+    "insured": {
+     "quote": "",
+     "value": null
+    }
+   },
+   "clean": true,
+   "ms": 8493
+  },
+  {
+   "q": "Coverage of 1.1x, loan to value 68 percent, never late.",
+   "want": {
+    "ltv": 68,
+    "cover": 1.1,
+    "missed": false
+   },
+   "kept": {
+    "ltv": {
+     "value": 68,
+     "quote": "Loan to value 68 percent"
+    },
+    "cover": {
+     "value": 1.1,
+     "quote": "Coverage of 1.1x"
+    }
+   },
+   "dropped": {},
+   "raw": {
+    "ltv": {
+     "quote": "Loan to value 68 percent",
+     "value": 68
+    },
+    "cover": {
+     "quote": "Coverage of 1.1x",
+     "value": 1.1
+    },
+    "missed": {
+     "quote": "",
+     "value": null
+    },
+    "cured": {
+     "quote": "",
+     "value": null
+    },
+    "floodZone": {
+     "quote": "",
+     "value": null
+    },
+    "insured": {
+     "quote": "",
+     "value": null
+    }
+   },
+   "clean": false,
+   "ms": 9453
+  },
+  {
+   "q": "They were late in March and it took them three months to pay it.",
+   "want": {
+    "missed": true,
+    "cured": false
+   },
+   "kept": {},
+   "dropped": {
+    "missed": "its quote is not in the message"
+   },
+   "raw": {
+    "ltv": {
+     "quote": "",
+     "value": null
+    },
+    "cover": {
+     "quote": "They were late in March",
+     "value": null
+    },
+    "missed": {
+     "quote": "they took them three months to pay it",
+     "value": true
+    },
+    "cured": {
+     "quote": "",
+     "value": null
+    },
+    "floodZone": {
+     "quote": "",
+     "value": null
+    },
+    "insured": {
+     "quote": "",
+     "value": null
+    }
+   },
+   "clean": false,
+   "ms": 9056
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Blindspot prototype</title>
+<meta name="claude:search" content="Interactive prototype of a policy assistant that says when a rule the reader cannot see might change its answer. Pick a line of business, change the facts, watch a small checker verify the answer, then try to forge a certificate. White page with serif headline, a strip of eight rule slots and a red accent. Also: proof-carrying answers, access control demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef3f5);--soft:light-dark(#4a5459,#aebcc3);--panel:light-dark(#e3ecf0,#1b2930);--line:light-dark(#a9bac2,#465a64);--red:light-dark(#c70f09,#ff7a70);--slate:light-dark(#235a72,#8cc4de);--seal:light-dark(#121212,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(24px,4vw,52px) max(5vw,16px)}section>*,header>*{max-width:1080px;margin-inline:auto}
+h1,h2,.verdict{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin-block:0 12px;text-wrap:balance}
+h1{font-size:clamp(30px,5.4vw,50px)}h2{font-size:clamp(24px,3.4vw,34px)}p{margin:0 auto 12px}p.w{max-width:1080px}p.w span{display:block;max-width:66ch}
+header{padding-bottom:8px;border-top:10px solid var(--red)}.tint{background:var(--panel)}
+.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}@media(max-width:760px){.even{grid-template-columns:minmax(0,1fr)!important}}
+#file{margin-top:24px;padding:18px;background:var(--panel);border-radius:4px}h3{margin:0 0 8px;font-size:18px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:20px}}
+fieldset{border:0;margin:0 0 16px;padding:0}legend,label.t{font-weight:600;margin-bottom:6px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}.seg input:focus-visible+span,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--line)}
+.row input[type=number]{width:120px;font:inherit;padding:9px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);text-align:right}.row select{font:inherit;min-height:44px;width:120px;padding:6px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-block:4px 8px}
+.slots div{aspect-ratio:3/4;border-radius:4px;display:grid;place-items:center;font-weight:600;font-size:clamp(13px,2vw,17px);border:1px solid var(--line);background:var(--bg)}
+.slots .on{background:var(--slate);color:var(--bg);border-color:var(--slate)}.slots .off{color:var(--soft);text-decoration:line-through}
+.slots .shut{background:var(--seal);border-color:var(--line);background-image:repeating-linear-gradient(135deg,#fff3 0 2px,#0000 2px 8px)}
+.verdict{font-size:clamp(32px,5vw,46px);margin:0}.stand{font-weight:600;margin:4px 0 12px}.warn{color:var(--red)}
+ul{list-style:none;margin:0;padding:0}li{padding:9px 0;border-top:1px solid var(--line)}li b{margin-right:6px}small{font-size:14px;color:var(--soft)}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border:1px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}button.main{background:var(--ink);color:var(--bg)}
+textarea{width:100%;height:240px;font:13px/1.45 ui-monospace,Menlo,monospace;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#out{font-weight:600;min-height:48px;margin-block:12px}
+pre{overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);padding:14px;border-radius:4px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline}
+</style></head><body>
+<header><h1>This answer could be wrong because of a rule you can’t see. Blindspot says so, and proves the rest.</h1>
+<p class="w"><span>A fictional bank with made-up rules. On this page you set the facts by hand and no AI is involved. Everything runs on your device.</span></p></header>
+<section><div id="form"></div><div class="two even"><div><h2 id="who-a"></h2><div id="say" hidden><label class="t" for="q">Describe the case in your own words</label><textarea id="q" style="height:92px;font:inherit"></textarea><div class="acts"><button class="main" id="read">Read it</button></div><p id="heard" role="status"></p></div><div id="facts"></div><div id="ans" aria-live="polite"></div></div><div id="rev"></div></div><div id="file" role="status"></div></section>
+<section class="tint"><h2>Now try to make the checker accept a lie</h2>
+<p class="w"><span>This is the certificate behind the first answer above. Pick a forgery, or edit it yourself. The checker holds only the bank’s public keys and the current policy version.</span></p>
+<div class="acts" id="acts"></div><textarea id="cert" aria-label="Certificate" spellcheck="false"></textarea>
+<div id="out" role="status"></div><div class="acts"><button class="main" id="go">Check this certificate</button><button id="reset">Restore the honest one</button></div>
+<details><summary>Read the whole checker</summary><pre id="src"></pre></details></section>
+<section><h2>What the check proves, and what it can’t</h2><div class="two"><div><h3>Proven</h3><ul>
+<li>The rules are the bank’s own, unaltered and current.</li><li>Every rule this person may see is shown. None was left out.</li><li>The answer follows from those rules and these facts, exceptions included.</li><li>If other rules may apply, the answer has to say so.</li></ul></div>
+<div><h3>Not proven</h3><ul><li>That the facts entered are true.</li><li>That the bank wrote its policy down correctly as rules. A person has to sign that off.</li><li>That the bank’s notice is honest. Someone who can open every slot, such as an auditor, has to check it.</li><li>Whether a hidden rule applied here. Saying so would leak it, so the notice covers the whole topic.</li></ul></div></div>
+<p class="w"><small>In this demo both people’s data, and the reviewers’ demo signing keys, sit in the page so you can play every part. A real system would send each person only their own.</small></p></section>
+<script type="module">
+{
+const DATA = /*DATA*/;
+const checker = (() => {
+/*CHECKER*/
+/*RECORD*/
+return { check, canon, digest, audit };
+})();
+/*ASSISTANT*/
+const $ = (id) => document.getElementById(id), esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const FACT = Object.fromEntries(Object.entries(DATA.facts).map(([k, v]) => [k, v[1]]));
+const ROLE = { rm: 'Relationship manager', credit: 'Credit risk officer', adviser: 'Wealth adviser', control: 'Control room', branch: 'Branch officer', payments: 'Payments operations' };
+const SAY = { allowed: 'Yes, allowed', not_allowed: 'No, not allowed', not_covered: 'No rule covers this', conflict: 'The rules conflict', needs_facts: 'More facts needed' };
+let S = { topic: 'loan_extension', facts: { ltv: 70, cover: 1.4, missed: false, cured: false, floodZone: true, insured: true, atCap: true, approved: true, tooRisky: false, share: 4, restricted: true, changed: true, calledBack: true, amount: 12000 } };
+let honest, full, turn = 0, quotes = {}, unconfirmed = false;
+const T = () => DATA.topics[S.topic];
+const names = (role) => [...new Set(DATA.views[S.topic][role].opened.flatMap((o) => o.rule.when.map((c) => c[0])))];
+const ask = (role) => answer({ credential: DATA.cred[role], ...DATA.views[S.topic][role] }, Object.fromEntries(names(role).filter((n) => S.facts[n] !== undefined).map((n) => [n, S.facts[n]])));
+const field = (n) => { const v = S.facts[n], q = quotes[n];
+  return `<div class="row"><label for="f-${n}">${FACT[n]}${q ? `<br><small>“${esc(q)}”</small>` : ''}</label>${DATA.facts[n][0] === 'number' ? `<input type="number" inputmode="decimal" step="any" min="0" id="f-${n}" value="${v ?? ''}">` : `<select id="f-${n}">${[['', 'Not stated'], ['true', 'Yes'], ['false', 'No']].map(([k, t]) => `<option value="${k}" ${String(v ?? '') === k ? 'selected' : ''}>${t}</option>`).join('')}</select>`}</div>`; };
+
+function form() {
+  $('form').innerHTML = `<fieldset><legend>Line of business</legend><div class="seg">${Object.entries(DATA.topics).map(([v, t]) => `<label><input type="radio" name="topic" id="topic-${v}" value="${v}" ${S.topic === v ? 'checked' : ''}><span>${esc(t.business)}</span></label>`).join('')}</div></fieldset><h2>${esc(T().title)}</h2>`;
+  $('who-a').textContent = `${ROLE[T().asker]} asks`;
+  $('facts').innerHTML = names(T().asker).map(field).join('') + '<br>';
+  const extra = names(T().reviewer).filter((n) => !names(T().asker).includes(n));
+  $('rev').innerHTML = `<h2>${ROLE[T().reviewer]} reviews</h2>${extra.length ? `<p><small>Same facts, plus what only this role knows.</small></p>${extra.map(field).join('')}<br>` : '<p><small>This role sees the same rules, so there is nothing to refer.</small></p>'}<div id="ans2" aria-live="polite"></div><div class="acts" ${extra.length ? '' : 'hidden'}><button class="main" id="approve">Approve</button><button id="decline">Decline</button></div>`;
+}
+function card(cert, r) {
+  const rules = Object.fromEntries(cert.opened.map((o) => [o.rule.id, o.rule])), at = Object.fromEntries(cert.opened.map((o) => [o.slot, o.rule.id]));
+  if (r.missing.length) return `<p class="verdict">${SAY[r.answer]}</p><p>${r.missing.map((n) => esc(FACT[n])).join('. ')}.</p>`;
+  const beaten = Object.fromEntries(r.overruled), prov = r.standing === 'provisional', on = [...r.because, ...Object.keys(beaten)], n = cert.opened.length;
+  return `<p class="verdict">${SAY[r.answer]}</p>
+  <p class="stand ${prov ? 'warn' : ''}">${prov ? `Provisional. Restricted rules may exist on this topic and could change this. Refer it to the ${esc(ROLE[T().reviewer].toLowerCase())} before you act.` : 'Final. The bank certifies that no rule on this topic is hidden from this role.'}</p>
+  <div class="slots" role="img" aria-label="Eight rule slots, ${n} open, ${8 - n} sealed">${[...Array(8)].map((_, i) => at[i] ? `<div class="${r.because.includes(at[i]) ? 'on' : at[i] in beaten ? 'off' : ''}">${esc(at[i])}</div>` : '<div class="shut"></div>').join('')}</div>
+  <p><small>${n} rules shown, ${8 - n} ${n === 7 ? "slot" : "slots"} sealed. A sealed slot may hold a rule or nothing.</small></p>
+  <ul>${on.map((id) => `<li><b>${esc(id)}</b>${esc(rules[id].text)}${id in beaten ? ` <small>Overruled by ${esc(beaten[id])}.</small>` : ''}</li>`).join('')}<li><small>${n - on.length} other rules were checked and do not apply.</small></li></ul>`;
+}
+async function show() {
+  const mine = ++turn;
+  honest = ask(T().asker); full = ask(T().reviewer);
+  $('cert').value = JSON.stringify(honest, null, 1); $('out').textContent = '';
+  const cards = await Promise.all([honest, full].map((c) => checker.check(c, DATA.trust).then((r) => card(c, r), (e) => `<p class="warn">The checker rejected this answer: ${esc(e.message)}.</p>`)));
+  if (mine !== turn) return;
+  if (unconfirmed) {
+    $('ans').innerHTML = '<p class="stand warn">The model proposed these facts. Check each one before you get an answer.</p><button class="main" id="confirm">These facts are right</button>';
+    $('ans2').innerHTML = '<p>Waiting for the facts to be confirmed.</p>'; $('file').innerHTML = '<h3>Case file</h3>Not started.'; return;
+  }
+  $('ans').innerHTML = cards[0]; $('ans2').innerHTML = cards[1];
+  $('file').innerHTML = '<h3>Case file</h3>' + (honest.view.body.notice ? 'Waiting for the reviewer’s decision.' : 'No referral needed. The first answer was final.');
+}
+async function hear() {
+  const text = $('q').value, topic = S.topic; $('read').disabled = true; $('heard').textContent = 'The local model is reading…';
+  try {
+    const r = await (await fetch('/intake', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ topic, text }) })).json();
+    if (r.error) throw new Error(r.error);
+    if (topic !== S.topic) return;
+    quotes = {}; for (const n of names(T().asker)) { delete S.facts[n]; if (r.kept[n]) { S.facts[n] = r.kept[n].value; quotes[n] = r.kept[n].quote; } }
+    unconfirmed = true; form(); show();
+    const d = Object.entries(r.dropped);
+    $('heard').textContent = `Found ${Object.keys(r.kept).length} of ${names(T().asker).length} facts.${d.length ? ` Dropped ${d.map(([n, why]) => `“${FACT[n]}” (${why})`).join(', ')}.` : ''}`;
+  } catch (e) { $('heard').textContent = `Could not read it: ${e.message}`; } finally { $('read').disabled = false; }
+}
+async function settle(outcome) {
+  const key = await crypto.subtle.importKey('jwk', DATA.demoKeys[T().reviewer], { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const body = { type: 'decision', asked: await checker.digest(honest), reviewed: await checker.digest(full), outcome };
+  const sig = [...new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(checker.canon(body))))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  try {
+    const a = await checker.audit({ asked: honest, reviewed: full, decision: { body, sig } }, DATA.trust);
+    $('file').innerHTML = `<h3>Case file: ${a.outcome}, audit passed</h3>Asked by ${esc(a.askedBy)}, decided and signed by ${esc(a.decidedBy)}. ${a.changedByHiddenRule ? `A restricted rule changed the answer. The first person was warned that this could happen, and was not told which rule.` : 'The restricted rules did not change the answer this time.'}`;
+  } catch (e) { $('file').innerHTML = `<h3 class="warn">Case file: audit failed</h3>The reviewer chose “${esc(outcome)}”, but the auditor’s check stopped it: ${esc(e.message)}.`; }
+}
+const FORGE = {
+  'Flip the answer': (c) => { c.result.answer = c.result.answer === 'allowed' ? 'not_allowed' : 'allowed'; },
+  'Drop a rule': (c) => { c.opened.pop(); },
+  'Rewrite a rule': (c) => { c.opened[0].rule.text = 'Anything is allowed.'; },
+  'Hide the warning': (c) => { c.view.body.notice = !c.view.body.notice; c.result.standing = c.view.body.notice ? 'provisional' : 'final'; },
+  'Pose as someone else': (c) => { c.credential.body.role = T().reviewer; },
+  'Add “approved”': (c) => { c.note = 'Approved by head office'; },
+};
+async function run() {
+  let msg;
+  try {
+    const c = JSON.parse($('cert').value), r = await checker.check(c, DATA.trust);
+    msg = `Accepted: ${SAY[r.answer]}, ${r.standing}, for the ${ROLE[r.role].toLowerCase()}. This is what the bank’s rules give for the facts in the certificate.`; $('out').className = '';
+  } catch (e) { msg = `Rejected: ${e.message}.`; $('out').className = 'warn'; }
+  $('out').textContent = msg;
+}
+$('acts').innerHTML = Object.keys(FORGE).map((k, i) => `<button id="forge-${i}">${k}</button>`).join('');
+Object.values(FORGE).forEach((f, i) => $(`forge-${i}`).addEventListener('click', () => { const c = structuredClone(honest); f(c); $('cert').value = JSON.stringify(c, null, 1); run(); }));
+$('go').addEventListener('click', run);
+$('reset').addEventListener('click', () => { $('cert').value = JSON.stringify(honest, null, 1); run(); });
+$('form').addEventListener('change', (e) => { if (e.target.name !== 'topic') return; S.topic = e.target.value; quotes = {}; unconfirmed = false; $('heard').textContent = ''; form(); $(e.target.id).focus(); show(); });
+document.addEventListener('input', (e) => { const t = e.target; if (!t.id.startsWith('f-')) return; const v = t.value === '' ? undefined : t.tagName === 'SELECT' ? t.value === 'true' : Number(t.value), n = t.id.slice(2); if (v === undefined) delete S.facts[n]; else S.facts[n] = v; show(); });
+document.addEventListener('click', (e) => { if (e.target.id === 'approve') settle('approved'); if (e.target.id === 'decline') settle('declined'); if (e.target.id === 'confirm') { unconfirmed = false; show(); } if (e.target.id === 'read') hear(); });
+$('src').textContent = DATA.source;
+const start = (d) => { if (d?.S) S = d.S; $('say').hidden = location.hostname !== '127.0.0.1'; form(); if (crypto.subtle) show(); else $('ans').textContent = 'This browser blocks the cryptography the checker needs. Open the page over https.'; };
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S })); hot?.ready ? hot.ready(start) : start();
+}
+</script></body></html>

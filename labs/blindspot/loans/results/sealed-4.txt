@@ -1,0 +1,67 @@
+loans 17992
+
+== development: due 2017-01-01 to 2024-07-01
+     424  due in this period
+      27  - already backed by government bonds
+      57  - another slice of a loan already counted
+      44  - already repaid, or not yet in a trust, a year before
+      27  - ending not recorded
+      55  - filings stop too soon after the due date
+       9  - due date already moved by then
+       3  - our copy has no filing close to a year before
+     202  tested: {'paid': 132, 'paid_late': 27, 'extended': 13, 'still_unpaid': 13, 'sold_or_loss': 17}
+   all with every figure: 162 loans, 52 not repaid, 146 independent groups
+      ranking power, refinance coverage: 0.56  (0.46 to 0.68)
+      ranking power, debt yield: 0.59  (0.50 to 0.69)
+      ranking power, debt coverage today: 0.53  (0.43 to 0.63)
+      ranking power, loan to value, low is good: 0.42  (0.30 to 0.57)
+      refinance coverage minus debt yield: -0.12 to +0.06
+      coverage 0.00 to 0.75: 11 of 20 not repaid
+      coverage 0.75 to 1: 5 of 8 not repaid
+      coverage 1.00 to 1.25: 17 of 71 not repaid
+      coverage 1.25 to 1.75: 16 of 50 not repaid
+      coverage 1.75 to 1e+09: 3 of 13 not repaid
+   one-trust loans only: 122 loans, 26 not repaid, 118 independent groups
+      ranking power, refinance coverage: 0.73  (0.61 to 0.85)
+      ranking power, debt yield: 0.70  (0.58 to 0.82)
+      ranking power, debt coverage today: 0.67  (0.53 to 0.80)
+      ranking power, loan to value, low is good: 0.62  (0.48 to 0.75)
+      refinance coverage minus debt yield: -0.08 to +0.15
+      coverage 0.00 to 0.75: 9 of 17 not repaid
+      coverage 0.75 to 1: 4 of 7 not repaid
+      coverage 1.00 to 1.25: 9 of 60 not repaid
+      coverage 1.25 to 1.75: 3 of 32 not repaid
+      coverage 1.75 to 1e+09: 1 of 6 not repaid
+
+== sealed: due 2024-07-01 to 2026-09-01
+     270  due in this period
+      11  - already repaid, or not yet in a trust, a year before
+      59  - our copy has no filing close to a year before
+      13  - already backed by government bonds
+      43  - another slice of a loan already counted
+      48  - filings stop too soon after the due date
+       4  - ending not recorded
+       2  - due date already moved by then
+      90  tested: {'paid': 56, 'still_unpaid': 14, 'extended': 5, 'sold_or_loss': 7, 'paid_late': 8}
+   all with every figure: 65 loans, 25 not repaid, 60 independent groups
+      ranking power, refinance coverage: 0.75  (0.62 to 0.87)
+      ranking power, debt yield: 0.75  (0.62 to 0.87)
+      ranking power, debt coverage today: 0.62  (0.48 to 0.76)
+      ranking power, loan to value, low is good: 0.42  (0.27 to 0.58)
+      refinance coverage minus debt yield: -0.04 to +0.04
+      coverage 0.00 to 0.75: 6 of 8 not repaid
+      coverage 0.75 to 1: 9 of 16 not repaid
+      coverage 1.00 to 1.25: 8 of 27 not repaid
+      coverage 1.25 to 1.75: 2 of 14 not repaid
+      coverage 1.75 to 1e+09: 0 of 0 not repaid
+   one-trust loans only: 53 loans, 17 not repaid, 48 independent groups
+      ranking power, refinance coverage: 0.80  (0.66 to 0.93)
+      ranking power, debt yield: 0.79  (0.64 to 0.92)
+      ranking power, debt coverage today: 0.71  (0.57 to 0.85)
+      ranking power, loan to value, low is good: 0.40  (0.19 to 0.62)
+      refinance coverage minus debt yield: -0.02 to +0.06
+      coverage 0.00 to 0.75: 5 of 7 not repaid
+      coverage 0.75 to 1: 7 of 12 not repaid
+      coverage 1.00 to 1.25: 4 of 22 not repaid
+      coverage 1.25 to 1.75: 1 of 12 not repaid
+      coverage 1.75 to 1e+09: 0 of 0 not repaid
