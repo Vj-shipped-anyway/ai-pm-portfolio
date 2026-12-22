@@ -33,6 +33,16 @@ test("only the page writes numbers", () => {
   assert.deepEqual(kinds("A third party holds the last quarter"), ["text:A third party holds the last quarter"]);
 });
 
+test("the story loan is made up, says so, and still turns on one report", async () => {
+  await import("../desk/casefile.js"); await import("../desk/example.js");
+  const { loan, run } = globalThis.Example, { register, prompt } = globalThis.CaseFile, g = register(loan, true), before = loan.hist.at(-2)[1];
+  assert.ok(loan.fiction && loan.repaid === null && loan.end === null);
+  assert.match(prompt(loan, g), /made-up commercial property loan/);
+  assert.ok(g.items.every(i => !/SEC|filed/.test(i.source)));
+  assert.ok(refinance(loan, loan.market).coverage >= 1 && refinance({ ...loan, noi: before }, loan.market).coverage < 1);
+  assert.equal(run.answer.recognised, false);
+});
+
 const dir = new URL("../desk/data/", import.meta.url);
 test("the page and the Python test agree on every loan", { skip: !existsSync(new URL("parity.json", dir)) }, () => {
   const load = n => JSON.parse(readFileSync(new URL(n, dir)));

@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const { refinance, breakEven, show, read } = Desk;
+const { refinance, breakEven, tallies, show, read } = Desk;
 const { when, months, place, register, unseen, RULES, prompt } = CaseFile;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } } };
@@ -41,15 +41,16 @@ function chart(l) {
 }
 
 // ---------- the building ----------
-function building(l) {
+function building(l, tenant) { // tenant: "lit" or "dark" picks out the largest tenant's share of the windows
   const low = ["Retail", "Industrial", "Warehouse", "Self storage", "Manufactured homes"].includes(l.kind), size = l.sqft || (l.units || 100) * 700;
   const rows = low ? (l.kind === "Retail" ? 2 : 1) : Math.max(5, Math.min(14, Math.round(Math.log2(size / 9000) * 1.9))), cols = low ? 11 : l.kind === "Apartments" ? 7 : 6;
   const w = low ? 400 : 190 + cols * 6, cw = w / cols, ch = low ? 46 : 24, h = rows * ch + (low ? 34 : 46), x = 230 - w / 2, y = 380 - h, lit = Math.round((l.occ ?? 0) * rows * cols);
   let seed = 0; for (const c of l.id) seed = seed * 31 + c.charCodeAt(0) >>> 0;
   const order = [...Array(rows * cols).keys()].map(i => [(Math.imul(seed + i, 2654435761) >>> 0), i]).sort((a, b) => a[0] - b[0]).map(a => a[1]), on = new Set(order.slice(0, lit));
+  const theirs = new Set(tenant ? [...on].sort((a, b) => b - a).slice(0, Math.round(l.tenant * rows * cols)) : []);
   let s = "";
   for (let i = 0; i < rows * cols; i++) { const cx = x + (i % cols) * cw, cy = y + 16 + Math.floor(i / cols) * ch;
-    s += `<rect x="${(cx + cw * .2).toFixed(1)}" y="${cy.toFixed(1)}" width="${(cw * .6).toFixed(1)}" height="${ch * (low ? .62 : .58)}" fill="${on.has(i) ? "#fff3dc" : "#254b49"}"/>`; }
+    s += `<rect x="${(cx + cw * .2).toFixed(1)}" y="${cy.toFixed(1)}" width="${(cw * .6).toFixed(1)}" height="${ch * (low ? .62 : .58)}" fill="${theirs.has(i) ? (tenant === "dark" ? "#254b49" : "#f3a183") : on.has(i) ? "#fff3dc" : "#254b49"}"/>`; }
   const roof = l.kind === "Hotel" ? `<path d="M${x + w / 2 - 34} ${y - 34}h68v26h-68z" fill="#b3200f"/><text x="${x + w / 2}" y="${y - 15}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff3dc">HOTEL</text><path d="M${x + w / 2 - 22} ${y - 8}v8m44 0v-8" stroke="#12302f" stroke-width="4"/>`
     : l.kind === "Retail" ? `<path d="M${x - 8} ${y + 8}h${w + 16}l-10 14h${-w + 4}z" fill="#b3200f"/>` : low ? "" : `<path d="M${x + w * .3} ${y}v-16h${w * .3}v16z" fill="#12302f"/><path d="M${x + w * .45} ${y - 16}v-34" stroke="#12302f" stroke-width="3"/>`;
   return `<svg viewBox="0 0 460 400"><circle cx="372" cy="118" r="46" fill="#fff3dc" opacity=".85"/><path d="M0 380V300h52v-46h44v70h40v-30h60v86zM300 380v-94h50v36h36v-70h40v52h34v76z" fill="#e08a6d"/>
@@ -68,8 +69,9 @@ function next() {
 
 function drawCall() {
   const l = cur, at = meta.ten.indexOf(l.id), all = meta.tests.sealed; $("building").innerHTML = building(l);
-  $("step").textContent = at < 0 ? "Open play" : `Loan ${at + 1} of ${meta.ten.length}`;
-  $("intro").textContent = `A real ${l.kind === "Other" ? "commercial property" : l.kind.toLowerCase()} loan${l.shared ? "" : `, ${place(l)}`}. This is its file as it stood about a year before the full debt fell due. The ending is hidden. Across the ${all.tested} loans tested, ${Math.round(all.endings.paid / all.tested * 100)}% were repaid on time. Lit windows show the share occupied.`;
+  $("callTitle").textContent = l.fiction ? "Will the owner repay on time?" : "Did the owner repay on time?";
+  $("step").textContent = l.fiction ? "The made-up loan from the story" : (at < 0 ? "Open play" : `Loan ${at + 1} of ${meta.ten.length}`) + "";
+  $("intro").textContent = l.fiction ? "No real loans are shown in this edition, because their figures can be traced to a building. Make your call, then have Claude work the same file live. Lit windows show the share occupied." : `A real ${l.kind === "Other" ? "commercial property" : l.kind.toLowerCase()} loan${l.shared ? "" : `, ${place(l)}`}. This is its file as it stood about a year before the full debt fell due. The ending is hidden. Across the ${all.tested} loans tested, ${Math.round(all.endings.paid / all.tested * 100)}% were repaid on time. Lit windows show the share occupied.`;
   $("facts").innerHTML = cell("still owed", f(l.owed, "money")) + cell("property value", f(l.value, "money")) + cell("yearly income", f(l.noi, "money")) + cell("income over debt payments", f(l.dscr, "times")) + cell("occupied", f(l.occ, "pct")) + cell(`rate on new loans, against ${f(l.loan_rate, "rate")} on this one`, f(l.market, "rate"));
   $("calls").querySelectorAll("#yes,#no").forEach(b => b.disabled = false); detail($("detail"), l); drawAfter();
 }
@@ -97,6 +99,12 @@ function score() {
 
 function drawAfter() {
   const l = cur, box = $("after");
+  if (l.open && l.fiction) {
+    const said = l.claude || recorded(l), rule = refinance(l, l.market).coverage >= 1, say = b => b ? "Repaid on time" : "Not on time";
+    box.innerHTML = `<p class="big">You said: ${say(l.you).toLowerCase()}</p><div class="verdicts"><div><b>${say(l.you)}</b>You</div><div><b>${say(said.call)}</b>${said.saved ? "Claude, recorded" : "Claude, live"}</div><div><b>${say(rule)}</b>The arithmetic</div></div>
+     <p class="small">This loan is made up, so there is no ending to check against. How often Claude is right on real loans is under How it did.</p><div class="row"><button class="go" id="again">Start over</button></div><div class="out" id="memo" style="margin-top:20px"></div>`;
+    $("again").onclick = () => { next(); $("yes").focus(); }; memo($("memo"), said); return;
+  }
   if (l.open) {
     const said = l.claude || recorded(l), rule = refinance(l, l.market).coverage >= 1, say = b => b == null ? "No call" : b ? "Repaid on time" : "Not on time", mark = b => b === l.repaid ? "right" : "", tick = b => b == null ? "" : b === l.repaid ? "✓ " : "✗ ";
     box.innerHTML = `<p class="big">${ended(l.end)}</p><p>${l.end.what === "extended" ? "An extension can be harmless or agreed in advance. The filings do not say which." : l.end.what === "sold_or_loss" && !(l.end.loss > 0) ? "The servicer reported a disposal or a settlement, not an ordinary payoff. The rules written before the test count that as not on time." : ""}${l.end.loss > 0 ? `Recorded loss to the trust: ${show.money(l.end.loss)}.` : ""}</p>
@@ -109,13 +117,13 @@ function drawAfter() {
     if (said) memo($("memo"), said); return;
   }
   box.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Claude has the same file</h2><button class="go" id="work" ${sample ? "" : "disabled"}>${l.claude ? "Work it again" : "Have Claude work this loan"}</button></div>
-   <p>${sample ? "Claude can test the loan under other rates and incomes, look up how earlier loans like it ended, and read the lending rules. It points at figures and this page fills in the numbers. A number it types on its own turns red." : LINK[link]}${ten[l.id] ? " A recorded call by Claude Opus shows after yours." : ""}</p><div class="out" id="memo" aria-live="polite"></div>${tally()}`;
+   <p>${sample ? "Claude can test the loan under other rates and incomes, look up how earlier loans like it ended, and read the lending rules. It points at figures and this page fills in the numbers. A number it types on its own turns red." : LINK[link]}${ten[l.id] ? " A recorded call by Claude Opus shows after yours." : ""}</p><div class="out" id="memo" aria-live="polite"></div>${l.fiction ? "" : tally()}`;
   $("work").onclick = () => work(l, $("memo"), $("work")); if (l.claude) memo($("memo"), l.claude);
 }
 
 function call(b) {
   const l = cur; l.you = b; l.open = true; working?.abort();
-  played = [...played.filter(p => p.id !== l.id), { id: l.id, you: b, claude: (l.claude || recorded(l))?.call ?? null, rule: refinance(l, l.market).coverage >= 1, truth: l.repaid }].slice(-500);
+  if (!l.fiction) played = [...played.filter(p => p.id !== l.id), { id: l.id, you: b, claude: (l.claude || recorded(l))?.call ?? null, rule: refinance(l, l.market).coverage >= 1, truth: l.repaid }].slice(-500);
   store.set("plays4", played); $("calls").querySelectorAll("#yes,#no").forEach(x => x.disabled = true); detail($("detail"), l); drawAfter(); const head = $("after").querySelector(".big"); head.tabIndex = -1; head.focus({ preventScroll: true });
   $("after").parentElement.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
@@ -179,7 +187,7 @@ function prose(s, g) {
 function memo(el, m) {
   const all = [m.headline, ...m.because, ...m.against, ...m.missing].flatMap(s => read(s, m.g)), good = all.filter(p => p.kind === "figure").length, bad = all.filter(p => p.kind === "typed" || p.kind === "missing").length;
   const part = (t, a) => a.length ? `<h3>${t}</h3><ul>${a.map(s => `<li>${prose(s, m.g)}</li>`).join("")}</ul>` : "";
-  el.innerHTML = `${m.saved ? `<p class="small">A real run by Claude Opus, recorded on 22 December 2026 with this page's own instructions and tools and the ending hidden. Press the button on the next loan to run Claude live.</p>` : ""}${m.rate == null ? "" : `<p class="small"><b>Answered at a rate of ${show.rate(m.rate)}.</b>${Math.abs(m.rate - rate) > 1e-9 ? ` The slider now says ${show.rate(rate)}, so this answer is out of date. Ask again.` : ""}</p>`}<div class="callout">${m.call == null ? "" : `<p class="big">${m.call ? "Claude calls it: repaid on time" : "Claude calls it: not on time"}</p>`}<p style="margin:0">${prose(m.headline, m.g)}</p>${m.chance == null ? "" : `<p class="small" style="margin:8px 0 0">Claude's own estimate of repayment on time: ${m.chance}%. It is a judgment, not a filed figure.</p>`}</div>
+  el.innerHTML = `${m.saved ? `<p class="small">A real run by Claude Opus, recorded on 22 December 2026 with this page's own instructions and tools${meta.shared ? "" : ", with the ending hidden"}. ${meta.shared ? "Choose Start over, then Have Claude work this loan, to run Claude live." : "Press the button on the next loan to run Claude live."}</p>` : ""}${m.rate == null ? "" : `<p class="small"><b>Answered at a rate of ${show.rate(m.rate)}.</b>${Math.abs(m.rate - rate) > 1e-9 ? ` The slider now says ${show.rate(rate)}, so this answer is out of date. Ask again.` : ""}</p>`}<div class="callout">${m.call == null ? "" : `<p class="big">${m.call ? "Claude calls it: repaid on time" : "Claude calls it: not on time"}</p>`}<p style="margin:0">${prose(m.headline, m.g)}</p>${m.chance == null ? "" : `<p class="small" style="margin:8px 0 0">Claude's own estimate of repayment on time: ${m.chance}%. It is a judgment, not a filed figure.</p>`}</div>
    ${part("Why", m.because)}${part("The other side", m.against)}${part("What Claude would ask for", m.missing)}
    <p class="small">${good} ${good === 1 ? "figure" : "figures"} filled in by the page. ${bad ? `${bad} ${bad === 1 ? "number" : "numbers"} Claude typed itself, marked red: do not rely on ${bad === 1 ? "it" : "them"}.` : "No typed numbers were detected."} Pick a figure to see where it comes from. A right figure can still be used in a wrong argument, so read the reasoning.${m.recognised ? " Claude said it may recognise this loan, so do not count this call." : ""}</p>
    ${good ? `<details open><summary>Every figure Claude used, with its name</summary><ul class="small">${[...new Set(all.filter(p => p.kind === "figure").map(p => p.fact))].map(x => `<li>${esc(x.label)}: <b>${esc(x.text)}</b></li>`).join("")}</ul></details>` : ""}
@@ -231,7 +239,7 @@ function drawTotals() { // the shared edition holds no 2027 loan files, only mon
   const w = meta.wall_table, i = Math.round((rate - .03) / .0005), r = w.at[i], mid = when(meta.wall_income.middle), c = $("city"), W = Math.max($("cityBox").clientWidth, 1180), H = 380, d = devicePixelRatio || 1; if (!$("cityBox").clientWidth) return;
   $("dueTitle").textContent = `On ${mid} income, a ${show.rate(rate)} loan would cover ${show.count(r.covered)} of ${show.count(w.known)} loans due in 2027`;
   $("dueNote").textContent = `The debts are current, but the free copy of the filings stops carrying property income in mid 2024, so the typical income here is from ${mid}. Read this as arithmetic, not a forecast. The other ${show.count(w.known - r.covered)} loans owe ${show.money(r.owed)} and would fall ${show.money(r.short)} short in all.`;
-  $("cityNote").textContent = "Each tower is a month in 2027. Taller means more loans come due. Lit windows are the share a new loan at this rate would cover. Single loans are left out of this shared edition on purpose.";
+  $("cityNote").textContent = "Each tower is a month in 2027. Taller means more loans come due. Lit windows are the share a new loan at this rate would cover. Single loans are left out of this edition on purpose.";
   $("rateText").textContent = `Interest rate on new loans: ${show.rate(rate)}. New loans in these filings lately: ${show.rate(meta.market)}.`;
   c.width = W * d; c.height = H * d; c.style.width = W + "px"; c.style.height = H + "px"; const x = c.getContext("2d"), top = Math.max(...w.months), base = H - 40, step = (W - 32) / 12; x.scale(d, d);
   w.months.forEach((n, m) => { const h = 40 + n / top * (base - 70), bw = step * .7, bx = 16 + m * step + step * .15, cols = 7, rows = Math.floor((h - 14) / 14), lit = Math.round(rows * cols * r.month[m] / n);
@@ -278,7 +286,10 @@ function proof() {
 function view(v) { document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "v-" + v); document.querySelectorAll("[data-view]").forEach(b => b.dataset.view === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")); if (v === "due") { if (!chosen && !meta.shared) pick(due.filter(l => l.be?.rate && l.hist.length > 12).sort((a, b) => Math.abs(a.be.rate - rate) - Math.abs(b.be.rate - rate))[0] || due[0], false, true); drawDue(); } scrollTo(0, 0); }
 async function start() {
   $("intro").textContent = "Opening the loan files…";
-  try { const get = n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw r; return r.json(); }); [past, meta, ten] = await Promise.all([get("past"), get("meta"), get("ten").catch(() => ({}))]); if (!meta.shared) due = await get("due"); }
+  try { const get = n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw r; return r.json(); }); meta = await get("meta");
+    if (meta.shared) { past = [Example.loan]; meta.ten = [Example.loan.id]; } // the edition to share holds no real loans
+    else { [past, ten, due] = await Promise.all([get("past"), get("ten").catch(() => ({})), get("due")]); Object.assign(meta, tallies(past, ten, meta.ten)); }
+    ten[Example.loan.id] = Example.run; }
   catch { $("intro").textContent = "The loan files did not load. Reload the page to try again."; return; }
   due.forEach(l => l.be = breakEven(l)); rate = Math.round(meta.market * 2000) / 2000; if (meta.shared) document.querySelectorAll(".file").forEach(e => e.hidden = true); $("rate").value = rate * 100;
   $("yes").onclick = () => call(true); $("no").onclick = () => call(false); $("skip").onclick = next;
@@ -288,10 +299,10 @@ async function start() {
   $("fMore").onclick = () => { shown += 20; list(); };
   $("fRows").onclick = e => { const b = e.target.closest("[data-loan]"); if (b) pick(due.find(l => l.id === b.dataset.loan), true); };
   $("rate").oninput = e => { rate = +e.target.value / 100; drawDue(); if (chosen) { const b = chosen.brief; detail($("dueDetail"), chosen); if (b) memo($("brief"), b); } };
-  document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { history.replaceState?.(null, "", "#" + b.dataset.view); view(b.dataset.view); });
+  document.addEventListener("click", e => { const b = e.target.closest?.("[data-view]"); if (b) { history.replaceState?.(null, "", "#" + b.dataset.view); view(b.dataset.view); } });
   $("city").onclick = e => { const r = $("city").getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, s = spots.filter(s => x >= s.x && x <= s.x + s.w && y >= s.y).sort((a, b) => a.h - b.h)[0]; if (s) pick(s.l, true); };
   new ResizeObserver(() => { if (!$("v-due").hidden) meta.shared ? drawTotals() : city(); }).observe($("cityBox"));
-  next(); proof(); const h = location.hash.slice(1); if (["due", "proof"].includes(h)) view(h);
+  next(); proof(); Story.draw(); const h = location.hash.slice(1); if (["call", "due", "proof"].includes(h)) view(h);
   try { sample = window.claude ? await window.claude.use("sample") : null; } catch { sample = null; }
   link = sample ? "ready" : "outside"; if (!cur.open) drawAfter(); if (chosen) pick(chosen, false, true);
 }

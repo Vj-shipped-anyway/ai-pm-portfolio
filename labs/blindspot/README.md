@@ -4,7 +4,9 @@ Two parts. The **loan desk** (`desk/`) puts Claude to work on real commercial pr
 
 ## Loan desk
 
-Open a past loan as it stood a year before it was due, call it, have Claude call it, then see what happened. Or move the interest rate and see which loans due in 2027 a new loan would still cover. Claude points at figures; the page writes the numbers.
+The page opens on a whole bank. Go into lending, payments or deposits, down to one job, and end at a made-up case you can try. The lending path ends at one office loan: what a bank reviews and why, the sum that decides it, and a recorded answer from Claude with its context, tools and guardrails explained.
+
+With the loan files built (below), you can also open a real past loan as it stood a year before it was due, call it, have Claude call it, then see what happened. Or move the interest rate and see which loans due in 2027 a new loan would still cover. Claude points at figures; the page writes the numbers.
 
 ```bash
 python3 loans/fetch.py DATA_DIR                      # real filings from a public mirror; hours, resumable
@@ -13,9 +15,11 @@ python3 loans/places.py loans.duckdb places.json     # flood zones, US Census an
 python3 loans/refinance.py loans.duckdb --sealed     # the test; rules in loans/PROTOCOL.md
 python3 loans/export.py loans.duckdb places.json desk/data
 
-node desk/share.cjs OUT_DIR                          # edition to share: ten rounded loans, 2027 as totals
+node desk/share.cjs OUT_DIR                          # edition to share: no real loans, only counts and totals
 npm test && node test/browser.cjs                    # the browser check needs Playwright
 ```
+
+**No real loan is in this repository or in the edition to share.** A real loan can be traced to its building from its debt and value alone, even rounded. The story loan in `desk/example.js` is made up.
 
 Claude runs only when `desk/` is opened as a Claude artifact, on the viewer's own plan. **Result so far:** neither the refinance test nor Claude clearly beats a simple ratio. To explain it to someone, start with `GUIDE.md`. For the evidence, see `loans/PROTOCOL.md` and `eval/blind/PLAN.md`.
 
