@@ -483,9 +483,9 @@ def town_svg(stops: list[dict], narrow: bool = False) -> str:
     names = []
     for (fx, fy, key, h) in fill:
         o.append(f'<g class="filler">{I.box(fx - 0.8, fy - 0.8, 1.6, 1.6, h, "b dim", rows=int(h * 1.4))}</g>')
-        a, b = I.p(fx - 0.8, fy - 0.8, h)
+        a, b = I.p(fx + 0.8, fy - 0.8, h)
         if not narrow:
-            names.append(f'<text class="fname" x="{a:.1f}" y="{b - 12:.1f}">{e(DISTRICTS[key])}</text>')
+            names.append(f'<text class="fname" x="{a + 4:.1f}" y="{b - 2:.1f}" text-anchor="start">{e(DISTRICTS[key])}</text>')
     # the route: along the front and right edges of each lot, in tour order
     pts = []
     for k, (cx, cy) in enumerate(centers):
@@ -563,12 +563,305 @@ def pipeline_svg(steps: list[dict]) -> str:
     return "".join(out)
 
 
+def checks_html(checks: list) -> str:
+    """The data points a person checks at this step: tags, with the reason for each one click away."""
+    if not checks:
+        return ""
+    tags = "".join(f'<li>{e(c.get("item", ""))}</li>' for c in checks)
+    why = "".join(f'<li><b>{e(c.get("item", ""))}</b>: {e(c.get("why", ""))}</li>' for c in checks)
+    return (f'<div class="js-checks"><span class="js-k">What gets checked</span><ul class="ck">{tags}</ul>'
+            f'<details class="ck-why"><summary>Why</summary><ul>{why}</ul></details></div>')
+
+
+RISK_LABEL = {"low": "Low risk", "medium": "Medium risk", "high": "High risk"}
+
+
+GUIDE_FILE = ROOT / "catalog" / "bank_guide.json"
+GUIDE = json.loads(GUIDE_FILE.read_text(encoding="utf-8")) if GUIDE_FILE.exists() else {}
+LOANDESK = "https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/labs/blindspot"
+DATA_TAG = {"in the data": "in the desk's data", "partly": "partly in the desk's data", "missing": "not in the desk's data"}
+
+
+def _proj_links(ids: list, stop_of: dict) -> str:
+    out = []
+    for r in ids:
+        r = str(r)
+        if r == "blindspot":
+            out.append(f'<a class="fr ai-claude" href="{LOANDESK}">Loan desk <small>Claude</small></a>')
+        elif r in BY_ID:
+            q = BY_ID[r]
+            lab = {"none": "no model", "fixture": "stand-in"}.get(q["inference"], q["inference"])
+            href = f'#{stop_of[r]}' if r in stop_of else f'p/{q["slug"]}.html'
+            out.append(f'<a class="fr ai-{e(q["inference"])}" href="{href}"><span class="pid">{e(q["id"])}</span> {e(q["short_name"])} <small>{e(lab)}</small></a>')
+    return "".join(out)
+
+
+def _built_tag(bt: dict, stop_of: dict) -> str:
+    st = bt.get("status", "")
+    cls = {"built in this repo": "built", "stays with a person": "person"}.get(st, "idea")
+    label = {"built in this repo": "Built here", "stays with a person": "Stays with a person", "an idea": "An idea, not built"}.get(st, st)
+    return (f'<div class="js-built"><span class="jt {cls}">{e(label)}</span>{_proj_links(bt.get("projects") or [], stop_of)}'
+            + (f'<p class="js-note">{e(bt["note"])}</p>' if bt.get("note") else "") + '</div>')
+
+
+def _src(ids: list, n_of: dict) -> str:
+    return "".join(f'<a class="src" href="#src-{e(i)}">[{n_of[i]}]</a>' for i in ids if i in n_of)
+
+
+KIND_FIELDS = {"deposits": ("Kinds of account", (("leave", "When the money can leave"), ("safe", "What is protected"), ("wrong", "Goes wrong when"))),
+               "lending": ("Kinds of loan", (("from", "Repaid from"), ("backup", "If not"), ("wrong", "Goes wrong when"))),
+               "payments": ("Ways to pay", (("speed", "How fast"), ("undo", "Can it be undone"), ("wrong", "Goes wrong when")))}
+
+
+def _kinds(part: str, L: dict) -> str:
+    """The next zoom inside a business tile: its kinds of loan or ways to pay, from the guide's landscape."""
+    if part not in KIND_FIELDS or not L.get(part):
+        return ""
+    title, fields = KIND_FIELDS[part]
+    items = "".join(f'<li><b>{e(k["name"])}</b>' + "".join(f'<span><i>{e(lbl)}</i> {e(k[f])}</span>' for f, lbl in fields if k.get(f)) + '</li>'
+                    for k in L[part])
+    return f'<details class="bk-k"><summary>{e(title)} ({len(L[part])})</summary><ul>{items}</ul></details>'
+
+
+def _place(gl: dict) -> str:
+    L = GUIDE.get("landscape") or {}
+    names = {b["id"]: b["name"] for b in (L.get("bank") or []) + (L.get("lending") or []) + (L.get("payments") or []) + (L.get("deposits") or [])}
+    pl = [names.get(x, "") for x in gl.get("place") or [] if names.get(x)]
+    return " › ".join(pl) if pl else "a customer's view"
+
+
+def journey_html(gl: dict, n: int, stop_of: dict, n_of: dict, goals: list) -> str:
+    """One customer goal, end to end, in the order the owner asked for: the question, why it is hard, a worked
+    example, the solution; then the steps, today and with AI. Every fact here comes from catalog/bank_guide.json."""
+    nar = gl.get("narrative") or {}
+    ex = nar.get("example") or {}
+    concepts = {}
+    for c in gl.get("ai_concepts") or []:
+        concepts.setdefault(c.get("where"), []).append(c)
+
+    def concept_tags(where: str) -> str:
+        cs = concepts.get(where) or []
+        return "".join(f'<details class="concept"><summary>{e(c["concept"])}</summary><p>{e(c["plain"])} {e(c.get("why_needed", ""))} <i>{e(c.get("status", ""))}</i></p></details>' for c in cs)
+
+    def checks(cs: list) -> str:
+        tags = "".join(f'<li>{e(c["what"])}' + (f' <span class="dt dt-{e(c["in_our_loan_data"][0].replace(" ", "-"))}">{e(DATA_TAG.get(c["in_our_loan_data"][0], ""))}</span>' if c.get("in_our_loan_data") else "") + '</li>' for c in cs)
+        why = "".join(f'<li><b>{e(c["what"])}</b>: {e(c["why"])} <span class="cf">From: {e(c.get("comes_from", ""))}</span></li>' for c in cs)
+        return (f'<div class="js-checks"><span class="js-k">What gets checked</span><ul class="ck">{tags}</ul>'
+                f'<details class="ck-why"><summary>Why each one, and where it comes from</summary><ul>{why}</ul></details></div>')
+
+    cards = []
+    for k, st in enumerate(gl.get("steps") or []):
+        risk = st.get("risk", "")
+        cards.append(f"""<li class="js rv risk-{e(risk)}" id="goal-{n}-s{k + 1}">
+      <span class="js-n" aria-hidden="true">{k + 1}</span>
+      <h3 class="js-h">{e(st["step"])}</h3>
+      <p class="js-today"><span class="js-k">Today</span>{e(st["who_today"])}</p>
+      <p class="js-pain"><span class="js-k">Where it hurts</span>{e(st["pain"])}</p>
+      {checks(st.get("checks") or [])}
+      <p class="js-ai"><span class="js-k">With AI</span>{e(st["ai_fit"])}</p>
+      <p class="js-tags"><span class="jr risk-{e(risk)}">{e(RISK_LABEL.get(risk, risk))}</span></p>
+      <p class="js-why">{e(st.get("risk_reason", ""))}</p>
+      {_built_tag(st.get("built") or {}, stop_of)}
+      <div class="concept-row">{concept_tags(st["step"])}</div>
+      <p class="js-src">Sources {_src(st.get("sources") or [], n_of)}</p>
+    </li>""")
+    helpers = ""
+    if gl.get("helpers"):
+        hs = "".join(f"""<li class="helper rv risk-{e(h.get("risk", ""))}"><h4 class="js-h">{e(h["name"])}</h4><p>{e(h["what"])}</p>
+      <p class="js-tags"><span class="jr risk-{e(h.get("risk", ""))}">{e(RISK_LABEL.get(h.get("risk", ""), ""))}</span> <span class="js-why">{e(h.get("risk_reason", ""))}</span></p>
+      {_built_tag(h.get("built") or {}, stop_of)}<div class="concept-row">{concept_tags(h["name"])}</div></li>""" for h in gl["helpers"])
+        helpers = f'<h3 class="h-help">Helpers for the staff doing these steps</h3><ul class="helpers">{hs}</ul>'
+    notes = [(lbl, nar[k]) for k, lbl in (("honesty", "How fair is this example?"), ("method", "How the sum is done.")) if nar.get(k)]
+    if gl.get("data_note"):
+        notes.insert(0, ("What Claude saw, and what it did not.", gl["data_note"]))
+    dn = ""
+    sh = gl.get("start_here") or []
+    start = (f'<p class="start-here"><span class="js-k">Where to start with AI</span>{e(", ".join(sh[:-1]) + " and " + sh[-1] if len(sh) > 1 else sh[0])}. '
+             + ("Each one's risk level is shown below." if len(sh) > 1 else "Its risk level is shown below.") + '</p>') if sh else ""
+    extra = (f'<details class="evidence g-notes"><summary>{" · ".join(e(lbl.rstrip(".?")) for lbl, _ in notes)}</summary>'
+             + "".join(f'<p><b>{e(lbl)}</b> {e(t)}</p>' for lbl, t in notes) + '</details>') if notes else ""
+    return f"""
+<section class="journey" id="goal-{n}" aria-labelledby="goal-{n}-h">
+  <div class="wrap">
+    <nav class="whereami" aria-label="Where goal {n} sits"><a href="#how-banks-work">All goals</a>{"".join(f'<a href="#goal-{i + 1}"' + (' aria-current="true"' if i + 1 == n else "") + f'>{i + 1}</a>' for i in range(len(goals)))}</nav>
+    <p class="stop-k"><span class="stop-pin goal" aria-hidden="true">{n}</span> Goal {n} of {len(goals)} · {e(_place(gl))}</p>
+    <h2 class="stop-title goal-q" id="goal-{n}-h">&#8220;{e(gl["goal"])}&#8221;</h2>
+    <p class="stop-sub">{e(gl.get("kind", ""))}</p>
+    <div class="story">
+      <p class="question"><span class="js-k">The question</span>{e(nar.get("question", ""))}</p>
+      <p class="why-hard"><span class="js-k">Why it is hard</span>{e(nar.get("why_hard", ""))}</p>
+      <div class="worked case rv"><span class="js-k">{e(ex.get("label", "Worked example"))}</span>{_case(ex.get("text", ""))}</div>
+      <p class="solution"><span class="js-k">The answer</span>{e(nar.get("solution", ""))}</p>
+      {dn}{extra}
+    </div>
+    {start}
+    <div class="jswitch" role="group" aria-label="Show the process">
+      <button type="button" class="js-btn" data-mode="today" aria-pressed="true">How it works today</button>
+      <button type="button" class="js-btn" data-mode="ai" aria-pressed="false">With AI</button>
+    </div>
+    <ol class="lane" data-mode="today">{"".join(cards)}</ol>
+    {helpers}
+  </div>
+</section>"""
+
+
+def _case(text: str) -> str:
+    """A worked example as a case: the setup, then the turn that starts with 'But', highlighted."""
+    i = text.find(" But ")
+    if i < 0:
+        return f'<p>{e(text)}</p>'
+    return f'<p>{e(text[:i])}</p><p class="but">{e(text[i + 1:])}</p>'
+
+
+def guide_html(stop_of: dict) -> str:
+    goals = GUIDE.get("goals") or []
+    if not goals:
+        return ""
+    ids = []
+    for gl in goals:
+        for st in (gl.get("steps") or []):
+            for x in st.get("sources") or []:
+                if x not in ids:
+                    ids.append(x)
+    for x in (GUIDE.get("landscape") or {}).get("sources") or []:
+        if x not in ids:
+            ids.append(x)
+    n_of = {x: i + 1 for i, x in enumerate(ids)}
+    srcs = GUIDE.get("sources") or {}
+    src_list = "".join(f'<li id="src-{e(x)}"><a href="{e(srcs[x]["url"])}">{e(srcs[x]["name"])}</a>. {e(srcs[x].get("supports", ""))}</li>' for x in ids if x in srcs)
+    rs = GUIDE.get("risk_scale") or {}
+    land_rows = []
+    for k, gl in enumerate(goals):
+        chips = "".join(
+            f'<li class="lm-step risk-{e(st.get("risk", ""))}"><a href="#goal-{k + 1}-s{j + 1}">{e(st["step"])}</a>'
+            + ('<span class="lm-b" title="Built here">built</span>' if (st.get("built") or {}).get("status") == "built in this repo" else "")
+            + '</li>' for j, st in enumerate(gl.get("steps") or []))
+        land_rows.append(f'<li class="lm-row"><a class="lm-goal" href="#goal-{k + 1}"><span class="stop-pin goal" aria-hidden="true">{k + 1}</span>&#8220;{e(gl["goal"])}&#8221;</a><ol class="lm-steps">{chips}</ol></li>')
+    L = GUIDE.get("landscape") or {}
+    kinds = {k["id"]: k for k in (L.get("lending") or []) + (L.get("payments") or []) + (L.get("deposits") or [])}
+    def goals_in(part: str) -> str:
+        hits = [(k, gl) for k, gl in enumerate(goals) if (gl.get("place") or [None])[0] == part]
+        return "".join(f'<li><a href="#goal-{k + 1}"><span class="stop-pin goal" aria-hidden="true">{k + 1}</span>&#8220;{e(gl["goal"])}&#8221;</a>'
+                       + (f' <small>{e(kinds[gl["place"][1]]["name"])}</small>' if len(gl.get("place") or []) > 1 and gl["place"][1] in kinds else "")
+                       + '</li>' for k, gl in hits)
+    biz = [b for b in L.get("bank") or [] if b.get("earns")]
+    ctl = [b for b in L.get("bank") or [] if not b.get("earns")]
+    bank_map = ""
+    if biz:
+        tiles = "".join(f"""<li class="bk-tile"><h4 class="bk-n">{e(b["name"])}</h4><p class="bk-d">{e(b["does"])}</p>
+          <p class="bk-l"><b>Earns</b> {e(b["earns"])}</p><p class="bk-l"><b>Goes wrong when</b> {e(b["wrong"])}</p>
+          {_kinds(b["id"], L)}
+          {('<ul class="bk-g">' + goals_in(b["id"]) + '</ul>') if goals_in(b["id"]) else '<p class="bk-none">No goal on this page yet</p>'}</li>""" for b in biz)
+        ctrls = "".join(f'<li><b>{e(c["name"])}</b> {e(c["does"])}</li>' for c in ctl)
+        src = _src(L.get("sources") or [], n_of)
+        bank_map = f"""<div class="bankmap rv" aria-labelledby="bk-h">
+      <h3 id="bk-h" class="lm-h">Zoom level one: the whole bank</h3>
+      <p class="lm-sub">{e(L.get("note", "").replace("is supported by the source key earn.", "comes from a Chicago Fed study whose figures are from 2003, so only the pattern is used here."))} {src}</p>
+      <ol class="bk-tiles">{tiles}</ol>
+      <div class="bk-ctl"><span class="js-k">Underneath every business, checking it</span><ul>{ctrls}</ul></div>
+    </div>"""
+    landscape = f"""{bank_map}<div class="landscape rv" aria-labelledby="lm-h">
+      <h3 id="lm-h" class="lm-h">Zoom level two: each goal and the steps behind it</h3>
+      <p class="lm-sub">Each row is one thing a customer wants. Read left to right for the steps the bank runs behind it, coloured by risk. A <span class="lm-b">built</span> tag marks a step that a project here covers. Pick any goal or step to zoom in.</p>
+      <ol class="lm">{"".join(land_rows)}</ol>
+    </div>"""
+    pending = GUIDE.get("next_goals") or []
+    nexts = (f'<h2 id="gn-h" class="stop-title">Next goals, being written</h2><ul class="next-goals">'
+             + "".join(f'<li>{e(x)}</li>' for x in pending) + '</ul>') if pending else '<h2 id="gn-h" class="stop-title">Sources</h2>'
+    return f"""
+<section class="guide-intro" id="how-banks-work" aria-labelledby="gi-h">
+  <div class="wrap">
+    <h2 id="gi-h" class="stop-title">How a bank works, one customer goal at a time</h2>
+    <p class="stop-sub">Follow what a customer wants through the steps behind it: who does each step today, what gets checked and why, and where AI helps. Switch any goal between today and with AI.</p>
+    <ul class="risk-key"><li><span class="jr risk-low">Low risk</span> {e(rs.get("low", ""))}</li><li><span class="jr risk-medium">Medium risk</span> {e(rs.get("medium", ""))}</li><li><span class="jr risk-high">High risk</span> {e(rs.get("high", ""))}</li></ul>
+    {landscape}
+    <p class="g-note">{e(GUIDE.get("note", ""))}</p>
+  </div>
+</section>
+{"".join(journey_html(gl, k + 1, stop_of, n_of, goals) for k, gl in enumerate(goals))}
+<section class="guide-next" aria-labelledby="gn-h">
+  <div class="wrap">
+    {nexts}
+    <details class="evidence" id="sources"><summary>Sources for the goals above</summary><ol class="srcs">{src_list}</ol></details>
+  </div>
+</section>"""
+
+
+REF_KIND = {"lab": "real models", "loandesk": "Claude"}
+
+
+def floor_html(eco: list) -> str:
+    """Under the floor: the pieces of an AI system, bottom up, each with what it needs, why, and where it is shown."""
+    if not eco:
+        return ""
+    rows = []
+    for k, pc in enumerate(eco):
+        refs = []
+        for r in pc.get("shown_by") or []:
+            if r == "lab":
+                refs.append('<a class="fr ai-real" href="#lab">The foundation <small>real models</small></a>')
+            elif r == "loandesk":
+                refs.append(f'<a class="fr ai-claude" href="{LOANDESK}">Loan desk <small>Claude</small></a>')
+            elif r in BY_ID:
+                q = BY_ID[r]
+                lab = {"none": "no model", "fixture": "stand-in"}.get(q["inference"], q["inference"])
+                refs.append(f'<a class="fr ai-{e(q["inference"])}" href="p/{e(q["slug"])}.html">{e(q["short_name"])} <small>{e(lab)}</small></a>')
+        gap = f'<p class="fl-gap">{e(pc["gap"])}</p>' if pc.get("gap") else ""
+        rows.append(f"""<li class="layer rv" style="--i:{k}"><details><summary><span class="ln" aria-hidden="true"></span>{e(pc["piece"])}</summary>
+      <p><b>Needs</b> {e(pc["needs"])}</p><p><b>Why</b> {e(pc["why"])}</p>
+      <p class="frs"><b>Shown in</b> {"".join(refs)}</p>{gap}</details></li>""")
+    return f"""
+<section id="floor" class="floor" aria-labelledby="floor-h">
+  <div class="wrap">
+    <h2 id="floor-h" class="stop-title">Under the floor: the pieces of an AI system</h2>
+    <p class="stop-sub">The whole stack first, from the data at the bottom to monitoring at the top. Every goal above runs on these same pieces. Open any piece to see what it needs, why it exists, and where it is shown here.</p>
+    <ol class="layers" reversed>{"".join(reversed(rows))}</ol>
+  </div>
+</section>"""
+
+
+def roles_html() -> str:
+    """Who does what: where AI runs on this page and where it does not. Text from overrides, checked for digits."""
+    roles = (DATA.get("featured_path") or {}).get("roles") or []
+    if not roles:
+        return ""
+    cards = "".join(f'<li class="role rv"><span class="ai-ico ai-{e(r["kind"])}" aria-hidden="true"></span><h3>{e(r["who"])}</h3><p>{e(r["does"])}</p></li>' for r in roles)
+    return f"""
+<section id="who" aria-labelledby="who-h" class="stop roles">
+  <div class="wrap">
+    <h2 id="who-h" class="stop-title">Who does what on this page</h2>
+    <ul class="role-list">{cards}</ul>
+  </div>
+</section>"""
+
+
+def concepts_html(cs: list) -> str:
+    """Today's AI ideas, named where this stop uses them, in plain words behind a click."""
+    if not cs:
+        return ""
+    items = "".join(f'<details class="concept"><summary>{e(c.get("term", ""))}</summary><p>{e(c.get("plain", ""))}</p></details>' for c in cs)
+    return f'<div class="concepts"><span class="js-k">AI ideas you can see here</span><div class="concept-row">{items}</div></div>'
+
+
+def question_html(it: dict) -> str:
+    """The one plain question the work must answer, and what a person reviews to answer it."""
+    q = it.get("question")
+    if not q:
+        return ""
+    rv = it.get("reviewed") or []
+    tags = "".join(f'<li>{e(c.get("item", ""))}</li>' for c in rv)
+    why = "".join(f'<li><b>{e(c.get("item", ""))}</b>: {e(c.get("why", ""))}</li>' for c in rv)
+    return (f'<p class="question"><span class="js-k">The question</span>{e(q)}</p>'
+            + (f'<div class="reviewed"><span class="js-k">What gets reviewed</span><ul class="ck">{tags}</ul>'
+               f'<details class="ck-why"><summary>Why each one</summary><ul>{why}</ul></details></div>' if rv else ""))
+
+
 def flow_html(fl: dict, name: str) -> str:
     """What should happen, where it breaks, what the project does about it: three steps, read left to right."""
     if not fl:
         return ""
-    return (f'<ol class="flow"><li class="fl-ok"><span class="fl-k">Should happen</span>{e(fl.get("should", ""))}</li>'
-            f'<li class="fl-bad"><span class="fl-k">Where it breaks</span>{e(fl.get("breaks", ""))}</li>'
+    return (f'<ol class="flow rv"><li class="fl-ok"><span class="fl-k">How banks kept it</span>{e(fl.get("then", ""))}</li>'
+            f'<li class="fl-bad"><span class="fl-k">How AI breaks it</span>{e(fl.get("breaks", ""))}</li>'
             f'<li class="fl-fix"><span class="fl-k">The fix</span>{e(fl.get("fix", ""))}</li></ol>')
 
 
@@ -626,10 +919,19 @@ def front_html() -> str:
         return f"""<article class="stop" id="ep-{n}" aria-labelledby="ep-{n}-h">
   <div class="wrap stop-grid">
     <div class="stop-text">
-      <p class="stop-k"><span class="stop-pin" aria-hidden="true">{n}</span> Stop {n} of {len(items_l)} · {e(place)}</p>
-      <h3 class="stop-title" id="ep-{n}-h">{e(it.get("capability") or "")}</h3>
+      <p class="stop-k"><span class="stop-pin" aria-hidden="true">{n}</span> Promise {n} of {len(items_l)} · {e(place)}</p>
+      <h3 class="stop-title" id="ep-{n}-h">{e(it.get("promise") or it.get("capability") or "")}</h3>
+      <p class="stop-sub">{e(it.get("capability") or "")}</p>
+      {question_html(it)}
+    </div>
+    {scene_html(p, st) if st else ""}
+  </div>
+  <div class="wrap stop-more">
       {flow_html(it.get("flow") or {}, p["short_name"])}
+      {f'<div class="worked rv"><span class="js-k">Worked example, from the project&#8217;s own run</span><p>{e(it["example"])}</p></div>' if it.get("example") else ""}
+      <p class="ai-here"><span class="ai-ico ai-{e(p["inference"])}" aria-hidden="true"></span>{e(it.get("ai_here") or "")}</p>
       <div class="chips">{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
+      {concepts_html(it.get("concepts") or [])}
     <details class="evidence" id="ev-{n}">
       <summary>Still open, the full story and the evidence</summary>
       <h4>Still open</h4>
@@ -646,12 +948,12 @@ def front_html() -> str:
       <p class="plain">{e(plain(p))}{(" " + e("; ".join(bits)).capitalize() + ".") if bits else ""}</p>
       <p><a href="p/{e(p["slug"])}.html">Read the full {e(p["short_name"])} page</a></p>
     </details>
-    </div>
-    {scene_html(p, st) if st else ""}
   </div>
 </article>"""
 
     episodes = "".join(episode(i + 1, it) for i, it in enumerate(items_l))
+    stop_of = {str(it["id"]): f"ep-{i + 1}" for i, it in enumerate(items_l)}
+    journeys = guide_html(stop_of)
 
     lab_html = ""
     if lab:
@@ -660,9 +962,12 @@ def front_html() -> str:
   <div class="wrap stop-grid">
   <div>
     <p class="stop-k"><span class="stop-pin" aria-hidden="true">F</span> The foundation · {e(DISTRICTS[lab.get("place", "policy")])}</p>
-    <h2 id="lab-h" class="stop-title">In progress: engineering lab</h2>
-    <p class="lab-name">{e(lab["name"])}</p>
-    <p class="stop-process">{e(lab["purpose"])}</p>
+    <h2 id="lab-h" class="stop-title">{e(lab.get("promise") or "In progress: engineering lab")}</h2>
+    <p class="stop-sub">In progress: engineering lab · {e(lab["name"])}</p>
+    {question_html(lab)}
+    {flow_html(lab.get("flow") or {}, lab["name"])}
+    <p class="ai-here"><span class="ai-ico ai-real" aria-hidden="true"></span>{e(lab.get("ai_here") or "")}</p>
+    {concepts_html(lab.get("concepts") or [])}
     <p class="lab-status"><span class="stamp">{e(lab["state"])}</span>
     <span class="small">As of {e(lab["as_of"])}. Unlike the stops above, real models run here; that does not mean it works yet.</span></p>
   </div>
@@ -672,6 +977,7 @@ def front_html() -> str:
     <details class="evidence" id="lab-more">
       <summary>The full status: where it stands, evidence still required, the open trade-off, how the models run</summary>
       <p class="lab-lead">{lead_sentence(lab["status"])}</p>
+      <p>{e(lab["purpose"])}</p>
       <dl class="lab-dl">
         <div><dt>Evidence still required</dt><dd>{e(lab["needed"])}</dd></div>
         <div><dt>Unresolved trade-off</dt><dd>{e(lab["tradeoff"])}</dd></div>
@@ -704,6 +1010,7 @@ def front_html() -> str:
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap hero-top">
     <h1 id="hero-h">Enterprise AI: product judgment, engineering discipline, and evidence.</h1>
+    {f'<p class="thread">{e(fp["thread"])}</p>' if fp.get("thread") else ""}
     <p class="lede">I build and evaluate AI workflow prototypes, documenting the architecture, trade-offs, test results, and limitations.</p>
   </div>
   <figure class="town-fig">
@@ -712,20 +1019,23 @@ def front_html() -> str:
   </figure>
   <div class="wrap hero-bottom">
     {f'<p class="opening">{e(fp["opening"].format(projects=C["projects"]))}</p>' if fp.get("opening") else ""}
-    <p class="actions"><a class="btn" href="#ep-1">Start the tour</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
+    <p class="actions"><a class="btn" href="#how-banks-work">Follow a customer's goal</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
   </div>
 </section>
 
+{journeys}
+{floor_html(DATA.get("ecosystem") or [])}
 <div class="tour-wrap">
 <aside class="tour-map" aria-hidden="true">{town_svg(stops, narrow=True).replace('id="town-', 'id="mini-').replace('town-tn town-dn', 'mini-tn mini-dn').replace('class="town town-n"', 'class="town town-mini"').replace('<a href=', '<a tabindex="-1" href=')}</aside>
 <div class="tour-main">
 <nav class="tour-bar" aria-label="Tour stops">{"".join(f'<a href="#{x["anchor"]}" data-stop="{x["anchor"]}" class="tb-{x["state"]}">{e(x["mark"] or "Next")}</a>' for x in stops)}</nav>
 <section id="selected" aria-labelledby="sel-h" class="tour">
-  <div class="wrap"><h2 id="sel-h" class="tour-h">The tour: where AI breaks inside a bank, stop by stop</h2></div>
+  <div class="wrap"><h2 id="sel-h" class="tour-h">Built here: three promises a bank keeps, and how AI breaks each one</h2></div>
   {episodes}
 </section>
 {lab_html}
 {next_html}
+{roles_html()}
 </div>
 </div>
 

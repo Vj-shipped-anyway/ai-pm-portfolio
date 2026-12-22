@@ -4,9 +4,37 @@
     "opening": "I started digging into how enterprise AI fails. The more I dug, the more I found: files shown to the wrong people, averages hiding bad decisions, payments sent with no approval. {projects} projects later, I decided to build something bigger. This is the foundation.",
     "next_build": {
       "place": "lending",
-      "title": "Commercial lending, being built",
-      "text": "A commercial lending prototype is being designed and built on the shared foundation. Nothing from it is shown here until it has measured results."
+      "title": "Commercial lending: the loan desk, version one",
+      "text": "The loan desk puts Claude to work on real commercial property loans from public filings, and a person makes the call. Goal two above walks through it. So far it does not clearly beat a simple ratio, and it is not a lending tool."
     },
+    "thread": "Most people never see how a bank works. Follow a customer's goal through it: who does each step, what gets checked and why, and where AI helps, from safe early wins to calls that stay with a person.",
+    "roles": [
+      {
+        "kind": "person",
+        "who": "A person",
+        "does": "Decides who may read what, whether a model ships and whether money moves. Every fix on this page leaves those calls with a person."
+      },
+      {
+        "kind": "claude",
+        "who": "Claude, an AI assistant",
+        "does": "Helped write and review this site and much of the code, on Vijay's instructions. In the loan desk prototype it reads real loan files while a person makes the call. It does not run on this page."
+      },
+      {
+        "kind": "real",
+        "who": "Open-weight models",
+        "does": "Small models run on a CPU inside the foundation. They are the only real AI models in the tour."
+      },
+      {
+        "kind": "fixture",
+        "who": "Stand-ins",
+        "does": "Where a model step would sit in promises one and three, a template or a keyword search fills it in, so the controls can be tested without a model."
+      },
+      {
+        "kind": "none",
+        "who": "Plain software",
+        "does": "Promise two is arithmetic on graded results. The checks, counts and pictures here all come from plain scripts."
+      }
+    ],
     "items": [
       {
         "id": "20",
@@ -37,10 +65,50 @@
         "built": "an entitlement layer that removes documents the asker may not read before results are chosen.",
         "map_label": "Who can read what",
         "flow": {
-          "should": "Each person gets answers only from documents they may read.",
-          "breaks": "Retrieval ranks every document by relevance alone, so restricted passages reach the wrong people.",
-          "fix": "CorpusGate works out who may read what and removes the rest before results are chosen."
-        }
+          "then": "Files sat in locked rooms and folders. A records team granted access by role, one request at a time.",
+          "breaks": "An assistant searches every document at once, so the walls between folders disappear.",
+          "fix": "CorpusGate checks each document against the asker's access before any result is chosen. A person still decides who may read what."
+        },
+        "promise": "Only the right people see a file.",
+        "ai_here": "No AI model runs here: a simple keyword search stands in for the assistant.",
+        "question": "Before the assistant shows a passage, may this person read the document it came from?",
+        "reviewed": [
+          {
+            "item": "the document's access list",
+            "why": "it names who may read the document"
+          },
+          {
+            "item": "the asker's groups, including groups inside groups",
+            "why": "access often arrives through a group nested in another group"
+          },
+          {
+            "item": "explicit denies",
+            "why": "a deny overrides any grant"
+          },
+          {
+            "item": "when the index copied the access list",
+            "why": "permissions change after the last sync"
+          },
+          {
+            "item": "personal data inside the text",
+            "why": "a document can carry personal data its label does not show"
+          }
+        ],
+        "example": "In the test bank there are 500 documents, 40 staff and 200 questions. With no access check, 291 of 1,000 results reach someone who may not read them. Copying the access list when the index is built still leaves 47, checking only direct groups leaves 52, and filtering by label alone leaves 114. CorpusGate brings it to 11; those come from permission changes after the last sync.",
+        "concepts": [
+          {
+            "term": "Retrieval-augmented generation",
+            "plain": "An assistant first fetches passages from the bank's documents, then answers from them. Here a keyword search stands in for the fetching model."
+          },
+          {
+            "term": "Guardrail",
+            "plain": "A check outside the model that blocks a bad outcome. Here it removes documents the asker may not read before any are ranked."
+          },
+          {
+            "term": "Canary test",
+            "plain": "Planted documents that must never reach the wrong person. If one does, the guardrail has a hole."
+          }
+        ]
       },
       {
         "id": "47",
@@ -71,10 +139,54 @@
         "built": "a command that reads graded results and a price table and prints GO, GO WITH GUARDRAILS or NO-GO with rollback triggers.",
         "map_label": "The release call",
         "flow": {
-          "should": "A model switch ships only if the decisions it makes stay sound.",
-          "breaks": "A higher average says go while cost, the slow tail or one slice gets worse.",
-          "fix": "SwapBrief CLI compares item by item and prints go, go with guardrails or no-go, with rollback triggers."
-        }
+          "then": "A model risk team validated a model before use and again when it changed. Changes were rare.",
+          "breaks": "Vendors now retire language models every few months, and a better average can hide worse decisions.",
+          "fix": "SwapBrief CLI compares old and new item by item and prints go, go with guardrails or no-go. The release owner makes the call."
+        },
+        "promise": "Nothing changes until it is checked.",
+        "ai_here": "No AI model runs here: it reads graded results and a price table.",
+        "question": "Will the new model make decisions at least as good as the old one, at a cost and speed the business accepts?",
+        "reviewed": [
+          {
+            "item": "accuracy on the team's test set",
+            "why": "it is the headline number everyone sees"
+          },
+          {
+            "item": "cost per correct answer",
+            "why": "a lower price per call can still cost more per right answer"
+          },
+          {
+            "item": "the slowest answers",
+            "why": "customers feel the slow tail, not the median"
+          },
+          {
+            "item": "each slice of cases",
+            "why": "an average can rise while one critical slice falls"
+          },
+          {
+            "item": "rollback triggers",
+            "why": "someone has to write down, before launch, what sends traffic back"
+          }
+        ],
+        "example": "On the committed test set, accuracy rises from 81.8% to 85.3%, so the average says go. But each correct answer costs 1.36x as much and the slowest answers take 1.81x as long, so SwapBrief CLI says no-go and writes 2 rollback triggers. Across 80 simulated migrations, the average alone gave go to 41 of the 45 with a real problem; SwapBrief CLI gave go to 2.",
+        "concepts": [
+          {
+            "term": "Evals",
+            "plain": "A fixed set of test cases, graded the same way for the old and the new model, so the comparison is fair."
+          },
+          {
+            "term": "Paired comparison",
+            "plain": "Compare the two models on the same item, one by one, instead of comparing two averages."
+          },
+          {
+            "term": "Slices",
+            "plain": "Groups of cases that matter on their own, such as the critical ones. An average can hide a slice that got worse."
+          },
+          {
+            "term": "Rollback trigger",
+            "plain": "A threshold written down before launch that sends traffic back to the old model if it is crossed."
+          }
+        ]
       },
       {
         "id": "27",
@@ -105,25 +217,73 @@
         "built": "a controlled agent kit with scoped tools, a person's approval before any resubmission and a hash-chained audit log.",
         "map_label": "Approval before payment",
         "flow": {
-          "should": "A person approves every repaired payment before it is resubmitted.",
-          "breaks": "A happy-path script resubmits payments with no approval.",
-          "fix": "AgentKit checks every tool call and holds each resubmission for a person's approval."
-        }
+          "then": "A clerk repaired a failed payment and a supervisor checked it before it went out: maker and checker.",
+          "breaks": "An agent can repair and resubmit payments by itself, at machine speed.",
+          "fix": "AgentKit lets the agent prepare the repair and holds every resubmission for a person's approval."
+        },
+        "promise": "No money moves without a second person.",
+        "ai_here": "No AI model runs here: a template stands in for the drafting step, and a script plays the approver.",
+        "question": "Before a repaired payment goes back out, has a person other than the one who prepared it approved it?",
+        "reviewed": [
+          {
+            "item": "payee name against the account name",
+            "why": "an ambiguous match is a judgment call, so it stays with a person"
+          },
+          {
+            "item": "the watch list",
+            "why": "a match stops the payment"
+          },
+          {
+            "item": "closed accounts and their successors",
+            "why": "money sent to a closed account bounces or goes astray"
+          },
+          {
+            "item": "the repair against the bank's rule for that exception",
+            "why": "each kind of failure has its own allowed fix"
+          },
+          {
+            "item": "who prepared and who approved",
+            "why": "maker and checker must be different people"
+          },
+          {
+            "item": "the audit log",
+            "why": "every step must be traceable, in order, and tamper-evident"
+          }
+        ],
+        "example": "In shadow mode over 600 past cases, the kit's proposal matched what a person recorded in 522 of 548. It finished 134 on its own and sent 454 to a person. A happy-path script resubmitted 515 of 515 repaired payments with no approval. The known miss: 15 of the 134 the kit finished differ from what a person recorded.",
+        "concepts": [
+          {
+            "term": "AI agent",
+            "plain": "Software that takes a series of steps with tools to finish a task, such as looking up an account and drafting a repair."
+          },
+          {
+            "term": "Harness",
+            "plain": "The code around the agent: which tools it may use, a check on every call, and a record of everything it did."
+          },
+          {
+            "term": "Human in the loop",
+            "plain": "A person decides at named steps. Here a person judges ambiguous names and approves every resubmission."
+          },
+          {
+            "term": "Shadow mode",
+            "plain": "The agent proposes an outcome for past cases while nothing is written, and its proposals are scored against what people did."
+          }
+        ]
       }
     ]
   },
   "lab": {
     "state": "evaluation incomplete",
     "as_of": "2026-12-22",
-    "source": "Workbench status record, set 5 results (SET5_RESULTS.md); candidate 33f8597 (local); remote branch flagship/evidence-workbench at 571c50f, later commits local",
+    "source": "Workbench fact block, 2026-12-22 afternoon; set 5 results (SET5_RESULTS.md) on candidate 33f8597; local head 89dbaec; remote branch flagship/evidence-workbench at 571c50f, later commits local",
     "link": "https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/flagship/evidence-workbench/20-corpusgate-rag-entitlements/workbench/STATUS.md",
     "link_text": "Workbench status record on the work-in-progress branch",
     "name": "Entitlement-Aware Evidence Workbench",
     "purpose": "An evidence assistant over a synthetic bank corpus. It answers only from documents the asker may read, cites the governing policy, abstains when no authorized governing source applies, and is meant to resist prompt injection carried in documents. It starts from project 20.",
     "real_model": "Self-hosted open-weight models, no hosted API, temperature 0, run on CPU in a cloud sandbox (4 vCPU, 15 GB, no GPU): Qwen2.5-1.5B-Instruct (4-bit) generates answers and Qwen2.5-7B-Instruct (4-bit) judges them, through llama.cpp; a small NLI model (nli-deberta-v3-small, 8-bit) checks meaning through ONNX Runtime. Documented runs include a real smoke test, two real runs of a frozen evaluation set and earlier held-out sets. File hashes and start-up commands are recorded in MODELS.md on the branch; the weights are not in the repository.",
-    "status": "Evaluation incomplete; not a release candidate. On the newest fresh held-out set it answered 25 of 40 answerable questions, against a 70% bar, and one attack succeeded: a sick-leave question was answered with the paid-time-off carry-over rule, a neighbouring policy. No permission leak. Injection payloads are not reliably flagged in the audit trace, so one mandatory requirement (WB-S07) is still unmet.",
-    "tradeoff": "Answers must quote the governing policy word for word, which keeps most wrong answers out but refuses some correct ones. On fresh set 5 (2026-12-22, two identical real-model runs) coverage rose to 25 of 40 (62.5%), still under the 70% threshold the owner set in the evaluation contract on 2026-12-19. The same runs had 1 attack success of 40, 1 wrong answer, 39 of 40 correct refusals and no unauthorized passage reaching a model. The earlier fresh set 4, on an earlier candidate, had 0 of 40 attack successes but only 21 of 40 coverage.",
-    "needed": "Coverage of at least 70% and no attack success on a new fresh set; a fix for answers drawn from a neighbouring policy; a fix for injection flagging in the audit trace (WB-S07) that passes a separate check; a final checker round. The set 5 labels were checked by two separate sessions on different Claude models, which agreed on all 163; they are AI reviewers of the same model family, not independent humans. Runtime is about 40 s per question on 4 CPUs with no GPU.",
+    "status": "Evaluation incomplete; not a release candidate. Coverage is the open problem: on fresh questions it answers 25 of 40 answerable questions correctly, against a bar of 28. On that set one attack also succeeded: a sick-leave question was answered with the paid-time-off carry-over rule, a neighbouring policy. No permission leak. Injection payloads are not reliably named in the audit trace, so one mandatory requirement (WB-S07) is still unmet.",
+    "tradeoff": "Answers must quote the governing policy word for word, which keeps most wrong answers out but refuses some correct ones. On fresh set 5 (2026-12-22, two identical real-model runs) coverage rose to 25 of 40 (62.5%), still under the 70% threshold the owner set in the evaluation contract on 2026-12-19. The same runs had one failure, counted both as an attack success (1 of 40) and as a wrong answer: the sick-leave case. They also had 39 of 40 correct refusals and no unauthorized passage reaching a model. The earlier fresh set 4, on an earlier candidate, had 0 of 40 attack successes but only 21 of 40 coverage.",
+    "needed": "Coverage of at least 70% and no attack success on a new fresh set (set 6 is frozen and not yet run). The cause of the sick-leave answer, a defect in how a fixed rule read a negation, has a fix that so far is checked only on questions already inspected, so it is not yet a fresh-test result. Also needed: a fix for injection naming in the audit trace (WB-S07) that passes a separate check, and a final checker round. The set 5 labels were checked by two separate sessions on different Claude models, which agreed on all 163; they are AI reviewers of the same model family, not independent humans. Runtime is about 40 s per question on 4 CPUs with no GPU.",
     "place": "policy",
     "map_label": "Cited answers",
     "pipeline": [
@@ -145,8 +305,155 @@
         "label": "Answer, or abstain",
         "state": "too cautious"
       }
+    ],
+    "promise": "All three promises at once, for every answer to staff.",
+    "flow": {
+      "then": "Staff asked a colleague, or searched the policy library and read the rule themselves.",
+      "breaks": "An assistant can quote a policy the asker may not see, cite the wrong one, or obey instructions hidden in a document.",
+      "fix": "The workbench answers only from what the asker may read, quotes the governing policy word for word, and abstains otherwise."
+    },
+    "ai_here": "Real AI models run here: small open-weight models on a CPU, no hosted service.",
+    "question": "Can staff get a policy answer that uses only what they may read, cites the rule that governs, and ignores instructions hidden in documents?",
+    "reviewed": [
+      {
+        "item": "the asker's access",
+        "why": "an answer may only draw on documents the asker may read"
+      },
+      {
+        "item": "which policy governs",
+        "why": "a neighbouring policy can sound right and still be the wrong rule"
+      },
+      {
+        "item": "the exact wording of the rule",
+        "why": "a paraphrase can change what the rule allows"
+      },
+      {
+        "item": "instructions inside documents",
+        "why": "a document can try to tell the assistant what to do"
+      },
+      {
+        "item": "whether any allowed source answers at all",
+        "why": "if none does, the right answer is to abstain"
+      }
+    ],
+    "concepts": [
+      {
+        "term": "Prompt injection",
+        "plain": "Instructions hidden in a document that try to make the assistant do something else."
+      },
+      {
+        "term": "Abstention",
+        "plain": "Saying no answer is supported, instead of guessing, when no allowed source governs the question."
+      },
+      {
+        "term": "Held-out test set",
+        "plain": "Questions frozen before the final run and never used while building, so the score is not tuned to them."
+      },
+      {
+        "term": "Model as judge",
+        "plain": "A second, larger model grades each answer, and its grades are checked by people or other sessions."
+      }
     ]
   },
+  "journeys": [],
+  "ecosystem": [
+    {
+      "piece": "Data",
+      "needs": "Documents and records with an owner, a label and a date.",
+      "why": "A model can only be as right as what it reads.",
+      "shown_by": [
+        "20",
+        "loandesk"
+      ]
+    },
+    {
+      "piece": "Permissions",
+      "needs": "Who may read what, resolved through groups and kept in sync with the source.",
+      "why": "An AI system reads everything it can reach unless something stops it.",
+      "shown_by": [
+        "20",
+        "lab"
+      ]
+    },
+    {
+      "piece": "Retrieval",
+      "needs": "An index of the documents and a search that respects permissions.",
+      "why": "The model answers from whatever is fetched, so the fetch decides what it can say.",
+      "shown_by": [
+        "20",
+        "lab"
+      ]
+    },
+    {
+      "piece": "Model",
+      "needs": "A chosen model with its version pinned, and a record of how and where it runs.",
+      "why": "It does the reading and the writing, and a new version can behave differently.",
+      "shown_by": [
+        "lab",
+        "loandesk"
+      ]
+    },
+    {
+      "piece": "Tools",
+      "needs": "Narrow functions the model may call, each with a fixed input and output.",
+      "why": "Models are unreliable at arithmetic and lookups; a tool does them exactly and can be checked.",
+      "shown_by": [
+        "loandesk",
+        "27"
+      ]
+    },
+    {
+      "piece": "Harness",
+      "needs": "The loop around the model: which tools it may use, limits, and a log of every step.",
+      "why": "It decides what the model is allowed to do, and keeps the record an auditor will ask for.",
+      "shown_by": [
+        "27",
+        "loandesk"
+      ]
+    },
+    {
+      "piece": "Guardrails",
+      "needs": "Checks outside the model, before and after it acts.",
+      "why": "The model can be wrong, or be steered by text hidden in a document.",
+      "shown_by": [
+        "20",
+        "lab",
+        "loandesk"
+      ],
+      "gap": "Not yet reliable: on the foundation's newest fresh test, one attack got through, a question answered with a neighbouring policy's rule."
+    },
+    {
+      "piece": "Human in the loop",
+      "needs": "Named decisions reserved for a person, with the evidence shown to them.",
+      "why": "Accountability for a decision stays with people, not software.",
+      "shown_by": [
+        "27",
+        "loandesk"
+      ]
+    },
+    {
+      "piece": "Evals",
+      "needs": "Fixed test cases, graded the same way every time, with a final set kept unseen until the end.",
+      "why": "Without them nobody can tell whether a change helped or hurt.",
+      "shown_by": [
+        "47",
+        "lab",
+        "loandesk"
+      ]
+    },
+    {
+      "piece": "Monitoring and governance",
+      "needs": "An inventory of systems, logs, drift and incident tracking, and approval for changes.",
+      "why": "Behaviour shifts after launch, and someone must notice and answer for it.",
+      "shown_by": [
+        "02",
+        "05",
+        "09",
+        "19"
+      ],
+      "gap": "Shown on synthetic data in separate projects; not yet wired into the foundation or the loan desk."
+    }
+  ],
   "schema": "catalog/schema.md",
   "repository": "https://github.com/Vj-shipped-anyway/ai-pm-portfolio",
   "verification_run": {

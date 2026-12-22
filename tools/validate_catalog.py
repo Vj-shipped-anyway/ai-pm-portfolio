@@ -126,12 +126,34 @@ def check_stat(iid: str, st: dict, p: dict) -> None:
             fail("featured", f"featured {iid}: stat {k} types a number")
 
 
-def check_featured(fp: dict, by_id: dict) -> None:
+def check_featured(fp: dict, by_id: dict, data_journeys: list = ()) -> None:
     seen = set()
     entries = [("about", fp.get("about") or ""), ("opening", (fp.get("opening") or "").replace("{projects}", "")),
                ("next build", " ".join(str(v) for v in (fp.get("next_build") or {}).values()))]
     if fp.get("opening") and "{projects}" not in fp["opening"]:
         fail("featured", "featured opening: name the project count as {projects}, not by hand")
+    risks = {"low", "medium", "high"}
+    for j in data_journeys:
+        for k in ("goal", "customer"):
+            if not (j.get(k) or "").strip():
+                fail("journeys", f"journey missing {k}")
+            entries.append(("journey", j.get(k) or ""))
+        for st in j.get("steps") or []:
+            if st.get("risk") not in risks:
+                fail("journeys", f"step {st.get('name')!r}: risk must be low, medium or high")
+            b = st.get("built")
+            if b and str(b) not in by_id:
+                fail("journeys", f"step {st.get('name')!r}: built names unknown project {b}")
+            for k in ("name", "today", "pain", "ai_fit", "risk_why"):
+                if not (st.get(k) or "").strip():
+                    fail("journeys", f"step {st.get('name')!r}: no {k}")
+                entries.append(("journey", st.get(k) or ""))
+            for c in st.get("checks") or []:
+                entries.append(("journey", (c.get("item") or "") + " " + (c.get("why") or "")))
+    for r in fp.get("roles") or []:
+        entries.append(("roles", (r.get("who") or "") + " " + (r.get("does") or "")))
+    if fp.get("thread"):
+        entries.append(("thread", fp["thread"]))
     for it in fp.get("items", []):
         iid = str(it.get("id"))
         if iid not in by_id:
@@ -144,7 +166,25 @@ def check_featured(fp: dict, by_id: dict) -> None:
         for k in ("process", "built", "map_label"):
             if it.get(k):
                 entries.append((iid, it[k]))
-        for k in ("should", "breaks", "fix"):
+        ex = it.get("example")
+        if ex and iid in by_id:
+            readme = (ROOT / by_id[iid]["slug"] / "README.md").read_text(encoding="utf-8") if (ROOT / by_id[iid]["slug"] / "README.md").exists() else ""
+            have = set(re.findall(r"\d[\d,.]*\d|\d", readme))
+            for tok in re.findall(r"\d[\d,.]*\d|\d", ex):
+                if tok not in have:
+                    fail("featured", f"featured {iid}: example number {tok} does not appear in the project's README")
+        if not (it.get("question") or "").strip():
+            fail("featured", f"featured {iid}: no question")
+        entries.append((iid, it.get("question") or ""))
+        for c in it.get("concepts") or []:
+            entries.append((iid, (c.get("term") or "") + " " + (c.get("plain") or "")))
+        for c in it.get("reviewed") or []:
+            entries.append((iid, (c.get("item") or "") + " " + (c.get("why") or "")))
+        for k in ("promise", "ai_here"):
+            if not (it.get(k) or "").strip():
+                fail("featured", f"featured {iid}: no {k}")
+            entries.append((iid, it.get(k) or ""))
+        for k in ("then", "breaks", "fix"):
             v = (it.get("flow") or {}).get(k)
             if not (v or "").strip():
                 fail("featured", f"featured {iid}: flow has no {k}")
@@ -227,7 +267,57 @@ def main() -> int:
         if p["inference"] == "unclassified":
             fail("inference", f"{pid}: model client found in code; classify by hand")
 
-    check_featured(data.get("featured_path", {}), by_id)
+    check_featured(data.get("featured_path", {}), by_id, data.get("journeys") or [])
+    gpath = ROOT / "catalog" / "bank_guide.json"
+    if gpath.exists():
+        # Sourced content from the bank thread. Numbers are allowed only in a labelled worked example and its method;
+        # every step names known projects and resolvable sources.
+        guide = json.loads(gpath.read_text(encoding="utf-8"))
+        srcs = guide.get("sources") or {}
+        for gl in guide.get("goals") or []:
+            nar = gl.get("narrative") or {}
+            if (nar.get("example") or {}).get("text") and not (nar["example"].get("label") or "").strip():
+                fail("guide", f"goal {gl.get('id')}: worked example has no label")
+            for st in (gl.get("steps") or []) + (gl.get("helpers") or []):
+                name = st.get("step") or st.get("name")
+                if st.get("risk") not in ("low", "medium", "high"):
+                    fail("guide", f"{name}: risk must be low, medium or high")
+                for ref in (st.get("built") or {}).get("projects") or []:
+                    if str(ref) != "blindspot" and str(ref) not in by_id:
+                        fail("guide", f"{name}: unknown project {ref}")
+                for x in st.get("sources") or []:
+                    if x not in srcs:
+                        fail("guide", f"{name}: source {x} not listed")
+                texts = [st.get(k) or "" for k in ("step", "name", "who_today", "pain", "ai_fit", "what", "risk_reason")]
+                texts += [c.get(k) or "" for c in st.get("checks") or [] for k in ("what", "why", "comes_from")]
+                for t in texts:
+                    if re.search(r"\d", t):
+                        fail("guide", f"{name}: numeral outside a worked example: {t[:60]!r}")
+        # The whole-bank landscape: every place a goal claims exists, sources resolve, and no figures are quoted
+        # (the earnings source is dated, so its numbers must not appear as current).
+        land = guide.get("landscape") or {}
+        known = {b.get("id") for b in (land.get("bank") or []) + (land.get("lending") or []) + (land.get("payments") or []) + (land.get("deposits") or [])}
+        for gl in guide.get("goals") or []:
+            for x in gl.get("place") or []:
+                if land and x not in known:
+                    fail("guide", f"goal {gl.get('id')}: unknown place {x}")
+        for x in land.get("sources") or []:
+            if x not in srcs:
+                fail("guide", f"landscape: source {x} not listed")
+        for b in (land.get("bank") or []) + (land.get("lending") or []) + (land.get("payments") or []) + (land.get("deposits") or []):
+            for k in ("name", "does", "earns", "wrong", "from", "backup", "speed", "undo"):
+                if re.search(r"\d", b.get(k) or ""):
+                    fail("guide", f"landscape {b.get('id')}: numeral in {k}")
+    for piece in data.get("ecosystem") or []:
+        for k in ("piece", "needs", "why"):
+            if not (piece.get(k) or "").strip():
+                fail("ecosystem", f"ecosystem piece missing {k}")
+        for ref in piece.get("shown_by") or []:
+            if ref not in ("lab", "loandesk") and ref not in by_id:
+                fail("ecosystem", f"ecosystem {piece.get('piece')!r}: unknown reference {ref}")
+        text = " ".join(str(piece.get(k) or "") for k in ("piece", "needs", "why", "gap"))
+        if re.search(r"\d", text):
+            fail("ecosystem", f"ecosystem {piece.get('piece')!r}: hand-typed number")
     lab = data.get("lab")
     if lab:
         # The in-progress section is dated, sourced prose about work outside the catalog. It must say it is

@@ -1,0 +1,2148 @@
+{
+ "version": "draft 7, made-up property loan example, landscape and five goals, after review by three models, 22 December 2026",
+ "note": "Main checks come from the listed sources. How the steps are split up, who usually does them and some smaller checks are general banking practice, written in our own words. Risk levels and AI ideas are this project's judgement, not a regulator's rating. No savings figures are claimed. US model-risk guidance issued in 2026 leaves generative and agentic AI outside its scope, so each bank has to set its own checks (see occ-mrm).",
+ "risk_scale": {
+  "low": "Nothing moves and no customer is judged. A person sees the output, or it can be undone.",
+  "medium": "It feeds a decision or a correction, so a person must check it before anyone relies on it.",
+  "high": "It moves money, decides about a customer, or cannot be undone. A person or a fixed rule does it, not AI."
+ },
+ "goals": [
+  {
+   "id": "send-a-payment",
+   "goal": "I need to pay a supplier today, and it has to arrive.",
+   "kind": "A business wire transfer inside the United States. Other payment types follow other rules.",
+   "steps": [
+    {
+     "step": "Take the instruction",
+     "who_today": "The customer types it online, or branch or phone staff take it down.",
+     "pain": "A missing or mistyped detail is cheap to fix here and slow to fix later.",
+     "ai_fit": "Point out what is missing or malformed before the customer sends it.",
+     "risk": "low",
+     "risk_reason": "The customer sees and confirms every detail, and nothing has moved yet.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "36"
+      ],
+      "note": "Project 36 finds missing and malformed fields with fixed rules, not a model. Letting a model read an invoice would be medium risk, because a false account number could enter there."
+     },
+     "checks": [
+      {
+       "what": "Payee name and account number",
+       "why": "They decide who gets the money.",
+       "comes_from": "The customer's instruction"
+      },
+      {
+       "what": "Receiving bank",
+       "why": "A wrong bank code sends the payment astray or gets it rejected.",
+       "comes_from": "The instruction, checked against a bank directory"
+      },
+      {
+       "what": "Amount, date and cutoff time",
+       "why": "A payment entered after the cutoff goes the next business day.",
+       "comes_from": "The instruction and the bank's calendar"
+      },
+      {
+       "what": "Sender's name and address",
+       "why": "The bank must keep them on record for larger transfers.",
+       "comes_from": "The bank's own customer record"
+      }
+     ],
+     "sources": [
+      "travel",
+      "fed-core"
+     ]
+    },
+    {
+     "step": "Make sure it is really the customer",
+     "who_today": "Front-line staff follow the security steps agreed with the customer, which can include calling back.",
+     "pain": "A criminal's email with new bank details can fool the customer, who then confirms the false payment honestly.",
+     "ai_fit": "Point out what is unusual, such as changed bank details, so staff ask how the customer verified them.",
+     "risk": "medium",
+     "risk_reason": "A missed warning can let a fraud through, so it may add a check but never remove one.",
+     "built": {
+      "status": "an idea",
+      "projects": [],
+      "note": ""
+     },
+     "checks": [
+      {
+       "what": "Login or caller identity",
+       "why": "A stolen login looks like a real customer.",
+       "comes_from": "The bank's sign-in and call records"
+      },
+      {
+       "what": "Callback to a number already on file",
+       "why": "A number in the email may belong to the criminal.",
+       "comes_from": "The customer record, never the message itself"
+      },
+      {
+       "what": "New payee or changed bank details",
+       "why": "The payee's bank may go by the account number alone, so a right name proves little.",
+       "comes_from": "Past payments from this customer"
+      },
+      {
+       "what": "How the customer verified the change",
+       "why": "Only a call to the supplier on a known number catches a false email.",
+       "comes_from": "The customer"
+      }
+     ],
+     "sources": [
+      "fdic-wires",
+      "ic3",
+      "ucc"
+     ]
+    },
+    {
+     "step": "Check authority, limits and money",
+     "who_today": "The payment system applies the limits, and someone with authority approves anything above them.",
+     "pain": "Limits in the system can drift away from the written policy.",
+     "ai_fit": "None. A fixed rule gives the same answer every time and can be proved.",
+     "risk": "high",
+     "risk_reason": "A guess in place of a limit could pay out money nobody approved.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "30"
+      ],
+      "note": "Project 30 checks authority to pay with fixed rules, on made-up data."
+     },
+     "checks": [
+      {
+       "what": "Who may approve this payment",
+       "why": "Not everyone at the customer may move money.",
+       "comes_from": "The signed account agreement"
+      },
+      {
+       "what": "Payment and daily limits",
+       "why": "They cap the damage from one mistake or one fraud.",
+       "comes_from": "The bank's limit settings, compared with policy"
+      },
+      {
+       "what": "Money available in the account",
+       "why": "A payment without cover becomes an unplanned loan.",
+       "comes_from": "The account balance"
+      }
+     ],
+     "sources": [
+      "fdic-wires",
+      "fed-core"
+     ]
+    },
+    {
+     "step": "Screen the names",
+     "who_today": "Software compares names with the sanctions list, and a compliance analyst looks at each possible match.",
+     "pain": "Many alerts are only a similar name, and each one still needs a careful look.",
+     "ai_fit": "Lay the records side by side and draft the case note for the analyst.",
+     "risk": "medium",
+     "risk_reason": "It only prepares the comparison. People clear it, escalate it, or stop the payment and report it.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "76"
+      ],
+      "note": "Project 76 measures missed names and false alerts at each matching threshold. Drafting the note is an idea."
+     },
+     "checks": [
+      {
+       "what": "Every party against the sanctions list",
+       "why": "Paying a listed person can break the law.",
+       "comes_from": "The Treasury's published list"
+      },
+      {
+       "what": "Address, country and birth date",
+       "why": "They separate a true match from a shared name.",
+       "comes_from": "The payment, the customer record and the list entry"
+      },
+      {
+       "what": "Whether a true match was reported",
+       "why": "Blocked and rejected payments have to be reported to the Treasury on a deadline.",
+       "comes_from": "The compliance case record"
+      }
+     ],
+     "sources": [
+      "ofac",
+      "ofac48",
+      "ofac49"
+     ]
+    },
+    {
+     "step": "Repair what is broken",
+     "who_today": "A payments specialist finds the right detail and corrects the message.",
+     "pain": "The payment waits in a queue while someone hunts for one missing field.",
+     "ai_fit": "Suggest a fix for format slips and bank codes, show the source, and hold it for approval. A payee or account change goes back to the customer.",
+     "risk": "medium",
+     "risk_reason": "A wrong fix can misdirect money, so a person approves it and the name and limit checks run again.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "36",
+       "27"
+      ],
+      "note": "Project 27 is the approval hold and project 36 is the repair. Project 27 uses a stand-in for the model, and project 36 uses fixed rules only. Both run on made-up payments."
+     },
+     "checks": [
+      {
+       "what": "The field that failed",
+       "why": "It shows whether this is a typing slip or a real problem.",
+       "comes_from": "The rejection message"
+      },
+      {
+       "what": "Original instruction",
+       "why": "The fix must match what the customer asked for.",
+       "comes_from": "The customer's order"
+      },
+      {
+       "what": "Bank directory entry",
+       "why": "It confirms the code belongs to the bank that was named.",
+       "comes_from": "A bank reference table"
+      },
+      {
+       "what": "Whether payee or account would change",
+       "why": "Only the customer can change who gets paid.",
+       "comes_from": "The original order against the proposed fix"
+      }
+     ],
+     "sources": [
+      "fed-core",
+      "fdic-wires"
+     ]
+    },
+    {
+     "step": "Release the money",
+     "who_today": "A second person approves it, at the bank or at the customer. Many online payments within limits then go without bank staff.",
+     "pain": "Once it goes, the bank can ask for it back but cannot take it back.",
+     "ai_fit": "None. Release follows an approval or a fixed limit, never an AI decision.",
+     "risk": "high",
+     "risk_reason": "The payment is final, so a mistake cannot be undone by the bank alone.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "27"
+      ],
+      "note": "Project 27 blocks every resubmission that has no recorded approval."
+     },
+     "checks": [
+      {
+       "what": "Entered details against the original order",
+       "why": "This is the last chance to catch a slip.",
+       "comes_from": "The order and the payment message"
+      },
+      {
+       "what": "A different person approved it",
+       "why": "No one should be able to send money alone.",
+       "comes_from": "The approval record"
+      },
+      {
+       "what": "Every earlier check is closed",
+       "why": "An open alert must not be overtaken by a deadline.",
+       "comes_from": "The case record"
+      }
+     ],
+     "sources": [
+      "fdic-wires",
+      "fed-core"
+     ]
+    },
+    {
+     "step": "Confirm, answer and balance the books",
+     "who_today": "Operations matches the payment to independent records, and service staff answer the customer.",
+     "pain": "Where is my payment is a simple question that takes several systems to answer.",
+     "ai_fit": "Draft the status reply from the payment record.",
+     "risk": "low",
+     "risk_reason": "It moves no money, and staff check the reply against the record before it goes.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "57"
+      ],
+      "note": "Project 57 matches ledger lines with fixed rules and shows its evidence. Drafting the reply is an idea."
+     },
+     "checks": [
+      {
+       "what": "Bank's record against the network's record",
+       "why": "A gap means a lost, repeated or false payment.",
+       "comes_from": "Records kept outside the system that sent it"
+      },
+      {
+       "what": "Payment status",
+       "why": "It is what the customer wants to know.",
+       "comes_from": "The payment system"
+      },
+      {
+       "what": "Unmatched items and their age",
+       "why": "Old unexplained items can hide errors or fraud.",
+       "comes_from": "The reconciliation report"
+      }
+     ],
+     "sources": [
+      "fdic-wires"
+     ]
+    }
+   ],
+   "helpers": [
+    {
+     "name": "Staff assistant for the payments rulebook",
+     "what": "Staff ask a question and get the passage from the rulebook, limited to documents they may read.",
+     "risk": "low",
+     "risk_reason": "Staff read the source passage themselves, and the assistant changes nothing.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "20"
+      ],
+      "note": "Project 20 shows the access control on a made-up document set. It is not payments-only."
+     }
+    },
+    {
+     "name": "Changing the model behind the assistant",
+     "what": "Before a new model replaces the old one, compare cost, speed and weak spots, then a person decides.",
+     "risk": "medium",
+     "risk_reason": "A better average can hide a worse result on the questions that matter.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "47"
+      ],
+      "note": "Project 47 writes the go or no-go brief from recorded results. It is not payments-only."
+     }
+    }
+   ],
+   "start_here": [
+    "Take the instruction",
+    "Confirm, answer and balance the books",
+    "Staff assistant for the payments rulebook"
+   ],
+   "narrative": {
+    "question": "Is this really what the customer wants, and will the money reach the right account?",
+    "why_hard": "A payment can pass the usual checks and still go to a fraudster.",
+    "example": {
+     "label": "Illustrative example, not a real payment",
+     "text": "A company pays its usual supplier $48,200. The payee name is right, $310,000 is in the account, and the limit is $50,000. The name is not on the sanctions list and the message is complete. All five checks pass. But the account number arrived by email this morning and differs from the one used the last twelve times. Released, the money is final. Before release, someone at the company has to call the supplier on a number they already had. A call from the bank to its own customer is not enough, because the customer believes the email."
+    },
+    "solution": "Let AI do the reading, comparing and drafting. Let fixed rules hold the limits. Let a person clear names, approve fixes and release the money."
+   },
+   "ai_concepts": [
+    {
+     "concept": "Guardrail",
+     "plain": "A rule in ordinary code that the AI cannot change.",
+     "where": "Check authority, limits and money",
+     "why_needed": "Limits stay in fixed rules, outside the AI.",
+     "status": "project 30, made-up data"
+    },
+    {
+     "concept": "Human in the loop",
+     "plain": "A person who can say no, at the point where it matters.",
+     "where": "Release the money",
+     "why_needed": "A final payment needs a second person, and the fix waits until they approve.",
+     "status": "project 27, made-up data"
+    },
+    {
+     "concept": "Least access",
+     "plain": "The AI may open only what the person asking may open.",
+     "where": "Staff assistant for the payments rulebook",
+     "why_needed": "Otherwise the assistant becomes a way round the bank's own permissions.",
+     "status": "project 20, made-up data"
+    },
+    {
+     "concept": "Prompt injection defence",
+     "plain": "Treating words inside a document as content, never as orders.",
+     "where": "Take the instruction",
+     "why_needed": "An invoice could carry hidden text telling the AI to change the account.",
+     "status": "project 38 tests a gateway's rules, made-up data"
+    },
+    {
+     "concept": "Evals",
+     "plain": "Scoring the AI on cases where the answer is known, before trusting it.",
+     "where": "Screen the names",
+     "why_needed": "Missed names and false alerts must both be counted.",
+     "status": "project 76, made-up data"
+    },
+    {
+     "concept": "Audit trail",
+     "plain": "A record of what was proposed, by what, and who approved it.",
+     "where": "Repair what is broken",
+     "why_needed": "Someone must be able to replay the decision later.",
+     "status": "projects 27 and 34, made-up data"
+    }
+   ],
+   "place": [
+    "payments",
+    "wire"
+   ]
+  },
+  {
+   "id": "renew-a-property-loan",
+   "goal": "My building's loan falls due next year, and I need a new one to pay it off.",
+   "kind": "A commercial property loan with a large final payment. These steps describe a bank deciding whether to renew or replace a loan. The real loans we tested on sit in investor pools instead, where a servicer collects payments and handles extensions. The question about the building is the same; the people deciding are not.",
+   "steps": [
+    {
+     "step": "Notice it in time",
+     "who_today": "The relationship manager keeps the due dates and starts the conversation.",
+     "pain": "The date is known for years, but the hard question can still be asked too late.",
+     "ai_fit": "None needed to find the date. Simple arithmetic can rank which loans to open first.",
+     "risk": "low",
+     "risk_reason": "It only orders a reading list, and every loan is still reviewed.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "blindspot"
+      ],
+      "note": "The loan desk's view of loans falling due does this, using income that is out of date, and says so."
+     },
+     "checks": [
+      {
+       "what": "Due date and final payment",
+       "why": "They set the deadline and the size of the problem.",
+       "comes_from": "The loan agreement",
+       "in_our_loan_data": [
+        "in the data"
+       ]
+      },
+      {
+       "what": "Payment record",
+       "why": "Late payments matter, but a loan can be paid up until the day the full debt is due.",
+       "comes_from": "The bank's loan system",
+       "in_our_loan_data": [
+        "in the data"
+       ]
+      },
+      {
+       "what": "Right to extend",
+       "why": "It can turn a deadline into a choice.",
+       "comes_from": "The loan agreement",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      }
+     ],
+     "sources": [
+      "occ-refi",
+      "review"
+     ]
+    },
+    {
+     "step": "Collect the file",
+     "who_today": "The relationship manager asks the owner for papers, and a credit analyst chases what is missing.",
+     "pain": "Papers arrive late, or they describe last year's building.",
+     "ai_fit": "Sort the papers, list what is missing or out of date, and draft the request to the owner.",
+     "risk": "low",
+     "risk_reason": "An analyst checks the list, and asking for a paper twice does little harm.",
+     "built": {
+      "status": "an idea",
+      "projects": [],
+      "note": ""
+     },
+     "checks": [
+      {
+       "what": "Operating statements",
+       "why": "They show what the building earns and what it costs to run.",
+       "comes_from": "The owner",
+       "in_our_loan_data": [
+        "partly"
+       ]
+      },
+      {
+       "what": "Rent roll",
+       "why": "It lists who pays, how much, and when each lease ends.",
+       "comes_from": "The owner",
+       "in_our_loan_data": [
+        "partly"
+       ]
+      },
+      {
+       "what": "Income tax returns",
+       "why": "They test whether the rent income claimed is real.",
+       "comes_from": "The owner",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      },
+      {
+       "what": "Owner's and guarantor's finances",
+       "why": "They show who could add money if the new loan falls short.",
+       "comes_from": "The owner and any guarantor",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      },
+      {
+       "what": "Property inspection",
+       "why": "A tired building needs money before it earns more.",
+       "comes_from": "The bank's inspector",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      },
+      {
+       "what": "Environmental check",
+       "why": "Pollution can cost more than the building is worth.",
+       "comes_from": "A specialist's report",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      }
+     ],
+     "sources": [
+      "fdic-cre",
+      "cre-policy"
+     ]
+    },
+    {
+     "step": "Put the numbers in one table",
+     "who_today": "A credit analyst copies figures from the statements into the bank's standard layout.",
+     "pain": "Every owner's statement looks different, and copying slips are easy to miss.",
+     "ai_fit": "Pull each figure out, with the page it came from, for the analyst to confirm.",
+     "risk": "medium",
+     "risk_reason": "One wrong figure flows into every later test, so the analyst confirms them.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "77"
+      ],
+      "note": "Project 77 tests extraction on made-up statements. The loan desk does not read statements; it starts from filed figures."
+     },
+     "checks": [
+      {
+       "what": "Rent and other income",
+       "why": "It is the money that repays the loan.",
+       "comes_from": "Operating statements and rent roll",
+       "in_our_loan_data": [
+        "partly"
+       ]
+      },
+      {
+       "what": "Running costs",
+       "why": "They come out before the lender is paid.",
+       "comes_from": "Operating statements",
+       "in_our_loan_data": [
+        "partly"
+       ]
+      },
+      {
+       "what": "Income over time",
+       "why": "A slow fall matters more than one good year.",
+       "comes_from": "Several years of statements",
+       "in_our_loan_data": [
+        "in the data"
+       ]
+      },
+      {
+       "what": "Unusual one-time items",
+       "why": "They can make a weak year look strong.",
+       "comes_from": "Notes to the statements",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      }
+     ],
+     "sources": [
+      "fdic-cre",
+      "cre-policy"
+     ]
+    },
+    {
+     "step": "Test the new loan",
+     "who_today": "A credit analyst works out how much a new lender would lend today.",
+     "pain": "A loan made when rates were low may not be replaceable at today's rate.",
+     "ai_fit": "None. The formula is fixed, so code runs the same sum each time.",
+     "risk": "medium",
+     "risk_reason": "The sum is safe to automate, but it feeds the decision and wrong inputs give a neat wrong answer.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "blindspot"
+      ],
+      "note": "The loan desk's code does this. Claude can ask for a rerun but never does the sum."
+     },
+     "checks": [
+      {
+       "what": "Income against new loan payments",
+       "why": "It shows whether the building can carry the new loan.",
+       "comes_from": "Worked out from income and today's rate",
+       "in_our_loan_data": [
+        "in the data"
+       ]
+      },
+      {
+       "what": "Debt against property value",
+       "why": "It shows what is left for the lender if the building is sold.",
+       "comes_from": "Worked out from the debt and the appraisal",
+       "in_our_loan_data": [
+        "in the data"
+       ]
+      },
+      {
+       "what": "Today's rate on similar loans",
+       "why": "A higher rate shrinks the loan the same income supports.",
+       "comes_from": "Recent market loans",
+       "in_our_loan_data": [
+        "in the data"
+       ]
+      },
+      {
+       "what": "Appraisal, its date and who ordered it",
+       "why": "An old value describes an old market, and the lender must order it, not the owner.",
+       "comes_from": "The appraisal report",
+       "in_our_loan_data": [
+        "partly"
+       ]
+      },
+      {
+       "what": "Result if income falls or rates rise",
+       "why": "It shows how thin the margin is.",
+       "comes_from": "The same sum with worse inputs",
+       "in_our_loan_data": [
+        "in the data"
+       ]
+      }
+     ],
+     "sources": [
+      "occ-refi",
+      "fdic-cre",
+      "appraisal"
+     ]
+    },
+    {
+     "step": "Weigh the tenants, market and owner",
+     "who_today": "A credit analyst weighs the tenants, the market and the owner, then writes the case.",
+     "pain": "A pass on paper can hide one large tenant about to leave.",
+     "ai_fit": "Claude argues both sides from the filed figures, asks for reruns, and names what is missing.",
+     "risk": "medium",
+     "risk_reason": "It could sway a big decision, so every figure is traceable and an analyst makes the case. Some banks keep this kind of AI out of lending altogether.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "blindspot",
+       "51"
+      ],
+      "note": "The loan desk does this on real filed loans. Project 51 ties each figure in a memo to its source, on made-up data."
+     },
+     "checks": [
+      {
+       "what": "Largest tenants and lease end dates",
+       "why": "If a big tenant leaves, the income leaves too.",
+       "comes_from": "Rent roll and leases",
+       "in_our_loan_data": [
+        "partly"
+       ]
+      },
+      {
+       "what": "Empty space and the cost of filling it",
+       "why": "New tenants often want work done and brokers want paying.",
+       "comes_from": "Rent roll and leasing budget",
+       "in_our_loan_data": [
+        "partly"
+       ]
+      },
+      {
+       "what": "Late rent from major tenants",
+       "why": "It is often the first sign of trouble.",
+       "comes_from": "The owner's records",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      },
+      {
+       "what": "Local rents and vacancy",
+       "why": "They show whether empty space can be let again, and at what rent.",
+       "comes_from": "Market reports and the appraiser",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      },
+      {
+       "what": "Flood zone",
+       "why": "The building may need flood insurance for the loan to be renewed.",
+       "comes_from": "The government flood map",
+       "in_our_loan_data": [
+        "in the data"
+       ]
+      },
+      {
+       "what": "Other debt on the property",
+       "why": "Another lender may have to be repaid as well.",
+       "comes_from": "The owner and public records",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      }
+     ],
+     "sources": [
+      "cre-policy",
+      "fdic-cre",
+      "gao"
+     ]
+    },
+    {
+     "step": "Decide",
+     "who_today": "A credit officer or committee, independent of the person who brought the loan, says yes, no or change the terms.",
+     "pain": "The lending officer often sees trouble first, but may also be the least keen to call it.",
+     "ai_fit": "None. The decision stays with people.",
+     "risk": "high",
+     "risk_reason": "It commits the bank's money and can cost an owner the building.",
+     "built": {
+      "status": "stays with a person",
+      "projects": [],
+      "note": "The loan desk gives no approval, rating or price."
+     },
+     "checks": [
+      {
+       "what": "The written case, for and against",
+       "why": "The decision maker must see the weak points, not only the pitch.",
+       "comes_from": "The analyst's memo",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      },
+      {
+       "what": "Exceptions to bank policy",
+       "why": "A broken rule should be a choice, not an accident.",
+       "comes_from": "The bank's lending policy",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      },
+      {
+       "what": "How much the bank already lends this way",
+       "why": "Too much of one kind of loan was a factor in past bank failures.",
+       "comes_from": "The bank's portfolio report",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      },
+      {
+       "what": "Conditions to attach",
+       "why": "More cash from the owner or a shorter term can make a weak loan workable.",
+       "comes_from": "The analyst and the credit officer",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      }
+     ],
+     "sources": [
+      "occ-lend",
+      "oig"
+     ]
+    },
+    {
+     "step": "Independent loan review",
+     "who_today": "A separate review team rereads important loans, typically each year or at renewal.",
+     "pain": "Relying on the lender alone to report trouble leaves a gap.",
+     "ai_fit": "Compare each new filing with the last one and flag what changed for the reviewer.",
+     "risk": "medium",
+     "risk_reason": "Reviewers may trust a loan because nothing was flagged, so the normal sample is still read in full.",
+     "built": {
+      "status": "an idea",
+      "projects": [],
+      "note": ""
+     },
+     "checks": [
+      {
+       "what": "What has changed since the last review",
+       "why": "Trouble usually arrives in small steps.",
+       "comes_from": "New statements against old ones",
+       "in_our_loan_data": [
+        "partly"
+       ]
+      },
+      {
+       "what": "Whether the bank's risk grade still fits",
+       "why": "A stale grade hides a problem loan.",
+       "comes_from": "The bank's own grading record",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      },
+      {
+       "what": "Whether the file is complete",
+       "why": "A missing paper can mean a missed warning.",
+       "comes_from": "The loan file",
+       "in_our_loan_data": [
+        "missing"
+       ]
+      }
+     ],
+     "sources": [
+      "review"
+     ]
+    }
+   ],
+   "helpers": [],
+   "start_here": [
+    "Collect the file",
+    "Notice it in time"
+   ],
+   "data_note": "What Claude saw on the desk: filed totals for income, one occupancy figure, the largest tenant's share and lease end, one property value with its date, the payment record and a flood map result. It did not see leases, a full rent roll, the owner's finances, an inspection or local market data.",
+   "narrative": {
+    "question": "Can this loan be repaid or replaced on its due date, and what does the lender lose if it cannot?",
+    "why_hard": "Each number can look fine alone. The hard part is judging them together, before the date arrives.",
+    "example": {
+     "label": "Made-up loan, written to behave like real ones",
+     "text": "An office building owes $60M at 3.6%. It earns $5.9M a year, about 2.75 times its payments, which cover interest only. It is paid up and valued at $104M, though that value is four years old. But a new loan costs about 6.7%, and at that rate a lender would offer about $61M. That is less than 2% more than the debt, and the income report before the latest one showed only $5.4M, which would support about $56M. One tenant fills 33% of the space and its lease ends 14 months after the loan is due. The sum says yes, just. A careful office lender would already want more room. Claude, given the same file, said not on time. The loan is made up, so nobody can say who was right. Real loans are used only for scoring, as counts, because one can be traced from its figures."
+    },
+    "solution": "Code does the sum. Claude questions it and argues both sides. The page prints every figure, so an invented number is flagged, though Claude can still misread a right one. A person makes the call.",
+    "honesty": "The loan above is made up because it shows the point. On ten real loans in a recorded set, Claude got eight right, and called two repaid that were not. Saying repaid every time would have got six. In the larger blind test it did not clearly beat a simple ratio. For the real loans the ending was hidden and no names or places were given, but we cannot fully rule out that a model had read about a loan.",
+    "method": "New loan sized so income is 1.25 times its payments, repaid over 30 years, and no more than 75% of value. Those are common settings, not regulation."
+   },
+   "ai_concepts": [
+    {
+     "concept": "Context",
+     "plain": "What the AI is given to read.",
+     "where": "Weigh the tenants, market and owner",
+     "why_needed": "It can only judge what is in front of it, so the page also lists what is missing.",
+     "status": "on the desk today"
+    },
+    {
+     "concept": "Tools",
+     "plain": "What the AI may do, beyond writing.",
+     "where": "Weigh the tenants, market and owner",
+     "why_needed": "Claude may rerun the sum, look up how earlier loans ended, and read lending guidance. Nothing else.",
+     "status": "on the desk today"
+    },
+    {
+     "concept": "Harness",
+     "plain": "The ordinary code around the AI that feeds it, runs its tools and checks what comes back.",
+     "where": "Test the new loan",
+     "why_needed": "The sum must be right every time, so code does it and Claude asks for it.",
+     "status": "on the desk today"
+    },
+    {
+     "concept": "Guardrail",
+     "plain": "A rule in ordinary code that the AI cannot change.",
+     "where": "Weigh the tenants, market and owner",
+     "why_needed": "Claude points at a figure and the page prints it. A number it types itself turns red. A right figure can still sit in a wrong argument.",
+     "status": "on the desk today"
+    },
+    {
+     "concept": "Human in the loop",
+     "plain": "A person who can say no, at the point where it matters.",
+     "where": "Decide",
+     "why_needed": "On the desk you make your own call before seeing Claude's recorded one. In a bank this would be the credit officer.",
+     "status": "on the desk today"
+    },
+    {
+     "concept": "Evals",
+     "plain": "Scoring the AI on cases where the answer is known, before trusting it.",
+     "where": "Independent loan review",
+     "why_needed": "Claude was scored on past loans with the ending hidden. The result was promising and not proven.",
+     "status": "on the desk today"
+    },
+    {
+     "concept": "Model council",
+     "plain": "Asking several models and comparing.",
+     "where": "Weigh the tenants, market and owner",
+     "why_needed": "Tested here: the three together did not beat the best one, so the desk uses one.",
+     "status": "on the desk today"
+    },
+    {
+     "concept": "Monitoring",
+     "plain": "Watching results after launch, since a good test can go stale.",
+     "where": "Independent loan review",
+     "why_needed": "A bank would need it. The desk does not have it.",
+     "status": "not built"
+    }
+   ],
+   "place": [
+    "lending",
+    "property"
+   ]
+  },
+  {
+   "id": "open-an-account",
+   "goal": "I run a small company and I need a business account so I can get paid.",
+   "kind": "A first checking account for a small company. A personal account skips the owner checks.",
+   "steps": [
+    {
+     "step": "Take the application",
+     "who_today": "The owner fills in a form online, or a banker helps in the branch.",
+     "pain": "People give up when they are asked for the same thing more than once.",
+     "ai_fit": "Answer questions about the form from the bank's own guidance, and hand over to a banker when unsure.",
+     "risk": "low",
+     "risk_reason": "It explains the form and decides nothing, and it must say so when it does not know.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "69"
+      ],
+      "note": "Project 69 is a fixed-rule gate that holds back unsupported answers, tested on made-up questions."
+     },
+     "checks": [
+      {
+       "what": "Company name, address and tax number",
+       "why": "The law requires them before the account opens.",
+       "comes_from": "The application"
+      },
+      {
+       "what": "What the company does",
+       "why": "It tells the bank what normal activity should look like.",
+       "comes_from": "The owner"
+      },
+      {
+       "what": "Expected payments in and out",
+       "why": "A later surprise can only be spotted against an expectation.",
+       "comes_from": "The owner"
+      }
+     ],
+     "sources": [
+      "cip",
+      "gao"
+     ]
+    },
+    {
+     "step": "Check the company is real",
+     "who_today": "An onboarding specialist reads the formation papers and looks the company up.",
+     "pain": "Filings differ by state, and names are often written in more than one way.",
+     "ai_fit": "Pull the key facts out of the filing and show the line each one came from.",
+     "risk": "medium",
+     "risk_reason": "A misread line puts the wrong facts on file, so a person confirms each one.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "68"
+      ],
+      "note": "Project 68 checks a model's reading against the filing with fixed rules. It does not read the filing itself."
+     },
+     "checks": [
+      {
+       "what": "Formation papers",
+       "why": "They show the company was formed. The state register shows whether it is still active.",
+       "comes_from": "The company, compared with the state register"
+      },
+      {
+       "what": "Name on every paper",
+       "why": "A mismatch may be a typing slip or a different company.",
+       "comes_from": "Application, filing and tax papers"
+      }
+     ],
+     "sources": [
+      "ffiec-cip"
+     ]
+    },
+    {
+     "step": "Find the people behind it",
+     "who_today": "The specialist records who controls the company and who owns a large share of it.",
+     "pain": "Ownership can run through other companies, so the real owner is easy to miss.",
+     "ai_fit": "Draft an ownership chart from the owner's statement and the ownership papers, and point out gaps.",
+     "risk": "medium",
+     "risk_reason": "Hidden owners are the reason for this check, so a person confirms the chart.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "68"
+      ],
+      "note": "Project 68 flags most planted misreads, and it still misses some owners who act for someone else."
+     },
+     "checks": [
+      {
+       "what": "Who controls the company",
+       "why": "The rule asks for one person with real control to be identified.",
+       "comes_from": "The owner's statement"
+      },
+      {
+       "what": "Who owns a large share",
+       "why": "Companies can be used to hide the real owner.",
+       "comes_from": "The owner's statement and the operating agreement or share register"
+      },
+      {
+       "what": "Each person's identity",
+       "why": "A real company can still be fronted by a false person.",
+       "comes_from": "Identity papers or independent records"
+      },
+      {
+       "what": "Who may sign for the company",
+       "why": "Not every owner has the right to open or use the account.",
+       "comes_from": "A signed company resolution"
+      }
+     ],
+     "sources": [
+      "owners",
+      "fincen26"
+     ]
+    },
+    {
+     "step": "Screen the names",
+     "who_today": "Software compares every name with the sanctions list, and an analyst reviews possible matches.",
+     "pain": "Common names raise alerts that someone has to work through.",
+     "ai_fit": "Lay the records side by side and draft the case note for the analyst.",
+     "risk": "medium",
+     "risk_reason": "It prepares the comparison. People clear it or escalate it.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "76"
+      ],
+      "note": "Project 76 measures missed names and false alerts at each threshold. Drafting the note is an idea."
+     },
+     "checks": [
+      {
+       "what": "Company, owners and signers against the list",
+       "why": "Dealing with a listed party can break the law.",
+       "comes_from": "The Treasury's published list"
+      },
+      {
+       "what": "Birth date and address",
+       "why": "They separate a true match from a shared name.",
+       "comes_from": "The application and the list entry"
+      }
+     ],
+     "sources": [
+      "ofac",
+      "ofac48"
+     ]
+    },
+    {
+     "step": "Decide",
+     "who_today": "A person or a fixed policy opens the account, asks for more, or declines.",
+     "pain": "A cautious bank can turn away good customers without a clear reason.",
+     "ai_fit": "None. The decision follows policy, and a person handles the exceptions.",
+     "risk": "high",
+     "risk_reason": "A wrong decision can refuse a legitimate customer or accept a criminal.",
+     "built": {
+      "status": "stays with a person",
+      "projects": [
+       "08"
+      ],
+      "note": "Project 08 studies how to stop reviewers from approving everything by habit, on made-up cases."
+     },
+     "checks": [
+      {
+       "what": "Whether identity was truly verified",
+       "why": "If it cannot be, the bank must have rules for refusing or closing the account.",
+       "comes_from": "The verification record"
+      },
+      {
+       "what": "Overall risk of the relationship",
+       "why": "It sets how closely the account is watched later.",
+       "comes_from": "The bank's risk policy"
+      },
+      {
+       "what": "Past account problems",
+       "why": "Unpaid overdrafts or fraud elsewhere are a common reason to decline.",
+       "comes_from": "A bank-history reporting service"
+      },
+      {
+       "what": "The reason, in writing",
+       "why": "A later reviewer has to be able to follow it.",
+       "comes_from": "The case file"
+      }
+     ],
+     "sources": [
+      "cip",
+      "ffiec-cip"
+     ]
+    },
+    {
+     "step": "Keep watching",
+     "who_today": "A monitoring team looks at activity that does not fit what the owner described.",
+     "pain": "Many alerts turn out to be harmless, and the real ones are easy to miss.",
+     "ai_fit": "Gather the transactions behind an alert and draft a summary with each fact linked.",
+     "risk": "medium",
+     "risk_reason": "An analyst decides what is suspicious. A summary that leaves something out could mislead.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "41"
+      ],
+      "note": "Project 41 checks each sentence of a written summary against the transactions, with fixed rules on made-up cases."
+     },
+     "checks": [
+      {
+       "what": "Activity against what was expected",
+       "why": "A sudden change is worth a question.",
+       "comes_from": "Account transactions and the application"
+      },
+      {
+       "what": "Whether ownership details still hold",
+       "why": "The bank must ask again when facts put them in doubt.",
+       "comes_from": "New filings or the customer"
+      },
+      {
+       "what": "Whether to file a suspicious activity report",
+       "why": "It is a legal duty with a deadline, and the customer must not be told.",
+       "comes_from": "The analyst's case file"
+      }
+     ],
+     "sources": [
+      "fincen26",
+      "sar"
+     ]
+    }
+   ],
+   "helpers": [],
+   "start_here": [
+    "Take the application"
+   ],
+   "narrative": {
+    "question": "Is this company real, and do we know who is behind it?",
+    "why_hard": "Every paper can be genuine and still leave out a real owner.",
+    "example": {
+     "label": "Illustrative example, not a real company",
+     "text": "A company's form lists one owner with 60%, a holding company with 24%, and three employees with 6%, 5% and 5%. That adds up to 100%, and only the first owner is above the 25% line. The holding company's own papers show that one person owns 80% of it, which is 19.2% of the applicant (80% of 24%). That same person is the employee with 6%. Together that is 25.2%, so the rule asks for them to be identified, and the form does not say so."
+    },
+    "solution": "Let AI read the papers and draw the chart, with the source line beside each fact. Let fixed rules follow each share through and add them up per person. Let a banker ask the owner about anyone who turns up."
+   },
+   "ai_concepts": [
+    {
+     "concept": "Grounding",
+     "plain": "Every statement points to the line it came from.",
+     "where": "Check the company is real",
+     "why_needed": "A reviewer can check a quoted line in seconds and cannot check a bare claim.",
+     "status": "project 68, made-up data"
+    },
+    {
+     "concept": "Knowing when to stop",
+     "plain": "An AI that says it is not sure and passes the question on.",
+     "where": "Take the application",
+     "why_needed": "A confident wrong answer about a bank's rules is worse than none.",
+     "status": "project 69, made-up data"
+    },
+    {
+     "concept": "Human in the loop",
+     "plain": "A person reviews the case and can reject it before anything happens.",
+     "where": "Decide",
+     "why_needed": "It fails if the person approves by habit, so the review itself needs checking.",
+     "status": "project 08, made-up data"
+    }
+   ],
+   "place": [
+    "deposits",
+    "business"
+   ]
+  },
+  {
+   "id": "dispute-a-charge",
+   "goal": "There is a payment on my account I did not make, and I want my money back.",
+   "kind": "A debit card or electronic payment on a personal account. Credit cards follow a different rule with different deadlines.",
+   "steps": [
+    {
+     "step": "Hear the customer",
+     "who_today": "A phone agent, a branch or the app takes the report, and the card is blocked.",
+     "pain": "The bank's clock starts with the first report, even if the paperwork comes later.",
+     "ai_fit": "Turn the call into a draft case with date, amount and what the customer said.",
+     "risk": "medium",
+     "risk_reason": "The draft sets the date and type of claim that later steps rely on, so a person reads it back to the customer before saving.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "63"
+      ],
+      "note": "Project 63 checks that each action drafted from a call note points at a sentence in it. It uses a stand-in for the model."
+     },
+     "checks": [
+      {
+       "what": "Date of the first report",
+       "why": "The bank's time to investigate is counted from it.",
+       "comes_from": "The call or app record"
+      },
+      {
+       "what": "Which payment, and how much",
+       "why": "The bank must look into the right one.",
+       "comes_from": "The customer and the statement"
+      },
+      {
+       "what": "When the statement was sent, and when a lost card was noticed",
+       "why": "Reporting late can raise the customer's share of the loss.",
+       "comes_from": "The statement record and the customer"
+      }
+     ],
+     "sources": [
+      "rege",
+      "rege6"
+     ]
+    },
+    {
+     "step": "Start the clocks",
+     "who_today": "The case system sets the deadlines, and a disputes specialist watches them.",
+     "pain": "One target date is not enough, because there are several deadlines.",
+     "ai_fit": "None. Counting days is a job for a fixed rule.",
+     "risk": "medium",
+     "risk_reason": "The count is safe to automate, but a wrong start date misses a legal deadline.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "49"
+      ],
+      "note": "Project 49 counts dispute deadlines with fixed rules, on made-up cases. Its time limits are assumptions, not the legal ones."
+     },
+     "checks": [
+      {
+       "what": "Date of notice",
+       "why": "It starts the time to investigate. The time to send the result starts when the investigation ends.",
+       "comes_from": "The first report"
+      },
+      {
+       "what": "Kind of account and payment",
+       "why": "Some cases are allowed more time.",
+       "comes_from": "The account record"
+      },
+      {
+       "what": "Holidays",
+       "why": "Some limits count business days and others count calendar days.",
+       "comes_from": "The bank's calendar"
+      }
+     ],
+     "sources": [
+      "rege"
+     ]
+    },
+    {
+     "step": "Give the money back for now",
+     "who_today": "If the bank needs longer to look, it credits the customer while it does.",
+     "pain": "Late or missing credits were among the faults the Federal Reserve reported finding.",
+     "ai_fit": "None. The rule decides when a credit is due.",
+     "risk": "high",
+     "risk_reason": "It moves money and is a legal duty, so it cannot rest on a guess.",
+     "built": {
+      "status": "an idea",
+      "projects": [],
+      "note": ""
+     },
+     "checks": [
+      {
+       "what": "Whether the first deadline will be missed",
+       "why": "That is what makes the credit due.",
+       "comes_from": "The case clock"
+      },
+      {
+       "what": "Amount, with any fees or interest owed",
+       "why": "The customer should not be left short.",
+       "comes_from": "The account record"
+      },
+      {
+       "what": "Whether an exception applies",
+       "why": "For example, the bank may ask on the call for the report in writing. If that arrives too late, no credit is due.",
+       "comes_from": "The rule and the case file"
+      }
+     ],
+     "sources": [
+      "rege",
+      "outlook"
+     ]
+    },
+    {
+     "step": "Look into it",
+     "who_today": "A disputes specialist reviews the bank's own records and any reply from the merchant.",
+     "pain": "Claims are sometimes denied without reading everything the bank already holds.",
+     "ai_fit": "Gather the records into one timeline and point out what has not been looked at.",
+     "risk": "medium",
+     "risk_reason": "The specialist still reads the records. A gap in the timeline could hurt the customer.",
+     "built": {
+      "status": "an idea",
+      "projects": [],
+      "note": ""
+     },
+     "checks": [
+      {
+       "what": "How the payment was approved",
+       "why": "A chip, a PIN and a typed card number each carry a different risk of fraud.",
+       "comes_from": "The card network record"
+      },
+      {
+       "what": "Device and place",
+       "why": "They show whether it looks like the customer.",
+       "comes_from": "Login and terminal records"
+      },
+      {
+       "what": "Earlier payments to the same merchant",
+       "why": "A forgotten subscription looks like fraud at first.",
+       "comes_from": "The account history"
+      },
+      {
+       "what": "What the merchant sent back",
+       "why": "It may include proof of delivery.",
+       "comes_from": "The merchant's reply"
+      }
+     ],
+     "sources": [
+      "rege",
+      "outlook"
+     ]
+    },
+    {
+     "step": "Decide",
+     "who_today": "A disputes specialist decides whether there was an error, and corrects it if so.",
+     "pain": "Customers find a denial hard to challenge.",
+     "ai_fit": "None. A person decides, and a denial gets a second look.",
+     "risk": "high",
+     "risk_reason": "It decides who bears the loss.",
+     "built": {
+      "status": "stays with a person",
+      "projects": [],
+      "note": "No project in this repo decides a dispute."
+     },
+     "checks": [
+      {
+       "what": "Evidence for and against the customer",
+       "why": "The law puts the burden on the bank to show the payment was authorized.",
+       "comes_from": "The case file"
+      },
+      {
+       "what": "Whether anything was asked for that the rule does not require",
+       "why": "Demands for a branch visit, a sworn statement or a police report were among the faults found.",
+       "comes_from": "The case file and the bank's letters"
+      }
+     ],
+     "sources": [
+      "efta",
+      "outlook"
+     ]
+    },
+    {
+     "step": "Explain it",
+     "who_today": "The bank writes to the customer with the result.",
+     "pain": "Template letters often do not match what happened.",
+     "ai_fit": "Draft the letter in plain words from the case file, with each reason linked to its evidence.",
+     "risk": "medium",
+     "risk_reason": "It is a legal notice, so a person checks each reason before it goes.",
+     "built": {
+      "status": "an idea",
+      "projects": [],
+      "note": ""
+     },
+     "checks": [
+      {
+       "what": "Reason for the decision",
+       "why": "If the bank finds no error, it must explain in writing.",
+       "comes_from": "The case decision"
+      },
+      {
+       "what": "Right to see the documents",
+       "why": "The customer can ask for what the bank relied on.",
+       "comes_from": "The rule"
+      },
+      {
+       "what": "Any credit to be taken back",
+       "why": "If the bank finds no error, it must tell the customer the date and amount.",
+       "comes_from": "The account record"
+      },
+      {
+       "what": "Date sent",
+       "why": "The result is due within days of finishing, so the date is on record.",
+       "comes_from": "The case clock"
+      }
+     ],
+     "sources": [
+      "rege",
+      "outlook"
+     ]
+    }
+   ],
+   "helpers": [],
+   "start_here": [
+    "Hear the customer"
+   ],
+   "narrative": {
+    "question": "Did the customer make this payment, and who bears the loss if they did not?",
+    "why_hard": "The bank has to be fair and on time, and the deadline applies even if the merchant has not replied.",
+    "example": {
+     "label": "Illustrative example, not a real case",
+     "text": "A customer calls on Monday 2 November 2026 about a $640 payment. The paper form arrives a week later, and the case is opened that day. The bank has 10 business days from the call to decide or to credit the money. With the Veterans Day holiday on 11 November, that runs out on Tuesday 17 November. Counted from the form, the system shows Tuesday 24 November. A specialist who trusts the screen would miss the real deadline by a week. This assumes the form was not late: the bank may insist on written confirmation within 10 business days of the call."
+    },
+    "solution": "Let AI take the notes, build the timeline and draft the letter. Let fixed rules count the days and trigger the credit. Let a person decide who is right."
+   },
+   "ai_concepts": [
+    {
+     "concept": "Rules before AI",
+     "plain": "Use ordinary code where the answer is fixed.",
+     "where": "Start the clocks",
+     "why_needed": "A deadline has one right answer. A model adds only a chance of being wrong.",
+     "status": "project 49, made-up data"
+    },
+    {
+     "concept": "Grounding",
+     "plain": "Every statement points to the line it came from.",
+     "where": "Hear the customer",
+     "why_needed": "The case must say what the customer said, not what usually happens.",
+     "status": "project 63, made-up data"
+    },
+    {
+     "concept": "Human in the loop",
+     "plain": "A person reviews the case and can reject it before anything happens.",
+     "where": "Decide",
+     "why_needed": "The customer needs someone who can weigh doubt and answer for the result.",
+     "status": "not built"
+    }
+   ],
+   "place": [
+    "payments",
+    "card"
+   ]
+  },
+  {
+   "id": "get-a-home-loan",
+   "goal": "I found a house, and I need a loan to buy it.",
+   "kind": "A mortgage to buy a home to live in. Many are sold on after closing, so the rules of the investors who buy them shape the work.",
+   "steps": [
+    {
+     "step": "Apply",
+     "who_today": "A loan officer takes the application and explains the choices.",
+     "pain": "First-time buyers do not know what will be asked for, or why.",
+     "ai_fit": "Explain terms in plain words from approved material, and list the papers to gather.",
+     "risk": "low",
+     "risk_reason": "It gives general information only. Advice on which loan to take stays with the loan officer.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "69"
+      ],
+      "note": "Project 69 is a fixed-rule gate that holds back unsupported answers, on made-up small-business questions, not mortgages."
+     },
+     "checks": [
+      {
+       "what": "Name, income, Social Security number, property address, estimated value and loan amount",
+       "why": "Once the lender has all of these, the clock for the first estimate starts.",
+       "comes_from": "The buyer"
+      },
+      {
+       "what": "Cash for the down payment and costs, and where it came from",
+       "why": "The loan does not cover everything.",
+       "comes_from": "Bank statements"
+      }
+     ],
+     "sources": [
+      "app6"
+     ]
+    },
+    {
+     "step": "Send the first estimate",
+     "who_today": "The lender sends a standard form with the rate, payment and costs.",
+     "pain": "A wrong fee here causes trouble at closing.",
+     "ai_fit": "None. The form is filled from set fields and a deadline.",
+     "risk": "medium",
+     "risk_reason": "The sums are fixed, but a wrong figure misleads the buyer on cost.",
+     "built": {
+      "status": "an idea",
+      "projects": [],
+      "note": ""
+     },
+     "checks": [
+      {
+       "what": "Date the application items arrived",
+       "why": "The estimate is due within days of it, even if other papers are missing.",
+       "comes_from": "The application record"
+      },
+      {
+       "what": "Rate, payment and closing costs",
+       "why": "The buyer uses them to compare lenders.",
+       "comes_from": "The lender's pricing and fee lists"
+      }
+     ],
+     "sources": [
+      "trid",
+      "app6"
+     ]
+    },
+    {
+     "step": "Collect and check the papers",
+     "who_today": "A processor gathers the papers and orders the appraisal and the title search.",
+     "pain": "Papers go out of date while others are still on their way.",
+     "ai_fit": "Sort the papers, read out the figures, and list what is missing or out of date.",
+     "risk": "medium",
+     "risk_reason": "A misread figure could sway the decision, so the processor confirms each one.",
+     "built": {
+      "status": "an idea",
+      "projects": [],
+      "note": ""
+     },
+     "checks": [
+      {
+       "what": "Pay stubs, tax forms and bank statements",
+       "why": "The lender must check income with reliable outside records.",
+       "comes_from": "The buyer, employer or tax office"
+      },
+      {
+       "what": "Employment",
+       "why": "The loan is repaid from future pay.",
+       "comes_from": "The employer"
+      },
+      {
+       "what": "Credit report",
+       "why": "It shows other debts and how they were paid.",
+       "comes_from": "A credit bureau"
+      },
+      {
+       "what": "Appraisal",
+       "why": "It shows whether the house is worth the loan.",
+       "comes_from": "An independent appraiser. The buyer gets a copy."
+      },
+      {
+       "what": "Title search",
+       "why": "It shows whether the seller can sell, free of old claims.",
+       "comes_from": "A title company"
+      },
+      {
+       "what": "Flood zone",
+       "why": "In a high-risk area, insurance may be required before the loan can be made.",
+       "comes_from": "The government flood map"
+      }
+     ],
+     "sources": [
+      "atr",
+      "regb14",
+      "flood-home"
+     ]
+    },
+    {
+     "step": "Work out what is affordable",
+     "who_today": "An underwriter compares the payments with income and other debts.",
+     "pain": "Uneven income, such as self-employment, does not fit a simple form.",
+     "ai_fit": "None for the sum. For uneven income, AI could lay out the figures year by year from the tax returns and flag a falling trend for the underwriter.",
+     "risk": "medium",
+     "risk_reason": "The sum is fixed, but what counts as income is a judgement a person must own.",
+     "built": {
+      "status": "an idea",
+      "projects": [],
+      "note": ""
+     },
+     "checks": [
+      {
+       "what": "All monthly debts, with the new payment",
+       "why": "They are one half of the comparison with income.",
+       "comes_from": "Credit report and application"
+      },
+      {
+       "what": "Property tax and insurance",
+       "why": "They are part of the real monthly cost.",
+       "comes_from": "Local tax office and insurer"
+      },
+      {
+       "what": "Debt compared with income",
+       "why": "It is a standard test of strain.",
+       "comes_from": "Worked out from the lines above"
+      },
+      {
+       "what": "Credit history",
+       "why": "It shows how past debts were handled.",
+       "comes_from": "A credit bureau"
+      }
+     ],
+     "sources": [
+      "atr"
+     ]
+    },
+    {
+     "step": "Decide",
+     "who_today": "An underwriter approves, asks for more, or declines, often with help from an automated system.",
+     "pain": "A model can treat groups differently without anyone meaning it to.",
+     "ai_fit": "None from a chat-style AI. Any scoring model needs fairness tests and a person who can overrule it.",
+     "risk": "high",
+     "risk_reason": "It decides whether the applicant gets the loan, and the law protects them from unfair treatment.",
+     "built": {
+      "status": "built in this repo",
+      "projects": [
+       "17",
+       "70"
+      ],
+      "note": "Projects 17 and 70 test a scoring model for unfair gaps, on made-up applicants. They make no loan decisions."
+     },
+     "checks": [
+      {
+       "what": "Ability to repay",
+       "why": "The law requires a reasonable, good-faith check.",
+       "comes_from": "The checked file"
+      },
+      {
+       "what": "Loan compared with the value of the house",
+       "why": "It shows how much the lender could lose if the house had to be sold.",
+       "comes_from": "The loan amount, set against the lower of price and appraised value"
+      },
+      {
+       "what": "Fair treatment",
+       "why": "The law bans discrimination. Each file is checked, and patterns only show across many.",
+       "comes_from": "The file, and regular tests across groups of past applications"
+      },
+      {
+       "what": "Conditions to clear",
+       "why": "A small gap may be fixable.",
+       "comes_from": "The underwriter"
+      }
+     ],
+     "sources": [
+      "atr",
+      "regb4"
+     ]
+    },
+    {
+     "step": "Tell the buyer",
+     "who_today": "The lender sends the approval, or the reasons for saying no.",
+     "pain": "A vague reason leaves the buyer unable to fix anything.",
+     "ai_fit": "Draft the letter in plain words from the reasons the underwriter recorded.",
+     "risk": "medium",
+     "risk_reason": "A denial is a legal notice, so a person checks that the reasons are the real ones.",
+     "built": {
+      "status": "an idea",
+      "projects": [],
+      "note": ""
+     },
+     "checks": [
+      {
+       "what": "The main reasons for a denial",
+       "why": "The law asks for specific reasons, not a failed score.",
+       "comes_from": "The underwriter's decision"
+      },
+      {
+       "what": "Date the application was complete",
+       "why": "The answer has a deadline.",
+       "comes_from": "The application record"
+      }
+     ],
+     "sources": [
+      "regb"
+     ]
+    },
+    {
+     "step": "Close",
+     "who_today": "A closing agent has everyone sign, and the lender sends the money.",
+     "pain": "Some late changes to the loan restart a waiting period and can push back moving day.",
+     "ai_fit": "Only a side check: compare the final form with the first estimate and point out what changed. Signing and paying stay with people.",
+     "risk": "high",
+     "risk_reason": "The loan money goes out and the buyer signs for the debt.",
+     "built": {
+      "status": "an idea",
+      "projects": [],
+      "note": ""
+     },
+     "checks": [
+      {
+       "what": "Final costs against the first estimate",
+       "why": "The law limits how far many fees may rise above the estimate.",
+       "comes_from": "Both forms"
+      },
+      {
+       "what": "Employment, checked again",
+       "why": "A job lost last week changes the answer.",
+       "comes_from": "The employer"
+      },
+      {
+       "what": "Where the money is being sent",
+       "why": "Changed bank details are a known trick, so they are checked before anything is sent.",
+       "comes_from": "The closing agent, on a known number"
+      }
+     ],
+     "sources": [
+      "trid",
+      "ic3"
+     ]
+    }
+   ],
+   "helpers": [],
+   "start_here": [
+    "Apply"
+   ],
+   "narrative": {
+    "question": "Can this buyer afford this house, and would we give the same answer to anyone like them?",
+    "why_hard": "The arithmetic is simple. Choosing which income to count takes judgement.",
+    "example": {
+     "label": "Illustrative example, not a real applicant",
+     "text": "A self-employed buyer earned $96,000 two years ago and $72,000 last year, after business costs. The house would cost $2,600 a month with tax and insurance, and a car loan is $400, so monthly debts are $3,000. Averaged over two years, income is $7,000 a month and debts take about 43% of it. On last year alone, it is $6,000 and they take 50%. The average hides the fall, so an underwriter would normally not rely on it here. They would ask why income dropped, whether it has settled, and whether it can be counted at all."
+    },
+    "solution": "Let AI gather the papers, lay out the income and draft the letters. Let code do the sums. Let a person choose what counts as income, and test the results for fairness."
+   },
+   "ai_concepts": [
+    {
+     "concept": "Fairness testing",
+     "plain": "Comparing results across groups, because an average can hide a gap.",
+     "where": "Decide",
+     "why_needed": "A model can use something harmless-looking, such as a ZIP code, as a stand-in for who someone is.",
+     "status": "projects 17 and 70, made-up data"
+    },
+    {
+     "concept": "Explainability",
+     "plain": "Being able to give the real reason for an answer.",
+     "where": "Tell the buyer",
+     "why_needed": "The law asks for specific reasons, so a model nobody can explain does not belong in the decision.",
+     "status": "not built"
+    },
+    {
+     "concept": "Governance",
+     "plain": "Knowing which AI is used where, who owns it and who checks it.",
+     "where": "Decide",
+     "why_needed": "A major mortgage buyer told its lenders in an April letter to have policies for any AI they use. A newer document has since replaced that letter.",
+     "status": "not built"
+    }
+   ],
+   "place": [
+    "lending",
+    "home"
+   ]
+  }
+ ],
+ "sources": {
+  "fdic-wires": {
+   "name": "FDIC examination module, wire transfers",
+   "url": "https://www.fdic.gov/risk-management-manual-examination-policies/sc-wires.pdf",
+   "supports": "Separate people set up access, originate and approve; callbacks as one security procedure; limits in systems match policy; account takeover and business email compromise; reconcile against independent records; settlement immediate, final and irrevocable."
+  },
+  "fed-core": {
+   "name": "Federal Reserve, Fedwire Funds Service assessment",
+   "url": "https://www.federalreserve.gov/paymentsystems/fedfunds_coreprinciples.htm",
+   "supports": "Payment is final and irrevocable once the receiving bank is credited or told; orders are rejected if the format, security procedure or available funds fail."
+  },
+  "travel": {
+   "name": "Funds transfer records, 31 CFR 1020.410",
+   "url": "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1020/subpart-D/section-1020.410",
+   "supports": "For transfers of $3,000 or more the sender's bank keeps the sender's name and address, amount, date, instructions, the receiving bank, and the payee's name, address and account number where received."
+  },
+  "ofac": {
+   "name": "Treasury (OFAC), how to assess a possible match",
+   "url": "https://ofac.treasury.gov/faqs/topic/1591",
+   "supports": "Compare all the details in the listing with the party; escalate unclear matches to a supervisor or compliance."
+  },
+  "ofac48": {
+   "name": "Treasury (OFAC), question 48",
+   "url": "https://ofac.treasury.gov/faqs/48",
+   "supports": "Screening software often flags payments not linked to a listed party, so human review matters."
+  },
+  "gao": {
+   "name": "GAO-25-107197, AI use and oversight in financial services",
+   "url": "https://www.gao.gov/products/gao-25-107197",
+   "supports": "Where institutions use AI, where they hold back, and named risks. One large bank avoids generative AI for credit underwriting. The OCC found some banks had rated AI models low risk and then checked them less."
+  },
+  "occ-refi": {
+   "name": "OCC Bulletin 2024-29, refinance risk",
+   "url": "https://occ.gov/news-issuances/bulletins/2024/bulletin-2024-29.html",
+   "supports": "Refinance risk is 'the risk that borrowers will not be able to replace existing debt at a future date'. Assess it in annual reviews and near maturity, at current market rates and under stress."
+  },
+  "fdic-cre": {
+   "name": "FDIC examination module, commercial real estate lending",
+   "url": "https://fdic.gov/risk-management-manual-examination-policies/commercial-real-estate-lending",
+   "supports": "Rent rolls, operating statements, tax returns to test rent income, tenant leases, late rent from major tenants, guarantor cash, inspections, appraisals, stress tests."
+  },
+  "cre-policy": {
+   "name": "2023 interagency policy statement on commercial real estate workouts",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2023-07-06/html/2023-14247.htm",
+   "supports": "Current information on borrower, property and guarantors; current valuation; vacancy; lease renewal trends; income against budget. Written for loans being reworked; its examples include lenders who did not get current financials or a current valuation."
+  },
+  "review": {
+   "name": "Interagency guidance on credit risk review systems",
+   "url": "https://www.federalreserve.gov/frrs/guidance/interagency-guidance-on-credit-risk-review-systems.htm",
+   "supports": "Lending staff often see trouble first, but banks should 'avoid over-reliance' on them; qualified independent people review significant loans, typically annually, on renewal, or more often."
+  },
+  "occ-lend": {
+   "name": "OCC Comptroller's Handbook, lending and loan portfolio risk management",
+   "url": "https://occ.gov/publications-and-resources/publications/comptrollers-handbook/files/lending-loan-portfolio-risk-management/pub-ch-lending-loan-portfolio.pdf",
+   "supports": "An independent approval authority, such as a senior credit officer or credit risk team, whose main goal is credit quality."
+  },
+  "oig": {
+   "name": "Federal Reserve OIG, review of failed banks, September 2011",
+   "url": "https://oig.federalreserve.gov/reports/Cross_Cutting_Final_Report_9-30-11.pdf",
+   "supports": "Twenty bank failures analysed: asset concentrations contributed to each; weak risk management and controls common."
+  },
+  "ofac49": {
+   "name": "Treasury (OFAC), question 49",
+   "url": "https://ofac.treasury.gov/faqs/49",
+   "supports": "Blocked and rejected transactions must be reported to OFAC within ten business days."
+  },
+  "ic3": {
+   "name": "FBI Internet Crime Complaint Center, wire fraud leaflet",
+   "url": "https://www.ic3.gov/Outreach/Brochures/IC3-FFKC_Domestic.pdf",
+   "supports": "Never change payment details without first verifying with the intended recipient. If fraud is found, contact the sending bank at once and ask for a recall."
+  },
+  "ucc": {
+   "name": "Uniform Commercial Code 4A-207",
+   "url": "https://law.cornell.edu/ucc/4A/4A-207",
+   "supports": "If the name and the account number point to different people, the payee's bank may rely on the number when it does not know they differ."
+  },
+  "appraisal": {
+   "name": "Interagency Appraisal and Evaluation Guidelines",
+   "url": "https://www.federalreserve.gov/frrs/guidance/interagency-appraisal-and-evaluation-guidelines.htm",
+   "supports": "The lender, not the borrower, engages the appraiser, and an older appraisal has to be checked for whether it is still valid."
+  },
+  "cip": {
+   "name": "Customer identification rule, 31 CFR 1020.220",
+   "url": "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1020/subpart-B/section-1020.220",
+   "supports": "Name, address, date of birth for a person and identification number before the account opens; how identity is verified; what to do when it cannot be."
+  },
+  "ffiec-cip": {
+   "name": "FFIEC examination manual, customer identification",
+   "url": "https://bsaaml.ffiec.gov/manual/AssessingComplianceWithBSARegulatoryRequirements/01",
+   "supports": "Which documents are used, checks without documents, and when not to open or when to close an account."
+  },
+  "owners": {
+   "name": "FFIEC examination manual, beneficial owners",
+   "url": "https://bsaaml.ffiec.gov/manual/AssessingComplianceWithBSARegulatoryRequirements/03",
+   "supports": "Name, date of birth, address and identification number for one person in control and each owner of 25% or more."
+  },
+  "fincen26": {
+   "name": "FinCEN order, February 2026",
+   "url": "https://www.fincen.gov/system/files/2026-02/FinCEN-Order-CCDExceptiveRelief.pdf",
+   "supports": "Owners are identified when a business first opens an account, when known facts put the information in doubt, or when the bank's own risk checks call for it, not at every new account."
+  },
+  "rege": {
+   "name": "Regulation E, 12 CFR 1005.11, electronic transfer errors",
+   "url": "https://www.law.cornell.edu/cfr/text/12/1005.11",
+   "supports": "Decide within ten business days, or take up to 45 days with a provisional credit; longer in some cases; report results in three business days; explain a 'no error' finding in writing and offer the documents. The bank may require written confirmation within ten business days of a call. It must tell the customer the date and amount of a credit, and again if the credit is taken back."
+  },
+  "outlook": {
+   "name": "Federal Reserve, Consumer Compliance Outlook, 2021",
+   "url": "https://www.consumercomplianceoutlook.org/articles/2021/second-issue-2021/error-resolution-and-liability-limitations-under-regulations-e-and-z",
+   "supports": "Reports late or missing credits and notices, demands the rule does not allow (branch visits, sworn statements, police reports), and claims denied without reviewing the bank's own records. Also covers credit card timelines."
+  },
+  "atr": {
+   "name": "Ability-to-repay rule, 12 CFR 1026.43",
+   "url": "https://www.law.cornell.edu/cfr/text/12/1026.43",
+   "supports": "Lenders consider income or assets, employment, the payments, other debts, debt-to-income or residual income, and credit history, and verify with reliable third-party records."
+  },
+  "trid": {
+   "name": "Mortgage disclosure timing, 12 CFR 1026.19",
+   "url": "https://www.law.cornell.edu/cfr/text/12/1026.19",
+   "supports": "Loan Estimate within three business days of application; Closing Disclosure received three business days before closing. Limits how far many fees may rise above the estimate; three kinds of change restart the wait."
+  },
+  "regb": {
+   "name": "Regulation B, 12 CFR 1002.9",
+   "url": "https://www.law.cornell.edu/cfr/text/12/1002.9",
+   "supports": "Tell the applicant within 30 days of a completed application; reasons for a denial must be specific."
+  },
+  "fnma": {
+   "name": "Fannie Mae Lender Letter LL-2026-04, AI governance",
+   "url": "https://singlefamily.fanniemae.com/media/document/pdf/lender-letter-ll-2026-04-governance-framework-use-artificial-intelligence-and-machine-learning",
+   "supports": "Published April 2026 for all its single-family sellers and servicers: have policies for any AI they use, and disclose its types on request. Superseded in October 2026 by Fannie Mae's Information Security and Business Resiliency Supplement, which we have not read."
+  },
+  "rege6": {
+   "name": "Regulation E, 12 CFR 1005.6, customer liability",
+   "url": "https://www.law.cornell.edu/cfr/text/12/1005.6",
+   "supports": "The customer's share of the loss depends on reporting a lost card within two business days and a payment on a statement within 60 days."
+  },
+  "efta": {
+   "name": "Electronic Fund Transfer Act, 15 USC 1693g",
+   "url": "https://www.law.cornell.edu/uscode/text/15/1693g",
+   "supports": "The bank carries the burden of showing that a payment was authorized."
+  },
+  "sar": {
+   "name": "Suspicious activity reports, 31 CFR 1020.320",
+   "url": "https://www.law.cornell.edu/cfr/text/31/1020.320",
+   "supports": "Banks report suspicious transactions, generally within 30 calendar days of detection, and may not reveal that a report exists."
+  },
+  "app6": {
+   "name": "Regulation Z, 12 CFR 1026.2, what counts as an application",
+   "url": "https://www.law.cornell.edu/cfr/text/12/1026.2",
+   "supports": "Six items make an application: name, income, Social Security number, property address, estimated value and loan amount."
+  },
+  "regb4": {
+   "name": "Regulation B, 12 CFR 1002.4",
+   "url": "https://www.law.cornell.edu/cfr/text/12/1002.4",
+   "supports": "A lender may not discriminate against an applicant on a prohibited basis in any part of a credit transaction."
+  },
+  "regb14": {
+   "name": "Regulation B, 12 CFR 1002.14",
+   "url": "https://www.law.cornell.edu/cfr/text/12/1002.14",
+   "supports": "The applicant gets a copy of every appraisal promptly, or three business days before closing, whichever is earlier."
+  },
+  "flood-home": {
+   "name": "FDIC examination manual, flood insurance",
+   "url": "https://www.fdic.gov/consumer-compliance-examination-manual/v-6-flood-disaster-protection-act",
+   "supports": "The lender checks whether the building is in a high-risk flood area; if so, and the community takes part in the national program, insurance is required before the loan is made."
+  },
+  "earn": {
+   "name": "Chicago Fed, How do banks make money?, 2004",
+   "url": "https://www.chicagofed.org/-/media/publications/economic-perspectives/2004/ep-4qtr2004-part3-deyoung-rice-pdf.pdf",
+   "supports": "Most banks still earn mainly from the spread between deposits and loans; payments are the largest source of fees at most banks; large banks earn more from markets and trust work. Figures are from 2003."
+  },
+  "insured": {
+   "name": "FDIC, understanding deposit insurance",
+   "url": "https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance",
+   "supports": "At least $250,000 per depositor, per insured bank, per ownership category; companies are their own category."
+  },
+  "liquidity": {
+   "name": "FDIC examination manual, liquidity and funds management",
+   "url": "https://www.fdic.gov/system/files/2024-06/section6-1.pdf",
+   "supports": "Uninsured deposits can become unstable suddenly when a bank has problems, and business ones are likely to react more."
+  },
+  "occ-mrm": {
+   "name": "OCC Bulletin 2026-13, model risk management",
+   "url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-13.html",
+   "supports": "The 2026 model guidance puts generative and agentic AI outside its scope, so a bank must set its own checks for them."
+  }
+ },
+ "landscape": {
+  "note": "A large bank, simplified. General banking practice in our own words; the pattern of what a bank earns comes from a Chicago Fed study whose figures are from 2003.",
+  "sources": [
+   "earn",
+   "fdic-cre",
+   "insured",
+   "liquidity"
+  ],
+  "bank": [
+   {
+    "id": "deposits",
+    "name": "Deposits",
+    "does": "Keeps money for households and companies",
+    "earns": "Cheap money to lend. It pays interest on some of it",
+    "wrong": "Too many people take their money out at once"
+   },
+   {
+    "id": "lending",
+    "name": "Lending",
+    "does": "Lends money out",
+    "earns": "Interest, usually the largest part of what a bank earns",
+    "wrong": "Borrowers do not pay it back, and the bank takes the loss"
+   },
+   {
+    "id": "payments",
+    "name": "Payments",
+    "does": "Moves wages, bills and transfers between accounts",
+    "earns": "Fees",
+    "wrong": "Money goes to the wrong person and is hard to get back"
+   },
+   {
+    "id": "wealth",
+    "name": "Wealth and markets",
+    "does": "Looks after investments, and helps large clients raise money and trade",
+    "earns": "Mostly fees",
+    "wrong": "Bad advice, or prices that move fast"
+   },
+   {
+    "id": "risk",
+    "name": "Risk",
+    "does": "Sets limits, and checks the lenders from outside the lending team"
+   },
+   {
+    "id": "compliance",
+    "name": "Compliance",
+    "does": "Makes sure the law is followed, from identity checks to fair treatment"
+   },
+   {
+    "id": "treasury",
+    "name": "Treasury",
+    "does": "Makes sure there is enough cash each day and, with the finance team, a cushion of the bank's own money to absorb losses"
+   },
+   {
+    "id": "operations",
+    "name": "Operations",
+    "does": "Runs the systems and paperwork that everything else depends on"
+   },
+   {
+    "id": "audit",
+    "name": "Audit",
+    "does": "Checks everyone, including the risk team, and answers to the board"
+   }
+  ],
+  "lending": [
+   {
+    "id": "home",
+    "name": "Homes",
+    "from": "The family's wages",
+    "backup": "The house",
+    "wrong": "Someone loses a job"
+   },
+   {
+    "id": "cards",
+    "name": "Cards",
+    "from": "Wages",
+    "backup": "Usually nothing. Losses are expected and priced in",
+    "wrong": "Many people fall behind at once"
+   },
+   {
+    "id": "small",
+    "name": "Small firms",
+    "from": "The firm's sales",
+    "backup": "Equipment, property or the owner's promise",
+    "wrong": "A slow season, or one lost customer"
+   },
+   {
+    "id": "company",
+    "name": "Large firms",
+    "from": "The company's cash",
+    "backup": "Its assets, or limits it agreed to",
+    "wrong": "Earnings fall and the debt stays"
+   },
+   {
+    "id": "property",
+    "name": "Rented property",
+    "from": "Rent covers the payments. The rest comes from a new loan or a sale",
+    "backup": "The building",
+    "wrong": "Most of the debt is often due on one day at the end. An owner can pay on time for years and still be unable to finish"
+   }
+  ],
+  "property_loan_life": [
+   {
+    "id": "apply",
+    "name": "Apply",
+    "who": "The relationship manager",
+    "needs": "Who the owner is, what the building earns and why they want the loan",
+    "ai": "List the papers that are missing",
+    "risk": "low"
+   },
+   {
+    "id": "check",
+    "name": "Check",
+    "who": "A credit analyst, with an outside appraiser",
+    "needs": "Income, tenants, value, insurance and pollution",
+    "ai": "Pull figures out of the papers, with the page each came from",
+    "risk": "medium"
+   },
+   {
+    "id": "decide",
+    "name": "Decide",
+    "who": "A credit officer or committee, apart from whoever brought the loan",
+    "needs": "The case for, the case against, the price and the terms",
+    "ai": "None. People decide",
+    "risk": "high"
+   },
+   {
+    "id": "sign",
+    "name": "Sign",
+    "who": "Lawyers and the operations team, who then send the money",
+    "needs": "Signed papers and a legal claim on the building",
+    "ai": "None for the payment",
+    "risk": "high"
+   },
+   {
+    "id": "watch",
+    "name": "Watch",
+    "who": "The relationship manager, and a separate review team",
+    "needs": "New income figures, promises kept, a fresh risk rating",
+    "ai": "Compare each new filing with the last and flag what changed",
+    "risk": "medium"
+   },
+   {
+    "id": "due",
+    "name": "Due date",
+    "who": "The relationship manager, a credit analyst and an approver, months ahead",
+    "needs": "Whether the owner can sell, pay, or borrow enough to clear the debt",
+    "ai": "Argue both sides from the figures",
+    "risk": "medium",
+    "here": "This desk does part of this step, from public filings."
+   },
+   {
+    "id": "trouble",
+    "name": "Trouble",
+    "who": "A team for problem loans",
+    "needs": "What the building would bring in, and what the owner can add",
+    "ai": "Lay the options side by side",
+    "risk": "medium",
+    "more": "A loan can get into trouble at any time after signing, not only at the end."
+   }
+  ],
+  "property_loan_due_date": [
+   {
+    "id": "gather",
+    "name": "Gather the papers",
+    "who": "The relationship manager",
+    "needs": "Income statements, the list of tenants, a value that is not too old",
+    "ai": "List what is missing or out of date",
+    "risk": "low"
+   },
+   {
+    "id": "enter",
+    "name": "Put figures in one table",
+    "who": "A credit analyst",
+    "needs": "The same line from statements that all look different",
+    "ai": "Read out each figure for the analyst to confirm",
+    "risk": "medium"
+   },
+   {
+    "id": "test",
+    "name": "Test a new loan",
+    "who": "A credit analyst",
+    "needs": "Income, today's rate, the value of the building, the debt and the new lender's limits",
+    "ai": "None. Code runs the sum the same way each time",
+    "risk": "medium",
+    "here": "This desk does this, in code."
+   },
+   {
+    "id": "sides",
+    "name": "Argue both sides",
+    "who": "A credit analyst, in a written memo",
+    "needs": "What could go wrong, and what the file does not say",
+    "ai": "Claude drafts both sides. It can ask for the sum again at another rate, and code runs it",
+    "risk": "medium",
+    "here": "Claude does this here, from public filings. A person decides."
+   },
+   {
+    "id": "decide",
+    "name": "Decide",
+    "who": "A credit officer or committee",
+    "needs": "The memo, and time to question it",
+    "ai": "None. People decide",
+    "risk": "high",
+    "here": "On this page, that is you."
+   },
+   {
+    "id": "record",
+    "name": "Agree and record",
+    "who": "Lawyers and the operations team",
+    "needs": "The outcome and the reason: repaid, extended on new terms, or refused",
+    "ai": "Only a side check of the papers against what was agreed",
+    "risk": "high"
+   }
+  ],
+  "payments": [
+   {
+    "id": "card",
+    "name": "Card",
+    "does": "Pays a shop or a website, from an account or on credit",
+    "speed": "Approved in seconds. The shop is paid later",
+    "undo": "Often. If it was not you, the bank must look into it by a deadline. If the goods never came, the card network's rules apply",
+    "wrong": "Someone else uses the card, or the goods never come"
+   },
+   {
+    "id": "check",
+    "name": "Check",
+    "does": "Pays by a signed piece of paper",
+    "speed": "The bank may have to release the money before it knows the check is good",
+    "undo": "Sometimes. It can be stopped or returned",
+    "wrong": "A stolen or altered check looks real until it comes back"
+   },
+   {
+    "id": "ach",
+    "name": "Bank transfer",
+    "does": "Pays wages and bills in large batches. Bankers call it ACH",
+    "speed": "The same day, or a day or two",
+    "undo": "Sometimes. Mistakes and payments nobody approved can be sent back, within limits",
+    "wrong": "A wrong or false payment is noticed too late"
+   },
+   {
+    "id": "wire",
+    "name": "Wire",
+    "does": "Sends one payment, often a large one",
+    "speed": "The same day, often within minutes",
+    "undo": "No. The bank can only ask for it back",
+    "wrong": "The customer is tricked into paying a criminal"
+   },
+   {
+    "id": "instant",
+    "name": "Instant",
+    "does": "Moves money between accounts at any hour",
+    "speed": "Seconds, day and night",
+    "undo": "Not if you sent it, even if you were tricked. If someone else did, the bank may owe you a refund",
+    "wrong": "There is no time to notice a scam"
+   }
+  ],
+  "deposits": [
+   {
+    "id": "checking",
+    "name": "Checking",
+    "does": "Holds money for everyday spending",
+    "leave": "At any moment, by card, check or transfer",
+    "safe": "Insured by the government up to $250,000 per person, at each bank, for each kind of ownership",
+    "wrong": "Someone else gets into the account"
+   },
+   {
+    "id": "savings",
+    "name": "Savings",
+    "does": "Holds money for later, and pays some interest",
+    "leave": "Usually whenever the customer asks",
+    "safe": "Counted together with that person's checking account at the same bank, if owned the same way",
+    "wrong": "Customers move it when another bank pays more"
+   },
+   {
+    "id": "fixed",
+    "name": "Fixed term",
+    "does": "Holds money until a set date, for a set rate. Also called a certificate of deposit",
+    "leave": "On that date. Taking it early usually costs a penalty",
+    "safe": "Counted together with that person's other accounts at the same bank, if owned the same way",
+    "wrong": "It ends, and the money goes to whoever pays more"
+   },
+   {
+    "id": "business",
+    "name": "Business",
+    "does": "Holds a company's money for wages and bills",
+    "leave": "At any moment, and often in large amounts",
+    "safe": "A separate legal company has its own $250,000 at each bank. Many hold far more, so they often leave first when worried",
+    "wrong": "The bank does not know who is really behind the company"
+   }
+  ]
+ }
+}
