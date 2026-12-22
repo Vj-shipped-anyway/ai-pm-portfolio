@@ -41,6 +41,12 @@
     return { rate: lo, why: null };
   }
 
+  // Real loans as counts only: how the recorded calls did, and how the office loans ended
+  function tallies(past, runs, ids) {
+    const calls = ids.map(id => (runs[id].answer.call === "repaid") === past.find(p => p.id === id).repaid), offices = past.filter(p => p.kind === "Office");
+    return { game: { n: calls.length, ok: calls.filter(Boolean).length }, offices: { n: offices.length, bad: offices.filter(p => !p.repaid).length } };
+  }
+
   const trim = (x, d) => x.toFixed(d).replace(/\.0+$/, "");
   const show = {
     money: v => { const a = Math.abs(v), s = v < 0 ? "-$" : "$"; return a >= 1e9 ? s + (a / 1e9).toFixed(2) + "B" : a >= 1e6 ? s + trim(a / 1e6, 1) + "M" : a >= 1e3 ? s + Math.round(a / 1e3) + "K" : s + Math.round(a); },
@@ -90,7 +96,7 @@
     return out;
   }
 
-  const api = { SET, DAY, constant, refinance, breakEven, show, Register, read };
+  const api = { SET, DAY, constant, refinance, breakEven, tallies, show, Register, read };
   if (typeof module !== "undefined") module.exports = api;
   root.Desk = api;
 })(typeof window === "undefined" ? globalThis : window);
