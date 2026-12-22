@@ -6,14 +6,16 @@
 <title>37 Entitlement Canary (leak test for retrieval): AI PM Portfolio</title>
 <meta name="description" content="I wanted to know whether a pull request to a retrieval system can return a document to someone who may not open it, and whether the checks most teams run would notice. A relevance eval does not: a leaked document that matches the question counts as a correct answer. This is a command-line tool and a staged GitHub Action: it builds a pack of canaries from an access export, reads what your test harness got back for each one, and prints ALLOW, REVIEW or BLOCK.">
 <link rel="icon" href="data:,">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(x){}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <a class="brand" href="../index.html">AI PM Portfolio <span>Vijay Saharan</span></a>
-  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../catalog.html">All projects</a><a href="../catalog.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../catalog.html">All projects</a><a href="../catalog.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a><button type="button" class="theme-btn" id="theme-btn" aria-pressed="false">Dark mode</button></nav>
 </header>
+<script src="../assets/theme.js" defer></script>
 <main id="main">
 
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../catalog.html">All projects</a> / <a href="../catalog.html#cat-ai-operations-agents-evals-and-gates">AI operations: agents, evals and gates</a> / 37</nav>

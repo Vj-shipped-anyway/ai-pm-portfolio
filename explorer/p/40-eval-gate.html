@@ -6,14 +6,16 @@
 <title>40 Eval Gate: AI PM Portfolio</title>
 <meta name="description" content="I wanted to know what stops a deploy when a model vendor changes the snapshot behind an API name and the pass rate on my probes barely moves. In a pipeline that gates only on the pass rate, the answer is nothing. This is a command-line gate and a staged GitHub Action: it reads a probe file and a results file, compares the snapshot id each response reported with the one I pinned, and prints ALLOW, REVIEW or BLOCK.">
 <link rel="icon" href="data:,">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(x){}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <a class="brand" href="../index.html">AI PM Portfolio <span>Vijay Saharan</span></a>
-  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../catalog.html">All projects</a><a href="../catalog.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../catalog.html">All projects</a><a href="../catalog.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a><button type="button" class="theme-btn" id="theme-btn" aria-pressed="false">Dark mode</button></nav>
 </header>
+<script src="../assets/theme.js" defer></script>
 <main id="main">
 
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../catalog.html">All projects</a> / <a href="../catalog.html#cat-ai-operations-agents-evals-and-gates">AI operations: agents, evals and gates</a> / 40</nav>

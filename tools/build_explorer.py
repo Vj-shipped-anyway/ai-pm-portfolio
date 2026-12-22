@@ -96,14 +96,16 @@ def page(title: str, body: str, depth: int, desc: str, current: str = "") -> str
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="icon" href="data:,">
+<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(x){{}}</script>
 <link rel="stylesheet" href="{up}assets/style.css">{f'{chr(10)}<link rel="preload" href="assets/fonts/source-serif-4-latin-600-700.woff2" as="font" type="font/woff2" crossorigin>' if current == "home" else ""}
 </head>
 <body{' class="home"' if current == "home" else ""}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <a class="brand" href="{up}index.html">AI PM Portfolio <span>Vijay Saharan</span></a>
-  <nav aria-label="Site"><a href="{up}index.html"{cur("home")}>Home</a><a href="{up}catalog.html"{cur("catalog")}>All projects</a><a href="{up}catalog.html#status-key">Status key</a><a href="{e(DATA['repository'])}">Repository</a></nav>
+  <nav aria-label="Site"><a href="{up}index.html"{cur("home")}>Home</a><a href="{up}catalog.html"{cur("catalog")}>All projects</a><a href="{up}catalog.html#status-key">Status key</a><a href="{e(DATA['repository'])}">Repository</a><button type="button" class="theme-btn" id="theme-btn" aria-pressed="false">Dark mode</button></nav>
 </header>
+<script src="{up}assets/theme.js" defer></script>
 <main id="main">
 {body}
 </main>
@@ -341,9 +343,116 @@ def bar(v: int, scale: int, cls: str, label: str, shown: str) -> str:
             f'<span class="bar-v">{e(shown)}</span></div>')
 
 
+# The bank landscape on the front page: a fictional bank drawn as districts, with each story stop pinned where it happens.
+# Positions are layout only; names are generic functions of a bank, not any real institution.
+DISTRICTS = {
+    "consumer":   ("Consumer and cards", 30, 96, 225, 132),
+    "wealth":     ("Wealth management", 270, 96, 225, 132),
+    "lending":    ("Commercial lending", 510, 96, 225, 132),
+    "payments":   ("Payments", 750, 96, 220, 132),
+    "risk":       ("Risk and compliance", 30, 262, 300, 132),
+    "modelrisk":  ("Model risk and AI governance", 345, 262, 300, 132),
+    "policy":     ("Policies and knowledge", 660, 262, 310, 132),
+    "ops":        ("Payment and back-office operations", 30, 428, 460, 112),
+    "data":       ("Data and documents", 505, 428, 465, 112),
+}
+# The same bank for a phone: two columns, the tour's districts first, nothing to scroll.
+NARROW = {
+    "data": (10, 40, 185, 120), "modelrisk": (205, 40, 185, 120),
+    "ops": (10, 170, 185, 120), "policy": (205, 170, 185, 120),
+    "lending": (10, 300, 185, 120), "payments": (205, 300, 185, 120),
+    "consumer": (10, 430, 185, 90), "wealth": (205, 430, 185, 90),
+    "risk": (10, 530, 380, 80),
+}
+NARROW_LABEL = {"ops": "Payment operations", "modelrisk": "Model risk and AI", "policy": "Policies"}
+
+
+def _skyline(x: int, y: int, w: int, h: int, seed: int) -> str:
+    """A few buildings along the bottom of a district: a fixed pattern, no randomness."""
+    out, cx, i = [], x + 14, 0
+    heights = [0.34, 0.52, 0.28, 0.44, 0.6, 0.3, 0.4, 0.5, 0.26, 0.46]
+    while cx < x + w - 30:
+        bw = 18 + ((seed + i) % 3) * 6
+        bh = int((h - 40) * heights[(seed + i) % len(heights)] * 0.8)
+        out.append(f'<rect class="bld" x="{cx}" y="{y + h - 8 - bh}" width="{bw}" height="{bh}" rx="2"/>')
+        cx += bw + 7
+        i += 1
+    return "".join(out)
+
+
+def landscape_svg(stops: list[dict], narrow: bool = False) -> str:
+    vb = "0 0 400 620" if narrow else "0 0 1000 560"
+    sid = "n" if narrow else "w"
+    parts = [f'<svg class="land land-{sid}" viewBox="{vb}" aria-labelledby="land-t{sid} land-d{sid}">',
+             f'<title id="land-t{sid}">A fictional bank, drawn as a map of its functions</title>',
+             f'<desc id="land-d{sid}">{e(" ".join(s["desc"] for s in stops))}</desc>']
+    geo = {}
+    for n, (key, (label, x, y, w, h)) in enumerate(DISTRICTS.items()):
+        if narrow:
+            x, y, w, h = NARROW[key]
+            label = NARROW_LABEL.get(key, label)
+        geo[key] = (label, x, y, w, h)
+    if not narrow:
+        for yy in (244, 410):
+            parts.append(f'<path class="road" d="M20 {yy} H980"/>')
+        parts.append('<g class="people">' + "".join(
+            f'<circle cx="{40 + i * 40}" cy="34" r="7"/><rect x="{32 + i * 40}" y="43" width="16" height="20" rx="7"/>' for i in range(24))
+            + '</g><text class="tier" x="30" y="86">Customers and staff</text>')
+    else:
+        parts.append('<text class="tier" x="10" y="26">A fictional bank, synthetic data</text>')
+    on = {s["place"] for s in stops}
+    for n, (key, (label, x, y, w, h)) in enumerate(geo.items()):
+        st = [s for s in stops if s["place"] == key]
+        state = st[0]["state"] if st else ""
+        cls = "dist" + (" lit" if state == "built" else "") + (" found" if state == "foundation" else "") \
+            + (" planned" if state == "planned" else "") + ("" if key in on else " quiet")
+        inner = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14"/>'
+                 f'<text class="dl" x="{x + 14}" y="{y + 26}">{e(label)}</text>{_skyline(x, y, w, h, n)}')
+        if state == "planned":
+            cx, cy = x + w - 58, y + 40
+            inner += (f'<g class="crane"><path d="M{cx} {cy + 64} V{cy} H{cx + 46} M{cx} {cy + 10} L{cx + 14} {cy} M{cx + 38} {cy} V{cy + 26}"/>'
+                      f'<rect x="{cx + 32}" y="{cy + 26}" width="12" height="9" rx="1"/></g>')
+        if st:
+            s = st[0]
+            mx, my = x + w - 26, y + 26
+            inner += f'<circle class="pin" cx="{mx}" cy="{my}" r="15"/><text class="pin-n" x="{mx}" y="{my + 5}">{e(s["mark"])}</text>'
+            if s.get("hook"):
+                inner += f'<text class="hook" x="{x + 14}" y="{y + 48}">{e(s["hook"])}</text>'
+            if s.get("tag"):
+                tw = (12 + 7.2 * len(s["tag"])) if narrow else (14 + 8.6 * len(s["tag"]))
+                tx, ty = (x + 10, y + h - 38) if narrow else (x + 14, y + h - 40)
+                inner += (f'<rect class="tagbox" x="{tx}" y="{ty}" width="{tw}" height="28" rx="14"/>'
+                          f'<text class="tag" x="{tx + tw / 2}" y="{ty + 19}">{e(s["tag"])}</text>')
+            parts.append(f'<a href="#{s["anchor"]}" class="{cls}" aria-label="{e(s["desc"])}">{inner}</a>')
+        else:
+            parts.append(f'<g class="{cls}">{inner}</g>')
+    if not narrow:
+        parts.append('<text class="synth" x="970" y="86" text-anchor="end">Synthetic data · every number from a project&#8217;s own script</text>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def pipeline_svg(steps: list[dict]) -> str:
+    """The foundation's flow as a strip of steps; a step whose requirement is unmet is drawn dashed and says so."""
+    if not steps:
+        return ""
+    w, gap = 200, 28
+    out = [f'<svg class="pipe" viewBox="0 0 {len(steps) * (w + gap) - gap} 120" role="img" aria-label="{e("; ".join(st["label"] + (" (" + st["state"] + ")" if st.get("state") else "") for st in steps))}">']
+    for i, st in enumerate(steps):
+        x = i * (w + gap)
+        bad = bool(st.get("state"))
+        out.append(f'<rect class="{"step bad" if bad else "step"}" x="{x + 1}" y="10" width="{w - 2}" height="78" rx="12"/>'
+                   f'<text class="st" x="{x + w / 2}" y="46">{e(st["label"])}</text>'
+                   + (f'<text class="ss" x="{x + w / 2}" y="70">{e(st["state"])}</text>' if bad else "")
+                   + (f'<path class="arr" d="M{x + w + 4} 49 h{gap - 10} m-7 -6 l7 6 l-7 6"/>' if i < len(steps) - 1 else ""))
+    out.append("</svg>")
+    return "".join(out)
+
+
 def front_html() -> str:
     fp = DATA.get("featured_path") or {}
     lab = DATA.get("lab") or {}
+    nxt_build = fp.get("next_build") or {}
     items_l = [it for it in fp.get("items", []) if it["id"] in BY_ID]
 
     def result_p(p: dict, starts: str | None) -> str:
@@ -354,16 +463,18 @@ def front_html() -> str:
         return (f'<p class="f-result"><span class="ev-tag ev-{e(x["evidence"] or "untagged")}">'
                 f'{e(EVIDENCE_LABEL.get(x["evidence"], "Untagged"))}</span> {e(x["text"])}</p>')
 
-    def stat_panel(p: dict, st: dict, big: bool) -> str:
-        of = f' <span class="of">of {e(st["of"])}</span>' if st.get("of") else ""
-        bars = (bar(st["b"], st["scale"], "before", st["before_label"], st["before"])
-                + bar(st["a"], st["scale"], "after", st["after_label"], st["after"])) if big else ""
-        return f"""<div class="stat{' stat-big' if big else ''}">
-  <p class="stat-n"><span class="n-before">{e(st["before"])}</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="n-after">{e(st["after"])}</span>{of}</p>
-  <p class="stat-l">{e(st["label"])}</p>
-  {bars}
-  {('<p class="stat-src">Measured on synthetic data by the project&#8217;s own script. ' + e(SHORT_INF.get(p["inference"], "")) + '</p>') if big else ''}
-</div>"""
+    stops = []
+    for i, it in enumerate(items_l):
+        st = stat_of(BY_ID[it["id"]], it.get("stat")) or {}
+        stops.append({"place": it.get("place", "data"), "state": "built", "anchor": f"ep-{i + 1}", "mark": str(i + 1),
+                      "tag": f'{st.get("before", "")} → {st.get("after", "")}' if st else "", "hook": it.get("map_label", ""),
+                      "desc": f'Stop {i + 1}, {DISTRICTS[it.get("place", "data")][0]}: {it.get("capability", "")}.'})
+    if lab:
+        stops.append({"place": lab.get("place", "policy"), "state": "foundation", "anchor": "lab", "mark": "F",
+                      "tag": lab.get("state", ""), "hook": lab.get("map_label", ""), "desc": f'The foundation, {DISTRICTS[lab.get("place", "policy")][0]}: {lab["name"]}, {lab["state"]}.'})
+    if nxt_build:
+        stops.append({"place": nxt_build.get("place", "lending"), "state": "planned", "anchor": "next", "mark": "",
+                      "tag": "", "hook": "being built", "desc": f'Next, {DISTRICTS[nxt_build.get("place", "lending")][0]}: {nxt_build.get("title", "")}, being built.'})
 
     def episode(n: int, it: dict) -> str:
         p = BY_ID[it["id"]]
@@ -388,73 +499,70 @@ def front_html() -> str:
   <p class="small">Excerpt, as printed. Recorded {e(h.get("date", ""))} at commit {e(h.get("commit", ""))}, Python {e(h.get("python", ""))}, {e(h.get("seconds", ""))} s.
   <a href="../catalog/evidence/runs/{e(h["file"])}">Full output</a></p>
 </figure>"""
-        nxt = items_l[n] if n < len(items_l) else None
-        if nxt:
-            next_html = f'<a class="ep-next" href="#ep-{n + 1}">Next episode: {e(nxt.get("capability") or "")} <span aria-hidden="true">&darr;</span></a>'
-        elif lab:
-            next_html = '<a class="ep-next" href="#lab">Next: the foundation, still being built <span aria-hidden="true">&darr;</span></a>'
-        else:
-            next_html = ""
-        return f"""<article class="episode ep-{n % 3}" id="ep-{n}" aria-labelledby="ep-{n}-h">
-  <div class="wrap">
-  <div class="ep-grid{' flip' if n % 2 == 0 else ''}">
-    <div class="ep-text">
-      <span class="ep-big" aria-hidden="true">{n}</span>
-      <p class="ep-num">Episode {n} of {len(items_l)}</p>
-      <h3 class="ep-title" id="ep-{n}-h">{e(it.get("capability") or "")}</h3>
-      <p class="ep-proj"><a href="p/{e(p["slug"])}.html"><span class="pid">{e(p["id"])}</span> {e(p["short_name"])}</a></p>
-      <p class="ep-stakes">{e(it["why"])}</p>
+        place = DISTRICTS[it.get("place", "data")][0]
+        return f"""<article class="stop" id="ep-{n}" aria-labelledby="ep-{n}-h">
+  <div class="wrap stop-grid">
+    <div class="stop-text">
+      <p class="stop-k"><span class="stop-pin" aria-hidden="true">{n}</span> Stop {n} of {len(items_l)} · {e(place)}</p>
+      <h3 class="stop-title" id="ep-{n}-h">{e(it.get("capability") or "")}</h3>
+      <p class="stop-process">{e(it.get("process") or "")}</p>
+      <p class="stop-open"><span>Still open:</span> {e(it.get("limit") or "")}</p>
       <div class="chips">{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
     </div>
     {scene_html(p, st) if st else ""}
   </div>
-  <div class="ep-unresolved">
-    <h4>Still unresolved</h4>
-    {result_p(p, it.get("miss_starts"))}
-    <p>{e(it.get("limit") or "")}</p>
-  </div>
-  <div class="ep-foot">
-  <details class="evidence">
-    <summary>See the evidence: run it yourself</summary>
-    {run_html}
-    <h4>What the run showed</h4>
-    {result_p(p, it.get("result_starts"))}
-    <p class="plain">{e(plain(p))}{(" " + e("; ".join(bits)).capitalize() + ".") if bits else ""}</p>
-    <p><a href="p/{e(p["slug"])}.html">Read the full {e(p["short_name"])} page</a></p>
-  </details>
-  {next_html}
-  </div>
+  <div class="wrap">
+    <details class="evidence">
+      <summary>The full story and the evidence</summary>
+      <h4>What was built</h4>
+      <p><a href="p/{e(p["slug"])}.html"><span class="pid">{e(p["id"])}</span> {e(p["short_name"])}</a>, {e(it.get("built") or "")}</p>
+      <h4>The stakes</h4>
+      <p>{e(it["why"])}</p>
+      {run_html}
+      <h4>What the run showed</h4>
+      {result_p(p, it.get("result_starts"))}
+      <h4>Known miss</h4>
+      {result_p(p, it.get("miss_starts"))}
+      <p class="plain">{e(plain(p))}{(" " + e("; ".join(bits)).capitalize() + ".") if bits else ""}</p>
+      <p><a href="p/{e(p["slug"])}.html">Read the full {e(p["short_name"])} page</a></p>
+    </details>
   </div>
 </article>"""
 
-    poster = "".join(
-        f'<li><a href="#ep-{i + 1}"><span class="p-ep">Episode {i + 1}</span>'
-        f'<span class="p-cap">{e(it.get("capability") or "")}</span>'
-        f'{stat_panel(BY_ID[it["id"]], stat_of(BY_ID[it["id"]], it.get("stat")), False) if it.get("stat") else ""}</a></li>'
-        for i, it in enumerate(items_l))
     episodes = "".join(episode(i + 1, it) for i, it in enumerate(items_l))
 
     lab_html = ""
     if lab:
         lab_html = f"""
-<section id="lab" aria-labelledby="lab-h" class="band lab">
+<section id="lab" aria-labelledby="lab-h" class="stop foundation">
   <div class="wrap">
-    <p class="kicker">The foundation, still being built</p>
-    <h2 id="lab-h">In progress: engineering lab</h2>
+    <p class="stop-k"><span class="stop-pin" aria-hidden="true">F</span> The foundation · {e(DISTRICTS[lab.get("place", "policy")][0])}</p>
+    <h2 id="lab-h" class="stop-title">In progress: engineering lab</h2>
     <p class="lab-name">{e(lab["name"])}</p>
-    <p class="lab-purpose">{e(lab["purpose"])}</p>
+    <p class="stop-process">{e(lab["purpose"])}</p>
     <p class="lab-status"><span class="stamp">{e(lab["state"])}</span>
-    <span class="small">As of {e(lab["as_of"])}. Unlike the episodes above, real models run here; that does not mean it works yet.</span></p>
-    <dl class="lab-dl">
-      <div class="lead"><dt>Where it stands</dt><dd>{lead_sentence(lab["status"])}</dd></div>
-      <div><dt>Evidence still required</dt><dd>{e(lab["needed"])}</dd></div>
-    </dl>
-    <details class="evidence lab-more"><summary>The full status: the open trade-off and how the models run</summary>
-    <dl class="lab-dl">
-      <div><dt>Unresolved trade-off</dt><dd>{e(lab["tradeoff"])}</dd></div>
-      <div><dt>Real model execution</dt><dd>{e(lab["real_model"])}</dd></div>
-    </dl></details>
-    <p class="small">Source: {e(lab["source"])}. {f'<a href="{e(lab["link"])}">{e(lab.get("link_text") or "Workbench status record")}</a>' if lab.get("link") else ""}</p>
+    <span class="small">As of {e(lab["as_of"])}. Unlike the stops above, real models run here; that does not mean it works yet.</span></p>
+    {pipeline_svg(lab.get("pipeline") or [])}
+    <details class="evidence">
+      <summary>The full status: where it stands, evidence still required, the open trade-off, how the models run</summary>
+      <p class="lab-lead">{lead_sentence(lab["status"])}</p>
+      <dl class="lab-dl">
+        <div><dt>Evidence still required</dt><dd>{e(lab["needed"])}</dd></div>
+        <div><dt>Unresolved trade-off</dt><dd>{e(lab["tradeoff"])}</dd></div>
+        <div><dt>Real model execution</dt><dd>{e(lab["real_model"])}</dd></div>
+      </dl>
+      <p class="small">Source: {e(lab["source"])}. {f'<a href="{e(lab["link"])}">{e(lab.get("link_text") or "Workbench status record")}</a>' if lab.get("link") else ""}</p>
+    </details>
+  </div>
+</section>"""
+    next_html = ""
+    if nxt_build:
+        next_html = f"""
+<section id="next" aria-labelledby="next-h" class="stop next">
+  <div class="wrap">
+    <p class="stop-k"><span class="stop-pin planned" aria-hidden="true"></span> Next · {e(DISTRICTS[nxt_build.get("place", "lending")][0])}</p>
+    <h2 id="next-h" class="stop-title">{e(nxt_build.get("title") or "")}</h2>
+    <p class="stop-process">{e(nxt_build.get("text") or "")}</p>
   </div>
 </section>"""
 
@@ -463,32 +571,30 @@ def front_html() -> str:
     tiles = "".join('<span class="t t-full"></span>' if q["status"]["verification"] == "verified for stated scope"
                     else '<span class="t t-part"></span>' for q in order)
     body = f"""
-<section class="band hero" aria-labelledby="hero-h">
+<section class="hero" aria-labelledby="hero-h">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="kicker">A series in {len(items_l)} episodes, and the foundation now being built</p>
       <h1 id="hero-h">Enterprise AI: product judgment, engineering discipline, and evidence.</h1>
       <p class="lede">I build and evaluate AI workflow prototypes, documenting the architecture, trade-offs, test results, and limitations.</p>
       {f'<p class="opening">{e(fp["opening"].format(projects=C["projects"]))}</p>' if fp.get("opening") else ""}
-      <p class="actions"><a class="btn" href="#ep-1">Start with episode 1</a><a class="btn ghost" href="#lab">The foundation</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
-      <p class="fine">Prototypes and checks on synthetic data, not deployed products. Every project page says what runs, what was tested,
-      and whether an AI model runs or a stand-in fills its place.</p>
-      <details class="about"><summary>Why these three episodes</summary><p>{e(fp.get("about") or "")}</p></details>
+      <p class="actions"><a class="btn" href="#ep-1">Start the tour</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
     </div>
-    <div class="poster-wrap"><ol class="poster" aria-label="The episodes">{poster}</ol>
-    <p class="fine poster-note">All three episodes run on synthetic data{"; " + ("no AI model runs in any of them" if all(BY_ID[i["id"]]["inference"] in ("none", "fixture") for i in items_l) else "see each episode for its model use")}.</p></div>
+    <figure class="land-fig">
+      {landscape_svg(stops)}{landscape_svg(stops, narrow=True)}
+      <figcaption><span class="lg lit"></span> built; counts from its own script <span class="lg found"></span> the foundation, evaluation incomplete, real models <span class="lg plan"></span> being built.
+      A fictional bank; every stop runs on synthetic data{"; no AI model runs in the numbered stops" if all(BY_ID[i["id"]]["inference"] in ("none", "fixture") for i in items_l) else ""}.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="selected" aria-labelledby="sel-h" class="episodes">
-  <div class="wrap">
-    <h2 id="sel-h" class="visually-hidden">Selected work, in episodes</h2>
-  </div>
+<section id="selected" aria-labelledby="sel-h" class="tour">
+  <div class="wrap"><h2 id="sel-h" class="tour-h">The tour: where AI breaks inside a bank, stop by stop</h2></div>
   {episodes}
 </section>
 {lab_html}
+{next_html}
 
-<section aria-labelledby="all-h" class="band library">
+<section aria-labelledby="all-h" class="library">
   <div class="wrap lib-grid">
     <div class="lib-viz">
       <p class="lib-n" aria-hidden="true">{C['projects']}</p>
@@ -496,19 +602,20 @@ def front_html() -> str:
       <p class="legend"><span class="legend-i"><span class="t t-full"></span> unit tests and checks pass</span> <span class="legend-i"><span class="t t-part"></span> checks pass, no unit tests</span></p>
     </div>
     <div>
-      <h2 id="all-h">The library: every project, nothing removed</h2>
+      <h2 id="all-h">The digging: every project, nothing removed</h2>
       <p>{sum(p['kind'] == 'case study' for p in PROJECTS)} case studies and {sum(p['kind'] == 'check' for p in PROJECTS)} checks, each with the same status labels.
       {C['verified_for_stated_scope']} pass their unit tests and repository checks on synthetic data, {C['partially_tested']} pass the repository checks without unit tests,
       and {("none runs a real AI model" + (" (the foundation does)" if lab else "")) if real == 0 else str(real) + " run a real AI model"}.</p>
       <p class="actions"><a class="btn" href="catalog.html">Explore all projects</a><a class="btn ghost" href="catalog.html#status-key">How the labels are set</a></p>
+      <details class="evidence about"><summary>Why these stops</summary><p>{e(fp.get("about") or "")}</p>
       <p class="small">For engineering review: <a href="../catalog/WALKTHROUGH.md">a walkthrough of the catalog tooling</a>,
-      <a href="../catalog/schema.md">how every field is derived</a> and <a href="../{e(RUN.get('log', ''))}">the recorded check run</a>.</p>
+      <a href="../catalog/schema.md">how every field is derived</a> and <a href="../{e(RUN.get('log', ''))}">the recorded check run</a>.</p></details>
     </div>
   </div>
 </section>
 """
     return page("Vijay Saharan: AI PM Portfolio", body, 0,
-                "Enterprise AI product judgment, engineering discipline and evidence: a series of selected work and the foundation it led to.", "home")
+                "Enterprise AI product judgment, engineering discipline and evidence: a tour of where AI breaks inside a bank, stop by stop.", "home")
 
 
 def rel_list(ids: list[str], label: str) -> str:

@@ -6,14 +6,16 @@
 <title>54 runbook-dryrun: AI PM Portfolio</title>
 <meta name="description" content="I wanted to know how much of an incident runbook can be checked before anyone is paged, and what a dry run has to hold to be worth reading. This is a command-line tool. It reads a runbook written in a small YAML subset, walks it against a snapshot of system state without running anything, and holds at every approval gate until a record is on file that was given by a different person, in the right role, for the exact command that is about to run, inside its time limit. It prints READY, WAITING or BLOCKED.">
 <link rel="icon" href="data:,">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(x){}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <a class="brand" href="../index.html">AI PM Portfolio <span>Vijay Saharan</span></a>
-  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../catalog.html">All projects</a><a href="../catalog.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../catalog.html">All projects</a><a href="../catalog.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a><button type="button" class="theme-btn" id="theme-btn" aria-pressed="false">Dark mode</button></nav>
 </header>
+<script src="../assets/theme.js" defer></script>
 <main id="main">
 
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../catalog.html">All projects</a> / <a href="../catalog.html#cat-ai-operations-agents-evals-and-gates">AI operations: agents, evals and gates</a> / 54</nav>

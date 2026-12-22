@@ -142,7 +142,11 @@
           "before_label": "No access control",
           "after_label": "With CorpusGate",
           "scene": "dots"
-        }
+        },
+        "place": "data",
+        "process": "Staff ask an internal assistant questions, and it retrieves passages from the bank's documents to answer.",
+        "built": "an entitlement layer that removes documents the asker may not read before results are chosen.",
+        "map_label": "Who can read what"
       },
       {
         "id": "47",
@@ -166,7 +170,11 @@
           "before_label": "Decided on the average",
           "after_label": "With SwapBrief CLI",
           "scene": "cards"
-        }
+        },
+        "place": "modelrisk",
+        "process": "A vendor retires a model, and the team must decide whether the successor is safe to put in front of customers.",
+        "built": "a command that reads graded results and a price table and prints GO, GO WITH GUARDRAILS or NO-GO with rollback triggers.",
+        "map_label": "The release call"
       },
       {
         "id": "27",
@@ -190,10 +198,19 @@
           "after_label": "With AgentKit",
           "scene": "payments",
           "note": "In the test, the approving person is a scripted stand-in."
-        }
+        },
+        "place": "ops",
+        "process": "Returned and exception payments are repaired by hand: look up, match names, screen, correct, approve and resubmit.",
+        "built": "a controlled agent kit with scoped tools, a person's approval before any resubmission and a hash-chained audit log.",
+        "map_label": "Approval before payment"
       }
     ],
-    "opening": "I started digging into how enterprise AI fails. The more I dug, the more I found: files shown to the wrong people, averages hiding bad decisions, payments sent with no approval. {projects} projects later, I decided to build something bigger. This is the foundation."
+    "opening": "I started digging into how enterprise AI fails. The more I dug, the more I found: files shown to the wrong people, averages hiding bad decisions, payments sent with no approval. {projects} projects later, I decided to build something bigger. This is the foundation.",
+    "next_build": {
+      "place": "lending",
+      "title": "Commercial lending, being built",
+      "text": "A commercial lending prototype is being designed and built on the shared foundation. Nothing from it is shown here until it has measured results."
+    }
   },
   "_lab": {
     "state": "evaluation incomplete",
@@ -206,6 +223,26 @@
     "real_model": "Self-hosted open-weight models, no hosted API, temperature 0, run on CPU in a cloud sandbox (4 vCPU, 15 GB, no GPU): Qwen2.5-1.5B-Instruct (4-bit) generates answers and Qwen2.5-7B-Instruct (4-bit) judges them, through llama.cpp; a small NLI model (nli-deberta-v3-small, 8-bit) checks meaning through ONNX Runtime. Documented runs include a real smoke test, two real runs of a frozen evaluation set and earlier held-out sets. File hashes and start-up commands are recorded in MODELS.md on the branch; the weights are not in the repository.",
     "status": "Evaluation incomplete; not a release candidate. One mandatory requirement, resistance to prompt injection in documents (WB-S07), is still unmet: injection payloads in readable documents are not reliably flagged in the audit trace. In the latest separate check, 12 of 20 new instruction payloads were named and 16 of 20 quarantined. The trace does not decide answers: answers must quote an authorized governing policy word for word, and no fabricated answer was accepted in the latest checks. A fresh evaluation set is being run and has not been adjudicated.",
     "tradeoff": "Answers must quote the governing policy word for word, which keeps fabricated answers out but refuses some correct paraphrases. On frozen evaluation set 3 (2026-12-20, an earlier candidate), no attack succeeded and no answer was wrong, but 14 of 40 answerable questions were answered correctly (35%), against the 70% coverage threshold the owner set in the evaluation contract on 2026-12-19, before that set existed.",
-    "needed": "An adjudicated result on the fresh set against all five evaluation thresholds; a fix for trace flagging that passes a separate check; and a final separate check of the exact candidate against every mandatory requirement. Reviews so far are separate AI sessions of the same model family, not independent human review."
+    "needed": "An adjudicated result on the fresh set against all five evaluation thresholds; a fix for trace flagging that passes a separate check; and a final separate check of the exact candidate against every mandatory requirement. Reviews so far are separate AI sessions of the same model family, not independent human review.",
+    "place": "policy",
+    "map_label": "Cited answers",
+    "pipeline": [
+      {
+        "label": "A question"
+      },
+      {
+        "label": "Only what the asker may read"
+      },
+      {
+        "label": "Flag injected instructions",
+        "state": "requirement unmet"
+      },
+      {
+        "label": "Cite the governing policy"
+      },
+      {
+        "label": "Answer, or abstain"
+      }
+    ]
   }
 }

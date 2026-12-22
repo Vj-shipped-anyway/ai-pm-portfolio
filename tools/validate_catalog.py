@@ -128,7 +128,8 @@ def check_stat(iid: str, st: dict, p: dict) -> None:
 
 def check_featured(fp: dict, by_id: dict) -> None:
     seen = set()
-    entries = [("about", fp.get("about") or ""), ("opening", (fp.get("opening") or "").replace("{projects}", ""))]
+    entries = [("about", fp.get("about") or ""), ("opening", (fp.get("opening") or "").replace("{projects}", "")),
+               ("next build", " ".join(str(v) for v in (fp.get("next_build") or {}).values()))]
     if fp.get("opening") and "{projects}" not in fp["opening"]:
         fail("featured", "featured opening: name the project count as {projects}, not by hand")
     for it in fp.get("items", []):
@@ -140,6 +141,9 @@ def check_featured(fp: dict, by_id: dict) -> None:
         seen.add(iid)
         if not (it.get("why") or "").strip():
             fail("featured", f"featured {iid}: no text")
+        for k in ("process", "built", "map_label"):
+            if it.get(k):
+                entries.append((iid, it[k]))
         for k in ("capability", "why", "limit"):
             if not (it.get(k) or "").strip():
                 fail("featured", f"featured {iid}: no {k}")
