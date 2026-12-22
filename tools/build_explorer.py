@@ -47,13 +47,13 @@ TONE = {"verified for stated scope": "good", "partially tested": "mid", "failed"
         "hosted model API": "neutral", "unclassified": "bad"}
 # One plain-English sentence per label, shown next to the label wherever a reader meets it.
 PLAIN = {
-    "implementation": {"implemented": "All the step scripts exist and run.", "partial": "Some scripts exist.",
+    "implementation": {"implemented": "All the step scripts exist.", "partial": "Some scripts exist.",
                        "concept": "Design only; nothing runs."},
-    "verification": {"verified for stated scope": "Runs and passes its unit tests on synthetic data. Not tested on real data or with real users.",
-                     "partially tested": "Runs on synthetic data; it has no unit tests. Not tested on real data or with real users.",
+    "verification": {"verified for stated scope": "Its repository checks and unit tests pass on synthetic data. Not tested with real users or in production.",
+                     "partially tested": "Its repository checks pass on synthetic data; it has no unit tests. Not tested with real users or in production.",
                      "failed": "Its repository check failed.", "not run": "No recorded check."},
     "inference": {"none": "No AI model runs, and none is simulated.",
-                  "fixture": "No AI model runs: stored stand-in output fills the step a model would do.",
+                  "fixture": "No AI model runs: a stand-in (stored, hand-written or rule-based output) fills the step a model would do.",
                   "real self-hosted model": "A real model ran on hardware the project controls.",
                   "hosted model API": "A hosted model API was called.", "unclassified": "Model use not yet reviewed."},
     "demo": {"interactive": "A browser demo you can try without installing anything.", "recorded": "A recorded walkthrough only.",
@@ -85,8 +85,9 @@ def chip(field: str, value: str) -> str:
             f'<span class="chip-k">{e(label)}</span> {e(value)}</span>')
 
 
-def page(title: str, body: str, depth: int, desc: str) -> str:
+def page(title: str, body: str, depth: int, desc: str, current: str = "") -> str:
     up = "../" * depth
+    cur = lambda k: ' aria-current="page"' if k == current else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -101,7 +102,7 @@ def page(title: str, body: str, depth: int, desc: str) -> str:
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <a class="brand" href="{up}index.html">AI PM Portfolio <span>Vijay Saharan</span></a>
-  <nav aria-label="Site"><a href="{up}index.html">Home</a><a href="{up}catalog.html">All projects</a><a href="{up}catalog.html#status-key">Status key</a><a href="{e(DATA['repository'])}">Repository</a></nav>
+  <nav aria-label="Site"><a href="{up}index.html"{cur("home")}>Home</a><a href="{up}catalog.html"{cur("catalog")}>All projects</a><a href="{up}catalog.html#status-key">Status key</a><a href="{e(DATA['repository'])}">Repository</a></nav>
 </header>
 <main id="main">
 {body}
@@ -228,7 +229,7 @@ def catalog_html() -> str:
 <script src="assets/explorer.js" defer></script>
 """
     return page("All projects: AI PM Portfolio", body, 0,
-                f"{C['projects']} enterprise AI control prototypes with honest status labels.")
+                f"{C['projects']} enterprise AI control prototypes with honest status labels.", "catalog")
 
 
 def front_html() -> str:
@@ -239,9 +240,9 @@ def front_html() -> str:
         p = BY_ID[it["id"]]
         s = p["status"]
         res = ""
-        r = it.get("result")
-        if isinstance(r, int) and 0 <= r < len(p["results"]):
-            x = p["results"][r]
+        hits = [x for x in p["results"] if x["text"].startswith(it.get("result_starts") or "\0")]
+        if len(hits) == 1:
+            x = hits[0]
             res = (f'<p class="f-result"><span class="ev-tag ev-{e(x["evidence"] or "untagged")}">'
                    f'{e(EVIDENCE_LABEL.get(x["evidence"], "Untagged"))}</span> {e(x["text"])}</p>')
         bits = []
@@ -259,7 +260,7 @@ def front_html() -> str:
   <p class="f-limit"><strong>Limits:</strong> {e(it.get("limit") or "")}</p>
   <div class="chips">{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
   <p class="plain">{e(plain(p))}{(" " + e("; ".join(bits)).capitalize() + ".") if bits else ""}</p>
-  <p class="f-go"><a href="p/{e(p["slug"])}.html">Read the project page</a></p>
+  <p class="f-go"><a href="p/{e(p["slug"])}.html">Read the {e(p["short_name"])} page</a></p>
 </li>"""
 
     items = "".join(feature(it) for it in fp.get("items", []) if it["id"] in BY_ID)
@@ -269,7 +270,7 @@ def front_html() -> str:
 <section id="lab" aria-labelledby="lab-h" class="lab">
   <h2 id="lab-h">In progress: engineering lab</h2>
   <div class="lab-card">
-    <p class="lab-status"><span class="chip tone-bad"><span class="chip-k">Status</span> evaluation incomplete</span>
+    <p class="lab-status"><span class="chip tone-bad"><span class="chip-k">Status</span> {e(lab["state"])}</span>
     <span class="muted small">As of {e(lab["as_of"])}. Source: {e(lab["source"])}.</span></p>
     <h3>{e(lab["name"])}</h3>
     <dl>
@@ -279,7 +280,7 @@ def front_html() -> str:
       <dt>Unresolved trade-off</dt><dd>{e(lab["tradeoff"])}</dd>
       <dt>Evidence still required</dt><dd>{e(lab["needed"])}</dd>
     </dl>
-    {f'<p><a href="{e(lab["link"])}">The work-in-progress branch</a></p>' if lab.get("link") else ""}
+    {f'<p><a href="{e(lab["link"])}">{e(lab.get("link_text") or "Status record")}</a></p>' if lab.get("link") else ""}
   </div>
 </section>"""
     body = f"""
@@ -288,7 +289,7 @@ def front_html() -> str:
   <p class="lede">I build and evaluate AI workflow prototypes, documenting the architecture, trade-offs, test results, and limitations.</p>
   <p class="note">The work below is prototypes and checks on synthetic data, not deployed products. Every project page says what runs,
   what was tested, and whether an AI model runs or a stand-in fills its place.</p>
-  <p class="actions"><a class="btn" href="#selected">Selected work</a><a class="btn ghost" href="#lab">In-progress lab</a><a class="btn ghost" href="catalog.html">Explore all {C['projects']} projects</a></p>
+  <p class="actions"><a class="btn" href="#selected">Selected work</a><a class="btn ghost" href="#lab">In-progress lab</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
 </section>
 
 <section id="selected" aria-labelledby="sel-h" class="selected">
@@ -310,7 +311,7 @@ def front_html() -> str:
 </section>
 """
     return page("Vijay Saharan: AI PM Portfolio", body, 0,
-                "Enterprise AI product judgment, engineering discipline and evidence: selected work and an in-progress lab.")
+                "Enterprise AI product judgment, engineering discipline and evidence: selected work and an in-progress lab.", "home")
 
 
 def rel_list(ids: list[str], label: str) -> str:

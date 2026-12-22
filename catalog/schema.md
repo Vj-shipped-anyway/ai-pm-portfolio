@@ -67,6 +67,7 @@ reviewed.
 | 2026-12-19 | Checker pass 3 (separate context, same model family), final under the three-repair limit | N1-N10 and open F items, regression scripts across all 77, fresh 8-project sample, index read-through | 0 high; 7 earlier items resolved, 6 partial, 1 open. Repair round 3 fixed: 04 and 37 labelled fixture with quotes (15 projects use stand-in output); the status key's "none" now matches the override rule; limitation capture expands lead-ins into their lists, skips setup sections, cost estimates, table rows, legends and roadmap lines; HTML entities and hyphenated docstring breaks cleaned; "what is built" note for 07; tag false positives removed. |
 | 2026-12-20 | Checker pass 4 (separate context, same model family) | New Start here section and catalog/WALKTHROUGH.md | 14 findings (1 high, 6 medium, 7 low), all addressed in repair round 1 of 3. |
 | 2026-12-20 | Checker pass 5 (separate context, same model family) | Re-check of pass 4 repairs and the diff | 12 of 14 resolved, 2 partial; 8 new (1 medium, 6 low, 1 nit), all addressed in repair round 2 of 3; see `evidence/checker-pass4-2026-12-20.md`. Not re-checked after round 2. |
+| 2026-12-22 | Checker pass 6 (separate context, same model family) | Front page, in-progress lab, plain-English labels, 01/03 source fixes, AI-assistance note | 13 findings (1 high: the lab misstated which WB-S07 criteria fail; 6 medium; 6 low). Repair round 1 of 3: lab rewritten from the workbench thread's fact block of 2026-12-22; lab and featured validator checks tightened; plain-English wording corrected; disclosure reworded to the record; 03 demo tile tagged modeled. Left for the owner: linking the front page from the site's landing page. Not re-checked after repair. |
 
 Fixed at the source on 2026-12-22: 01's retracted bullet no longer carries a modeled tag, and 03's after-triage 98.6% is tagged modeled (it assumes every routed field is resolved correctly) in the README, the demo and the root README.
 
@@ -76,4 +77,4 @@ The repair limit for this work item is reached. These remain and are disclosed r
 
 - Limitations are extracted by rules from prose. Some pages still carry a near-duplicate item or a sentence that needs its neighbour for context (for example 27). Each page links the full README.
 - Tags come from keyword rules and stay coarse; they drive one filter only.
-- All five review passes used a separate agent context of the same model family as the maker, so their blind spots are correlated. No human has reviewed the catalog field by field.
+- All six review passes used a separate agent context of the same model family as the maker, so their blind spots are correlated. No human has reviewed the catalog field by field.

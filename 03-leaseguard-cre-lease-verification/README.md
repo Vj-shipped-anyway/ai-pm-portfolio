@@ -123,7 +123,7 @@ I'm a PM who follows this failure mode as a study interest. The point of the lis
 - 🟡 **After LeaseGuard triage: 71/72 (98.6%)** (`step_04`). Modeled, not measured: it counts every routed field as resolved correctly by the paralegal, and no paralegal review was run.
 - 🟢 **21 of 72 fields routed to triage: 16 of the 17 wrong fields plus 5 false flags.** 51 fields auto-cleared. Router mix: 12 DISAGREEMENT, 6 MISSING, 3 SIDE_LETTER_TRIPWIRE, 0 RULE_VIOLATION.
 - 🟢 **1 known miss:** the `lease_06` kick-out. Both models return `co_tenancy_kickout`; the lease has co-tenancy and sales-based kick-outs; no rule fires.
-- 🟡 **Blended accuracy at portfolio scale: 88% → 98.2%** (modeled — assumes paralegal triage clears flagged fields at the published triage accuracy)
+- 🟡 **Blended accuracy at portfolio scale: 88% → 98.2%** (modeled — assumes paralegal triage clears flagged fields at an assumed triage accuracy)
 - 🟡 **\~270 field errors caught and corrected per year** at 220 leases × 12 fields (\~12% blended error × 2,640 fields × \~85% routed to triage successfully); **\~$4.2M/yr** modeled rent recovery at that shape. At fleet scale (5,000+ leases): **\~6,100 field errors/yr** and **\~$95M/yr**.
 
 🟡 **Modeled cost.** \~$18K in build compute (secondary-extraction tuning and a Mistral 7B fine-tune on 1,200 synthetic lease examples), plus 0.5 FTE labeling lead for 4 weeks and my time as PM. \~$280K/yr at fleet scale (compute plus paralegal triage time), or \~$46 per error caught ($280K ÷ \~6,100) against $226-$328 per lease to re-abstract from scratch (the Step 1 range). Modeled, not measured.

@@ -1,5 +1,6 @@
 # tools/check_repo.py full run on candidate f3be6fe (branch showcase/round2; project folders as of this commit)
 # Date 2026-12-22 UTC. Cloud container: 4 CPU, Python 3.13.18, node v22.23.5. Full run 5m01s, one pass, all ok.
+# Later on 2026-12-22 (commit after e598dbf): 03 README wording and one demo.html label changed (labels only); check_repo.py 03 re-run: ok.
 
 ok   01-halluguard-bank-chatbot-safety
 ok   02-driftsentinel-model-drift-monitoring

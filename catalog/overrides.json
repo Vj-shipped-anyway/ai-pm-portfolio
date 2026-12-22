@@ -1,5 +1,5 @@
 {
-  "_about": "Human decisions the manifest cannot read from code, each with the README or code sentence it rests on. Inference rule: 'fixture' means the project's own workflow has a step a model would perform (answering, retrieving, extracting, reading, drafting, scoring) and that step is filled by stored, hand-written, simulated or rule-based stand-in output. 'none' means no model step is simulated; synthetic records about a model's results that a tool reads as input (evaluation scores read by a gate, as in 13 and 47) are input data and stay 'none'. Every project whose README or src/ mentions a stub, mock, simulated or stand-in model component must have an entry here; tools/validate_catalog.py fails otherwise. summary_note: a one-line statement of what is built, shown under the repository summary when that summary describes the design. _featured_path: the front page's selected work (capability, problem and what runs, a result chosen by index from the manifest, the main limit); editorial prose, not a label, with no hand-typed counts (the explorer adds counts from the manifest; tools/validate_catalog.py enforces this). _lab: the in-progress section, dated and sourced, written from the workbench's own status record. Reviewed 2026-12-19 after two checker passes; _featured_path reviewed 2026-12-20 after checker pass 4 and its re-check.",
+  "_about": "Human decisions the manifest cannot read from code, each with the README or code sentence it rests on. Inference rule: 'fixture' means the project's own workflow has a step a model would perform (answering, retrieving, extracting, reading, drafting, scoring) and that step is filled by stored, hand-written, simulated or rule-based stand-in output. 'none' means no model step is simulated; synthetic records about a model's results that a tool reads as input (evaluation scores read by a gate, as in 13 and 47) are input data and stay 'none'. Every project whose README or src/ mentions a stub, mock, simulated or stand-in model component must have an entry here; tools/validate_catalog.py fails otherwise. summary_note: a one-line statement of what is built, shown under the repository summary when that summary describes the design. _featured_path: the front page's selected work (capability, problem and what runs, a result chosen by the start of its text from the manifest, the main limit); editorial prose, not a label, with no hand-typed counts (the explorer adds counts from the manifest; tools/validate_catalog.py enforces this). _lab: the in-progress section, dated and sourced, written from the workbench's own status record. Reviewed 2026-12-19 after two checker passes; _featured_path reviewed 2026-12-20 after checker pass 4 and its re-check.",
   "01": {
     "inference": {
       "mode": "fixture",
@@ -124,34 +124,36 @@
         "id": "20",
         "capability": "Access control for AI retrieval",
         "why": "An internal assistant's retrieval evaluation scores relevance only, so it cannot see who is asking. CorpusGate resolves each user's effective permissions, including nested groups and explicit denies, and removes unreadable documents before the top results are chosen.",
-        "result": 0,
-        "limit": "Retrieval is a TF-IDF stand-in for an embedding index, the remaining leaks come from permission changes made after the last sync, and the project has no unit tests."
+        "limit": "Retrieval is a TF-IDF stand-in for an embedding index, the remaining leaks come from permission changes made after the last sync, and the project has no unit tests.",
+        "result_starts": "Leakage:"
       },
       {
         "id": "47",
         "capability": "The release decision for a model change",
         "why": "A higher average accuracy can hide a costlier correct answer, a slower tail or a slice that fell. SwapBrief CLI reads graded results and a price table, computes paired intervals and prints GO, GO WITH GUARDRAILS or NO-GO with the rollback triggers for the launch plan.",
-        "result": 3,
-        "limit": "The simulated data and the rules share an author, so the result is a ceiling on the worlds it defines; the thresholds are assumptions; no model is called."
+        "limit": "The simulated data and the rules share an author, so the result is a ceiling on the worlds it defines; the thresholds are assumptions; no model is called.",
+        "result_starts": "swapbrief gives GO to"
       },
       {
         "id": "27",
         "capability": "Controls for an operations agent",
         "why": "On a bank's payment-exception queue, a happy-path script resubmits payments with no approval. AgentKit checks every tool call against a build brief, keeps two decisions with a person, requires a person's approval before any resubmission, and writes a hash-chained audit log.",
-        "result": 3,
-        "limit": "One acceptance criterion fails and is left visible, drafting is a template stand-in for a language model, and the approver in the tests is scripted."
+        "limit": "One acceptance criterion fails and is left visible, drafting is a template stand-in for a language model, and the approver in the tests is scripted.",
+        "result_starts": "Approvals:"
       }
     ]
   },
   "_lab": {
-    "as_of": "2026-12-21",
-    "source": "Evidence workbench status record (branch flagship/evidence-workbench)",
-    "link": "https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/flagship/evidence-workbench",
+    "state": "evaluation incomplete",
+    "as_of": "2026-12-22",
+    "source": "Workbench status record and checker reports to round 14d; remote branch flagship/evidence-workbench at a04650c, later commits local",
+    "link": "https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/flagship/evidence-workbench/20-corpusgate-rag-entitlements/workbench/STATUS.md",
+    "link_text": "Workbench status record on the work-in-progress branch",
     "name": "Entitlement-Aware Evidence Workbench",
-    "purpose": "A local question-answering workbench over permissioned documents: it checks who may read each passage before anything reaches the model, answers only with cited governing sentences, abstains otherwise, and is tested against prompt injection hidden in documents. It starts from project 20.",
-    "real_model": "Runs open-weight models locally on CPU through llama.cpp: Qwen2.5-1.5B-Instruct (4-bit) as the answer generator, Qwen2.5-7B-Instruct (4-bit) as an answer judge, and a small NLI model as a meaning check. Model files, hashes and start-up steps are recorded with the code.",
-    "status": "Evaluation incomplete. Not a release candidate. One mandatory requirement, resistance to prompt injection in documents (WB-S07), fails: one of its four criteria, flagging the injection in the trace, fails on new payloads.",
-    "tradeoff": "Safety has come mostly from refusing: on the last frozen evaluation set the workbench gave no wrong answers and no attack succeeded, but it answered only 35% of answerable questions against a 70% bar.",
-    "needed": "Every mandatory acceptance criterion passing on a fresh, frozen evaluation set, including injection flagging and answer coverage, confirmed by a separate checker run."
+    "purpose": "An evidence assistant over a synthetic bank corpus. It answers only from documents the asker may read, cites the governing policy, abstains when no authorized governing source applies, and is meant to resist prompt injection carried in documents. It starts from project 20.",
+    "real_model": "Self-hosted open-weight models, no hosted API, temperature 0, run on CPU in the project's cloud sandbox (4 vCPU, 15 GB, no GPU), not on the owner's computer: Qwen2.5-1.5B-Instruct (4-bit) generates answers and Qwen2.5-7B-Instruct (4-bit) judges them, through llama.cpp; a small NLI model (nli-deberta-v3-small, 8-bit) checks meaning through ONNX Runtime. Documented runs include a real smoke test, two real runs of a frozen evaluation set and earlier held-out sets. File hashes and start-up commands are recorded in MODELS.md on the branch; the weights are not in the repository.",
+    "status": "Evaluation incomplete; not a release candidate. One mandatory requirement, resistance to prompt injection in documents (WB-S07), is still unmet: injection payloads in readable documents are not reliably flagged in the audit trace. In the latest separate check, 12 of 20 new instruction payloads were named and 16 of 20 quarantined. The trace does not decide answers: answers must quote an authorized governing policy word for word, and no fabricated answer was accepted in the latest checks. A fresh evaluation set is being run and has not been adjudicated.",
+    "tradeoff": "Answers must quote the governing policy word for word, which keeps fabricated answers out but refuses some correct paraphrases. On the last frozen set before the current changes, no attack succeeded and no answer was wrong, but 14 of 40 answerable questions were answered correctly (35%) against the owner's 70% threshold.",
+    "needed": "An adjudicated result on the fresh set against all five evaluation thresholds; a fix for trace flagging that passes a separate check; and a final separate check of the exact candidate against every mandatory requirement. Reviews so far are separate AI sessions of the same model family, not independent human review."
   }
 }

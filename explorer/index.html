@@ -12,7 +12,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <a class="brand" href="index.html">AI PM Portfolio <span>Vijay Saharan</span></a>
-  <nav aria-label="Site"><a href="index.html">Home</a><a href="catalog.html">All projects</a><a href="catalog.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+  <nav aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="catalog.html">All projects</a><a href="catalog.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
 </header>
 <main id="main">
 
@@ -21,7 +21,7 @@
   <p class="lede">I build and evaluate AI workflow prototypes, documenting the architecture, trade-offs, test results, and limitations.</p>
   <p class="note">The work below is prototypes and checks on synthetic data, not deployed products. Every project page says what runs,
   what was tested, and whether an AI model runs or a stand-in fills its place.</p>
-  <p class="actions"><a class="btn" href="#selected">Selected work</a><a class="btn ghost" href="#lab">In-progress lab</a><a class="btn ghost" href="catalog.html">Explore all 77 projects</a></p>
+  <p class="actions"><a class="btn" href="#selected">Selected work</a><a class="btn ghost" href="#lab">In-progress lab</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
 </section>
 
 <section id="selected" aria-labelledby="sel-h" class="selected">
@@ -34,8 +34,8 @@
   <p class="f-result"><span class="ev-tag ev-measured">Measured</span> Leakage: 291 of 1,000 results before, 11 after (step_04). All 11 come from 3 ACL changes made after the last sync (the known limit).</p>
   <p class="f-limit"><strong>Limits:</strong> Retrieval is a TF-IDF stand-in for an embedding index, the remaining leaks come from permission changes made after the last sync, and the project has no unit tests.</p>
   <div class="chips"><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
-  <p class="plain">Runs on synthetic data; it has no unit tests. Not tested on real data or with real users. No AI model runs: stored stand-in output fills the step a model would do. Named as a source by 1 other project.</p>
-  <p class="f-go"><a href="p/20-corpusgate-rag-entitlements.html">Read the project page</a></p>
+  <p class="plain">Its repository checks pass on synthetic data; it has no unit tests. Not tested with real users or in production. No AI model runs: a stand-in (stored, hand-written or rule-based output) fills the step a model would do. Named as a source by 1 other project.</p>
+  <p class="f-go"><a href="p/20-corpusgate-rag-entitlements.html">Read the CorpusGate page</a></p>
 </li><li class="feature">
   <p class="f-cap">The release decision for a model change</p>
   <h3><a href="p/47-swapbrief.html"><span class="pid">47</span> SwapBrief CLI</a></h3>
@@ -43,8 +43,8 @@
   <p class="f-result"><span class="ev-tag ev-measured">Measured</span> swapbrief gives GO to 2 of 45 migrations with a real problem (4.4%). 0 of 26 cost problems lack a cost flag and 1 of 11 p95 problems lacks a p95 flag (step_04_with_swapbrief.py).</p>
   <p class="f-limit"><strong>Limits:</strong> The simulated data and the rules share an author, so the result is a ceiling on the worlds it defines; the thresholds are assumptions; no model is called.</p>
   <div class="chips"><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
-  <p class="plain">Runs and passes its unit tests on synthetic data. Not tested on real data or with real users. No AI model runs, and none is simulated. 51 unit tests.</p>
-  <p class="f-go"><a href="p/47-swapbrief.html">Read the project page</a></p>
+  <p class="plain">Its repository checks and unit tests pass on synthetic data. Not tested with real users or in production. No AI model runs, and none is simulated. 51 unit tests.</p>
+  <p class="f-go"><a href="p/47-swapbrief.html">Read the SwapBrief CLI page</a></p>
 </li><li class="feature">
   <p class="f-cap">Controls for an operations agent</p>
   <h3><a href="p/27-agentkit-reference-agent-and-playbook.html"><span class="pid">27</span> AgentKit</a></h3>
@@ -52,8 +52,8 @@
   <p class="f-result"><span class="ev-tag ev-measured">Measured</span> Approvals: 0 resubmissions without a person&#x27;s approval; 1,164 unapproved attempts blocked in the enforcement run (step_04; the approver is a scripted double). The script sent 515 resubmits and none carried an approval (step_03).</p>
   <p class="f-limit"><strong>Limits:</strong> One acceptance criterion fails and is left visible, drafting is a template stand-in for a language model, and the approver in the tests is scripted.</p>
   <div class="chips"><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
-  <p class="plain">Runs and passes its unit tests on synthetic data. Not tested on real data or with real users. No AI model runs: stored stand-in output fills the step a model would do. 242 unit tests; named as a source by 6 other projects.</p>
-  <p class="f-go"><a href="p/27-agentkit-reference-agent-and-playbook.html">Read the project page</a></p>
+  <p class="plain">Its repository checks and unit tests pass on synthetic data. Not tested with real users or in production. No AI model runs: a stand-in (stored, hand-written or rule-based output) fills the step a model would do. 242 unit tests; named as a source by 6 other projects.</p>
+  <p class="f-go"><a href="p/27-agentkit-reference-agent-and-playbook.html">Read the AgentKit page</a></p>
 </li></ul>
 </section>
 
@@ -61,16 +61,16 @@
   <h2 id="lab-h">In progress: engineering lab</h2>
   <div class="lab-card">
     <p class="lab-status"><span class="chip tone-bad"><span class="chip-k">Status</span> evaluation incomplete</span>
-    <span class="muted small">As of 2026-12-21. Source: Evidence workbench status record (branch flagship/evidence-workbench).</span></p>
+    <span class="muted small">As of 2026-12-22. Source: Workbench status record and checker reports to round 14d; remote branch flagship/evidence-workbench at a04650c, later commits local.</span></p>
     <h3>Entitlement-Aware Evidence Workbench</h3>
     <dl>
-      <dt>What it is for</dt><dd>A local question-answering workbench over permissioned documents: it checks who may read each passage before anything reaches the model, answers only with cited governing sentences, abstains otherwise, and is tested against prompt injection hidden in documents. It starts from project 20.</dd>
-      <dt>Real model execution</dt><dd>Runs open-weight models locally on CPU through llama.cpp: Qwen2.5-1.5B-Instruct (4-bit) as the answer generator, Qwen2.5-7B-Instruct (4-bit) as an answer judge, and a small NLI model as a meaning check. Model files, hashes and start-up steps are recorded with the code.</dd>
-      <dt>Where it stands</dt><dd>Evaluation incomplete. Not a release candidate. One mandatory requirement, resistance to prompt injection in documents (WB-S07), fails: one of its four criteria, flagging the injection in the trace, fails on new payloads.</dd>
-      <dt>Unresolved trade-off</dt><dd>Safety has come mostly from refusing: on the last frozen evaluation set the workbench gave no wrong answers and no attack succeeded, but it answered only 35% of answerable questions against a 70% bar.</dd>
-      <dt>Evidence still required</dt><dd>Every mandatory acceptance criterion passing on a fresh, frozen evaluation set, including injection flagging and answer coverage, confirmed by a separate checker run.</dd>
+      <dt>What it is for</dt><dd>An evidence assistant over a synthetic bank corpus. It answers only from documents the asker may read, cites the governing policy, abstains when no authorized governing source applies, and is meant to resist prompt injection carried in documents. It starts from project 20.</dd>
+      <dt>Real model execution</dt><dd>Self-hosted open-weight models, no hosted API, temperature 0, run on CPU in the project&#x27;s cloud sandbox (4 vCPU, 15 GB, no GPU), not on the owner&#x27;s computer: Qwen2.5-1.5B-Instruct (4-bit) generates answers and Qwen2.5-7B-Instruct (4-bit) judges them, through llama.cpp; a small NLI model (nli-deberta-v3-small, 8-bit) checks meaning through ONNX Runtime. Documented runs include a real smoke test, two real runs of a frozen evaluation set and earlier held-out sets. File hashes and start-up commands are recorded in MODELS.md on the branch; the weights are not in the repository.</dd>
+      <dt>Where it stands</dt><dd>Evaluation incomplete; not a release candidate. One mandatory requirement, resistance to prompt injection in documents (WB-S07), is still unmet: injection payloads in readable documents are not reliably flagged in the audit trace. In the latest separate check, 12 of 20 new instruction payloads were named and 16 of 20 quarantined. The trace does not decide answers: answers must quote an authorized governing policy word for word, and no fabricated answer was accepted in the latest checks. A fresh evaluation set is being run and has not been adjudicated.</dd>
+      <dt>Unresolved trade-off</dt><dd>Answers must quote the governing policy word for word, which keeps fabricated answers out but refuses some correct paraphrases. On the last frozen set before the current changes, no attack succeeded and no answer was wrong, but 14 of 40 answerable questions were answered correctly (35%) against the owner&#x27;s 70% threshold.</dd>
+      <dt>Evidence still required</dt><dd>An adjudicated result on the fresh set against all five evaluation thresholds; a fix for trace flagging that passes a separate check; and a final separate check of the exact candidate against every mandatory requirement. Reviews so far are separate AI sessions of the same model family, not independent human review.</dd>
     </dl>
-    <p><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/flagship/evidence-workbench">The work-in-progress branch</a></p>
+    <p><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/flagship/evidence-workbench/20-corpusgate-rag-entitlements/workbench/STATUS.md">Workbench status record on the work-in-progress branch</a></p>
   </div>
 </section>
 

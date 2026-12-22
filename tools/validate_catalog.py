@@ -16,8 +16,8 @@ Checks:
               inference without naming a recorded run; a stand-in model mention has a reviewed
               label; a model client found in code is classified by hand
   fresh       rebuilding the manifest from the repo gives the same content (build_catalog --check)
-  lab         the in-progress section is dated, sourced and says it is incomplete
-  featured    the Start here reading order names known projects, once each, and types no counts
+  lab         the in-progress section is dated, sourced, says it is incomplete and uses no readiness wording
+  featured    the front page's selected work names known projects and results, once each, and types no counts
               by hand (digits, or number words before a counted noun)
   site        when explorer/ exists: one page per project, and every local link on it resolves
 
@@ -88,10 +88,14 @@ def check_featured(fp: dict, by_id: dict) -> None:
         if not (it.get("why") or "").strip():
             fail("featured", f"featured {iid}: no text")
         for k in ("capability", "why", "limit"):
+            if not (it.get(k) or "").strip():
+                fail("featured", f"featured {iid}: no {k}")
             entries.append((iid, it.get(k) or ""))
-        r = it.get("result")
-        if r is not None and iid in by_id and not (isinstance(r, int) and 0 <= r < len(by_id[iid]["results"])):
-            fail("featured", f"featured {iid}: result index {r} is not one of the project's results")
+        rs = it.get("result_starts")
+        if rs is not None and iid in by_id:
+            n = sum(x["text"].startswith(rs) for x in by_id[iid]["results"])
+            if n != 1:
+                fail("featured", f"featured {iid}: result_starts {rs!r} matches {n} results, not one")
     for where, text in entries:
         rest = text
         for m in re.finditer(r"\b[Pp]rojects?\s+(\d\d(?:(?:,\s*|\s+and\s+)\d\d)*)\b(?!\s+" + COUNT_NOUN + ")", text):
@@ -155,15 +159,25 @@ def main() -> int:
     check_featured(data.get("featured_path", {}), by_id)
     lab = data.get("lab")
     if lab:
-        # The in-progress section is dated, sourced prose about work outside the catalog.
-        for k in ("as_of", "source", "name", "purpose", "real_model", "status", "tradeoff", "needed"):
-            if not (lab.get(k) or "").strip():
+        # The in-progress section is dated, sourced prose about work outside the catalog. It must say it is
+        # incomplete and may not use readiness words anywhere, whatever else it says.
+        keys = ("state", "as_of", "source", "name", "purpose", "real_model", "status", "tradeoff", "needed")
+        for k in keys:
+            if not isinstance(lab.get(k), str) or not lab[k].strip():
                 fail("lab", f"lab section missing {k}")
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lab.get("as_of") or ""):
+        if isinstance(lab.get("as_of"), str) and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lab["as_of"]):
             fail("lab", "lab as_of is not a date")
-        if re.search(r"\b(ready|release candidate passed|production[- ]ready|complete[d]?)\b", lab.get("status") or "", re.I) \
-                and not re.search(r"\b(not a release candidate|incomplete)\b", lab.get("status") or "", re.I):
-            fail("lab", "lab status claims readiness without saying it is incomplete")
+        if lab.get("state") not in ("evaluation incomplete", "in progress"):
+            fail("lab", f"lab state {lab.get('state')!r} is not an in-progress state")
+        if isinstance(lab.get("status"), str) and not re.search(r"\bincomplete\b", lab["status"], re.I):
+            fail("lab", "lab status does not say the evaluation is incomplete")
+        ready = re.compile(r"\b(production[- ]ready|ready for (?:production|release)|release[- ]ready|passed all|all (?:mandatory )?(?:criteria|requirements) pass|"
+                           r"(?<!not a )release candidate(?! (?:check|round))|fully (?:tested|validated)|validated)\b", re.I)
+        for k in keys:
+            v = lab.get(k)
+            if isinstance(v, str):
+                for m in ready.finditer(v):
+                    fail("lab", f"lab {k}: readiness wording '{m.group(0)}'")
 
     c = data["counts"]
     recount = {
