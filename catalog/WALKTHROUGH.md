@@ -17,12 +17,14 @@ project folders (README, src/, tests/)      catalog/overrides.json (reviewed lab
 ```
 
 - **The manifest is the single source of truth.** The site never reads a README
-  directly. Every count on the site is computed from the manifest.
+  directly. Every count about the catalog's projects is computed from the manifest.
 - **Overrides are the only hand-entered labels.** Each label carries quoted evidence
-  from the repository (see `_about` at the top of the file). The file also holds two
-  kinds of editorial prose: `summary_note` lines and `_featured_path`, the
-  reading order on the explorer's front page. Neither is a label, and the
-  validator rejects digits and number words before a counted noun (such as "six checks") typed into `_featured_path`.
+  from the repository (see `_about` at the top of the file). The file also holds three
+  kinds of editorial prose: `summary_note` lines; `_featured_path`, the selected work on
+  the explorer's front page; and `_lab`, the in-progress section about the evidence
+  workbench, which lives outside the catalog and is dated and sourced instead. None is a
+  label. The validator rejects digits and number words before a counted noun (such as
+  "six checks") typed into `_featured_path`.
 - **Verification labels come from a recorded run** of `tools/check_repo.py`,
   kept in `catalog/evidence/`. A label never comes from a judgement call.
 
@@ -70,10 +72,10 @@ quietly show up as "none".
 
 ## Exercise 3: type a count into curated prose
 
-The "Start here" reading order shows unit-test counts and how many other
+The selected work on the front page shows unit-test counts and how many other
 projects name each item as a source; the explorer adds both from the manifest. In
 `_featured_path` in the overrides file, change project 47's text to end
-"with a fixed input contract and 51 unit tests.", then rebuild and validate:
+"for the launch plan, with 51 unit tests.", then rebuild and validate:
 
 ```
 FAIL featured   featured 47: hand-typed number 51; let the explorer add it from the manifest
@@ -109,7 +111,8 @@ fails the pull request.
 | counts | a headline count disagrees with a recount of the entries |
 | evidence | a "verified" or "partially tested" label has no ok line in the recorded check log |
 | inference | a stand-in model mention has no reviewed label; a fixture or model label has no evidence text; "real model" has no run record; a model client in code is not yet classified |
-| featured | the reading order names an unknown project, or its prose contains a hand-typed count |
+| featured | the selected work names an unknown project or result, or its prose contains a hand-typed count |
+| lab | the in-progress section has no date or source, or claims readiness without saying it is incomplete |
 | fresh | the committed manifest differs from a fresh build |
 | site | a project has no page, or a local link or image on the site is broken |
 

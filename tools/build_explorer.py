@@ -3,7 +3,8 @@
 
     python3 tools/build_explorer.py
 
-Writes explorer/index.html (search, filters, category view), one page per project
+Writes explorer/index.html (front page: selected work and the in-progress lab),
+explorer/catalog.html (search, filters, category view), one page per project
 in explorer/p/, and explorer/assets/. Every card and page is rendered to plain HTML,
 so the collection reads with JavaScript off; the script only filters and sorts.
 Every count shown comes from the manifest's counts block, never from a literal.
@@ -99,8 +100,8 @@ def page(title: str, body: str, depth: int, desc: str) -> str:
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
-  <a class="brand" href="{up}index.html">AI PM Portfolio <span>Project explorer</span></a>
-  <nav aria-label="Site"><a href="{up}index.html">All projects</a><a href="{up}index.html#by-category">By category</a><a href="{up}index.html#status-key">Status key</a><a href="{e(DATA['repository'])}">Repository</a></nav>
+  <a class="brand" href="{up}index.html">AI PM Portfolio <span>Vijay Saharan</span></a>
+  <nav aria-label="Site"><a href="{up}index.html">Home</a><a href="{up}catalog.html">All projects</a><a href="{up}catalog.html#status-key">Status key</a><a href="{e(DATA['repository'])}">Repository</a></nav>
 </header>
 <main id="main">
 {body}
@@ -110,6 +111,7 @@ def page(title: str, body: str, depth: int, desc: str) -> str:
   (checks recorded on candidate
   <code>{e(RUN.get('candidate') or 'none')}</code>, {e(RUN.get('date') or 'no date')}). All project data is synthetic, except project 26's optional real-data mode on a public event log.
   No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+  <p>This catalog, its tooling and its reviews were written with AI assistance. <a href="{up}../catalog/AI_ASSISTANCE.md">How AI was used</a>.</p>
 </footer>
 </body>
 </html>
@@ -146,48 +148,7 @@ def options(values, label_all) -> str:
         f'<option value="{e(v)}">{e(v)}</option>' for v in values)
 
 
-def start_here() -> str:
-    fp = DATA.get("featured_path") or {}
-    def facts(p: dict) -> str:
-        bits = []
-        t = (p.get("artifacts") or {}).get("tests") or 0
-        if t:
-            bits.append(f"{t} unit test{'s' if t != 1 else ''}")
-        n = len(p["related"].get("built_on_by") or [])
-        if n:
-            bits.append(f"named as a source by {n} other project{'s' if n != 1 else ''}")
-        return f' <span class="facts">({"; ".join(bits)}, from the manifest)</span>' if bits else ""
-
-    items = "".join(
-        f'<li><span class="pid">{e(it["id"])}</span> <a href="p/{e(BY_ID[it["id"]]["slug"])}.html">{e(BY_ID[it["id"]]["short_name"])}</a>'
-        f'<div class="why">{e(it["why"])}{facts(BY_ID[it["id"]])}</div>'
-        f'<div class="chips">{chip("verification", BY_ID[it["id"]]["status"]["verification"])}{chip("inference", BY_ID[it["id"]]["inference"])}</div></li>'
-        for it in fp.get("items", []) if it["id"] in BY_ID)
-    return f"""
-<section aria-labelledby="start" class="start">
-  <h2 id="start">Start here</h2>
-  <div class="paths">
-    <div class="path"><h3>30 seconds</h3>
-      <p>The counts above, the <a href="#status-key">status key</a>, and one rule: every status label on this site comes from a
-      recorded check, a quoted sentence or the files in the repository, and anything not stated there is shown as not documented.</p></div>
-    <div class="path"><h3>Suggested reading order</h3>
-      <p class="small muted">{e(fp.get('about') or '')}</p>
-      <ol class="featured">{items}</ol></div>
-    <div class="path"><h3>Engineering inspection</h3>
-      <ul>
-        <li><a href="../catalog/WALKTHROUGH.md">A short walkthrough</a> with exercises that break a label and show the validator catch it</li>
-        <li><a href="../catalog/schema.md">How every field is derived</a>, the review log and accepted residual issues</li>
-        <li><a href="../catalog/INVENTORY.md">Inventory reconciliation</a>: {DATA["counts"]["projects"]} project folders, numbering checked for gaps</li>
-        <li><a href="../{e(RUN.get('log', ''))}">The recorded check run</a> behind every verification label</li>
-        <li><a href="../catalog/overrides.json">Hand-entered labels</a>, each with its quoted evidence</li>
-        <li>The <a href="../tools/build_catalog.py">generator</a>, <a href="../tools/build_explorer.py">site builder</a> and <a href="../tools/validate_catalog.py">validator</a></li>
-      </ul>
-      <p class="small muted">These files open in GitHub's file viewer; opened from disk they show as plain text.</p></div>
-  </div>
-</section>"""
-
-
-def index_html() -> str:
+def catalog_html() -> str:
     cats = []
     for p in PROJECTS:
         if p["category"] not in cats:
@@ -207,7 +168,7 @@ def index_html() -> str:
              ("check", sum(p["kind"] == "check" for p in PROJECTS))]
     body = f"""
 <section class="intro">
-  <h1>Enterprise AI controls: case studies, prototypes and checks</h1>
+  <h1>All projects: case studies, prototypes and checks</h1>
   <p class="lede">Every project in the repository, read from its own code and README. Each one takes a failure that
   shows up when AI enters bank operations, shows what the usual approach misses on synthetic data, and runs a
   fix you can execute. These are prototypes on synthetic data, not deployed products{", and none of them runs a language model" if C['real_model_inference'] == 0 else ""}. The status labels say what was checked and what was not.</p>
@@ -227,8 +188,6 @@ def index_html() -> str:
   No project in this collection runs a language model; {sum(p['inference'] == 'fixture' for p in PROJECTS)} use stand-in output where a model would sit.
   <a href="#status-key">Status key</a>.</p>
 </section>
-
-{start_here()}
 
 <section aria-labelledby="find" class="finder">
   <h2 id="find">Find a project</h2>
@@ -268,8 +227,90 @@ def index_html() -> str:
 </section>
 <script src="assets/explorer.js" defer></script>
 """
-    return page("Project explorer: AI PM Portfolio", body, 0,
+    return page("All projects: AI PM Portfolio", body, 0,
                 f"{C['projects']} enterprise AI control prototypes with honest status labels.")
+
+
+def front_html() -> str:
+    fp = DATA.get("featured_path") or {}
+    lab = DATA.get("lab") or {}
+
+    def feature(it: dict) -> str:
+        p = BY_ID[it["id"]]
+        s = p["status"]
+        res = ""
+        r = it.get("result")
+        if isinstance(r, int) and 0 <= r < len(p["results"]):
+            x = p["results"][r]
+            res = (f'<p class="f-result"><span class="ev-tag ev-{e(x["evidence"] or "untagged")}">'
+                   f'{e(EVIDENCE_LABEL.get(x["evidence"], "Untagged"))}</span> {e(x["text"])}</p>')
+        bits = []
+        t = (p.get("artifacts") or {}).get("tests") or 0
+        if t:
+            bits.append(f"{t} unit test{'s' if t != 1 else ''}")
+        n = len(p["related"].get("built_on_by") or [])
+        if n:
+            bits.append(f"named as a source by {n} other project{'s' if n != 1 else ''}")
+        return f"""<li class="feature">
+  <p class="f-cap">{e(it.get("capability") or "")}</p>
+  <h3><a href="p/{e(p["slug"])}.html"><span class="pid">{e(p["id"])}</span> {e(p["short_name"])}</a></h3>
+  <p>{e(it["why"])}</p>
+  {res}
+  <p class="f-limit"><strong>Limits:</strong> {e(it.get("limit") or "")}</p>
+  <div class="chips">{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
+  <p class="plain">{e(plain(p))}{(" " + e("; ".join(bits)).capitalize() + ".") if bits else ""}</p>
+  <p class="f-go"><a href="p/{e(p["slug"])}.html">Read the project page</a></p>
+</li>"""
+
+    items = "".join(feature(it) for it in fp.get("items", []) if it["id"] in BY_ID)
+    lab_html = ""
+    if lab:
+        lab_html = f"""
+<section id="lab" aria-labelledby="lab-h" class="lab">
+  <h2 id="lab-h">In progress: engineering lab</h2>
+  <div class="lab-card">
+    <p class="lab-status"><span class="chip tone-bad"><span class="chip-k">Status</span> evaluation incomplete</span>
+    <span class="muted small">As of {e(lab["as_of"])}. Source: {e(lab["source"])}.</span></p>
+    <h3>{e(lab["name"])}</h3>
+    <dl>
+      <dt>What it is for</dt><dd>{e(lab["purpose"])}</dd>
+      <dt>Real model execution</dt><dd>{e(lab["real_model"])}</dd>
+      <dt>Where it stands</dt><dd>{e(lab["status"])}</dd>
+      <dt>Unresolved trade-off</dt><dd>{e(lab["tradeoff"])}</dd>
+      <dt>Evidence still required</dt><dd>{e(lab["needed"])}</dd>
+    </dl>
+    {f'<p><a href="{e(lab["link"])}">The work-in-progress branch</a></p>' if lab.get("link") else ""}
+  </div>
+</section>"""
+    body = f"""
+<section class="hero" aria-labelledby="hero-h">
+  <h1 id="hero-h">Enterprise AI: product judgment, engineering discipline, and evidence.</h1>
+  <p class="lede">I build and evaluate AI workflow prototypes, documenting the architecture, trade-offs, test results, and limitations.</p>
+  <p class="note">The work below is prototypes and checks on synthetic data, not deployed products. Every project page says what runs,
+  what was tested, and whether an AI model runs or a stand-in fills its place.</p>
+  <p class="actions"><a class="btn" href="#selected">Selected work</a><a class="btn ghost" href="#lab">In-progress lab</a><a class="btn ghost" href="catalog.html">Explore all {C['projects']} projects</a></p>
+</section>
+
+<section id="selected" aria-labelledby="sel-h" class="selected">
+  <h2 id="sel-h">Selected work</h2>
+  <p class="note">{e(fp.get("about") or "")}</p>
+  <ul class="features">{items}</ul>
+</section>
+{lab_html}
+
+<section aria-labelledby="all-h" class="all">
+  <h2 id="all-h">All projects</h2>
+  <p>The full catalog has {C['projects']} projects: {sum(p['kind'] == 'case study' for p in PROJECTS)} case studies and
+  {sum(p['kind'] == 'check' for p in PROJECTS)} checks, each with the same status labels. {C['verified_for_stated_scope']} pass
+  their unit tests and repository checks on synthetic data, {C['partially_tested']} pass the repository checks without unit tests,
+  and {("none runs a real AI model" + (" (the in-progress lab does)" if lab else "")) if C['real_model_inference'] == 0 else str(C['real_model_inference']) + " run a real AI model"}.</p>
+  <p class="actions"><a class="btn" href="catalog.html">Explore all projects</a><a class="btn ghost" href="catalog.html#status-key">How the labels are set</a></p>
+  <p class="small muted">For engineering review: <a href="../catalog/WALKTHROUGH.md">a walkthrough of the catalog tooling</a>,
+  <a href="../catalog/schema.md">how every field is derived</a> and <a href="../{e(RUN.get('log', ''))}">the recorded check run</a>.</p>
+</section>
+"""
+    return page("Vijay Saharan: AI PM Portfolio", body, 0,
+                "Enterprise AI product judgment, engineering discipline and evidence: selected work and an in-progress lab.")
 
 
 def rel_list(ids: list[str], label: str) -> str:
@@ -344,14 +385,14 @@ def project_html(p: dict) -> str:
              + (f'<a rel="next" href="{e(next_p["slug"])}.html">{e(next_p["id"])} {e(next_p["short_name"])} →</a>' if next_p else "")
              + "</nav>")
     body = f"""
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-{slugify(p['category'])}">{e(p['category'])}</a> / {e(p['id'])}</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../catalog.html">All projects</a> / <a href="../catalog.html#cat-{slugify(p['category'])}">{e(p['category'])}</a> / {e(p['id'])}</nav>
 <article class="project">
 <header class="p-head">
   <p class="card-meta"><span class="pid">{e(p['id'])}</span> {e(p['kind'])} · {e(p['form'])}</p>
   <h1>{e(p['name'])}</h1>
   <p class="lede">{e(p['tagline'])}</p>
   <div class="chips">{chip('implementation', s['implementation'])}{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
-  <p class="plain">In plain terms: {e(plain(p, ("implementation", "verification", "inference", "demo")))} <a href="../index.html#status-key">How the labels are set</a>.</p>
+  <p class="plain">In plain terms: {e(plain(p, ("implementation", "verification", "inference", "demo")))} <a href="../catalog.html#status-key">How the labels are set</a>.</p>
   <p class="muted small">Last verified {e(s['last_verified'] or 'never')} on candidate <code>{e(s['candidate'] or 'none')}</code>. Data: {e(p['data'])}.</p>
   <div class="actions">{''.join(demos)}<a class="btn ghost" href="{e(p['links']['source'])}">Source code</a></div>
 </header>
@@ -416,7 +457,8 @@ def project_html(p: dict) -> str:
 
 def main() -> None:
     (OUT / "p").mkdir(parents=True, exist_ok=True)
-    (OUT / "index.html").write_text(index_html(), encoding="utf-8")
+    (OUT / "index.html").write_text(front_html(), encoding="utf-8")
+    (OUT / "catalog.html").write_text(catalog_html(), encoding="utf-8")
     keep = set()
     for p in PROJECTS:
         f = OUT / "p" / f"{p['slug']}.html"
@@ -425,7 +467,7 @@ def main() -> None:
     for f in (OUT / "p").glob("*.html"):
         if f.name not in keep:
             f.unlink()
-    print(f"wrote explorer/index.html and {len(keep)} project pages")
+    print(f"wrote explorer/index.html, explorer/catalog.html and {len(keep)} project pages")
 
 
 if __name__ == "__main__":

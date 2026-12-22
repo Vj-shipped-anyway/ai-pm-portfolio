@@ -16,6 +16,7 @@ Checks:
               inference without naming a recorded run; a stand-in model mention has a reviewed
               label; a model client found in code is classified by hand
   fresh       rebuilding the manifest from the repo gives the same content (build_catalog --check)
+  lab         the in-progress section is dated, sourced and says it is incomplete
   featured    the Start here reading order names known projects, once each, and types no counts
               by hand (digits, or number words before a counted noun)
   site        when explorer/ exists: one page per project, and every local link on it resolves
@@ -86,7 +87,11 @@ def check_featured(fp: dict, by_id: dict) -> None:
         seen.add(iid)
         if not (it.get("why") or "").strip():
             fail("featured", f"featured {iid}: no text")
-        entries.append((iid, it.get("why") or ""))
+        for k in ("capability", "why", "limit"):
+            entries.append((iid, it.get(k) or ""))
+        r = it.get("result")
+        if r is not None and iid in by_id and not (isinstance(r, int) and 0 <= r < len(by_id[iid]["results"])):
+            fail("featured", f"featured {iid}: result index {r} is not one of the project's results")
     for where, text in entries:
         rest = text
         for m in re.finditer(r"\b[Pp]rojects?\s+(\d\d(?:(?:,\s*|\s+and\s+)\d\d)*)\b(?!\s+" + COUNT_NOUN + ")", text):
@@ -148,6 +153,17 @@ def main() -> int:
             fail("inference", f"{pid}: model client found in code; classify by hand")
 
     check_featured(data.get("featured_path", {}), by_id)
+    lab = data.get("lab")
+    if lab:
+        # The in-progress section is dated, sourced prose about work outside the catalog.
+        for k in ("as_of", "source", "name", "purpose", "real_model", "status", "tradeoff", "needed"):
+            if not (lab.get(k) or "").strip():
+                fail("lab", f"lab section missing {k}")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lab.get("as_of") or ""):
+            fail("lab", "lab as_of is not a date")
+        if re.search(r"\b(ready|release candidate passed|production[- ]ready|complete[d]?)\b", lab.get("status") or "", re.I) \
+                and not re.search(r"\b(not a release candidate|incomplete)\b", lab.get("status") or "", re.I):
+            fail("lab", "lab status claims readiness without saying it is incomplete")
 
     c = data["counts"]
     recount = {

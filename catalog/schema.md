@@ -55,7 +55,7 @@ those numbers and no others.
 
 `catalog/overrides.json` holds the only hand-entered values: inference labels, each with the README or code
 sentence it rests on, plus editorial prose that is not a label (`summary_note`, and `_featured_path`, the
-reading order on the explorer's front page, which may contain no hand-typed counts). A model client found in code overrides any hand label and fails validation until it is
+selected work on the explorer's front page, which may contain no hand-typed counts, and `_lab`, the dated in-progress section). A model client found in code overrides any hand label and fails validation until it is
 reviewed.
 
 ## Review log

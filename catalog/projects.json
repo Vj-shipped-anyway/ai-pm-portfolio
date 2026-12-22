@@ -1,28 +1,40 @@
 {
   "featured_path": {
-    "about": "A suggested reading order, not a ranking: entitlement-aware retrieval and the leak test built on it, a decision brief and the tool made from it, and the agent kit that other projects name as a source. Skimming these explorer pages takes a few minutes; the READMEs take longer.",
+    "about": "Chosen to show different skills: access control for AI retrieval, the release decision for a model change, and controls for an operations agent. Each page shows what runs, what the tests establish and what they do not.",
     "items": [
       {
         "id": "20",
-        "why": "Entitlement-aware retrieval on synthetic data. Read the problem, the leak counts measured on synthetic data with a TF-IDF stand-in retriever, and the stated limits."
-      },
-      {
-        "id": "37",
-        "why": "A leak test for retrieval, built to fail a CI step on a leak. The GitHub Action is staged and has not run on GitHub; the retriever it tests is a stand-in."
-      },
-      {
-        "id": "13",
-        "why": "A model-migration go/no-go brief, walked through in step scripts on simulated evaluation data. No model is called."
+        "capability": "Access control for AI retrieval",
+        "why": "An internal assistant's retrieval evaluation scores relevance only, so it cannot see who is asking. CorpusGate resolves each user's effective permissions, including nested groups and explicit denies, and removes unreadable documents before the top results are chosen.",
+        "result": 0,
+        "limit": "Retrieval is a TF-IDF stand-in for an embedding index, the remaining leaks come from permission changes made after the last sync, and the project has no unit tests."
       },
       {
         "id": "47",
-        "why": "Project 13 turned into a command-line tool with a fixed input contract."
+        "capability": "The release decision for a model change",
+        "why": "A higher average accuracy can hide a costlier correct answer, a slower tail or a slice that fell. SwapBrief CLI reads graded results and a price table, computes paired intervals and prints GO, GO WITH GUARDRAILS or NO-GO with the rollback triggers for the launch plan.",
+        "result": 3,
+        "limit": "The simulated data and the rules share an author, so the result is a ceiling on the worlds it defines; the thresholds are assumptions; no model is called."
       },
       {
         "id": "27",
-        "why": "A reference agent build kit with approval gates, an audit trail and a kill switch."
+        "capability": "Controls for an operations agent",
+        "why": "On a bank's payment-exception queue, a happy-path script resubmits payments with no approval. AgentKit checks every tool call against a build brief, keeps two decisions with a person, requires a person's approval before any resubmission, and writes a hash-chained audit log.",
+        "result": 3,
+        "limit": "One acceptance criterion fails and is left visible, drafting is a template stand-in for a language model, and the approver in the tests is scripted."
       }
     ]
+  },
+  "lab": {
+    "as_of": "2026-12-21",
+    "source": "Evidence workbench status record (branch flagship/evidence-workbench)",
+    "link": "https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/flagship/evidence-workbench",
+    "name": "Entitlement-Aware Evidence Workbench",
+    "purpose": "A local question-answering workbench over permissioned documents: it checks who may read each passage before anything reaches the model, answers only with cited governing sentences, abstains otherwise, and is tested against prompt injection hidden in documents. It starts from project 20.",
+    "real_model": "Runs open-weight models locally on CPU through llama.cpp: Qwen2.5-1.5B-Instruct (4-bit) as the answer generator, Qwen2.5-7B-Instruct (4-bit) as an answer judge, and a small NLI model as a meaning check. Model files, hashes and start-up steps are recorded with the code.",
+    "status": "Evaluation incomplete. Not a release candidate. One mandatory requirement, resistance to prompt injection in documents (WB-S07), fails: one of its four criteria, flagging the injection in the trace, fails on new payloads.",
+    "tradeoff": "Safety has come mostly from refusing: on the last frozen evaluation set the workbench gave no wrong answers and no attack succeeded, but it answered only 35% of answerable questions against a 70% bar.",
+    "needed": "Every mandatory acceptance criterion passing on a fresh, frozen evaluation set, including injection flagging and answer coverage, confirmed by a separate checker run."
   },
   "schema": "catalog/schema.md",
   "repository": "https://github.com/Vj-shipped-anyway/ai-pm-portfolio",

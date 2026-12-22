@@ -590,6 +590,7 @@ def build() -> dict:
                      "items": list(featured.get("items", []))}
     return {
         "featured_path": featured_path,
+        "lab": overrides.get("_lab"),
         "schema": "catalog/schema.md",
         "repository": REPO_URL,
         "verification_run": check_meta,

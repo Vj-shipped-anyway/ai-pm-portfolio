@@ -11,19 +11,19 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
-  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
-  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Vijay Saharan</span></a>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../catalog.html">All projects</a><a href="../catalog.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
 </header>
 <main id="main">
 
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-ai-operations-agents-evals-and-gates">AI operations: agents, evals and gates</a> / 32</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../catalog.html">All projects</a> / <a href="../catalog.html#cat-ai-operations-agents-evals-and-gates">AI operations: agents, evals and gates</a> / 32</nav>
 <article class="project">
 <header class="p-head">
   <p class="card-meta"><span class="pid">32</span> check · GitHub Action (staged)</p>
   <h1>Evidence Gate: no merge without the evidence the tier requires</h1>
   <p class="lede">I wanted to know what it takes to make &quot;we have the evidence&quot; something a pull request has to show, not just say. This is a command-line gate and a staged GitHub Action: it reads the AI change record in a pull request description, looks up what the use case&#x27;s tier requires, checks that each piece of evidence is listed, ticked, points at a file in the repository and is in date, and prints ALLOW, REVIEW or BLOCK.</p>
   <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
-  <p class="plain">In plain terms: All the step scripts exist and run. Runs and passes its unit tests on synthetic data. Not tested on real data or with real users. No AI model runs, and none is simulated. A browser demo you can try without installing anything. <a href="../index.html#status-key">How the labels are set</a>.</p>
+  <p class="plain">In plain terms: All the step scripts exist and run. Runs and passes its unit tests on synthetic data. Not tested on real data or with real users. No AI model runs, and none is simulated. A browser demo you can try without installing anything. <a href="../catalog.html#status-key">How the labels are set</a>.</p>
   <p class="muted small">Last verified 2026-12-22 on candidate <code>f3be6fe</code>. Data: synthetic (seeded generator).</p>
   <div class="actions"><a class="btn" href="../../32-evidence-gate/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/32-evidence-gate">Source code</a></div>
 </header>
@@ -94,6 +94,7 @@ python3 step_04_with_gate.py</code></pre><p>The step scripts use the Python stan
   (checks recorded on candidate
   <code>f3be6fe</code>, 2026-12-22). All project data is synthetic, except project 26's optional real-data mode on a public event log.
   No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+  <p>This catalog, its tooling and its reviews were written with AI assistance. <a href="../../catalog/AI_ASSISTANCE.md">How AI was used</a>.</p>
 </footer>
 </body>
 </html>
