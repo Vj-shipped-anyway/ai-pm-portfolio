@@ -96,7 +96,7 @@ def page(title: str, body: str, depth: int, desc: str, current: str = "") -> str
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/style.css">{f'{chr(10)}<link rel="preload" href="assets/fonts/source-serif-4-latin-600-700.woff2" as="font" type="font/woff2" crossorigin>' if current == "home" else ""}
 </head>
 <body{' class="home"' if current == "home" else ""}>
 <a class="skip" href="#main">Skip to content</a>
@@ -253,6 +253,71 @@ SHORT_INF = {"none": "No AI model runs.", "fixture": "No AI model runs; a stand-
              "real self-hosted model": "A real model runs.", "hosted model API": "A hosted model API is called."}
 
 
+def _spread(total: int, hot: int) -> set[int]:
+    """Deterministic, even-looking positions for the highlighted items (no randomness, same on every build)."""
+    if hot <= 0:
+        return set()
+    step = total / hot
+    return {int(i * step + step / 2) for i in range(hot)}
+
+
+def scene_svg(kind: str, total: int, hot: int, label: str, person: bool = False) -> str:
+    """One panel of an episode's picture: every item drawn, the problem ones in the warm colour."""
+    hot_i = _spread(total, hot)
+    parts = []
+    if kind == "dots":        # retrieved results
+        cols, s = 50, 10
+        for i in range(total):
+            x, y = (i % cols) * s + 5, (i // cols) * s + 5
+            parts.append(f'<circle cx="{x}" cy="{y}" r="4.2" class="h"/>' if i in hot_i else f'<circle cx="{x}" cy="{y}" r="2.6" class="c"/>')
+        w, h = cols * s, -(-total // cols) * s
+    elif kind == "cards":     # model migrations
+        cols, cw, ch, g = 9, 50, 30, 6
+        for i in range(total):
+            x, y = (i % cols) * (cw + g), (i // cols) * (ch + g)
+            if i in hot_i:
+                parts.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="5" class="h"/>'
+                             f'<text x="{x + cw / 2}" y="{y + ch / 2 + 4}" class="go">GO</text>')
+            else:
+                parts.append(f'<rect x="{x + 1}" y="{y + 1}" width="{cw - 2}" height="{ch - 2}" rx="5" class="o"/>')
+        w, h = cols * (cw + g) - g, -(-total // cols) * (ch + g) - g
+    else:                     # payments past an approver
+        cols, s = 52, 9
+        off = 70
+        for i in range(total):
+            x, y = off + (i % cols) * s, (i // cols) * s + 2
+            parts.append(f'<rect x="{x}" y="{y}" width="6.5" height="6.5" rx="1.5" class="{"h" if i in hot_i else "c"}"/>')
+        rows = -(-total // cols)
+        cy = rows * s / 2
+        # the approver's chair, with or without a person
+        parts.append(f'<g class="chair" transform="translate(8,{cy - 30})"><rect x="6" y="0" width="8" height="40" rx="3"/>'
+                     f'<rect x="6" y="32" width="38" height="8" rx="3"/><rect x="38" y="36" width="6" height="24" rx="2"/>'
+                     f'<rect x="8" y="36" width="6" height="24" rx="2"/></g>')
+        if person:
+            parts.append(f'<g class="who" transform="translate(8,{cy - 30})"><circle cx="30" cy="2" r="8"/>'
+                         f'<rect x="20" y="12" width="20" height="24" rx="8"/></g>')
+        w, h = off + cols * s, max(rows * s + 4, 64)
+    return (f'<svg class="scene-svg" viewBox="0 0 {w} {h}" role="img" aria-label="{e(label)}" preserveAspectRatio="xMinYMin meet">'
+            + "".join(parts) + "</svg>")
+
+
+def scene_html(p: dict, st: dict) -> str:
+    kind = st.get("scene", "dots")
+    total = st["scale"]
+    rows = []
+    for side, v, lab in (("before", st["b"], st["before_label"]), ("after", st["a"], st["after_label"])):
+        desc = f'{lab}: {st[side]} of {total:,} {st["label"]}'
+        rows.append(f'<div class="scene-row {side}"><p class="scene-l"><span>{e(lab)}</span> <strong>{e(st[side])}</strong></p>'
+                    f'{scene_svg(kind, total, v, desc, person=(side == "after"))}</div>')
+    of = f' <span class="of">of {e(st["of"])}</span>' if st.get("of") else ""
+    return f"""<figure class="scene">
+  <p class="stat-n"><span class="n-before">{e(st["before"])}</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="n-after">{e(st["after"])}</span>{of}</p>
+  <figcaption class="stat-l">{e(st["label"])}</figcaption>
+  {"".join(rows)}
+  <p class="stat-src">Synthetic data. Each mark is one item; the warm ones are the problem, and their positions are illustrative. Counts measured by the project&#8217;s own script. {e(SHORT_INF.get(p["inference"], ""))}{(" " + e(st["note"])) if st.get("note") else ""}</p>
+</figure>"""
+
+
 def lead_sentence(text: str) -> str:
     """The first sentence in bold, the rest plain: the honest headline of a status first."""
     head, sep, rest = text.partition(". ")
@@ -297,7 +362,7 @@ def front_html() -> str:
   <p class="stat-n"><span class="n-before">{e(st["before"])}</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="n-after">{e(st["after"])}</span>{of}</p>
   <p class="stat-l">{e(st["label"])}</p>
   {bars}
-  <p class="stat-src">{"Measured on synthetic data by the project&#8217;s own script. " if big else "Synthetic data. "}{e(SHORT_INF.get(p["inference"], ""))}</p>
+  {('<p class="stat-src">Measured on synthetic data by the project&#8217;s own script. ' + e(SHORT_INF.get(p["inference"], "")) + '</p>') if big else ''}
 </div>"""
 
     def episode(n: int, it: dict) -> str:
@@ -331,17 +396,17 @@ def front_html() -> str:
         else:
             next_html = ""
         return f"""<article class="episode ep-{n % 3}" id="ep-{n}" aria-labelledby="ep-{n}-h">
-  <span class="ep-big" aria-hidden="true">{n}</span>
   <div class="wrap">
   <div class="ep-grid{' flip' if n % 2 == 0 else ''}">
     <div class="ep-text">
-      <p class="ep-num">Episode {n}</p>
+      <span class="ep-big" aria-hidden="true">{n}</span>
+      <p class="ep-num">Episode {n} of {len(items_l)}</p>
       <h3 class="ep-title" id="ep-{n}-h">{e(it.get("capability") or "")}</h3>
       <p class="ep-proj"><a href="p/{e(p["slug"])}.html"><span class="pid">{e(p["id"])}</span> {e(p["short_name"])}</a></p>
       <p class="ep-stakes">{e(it["why"])}</p>
       <div class="chips">{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
     </div>
-    {stat_panel(p, st, True) if st else ""}
+    {scene_html(p, st) if st else ""}
   </div>
   <div class="ep-unresolved">
     <h4>Still unresolved</h4>
@@ -382,10 +447,13 @@ def front_html() -> str:
     <span class="small">As of {e(lab["as_of"])}. Unlike the episodes above, real models run here; that does not mean it works yet.</span></p>
     <dl class="lab-dl">
       <div class="lead"><dt>Where it stands</dt><dd>{lead_sentence(lab["status"])}</dd></div>
-      <div><dt>Unresolved trade-off</dt><dd>{e(lab["tradeoff"])}</dd></div>
       <div><dt>Evidence still required</dt><dd>{e(lab["needed"])}</dd></div>
-      <div><dt>Real model execution</dt><dd>{e(lab["real_model"])}</dd></div>
     </dl>
+    <details class="evidence lab-more"><summary>The full status: the open trade-off and how the models run</summary>
+    <dl class="lab-dl">
+      <div><dt>Unresolved trade-off</dt><dd>{e(lab["tradeoff"])}</dd></div>
+      <div><dt>Real model execution</dt><dd>{e(lab["real_model"])}</dd></div>
+    </dl></details>
     <p class="small">Source: {e(lab["source"])}. {f'<a href="{e(lab["link"])}">{e(lab.get("link_text") or "Workbench status record")}</a>' if lab.get("link") else ""}</p>
   </div>
 </section>"""
@@ -405,15 +473,16 @@ def front_html() -> str:
       <p class="actions"><a class="btn" href="#ep-1">Start with episode 1</a><a class="btn ghost" href="#lab">The foundation</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
       <p class="fine">Prototypes and checks on synthetic data, not deployed products. Every project page says what runs, what was tested,
       and whether an AI model runs or a stand-in fills its place.</p>
+      <details class="about"><summary>Why these three episodes</summary><p>{e(fp.get("about") or "")}</p></details>
     </div>
-    <ol class="poster" aria-label="The episodes">{poster}</ol>
+    <div class="poster-wrap"><ol class="poster" aria-label="The episodes">{poster}</ol>
+    <p class="fine poster-note">All three episodes run on synthetic data{"; " + ("no AI model runs in any of them" if all(BY_ID[i["id"]]["inference"] in ("none", "fixture") for i in items_l) else "see each episode for its model use")}.</p></div>
   </div>
 </section>
 
 <section id="selected" aria-labelledby="sel-h" class="episodes">
   <div class="wrap">
     <h2 id="sel-h" class="visually-hidden">Selected work, in episodes</h2>
-    <details class="about"><summary>Why these three episodes</summary><p>{e(fp.get("about") or "")}</p></details>
   </div>
   {episodes}
 </section>
@@ -424,7 +493,7 @@ def front_html() -> str:
     <div class="lib-viz">
       <p class="lib-n" aria-hidden="true">{C['projects']}</p>
       <div class="tiles" role="img" aria-label="{C['projects']} projects: {C['verified_for_stated_scope']} with unit tests and repository checks passing, {C['partially_tested']} with repository checks passing">{tiles}</div>
-      <p class="legend"><span class="t t-full"></span> unit tests and checks pass <span class="t t-part"></span> checks pass, no unit tests</p>
+      <p class="legend"><span class="legend-i"><span class="t t-full"></span> unit tests and checks pass</span> <span class="legend-i"><span class="t t-part"></span> checks pass, no unit tests</span></p>
     </div>
     <div>
       <h2 id="all-h">The library: every project, nothing removed</h2>

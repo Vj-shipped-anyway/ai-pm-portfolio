@@ -339,3 +339,49 @@ body.home a{color:var(--accent)}
 .home .lib-n{font-size:clamp(3.5rem,7vw,5rem)}
 @media (max-width:960px){.ep-grid.flip .stat{order:0}.ep-big{font-size:10rem}}
 @media (prefers-reduced-motion:reduce){.stamp{transform:none}}
+
+/* Second pass: a self-hosted display face, a picture per episode, a shorter page */
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600 700;font-display:swap;
+  src:url(fonts/source-serif-4-latin-600-700.woff2) format("woff2")}
+body.home{--serif:"Source Serif 4","Iowan Old Style",Georgia,serif}
+.scene{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.5rem 1.5rem 1.2rem}
+.scene .stat-n{font-size:clamp(3rem,5.5vw,4.4rem)}
+.scene .stat-l{font-size:1.02rem;margin:0 0 1rem;display:block}
+.scene-row{margin:.9rem 0 0}
+.scene-l{display:flex;justify-content:space-between;gap:1rem;margin:0 0 .35rem;font-size:.88rem;color:var(--ink-2)}
+.scene-l strong{font-variant-numeric:tabular-nums}
+.scene-row.before .scene-l strong{color:var(--before)}
+.scene-row.after .scene-l strong{color:var(--after)}
+.scene-svg{display:block;width:100%;height:auto}
+.scene-svg .c{fill:#2b3a3d}
+.scene-svg .h{fill:var(--before)}
+.scene-svg .o{fill:none;stroke:#3a4c4f;stroke-width:1.5}
+.scene-svg .go{fill:#1a0d08;font:700 12px var(--sans);text-anchor:middle}
+.scene-svg .chair rect{fill:#4a5c5f}
+.scene-svg .who{fill:var(--after)}
+.scene-row.after .scene-svg .c{fill:#2f4b46}
+.home .hero .about{margin:1rem 0 0;padding:0}
+.home .lab-more{margin-top:.4rem}
+.home .lab-more .lab-dl{margin-top:.6rem}
+@media (max-width:700px){
+  .poster{grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem}
+  .poster li{scroll-snap-align:start}
+  .home .hero{padding:2rem 0 2.5rem}
+  .home .episode{padding:3rem 0 2.2rem}
+  .ep-stakes{font-size:1rem}
+  .ep-big{font-size:8rem}
+}
+.home .opening{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400}
+@media (max-width:700px){.home .poster{display:none}}
+/* Council round 2 */
+.ep-grid{align-items:start}
+.ep-big{-webkit-text-stroke:2px rgba(238,242,239,.13);top:.05em;right:.15em;font-size:clamp(10rem,20vw,17rem)}
+.home .ep-unresolved{max-width:none;border:0;border-left:3px solid var(--before);border-radius:0;background:rgba(0,0,0,.2);padding:1rem 1.3rem}
+.legend{gap:.3rem 1rem}
+.legend > span.t{margin-left:0}
+.legend-i{white-space:nowrap;display:inline-flex;align-items:center;gap:.4rem}
+.poster-note{margin-top:.7rem}
+@media (max-width:700px){.scene-svg .go{display:none}.home .poster-note{display:none}}
+.ep-big{position:static;display:block;font-size:clamp(6rem,10vw,8.5rem);line-height:.85;margin:0 0 .4rem;
+  -webkit-text-stroke:2px rgba(238,242,239,.22)}
+@media (max-width:700px){.ep-big{font-size:5rem}}

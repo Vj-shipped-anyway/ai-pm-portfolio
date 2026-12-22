@@ -140,7 +140,8 @@
           "after_from": "Leakage:",
           "label": "retrieved results that reach someone not allowed to read them",
           "before_label": "No access control",
-          "after_label": "With CorpusGate"
+          "after_label": "With CorpusGate",
+          "scene": "dots"
         }
       },
       {
@@ -163,7 +164,8 @@
           "after_from": "swapbrief gives GO to",
           "label": "model migrations with a real problem that still get a GO",
           "before_label": "Decided on the average",
-          "after_label": "With SwapBrief CLI"
+          "after_label": "With SwapBrief CLI",
+          "scene": "cards"
         }
       },
       {
@@ -185,7 +187,9 @@
           "after_from": "Approvals:",
           "label": "payments resubmitted without a person's approval",
           "before_label": "Happy-path script",
-          "after_label": "With AgentKit"
+          "after_label": "With AgentKit",
+          "scene": "payments",
+          "note": "In the test, the approving person is a scripted stand-in."
         }
       }
     ],
