@@ -104,7 +104,9 @@ def check_run(iid: str, run: dict, p: dict) -> None:
 
 def check_featured(fp: dict, by_id: dict) -> None:
     seen = set()
-    entries = [("about", fp.get("about") or "")]
+    entries = [("about", fp.get("about") or ""), ("opening", (fp.get("opening") or "").replace("{projects}", ""))]
+    if fp.get("opening") and "{projects}" not in fp["opening"]:
+        fail("featured", "featured opening: name the project count as {projects}, not by hand")
     for it in fp.get("items", []):
         iid = str(it.get("id"))
         if iid not in by_id:

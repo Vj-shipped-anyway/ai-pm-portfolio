@@ -190,3 +190,4 @@ figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
 .term p{color:#9fb3ad;margin:0}
 .term a{color:#8fd3c7}
 @media (max-width:960px){.arc-steps{grid-template-columns:minmax(0,1fr)}}
+.hero .opening{font-family:var(--serif);font-size:1.15rem;line-height:1.55;max-width:46rem;border-left:3px solid var(--accent);padding-left:1rem;margin:1rem 0}

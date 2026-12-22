@@ -337,6 +337,7 @@ def front_html() -> str:
 <section class="hero" aria-labelledby="hero-h">
   <h1 id="hero-h">Enterprise AI: product judgment, engineering discipline, and evidence.</h1>
   <p class="lede">I build and evaluate AI workflow prototypes, documenting the architecture, trade-offs, test results, and limitations.</p>
+  {f'<p class="opening">{e(fp["opening"].format(projects=C["projects"]))}</p>' if fp.get("opening") else ""}
   <p class="note">The work below is prototypes and checks on synthetic data, not deployed products. Every project page says what runs,
   what was tested, and whether an AI model runs or a stand-in fills its place.</p>
   <p class="actions"><a class="btn" href="#ep-1">Start with episode 1</a><a class="btn ghost" href="#lab">The foundation</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
