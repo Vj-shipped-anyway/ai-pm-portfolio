@@ -252,65 +252,73 @@ def run_record(pid: str, run: dict) -> tuple[dict, list[str]] | None:
 def front_html() -> str:
     fp = DATA.get("featured_path") or {}
     lab = DATA.get("lab") or {}
-    RUNS: list[str] = []
 
-    def feature(it: dict) -> str:
+    items_l = [it for it in fp.get("items", []) if it["id"] in BY_ID]
+
+    def result_p(p: dict, starts: str | None, cls: str) -> str:
+        hits = [x for x in p["results"] if x["text"].startswith(starts or "\0")]
+        if len(hits) != 1:
+            return ""
+        x = hits[0]
+        return (f'<p class="{cls}"><span class="ev-tag ev-{e(x["evidence"] or "untagged")}">'
+                f'{e(EVIDENCE_LABEL.get(x["evidence"], "Untagged"))}</span> {e(x["text"])}</p>')
+
+    def feature(n: int, it: dict) -> str:
         p = BY_ID[it["id"]]
         s = p["status"]
-        res = ""
-        hits = [x for x in p["results"] if x["text"].startswith(it.get("result_starts") or "\0")]
-        if len(hits) == 1:
-            x = hits[0]
-            res = (f'<p class="f-result"><span class="ev-tag ev-{e(x["evidence"] or "untagged")}">'
-                   f'{e(EVIDENCE_LABEL.get(x["evidence"], "Untagged"))}</span> {e(x["text"])}</p>')
         bits = []
         t = (p.get("artifacts") or {}).get("tests") or 0
         if t:
             bits.append(f"{t} unit test{'s' if t != 1 else ''}")
-        n = len(p["related"].get("built_on_by") or [])
-        if n:
-            bits.append(f"named as a source by {n} other project{'s' if n != 1 else ''}")
+        k = len(p["related"].get("built_on_by") or [])
+        if k:
+            bits.append(f"named as a source by {k} other project{'s' if k != 1 else ''}")
         run_html = ""
         rec = run_record(p["id"], it["run"]) if it.get("run") else None
         if rec:
             h, ex = rec
             libs = "standard library only" if not p["technology"].get("third_party_imports") else "see the project's requirements"
             cmd = f"$ cd {p['slug']}\n$ python3 {it['run']['script']}\n...\n"
-            RUNS.append(f"""<div class="run" id="run-{e(p["id"])}">
-  <h3><span class="pid">{e(p["id"])}</span> {e(p["short_name"])} <span class="muted small">Python 3.9 or later, {e(libs)}</span></h3>
+            run_html = f"""<figure class="term">
+  <figcaption>Run it: Python 3.9 or later, {e(libs)}</figcaption>
   <pre tabindex="0" aria-label="{e(p["short_name"])}: command and an excerpt of its recorded output"><code>{e(cmd + chr(10).join(ex))}</code></pre>
-  <p class="small muted">Excerpt, as printed. Recorded {e(h.get("date", ""))} at commit {e(h.get("commit", ""))}, Python {e(h.get("python", ""))}, {e(h.get("seconds", ""))} s.
-  <a href="../catalog/evidence/runs/{e(h["file"])}">Full output of the {e(p["short_name"])} run</a></p>
-</div>""")
-            run_html = f'<p class="f-run"><a href="#run-{e(p["id"])}">See the command and its output</a></p>'
-        return f"""<li class="feature">
-  <p class="f-cap">{e(it.get("capability") or "")}</p>
-  <h3><a href="p/{e(p["slug"])}.html"><span class="pid">{e(p["id"])}</span> {e(p["short_name"])}</a></h3>
-  <p>{e(it["why"])}</p>
-  {res}
-  {run_html}
-  <p class="f-limit"><strong>Limits:</strong> {e(it.get("limit") or "")}</p>
-  <div class="chips">{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
-  <p class="plain">{e(plain(p))}{(" " + e("; ".join(bits)).capitalize() + ".") if bits else ""}</p>
-  <p class="f-go"><a href="p/{e(p["slug"])}.html">Read the {e(p["short_name"])} page</a></p>
+  <p class="small">Excerpt, as printed. Recorded {e(h.get("date", ""))} at commit {e(h.get("commit", ""))}, Python {e(h.get("python", ""))}, {e(h.get("seconds", ""))} s.
+  <a href="../catalog/evidence/runs/{e(h["file"])}">Full output</a></p>
+</figure>"""
+        nxt = items_l[n] if n < len(items_l) else None
+        if nxt:
+            q = BY_ID[nxt["id"]]
+            next_html = f'<p class="ep-next">Next episode: <a href="#ep-{n + 1}">{e(nxt.get("capability") or q["short_name"])}</a></p>'
+        elif lab:
+            next_html = '<p class="ep-next">Next: <a href="#lab">the foundation, still being built</a></p>'
+        else:
+            next_html = ""
+        return f"""<li class="episode" id="ep-{n}">
+  <div class="ep-text">
+    <p class="ep-num">Episode {n}</p>
+    <h3 class="ep-title">{e(it.get("capability") or "")}</h3>
+    <p class="ep-proj"><a href="p/{e(p["slug"])}.html"><span class="pid">{e(p["id"])}</span> {e(p["short_name"])}</a></p>
+    <h4>The stakes</h4>
+    <p>{e(it["why"])}</p>
+    {run_html}
+    <h4>What the run showed</h4>
+    {result_p(p, it.get("result_starts"), "f-result")}
+    <h4>Still unresolved</h4>
+    {result_p(p, it.get("miss_starts"), "f-result")}
+    <p class="f-limit">{e(it.get("limit") or "")}</p>
+    <div class="chips">{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
+    <p class="plain">{e(plain(p))}{(" " + e("; ".join(bits)).capitalize() + ".") if bits else ""}</p>
+    <p class="f-go"><a href="p/{e(p["slug"])}.html">Read the {e(p["short_name"])} page</a></p>
+    {next_html}
+  </div>
 </li>"""
 
-    items = "".join(feature(it) for it in fp.get("items", []) if it["id"] in BY_ID)
-    run_sec = ""
-    if RUNS:
-        run_sec = f"""
-<section id="run" aria-labelledby="run-h" class="runs">
-  <h2 id="run-h">Run it yourself</h2>
-  <p class="note">Each selected project prints its own evidence. Clone the repository with
-  <code>git clone {e(DATA["repository"])}</code>, go to the project folder and run one command. The output below
-  was recorded from that command, not retyped; the full output is linked under each excerpt.</p>
-  {"".join(RUNS)}
-</section>"""
+    items = "".join(feature(i + 1, it) for i, it in enumerate(items_l))
     lab_html = ""
     if lab:
         lab_html = f"""
 <section id="lab" aria-labelledby="lab-h" class="lab">
-  <h2 id="lab-h">In progress: engineering lab</h2>
+  <h2 id="lab-h">The foundation. In progress: engineering lab</h2>
   <div class="lab-card">
     <p class="lab-status"><span class="chip tone-bad"><span class="chip-k">Status</span> {e(lab["state"])}</span>
     <span class="muted small">As of {e(lab["as_of"])}. Source: {e(lab["source"])}.</span></p>
@@ -331,18 +339,27 @@ def front_html() -> str:
   <p class="lede">I build and evaluate AI workflow prototypes, documenting the architecture, trade-offs, test results, and limitations.</p>
   <p class="note">The work below is prototypes and checks on synthetic data, not deployed products. Every project page says what runs,
   what was tested, and whether an AI model runs or a stand-in fills its place.</p>
-  <p class="actions"><a class="btn" href="#selected">Selected work</a><a class="btn ghost" href="#lab">In-progress lab</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
+  <p class="actions"><a class="btn" href="#ep-1">Start with episode 1</a><a class="btn ghost" href="#lab">The foundation</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
+</section>
+
+<section class="arc" aria-labelledby="arc-h">
+  <h2 id="arc-h" class="visually-hidden">How the work is arranged</h2>
+  <ol class="arc-steps">
+    <li><a href="catalog.html"><span class="arc-k">The digging</span> {C['projects']} projects, each probing one way AI goes wrong in bank operations. All of them stay in the library.</a></li>
+    <li><a href="#ep-1"><span class="arc-k">What it turned up</span> {len(items_l)} episodes: problems worth a closer look, each with a run you can repeat.</a></li>
+    <li><a href="#lab"><span class="arc-k">The foundation</span> An evidence workbench with real models, still being built and not yet passing its own bar.</a></li>
+  </ol>
 </section>
 
 <section id="selected" aria-labelledby="sel-h" class="selected">
-  <h2 id="sel-h">Selected work</h2>
+  <h2 id="sel-h">Selected work, in episodes</h2>
   <p class="note">{e(fp.get("about") or "")}</p>
-  <ul class="features">{items}</ul>
+  <ol class="episodes">{items}</ol>
 </section>
-{run_sec}{lab_html}
+{lab_html}
 
 <section aria-labelledby="all-h" class="all">
-  <h2 id="all-h">All projects</h2>
+  <h2 id="all-h">The library: all projects</h2>
   <p>The full catalog has {C['projects']} projects: {sum(p['kind'] == 'case study' for p in PROJECTS)} case studies and
   {sum(p['kind'] == 'check' for p in PROJECTS)} checks, each with the same status labels. {C['verified_for_stated_scope']} pass
   their unit tests and repository checks on synthetic data, {C['partially_tested']} pass the repository checks without unit tests,

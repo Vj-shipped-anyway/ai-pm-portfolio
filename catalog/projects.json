@@ -12,7 +12,8 @@
           "script": "src/step_04_with_corpusgate.py",
           "from": "   system ",
           "lines": 7
-        }
+        },
+        "miss_starts": "Canary pack:"
       },
       {
         "id": "47",
@@ -24,7 +25,8 @@
           "script": "src/step_04_with_swapbrief.py",
           "from": "DECISION QUALITY",
           "lines": 5
-        }
+        },
+        "miss_starts": "Known miss:"
       },
       {
         "id": "27",
@@ -36,7 +38,8 @@
           "script": "src/step_04_with_agentkit.py",
           "from": "THE SIX DEFICIENCIES",
           "lines": 7
-        }
+        },
+        "miss_starts": "Known miss, left in on purpose"
       }
     ]
   },

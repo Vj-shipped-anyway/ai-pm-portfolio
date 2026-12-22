@@ -118,11 +118,12 @@ def check_featured(fp: dict, by_id: dict) -> None:
             if not (it.get(k) or "").strip():
                 fail("featured", f"featured {iid}: no {k}")
             entries.append((iid, it.get(k) or ""))
-        rs = it.get("result_starts")
-        if rs is not None and iid in by_id:
-            n = sum(x["text"].startswith(rs) for x in by_id[iid]["results"])
-            if n != 1:
-                fail("featured", f"featured {iid}: result_starts {rs!r} matches {n} results, not one")
+        for key in ("result_starts", "miss_starts"):
+            rs = it.get(key)
+            if rs is not None and iid in by_id:
+                n = sum(x["text"].startswith(rs) for x in by_id[iid]["results"])
+                if n != 1:
+                    fail("featured", f"featured {iid}: {key} {rs!r} matches {n} results, not one")
         run = it.get("run")
         if run is not None and iid in by_id:
             check_run(iid, run, by_id[iid])

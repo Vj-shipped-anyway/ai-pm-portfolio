@@ -163,3 +163,30 @@ figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
 .run pre:focus{outline:2px solid var(--accent);outline-offset:2px}
 .f-run{margin:.4rem 0}
 .feature{min-width:0}
+/* Series layout: the arc, episodes and their run output */
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.arc{background:#101416;color:#e8ece9;border-radius:14px;padding:1.2rem 1.3rem;margin:1.6rem 0 2.4rem}
+.arc-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;counter-reset:arc}
+.arc-steps li{counter-increment:arc}
+.arc-steps a{display:block;color:#e8ece9;text-decoration:none;padding:.4rem .2rem;line-height:1.5;font-size:.95rem}
+.arc-steps a:hover .arc-k,.arc-steps a:focus .arc-k{text-decoration:underline}
+.arc-k{display:block;font-family:var(--serif);font-size:1.25rem;color:#8fd3c7;margin-bottom:.25rem}
+.arc-k::before{content:counter(arc) ". ";color:#8a9a96}
+.episodes{list-style:none;padding:0;margin:1rem 0 0}
+.episode{padding:1.8rem 0;border-top:1px solid var(--line)}
+.ep-text{max-width:100%}
+.ep-text > p,.ep-text > h4,.ep-text > .chips{max-width:50rem}
+.ep-num{font-size:.85rem;font-weight:600;color:var(--accent);margin:0}
+.ep-title{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.15;margin:.15rem 0 .3rem}
+.ep-proj{margin:0 0 .8rem}
+.ep-proj a{text-decoration:none;font-weight:600}
+.episode h4{font-size:.9rem;margin:1rem 0 .3rem;color:var(--ink)}
+.episode p{margin:.35rem 0;font-size:.96rem}
+.ep-next{margin-top:1rem!important;font-weight:600}
+.term{margin:.8rem 0 .4rem;background:#0e1113;color:#d6e2dd;border-radius:12px;padding:1rem}
+.term figcaption{font-size:.8rem;color:#9fb3ad;margin:0 0 .5rem}
+.term pre{background:transparent;border:0;color:inherit;padding:0;margin:0 0 .6rem;font-size:.74rem;line-height:1.5;white-space:pre;overflow-x:auto}
+.term pre:focus{outline:2px solid #8fd3c7;outline-offset:4px}
+.term p{color:#9fb3ad;margin:0}
+.term a{color:#8fd3c7}
+@media (max-width:960px){.arc-steps{grid-template-columns:minmax(0,1fr)}}
