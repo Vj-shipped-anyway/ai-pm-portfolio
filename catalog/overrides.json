@@ -131,7 +131,17 @@
           "from": "   system ",
           "lines": 7
         },
-        "miss_starts": "Canary pack:"
+        "miss_starts": "Canary pack:",
+        "stat": {
+          "before": "291",
+          "after": "11",
+          "of": "1,000",
+          "before_from": "Leakage:",
+          "after_from": "Leakage:",
+          "label": "retrieved results that reach someone not allowed to read them",
+          "before_label": "No access control",
+          "after_label": "With CorpusGate"
+        }
       },
       {
         "id": "47",
@@ -144,7 +154,17 @@
           "from": "DECISION QUALITY",
           "lines": 5
         },
-        "miss_starts": "Known miss:"
+        "miss_starts": "Known miss:",
+        "stat": {
+          "before": "41",
+          "after": "2",
+          "of": "45",
+          "before_from": "The headline average gives GO to",
+          "after_from": "swapbrief gives GO to",
+          "label": "model migrations with a real problem that still get a GO",
+          "before_label": "Decided on the average",
+          "after_label": "With SwapBrief CLI"
+        }
       },
       {
         "id": "27",
@@ -157,7 +177,16 @@
           "from": "THE SIX DEFICIENCIES",
           "lines": 7
         },
-        "miss_starts": "Known miss, left in on purpose"
+        "miss_starts": "Known miss, left in on purpose",
+        "stat": {
+          "before": "515",
+          "after": "0",
+          "before_from": "Approvals:",
+          "after_from": "Approvals:",
+          "label": "payments resubmitted without a person's approval",
+          "before_label": "Happy-path script",
+          "after_label": "With AgentKit"
+        }
       }
     ],
     "opening": "I started digging into how enterprise AI fails. The more I dug, the more I found: files shown to the wrong people, averages hiding bad decisions, payments sent with no approval. {projects} projects later, I decided to build something bigger. This is the foundation."

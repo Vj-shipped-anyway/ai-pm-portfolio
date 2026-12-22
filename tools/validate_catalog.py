@@ -102,6 +102,30 @@ def check_run(iid: str, run: dict, p: dict) -> None:
         fail("featured", f"featured {iid}: run excerpt needs a positive line count")
 
 
+def check_stat(iid: str, st: dict, p: dict) -> None:
+    """An episode's big numbers: each must appear, as a whole number, in the measured result it names."""
+    for k in ("before", "after", "label", "before_label", "after_label", "before_from", "after_from"):
+        if not str(st.get(k) or "").strip():
+            fail("featured", f"featured {iid}: stat has no {k}")
+            return
+    for side, keys in (("before_from", ("before", "of")), ("after_from", ("after", "of"))):
+        hits = [x for x in p["results"] if x["text"].startswith(st[side])]
+        if len(hits) != 1:
+            fail("featured", f"featured {iid}: stat {side} {st[side]!r} matches {len(hits)} results, not one")
+            continue
+        if hits[0]["evidence"] != "measured":
+            fail("featured", f"featured {iid}: stat {side} names a result that is not measured")
+        for k in keys:
+            v = st.get(k)
+            if v is None:
+                continue
+            if not re.search(r"(?<![\d,.])" + re.escape(str(v)) + r"(?![\d,]\d|\.\d)", hits[0]["text"]):
+                fail("featured", f"featured {iid}: stat {k} {v!r} is not in the result it names")
+    for k in ("label", "before_label", "after_label"):
+        if re.search(r"\d", st[k]):
+            fail("featured", f"featured {iid}: stat {k} types a number")
+
+
 def check_featured(fp: dict, by_id: dict) -> None:
     seen = set()
     entries = [("about", fp.get("about") or ""), ("opening", (fp.get("opening") or "").replace("{projects}", ""))]
@@ -126,6 +150,10 @@ def check_featured(fp: dict, by_id: dict) -> None:
                 n = sum(x["text"].startswith(rs) for x in by_id[iid]["results"])
                 if n != 1:
                     fail("featured", f"featured {iid}: {key} {rs!r} matches {n} results, not one")
+        st = it.get("stat")
+        if st is not None and iid in by_id:
+            check_stat(iid, st, by_id[iid])
+            entries.append((iid, st.get("label") or ""))
         run = it.get("run")
         if run is not None and iid in by_id:
             check_run(iid, run, by_id[iid])

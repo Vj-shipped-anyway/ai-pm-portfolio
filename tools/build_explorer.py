@@ -98,7 +98,7 @@ def page(title: str, body: str, depth: int, desc: str, current: str = "") -> str
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
-<body>
+<body{' class="home"' if current == "home" else ""}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <a class="brand" href="{up}index.html">AI PM Portfolio <span>Vijay Saharan</span></a>
@@ -249,23 +249,61 @@ def run_record(pid: str, run: dict) -> tuple[dict, list[str]] | None:
     return head, lines[hits[0]:hits[0] + int(run["lines"])]
 
 
+SHORT_INF = {"none": "No AI model runs.", "fixture": "No AI model runs; a stand-in fills the model step.",
+             "real self-hosted model": "A real model runs.", "hosted model API": "A hosted model API is called."}
+
+
+def lead_sentence(text: str) -> str:
+    """The first sentence in bold, the rest plain: the honest headline of a status first."""
+    head, sep, rest = text.partition(". ")
+    return f"<strong>{e(head + (sep.strip() if sep else ''))}</strong> {e(rest)}" if sep else f"<strong>{e(text)}</strong>"
+
+
+def stat_of(p: dict, st: dict) -> dict | None:
+    """The big before-and-after numbers for an episode, or None. Each number is checked by
+    tools/validate_catalog.py to appear in the measured result it names."""
+    if not st:
+        return None
+    to_i = lambda v: int(str(v).replace(",", ""))
+    scale = to_i(st.get("of") or max(to_i(st["before"]), to_i(st["after"])) or 1)
+    return {**st, "b": to_i(st["before"]), "a": to_i(st["after"]), "scale": max(scale, 1)}
+
+
+def bar(v: int, scale: int, cls: str, label: str, shown: str) -> str:
+    w = 0 if v == 0 else max(0.8, 100 * v / scale)
+    return (f'<div class="bar {cls}"><span class="bar-l">{e(label)}</span>'
+            f'<span class="bar-t"><span class="bar-f" style="width:{w:.1f}%"></span></span>'
+            f'<span class="bar-v">{e(shown)}</span></div>')
+
+
 def front_html() -> str:
     fp = DATA.get("featured_path") or {}
     lab = DATA.get("lab") or {}
-
     items_l = [it for it in fp.get("items", []) if it["id"] in BY_ID]
 
-    def result_p(p: dict, starts: str | None, cls: str) -> str:
+    def result_p(p: dict, starts: str | None) -> str:
         hits = [x for x in p["results"] if x["text"].startswith(starts or "\0")]
         if len(hits) != 1:
             return ""
         x = hits[0]
-        return (f'<p class="{cls}"><span class="ev-tag ev-{e(x["evidence"] or "untagged")}">'
+        return (f'<p class="f-result"><span class="ev-tag ev-{e(x["evidence"] or "untagged")}">'
                 f'{e(EVIDENCE_LABEL.get(x["evidence"], "Untagged"))}</span> {e(x["text"])}</p>')
 
-    def feature(n: int, it: dict) -> str:
+    def stat_panel(p: dict, st: dict, big: bool) -> str:
+        of = f' <span class="of">of {e(st["of"])}</span>' if st.get("of") else ""
+        bars = (bar(st["b"], st["scale"], "before", st["before_label"], st["before"])
+                + bar(st["a"], st["scale"], "after", st["after_label"], st["after"])) if big else ""
+        return f"""<div class="stat{' stat-big' if big else ''}">
+  <p class="stat-n"><span class="n-before">{e(st["before"])}</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="n-after">{e(st["after"])}</span>{of}</p>
+  <p class="stat-l">{e(st["label"])}</p>
+  {bars}
+  <p class="stat-src">{"Measured on synthetic data by the project&#8217;s own script. " if big else "Synthetic data. "}{e(SHORT_INF.get(p["inference"], ""))}</p>
+</div>"""
+
+    def episode(n: int, it: dict) -> str:
         p = BY_ID[it["id"]]
         s = p["status"]
+        st = stat_of(p, it.get("stat"))
         bits = []
         t = (p.get("artifacts") or {}).get("tests") or 0
         if t:
@@ -280,98 +318,128 @@ def front_html() -> str:
             libs = "standard library only" if not p["technology"].get("third_party_imports") else "see the project's requirements"
             cmd = f"$ cd {p['slug']}\n$ python3 {it['run']['script']}\n...\n"
             run_html = f"""<figure class="term">
-  <figcaption>Run it: Python 3.9 or later, {e(libs)}</figcaption>
+  <figcaption>Run it yourself: Python 3.9 or later, {e(libs)}</figcaption>
   <pre tabindex="0" aria-label="{e(p["short_name"])}: command and an excerpt of its recorded output"><code>{e(cmd + chr(10).join(ex))}</code></pre>
   <p class="small">Excerpt, as printed. Recorded {e(h.get("date", ""))} at commit {e(h.get("commit", ""))}, Python {e(h.get("python", ""))}, {e(h.get("seconds", ""))} s.
   <a href="../catalog/evidence/runs/{e(h["file"])}">Full output</a></p>
 </figure>"""
         nxt = items_l[n] if n < len(items_l) else None
         if nxt:
-            q = BY_ID[nxt["id"]]
-            next_html = f'<p class="ep-next">Next episode: <a href="#ep-{n + 1}">{e(nxt.get("capability") or q["short_name"])}</a></p>'
+            next_html = f'<a class="ep-next" href="#ep-{n + 1}">Next episode: {e(nxt.get("capability") or "")} <span aria-hidden="true">&darr;</span></a>'
         elif lab:
-            next_html = '<p class="ep-next">Next: <a href="#lab">the foundation, still being built</a></p>'
+            next_html = '<a class="ep-next" href="#lab">Next: the foundation, still being built <span aria-hidden="true">&darr;</span></a>'
         else:
             next_html = ""
-        return f"""<li class="episode" id="ep-{n}">
-  <div class="ep-text">
-    <p class="ep-num">Episode {n}</p>
-    <h3 class="ep-title">{e(it.get("capability") or "")}</h3>
-    <p class="ep-proj"><a href="p/{e(p["slug"])}.html"><span class="pid">{e(p["id"])}</span> {e(p["short_name"])}</a></p>
-    <h4>The stakes</h4>
-    <p>{e(it["why"])}</p>
+        return f"""<article class="episode ep-{n % 3}" id="ep-{n}" aria-labelledby="ep-{n}-h">
+  <span class="ep-big" aria-hidden="true">{n}</span>
+  <div class="wrap">
+  <div class="ep-grid{' flip' if n % 2 == 0 else ''}">
+    <div class="ep-text">
+      <p class="ep-num">Episode {n}</p>
+      <h3 class="ep-title" id="ep-{n}-h">{e(it.get("capability") or "")}</h3>
+      <p class="ep-proj"><a href="p/{e(p["slug"])}.html"><span class="pid">{e(p["id"])}</span> {e(p["short_name"])}</a></p>
+      <p class="ep-stakes">{e(it["why"])}</p>
+      <div class="chips">{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
+    </div>
+    {stat_panel(p, st, True) if st else ""}
+  </div>
+  <div class="ep-unresolved">
+    <h4>Still unresolved</h4>
+    {result_p(p, it.get("miss_starts"))}
+    <p>{e(it.get("limit") or "")}</p>
+  </div>
+  <div class="ep-foot">
+  <details class="evidence">
+    <summary>See the evidence: run it yourself</summary>
     {run_html}
     <h4>What the run showed</h4>
-    {result_p(p, it.get("result_starts"), "f-result")}
-    <h4>Still unresolved</h4>
-    {result_p(p, it.get("miss_starts"), "f-result")}
-    <p class="f-limit">{e(it.get("limit") or "")}</p>
-    <div class="chips">{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
+    {result_p(p, it.get("result_starts"))}
     <p class="plain">{e(plain(p))}{(" " + e("; ".join(bits)).capitalize() + ".") if bits else ""}</p>
-    <p class="f-go"><a href="p/{e(p["slug"])}.html">Read the {e(p["short_name"])} page</a></p>
-    {next_html}
+    <p><a href="p/{e(p["slug"])}.html">Read the full {e(p["short_name"])} page</a></p>
+  </details>
+  {next_html}
   </div>
-</li>"""
+  </div>
+</article>"""
 
-    items = "".join(feature(i + 1, it) for i, it in enumerate(items_l))
+    poster = "".join(
+        f'<li><a href="#ep-{i + 1}"><span class="p-ep">Episode {i + 1}</span>'
+        f'<span class="p-cap">{e(it.get("capability") or "")}</span>'
+        f'{stat_panel(BY_ID[it["id"]], stat_of(BY_ID[it["id"]], it.get("stat")), False) if it.get("stat") else ""}</a></li>'
+        for i, it in enumerate(items_l))
+    episodes = "".join(episode(i + 1, it) for i, it in enumerate(items_l))
+
     lab_html = ""
     if lab:
         lab_html = f"""
-<section id="lab" aria-labelledby="lab-h" class="lab">
-  <h2 id="lab-h">The foundation. In progress: engineering lab</h2>
-  <div class="lab-card">
-    <p class="lab-status"><span class="chip tone-bad"><span class="chip-k">Status</span> {e(lab["state"])}</span>
-    <span class="muted small">As of {e(lab["as_of"])}. Source: {e(lab["source"])}.</span></p>
-    <h3>{e(lab["name"])}</h3>
-    <dl>
-      <dt>What it is for</dt><dd>{e(lab["purpose"])}</dd>
-      <dt>Real model execution</dt><dd>{e(lab["real_model"])}</dd>
-      <dt>Where it stands</dt><dd>{e(lab["status"])}</dd>
-      <dt>Unresolved trade-off</dt><dd>{e(lab["tradeoff"])}</dd>
-      <dt>Evidence still required</dt><dd>{e(lab["needed"])}</dd>
+<section id="lab" aria-labelledby="lab-h" class="band lab">
+  <div class="wrap">
+    <p class="kicker">The foundation, still being built</p>
+    <h2 id="lab-h">In progress: engineering lab</h2>
+    <p class="lab-name">{e(lab["name"])}</p>
+    <p class="lab-purpose">{e(lab["purpose"])}</p>
+    <p class="lab-status"><span class="stamp">{e(lab["state"])}</span>
+    <span class="small">As of {e(lab["as_of"])}. Unlike the episodes above, real models run here; that does not mean it works yet.</span></p>
+    <dl class="lab-dl">
+      <div class="lead"><dt>Where it stands</dt><dd>{lead_sentence(lab["status"])}</dd></div>
+      <div><dt>Unresolved trade-off</dt><dd>{e(lab["tradeoff"])}</dd></div>
+      <div><dt>Evidence still required</dt><dd>{e(lab["needed"])}</dd></div>
+      <div><dt>Real model execution</dt><dd>{e(lab["real_model"])}</dd></div>
     </dl>
-    {f'<p><a href="{e(lab["link"])}">{e(lab.get("link_text") or "Status record")}</a></p>' if lab.get("link") else ""}
+    <p class="small">Source: {e(lab["source"])}. {f'<a href="{e(lab["link"])}">{e(lab.get("link_text") or "Workbench status record")}</a>' if lab.get("link") else ""}</p>
   </div>
 </section>"""
+
+    real = C['real_model_inference']
+    order = sorted(PROJECTS, key=lambda q: (q["status"]["verification"] != "verified for stated scope", q["id"]))
+    tiles = "".join('<span class="t t-full"></span>' if q["status"]["verification"] == "verified for stated scope"
+                    else '<span class="t t-part"></span>' for q in order)
     body = f"""
-<section class="hero" aria-labelledby="hero-h">
-  <h1 id="hero-h">Enterprise AI: product judgment, engineering discipline, and evidence.</h1>
-  <p class="lede">I build and evaluate AI workflow prototypes, documenting the architecture, trade-offs, test results, and limitations.</p>
-  {f'<p class="opening">{e(fp["opening"].format(projects=C["projects"]))}</p>' if fp.get("opening") else ""}
-  <p class="note">The work below is prototypes and checks on synthetic data, not deployed products. Every project page says what runs,
-  what was tested, and whether an AI model runs or a stand-in fills its place.</p>
-  <p class="actions"><a class="btn" href="#ep-1">Start with episode 1</a><a class="btn ghost" href="#lab">The foundation</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
+<section class="band hero" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="kicker">A series in {len(items_l)} episodes, and the foundation now being built</p>
+      <h1 id="hero-h">Enterprise AI: product judgment, engineering discipline, and evidence.</h1>
+      <p class="lede">I build and evaluate AI workflow prototypes, documenting the architecture, trade-offs, test results, and limitations.</p>
+      {f'<p class="opening">{e(fp["opening"].format(projects=C["projects"]))}</p>' if fp.get("opening") else ""}
+      <p class="actions"><a class="btn" href="#ep-1">Start with episode 1</a><a class="btn ghost" href="#lab">The foundation</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
+      <p class="fine">Prototypes and checks on synthetic data, not deployed products. Every project page says what runs, what was tested,
+      and whether an AI model runs or a stand-in fills its place.</p>
+    </div>
+    <ol class="poster" aria-label="The episodes">{poster}</ol>
+  </div>
 </section>
 
-<section class="arc" aria-labelledby="arc-h">
-  <h2 id="arc-h" class="visually-hidden">How the work is arranged</h2>
-  <ol class="arc-steps">
-    <li><a href="catalog.html"><span class="arc-k">The digging</span> {C['projects']} projects, each probing one way AI goes wrong in bank operations. All of them stay in the library.</a></li>
-    <li><a href="#ep-1"><span class="arc-k">What it turned up</span> {len(items_l)} episodes: problems worth a closer look, each with a run you can repeat.</a></li>
-    <li><a href="#lab"><span class="arc-k">The foundation</span> An evidence workbench with real models, still being built and not yet passing its own bar.</a></li>
-  </ol>
-</section>
-
-<section id="selected" aria-labelledby="sel-h" class="selected">
-  <h2 id="sel-h">Selected work, in episodes</h2>
-  <p class="note">{e(fp.get("about") or "")}</p>
-  <ol class="episodes">{items}</ol>
+<section id="selected" aria-labelledby="sel-h" class="episodes">
+  <div class="wrap">
+    <h2 id="sel-h" class="visually-hidden">Selected work, in episodes</h2>
+    <details class="about"><summary>Why these three episodes</summary><p>{e(fp.get("about") or "")}</p></details>
+  </div>
+  {episodes}
 </section>
 {lab_html}
 
-<section aria-labelledby="all-h" class="all">
-  <h2 id="all-h">The library: all projects</h2>
-  <p>The full catalog has {C['projects']} projects: {sum(p['kind'] == 'case study' for p in PROJECTS)} case studies and
-  {sum(p['kind'] == 'check' for p in PROJECTS)} checks, each with the same status labels. {C['verified_for_stated_scope']} pass
-  their unit tests and repository checks on synthetic data, {C['partially_tested']} pass the repository checks without unit tests,
-  and {("none runs a real AI model" + (" (the in-progress lab does)" if lab else "")) if C['real_model_inference'] == 0 else str(C['real_model_inference']) + " run a real AI model"}.</p>
-  <p class="actions"><a class="btn" href="catalog.html">Explore all projects</a><a class="btn ghost" href="catalog.html#status-key">How the labels are set</a></p>
-  <p class="small muted">For engineering review: <a href="../catalog/WALKTHROUGH.md">a walkthrough of the catalog tooling</a>,
-  <a href="../catalog/schema.md">how every field is derived</a> and <a href="../{e(RUN.get('log', ''))}">the recorded check run</a>.</p>
+<section aria-labelledby="all-h" class="band library">
+  <div class="wrap lib-grid">
+    <div class="lib-viz">
+      <p class="lib-n" aria-hidden="true">{C['projects']}</p>
+      <div class="tiles" role="img" aria-label="{C['projects']} projects: {C['verified_for_stated_scope']} with unit tests and repository checks passing, {C['partially_tested']} with repository checks passing">{tiles}</div>
+      <p class="legend"><span class="t t-full"></span> unit tests and checks pass <span class="t t-part"></span> checks pass, no unit tests</p>
+    </div>
+    <div>
+      <h2 id="all-h">The library: every project, nothing removed</h2>
+      <p>{sum(p['kind'] == 'case study' for p in PROJECTS)} case studies and {sum(p['kind'] == 'check' for p in PROJECTS)} checks, each with the same status labels.
+      {C['verified_for_stated_scope']} pass their unit tests and repository checks on synthetic data, {C['partially_tested']} pass the repository checks without unit tests,
+      and {("none runs a real AI model" + (" (the foundation does)" if lab else "")) if real == 0 else str(real) + " run a real AI model"}.</p>
+      <p class="actions"><a class="btn" href="catalog.html">Explore all projects</a><a class="btn ghost" href="catalog.html#status-key">How the labels are set</a></p>
+      <p class="small">For engineering review: <a href="../catalog/WALKTHROUGH.md">a walkthrough of the catalog tooling</a>,
+      <a href="../catalog/schema.md">how every field is derived</a> and <a href="../{e(RUN.get('log', ''))}">the recorded check run</a>.</p>
+    </div>
+  </div>
 </section>
 """
     return page("Vijay Saharan: AI PM Portfolio", body, 0,
-                "Enterprise AI product judgment, engineering discipline and evidence: selected work and an in-progress lab.", "home")
+                "Enterprise AI product judgment, engineering discipline and evidence: a series of selected work and the foundation it led to.", "home")
 
 
 def rel_list(ids: list[str], label: str) -> str:

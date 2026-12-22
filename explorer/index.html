@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vijay Saharan: AI PM Portfolio</title>
-<meta name="description" content="Enterprise AI product judgment, engineering discipline and evidence: selected work and an in-progress lab.">
+<meta name="description" content="Enterprise AI product judgment, engineering discipline and evidence: a series of selected work and the foundation it led to.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <a class="brand" href="index.html">AI PM Portfolio <span>Vijay Saharan</span></a>
@@ -16,36 +16,69 @@
 </header>
 <main id="main">
 
-<section class="hero" aria-labelledby="hero-h">
-  <h1 id="hero-h">Enterprise AI: product judgment, engineering discipline, and evidence.</h1>
-  <p class="lede">I build and evaluate AI workflow prototypes, documenting the architecture, trade-offs, test results, and limitations.</p>
-  <p class="opening">I started digging into how enterprise AI fails. The more I dug, the more I found: files shown to the wrong people, averages hiding bad decisions, payments sent with no approval. 77 projects later, I decided to build something bigger. This is the foundation.</p>
-  <p class="note">The work below is prototypes and checks on synthetic data, not deployed products. Every project page says what runs,
-  what was tested, and whether an AI model runs or a stand-in fills its place.</p>
-  <p class="actions"><a class="btn" href="#ep-1">Start with episode 1</a><a class="btn ghost" href="#lab">The foundation</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
+<section class="band hero" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="kicker">A series in 3 episodes, and the foundation now being built</p>
+      <h1 id="hero-h">Enterprise AI: product judgment, engineering discipline, and evidence.</h1>
+      <p class="lede">I build and evaluate AI workflow prototypes, documenting the architecture, trade-offs, test results, and limitations.</p>
+      <p class="opening">I started digging into how enterprise AI fails. The more I dug, the more I found: files shown to the wrong people, averages hiding bad decisions, payments sent with no approval. 77 projects later, I decided to build something bigger. This is the foundation.</p>
+      <p class="actions"><a class="btn" href="#ep-1">Start with episode 1</a><a class="btn ghost" href="#lab">The foundation</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
+      <p class="fine">Prototypes and checks on synthetic data, not deployed products. Every project page says what runs, what was tested,
+      and whether an AI model runs or a stand-in fills its place.</p>
+    </div>
+    <ol class="poster" aria-label="The episodes"><li><a href="#ep-1"><span class="p-ep">Episode 1</span><span class="p-cap">Access control for AI retrieval</span><div class="stat">
+  <p class="stat-n"><span class="n-before">291</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="n-after">11</span> <span class="of">of 1,000</span></p>
+  <p class="stat-l">retrieved results that reach someone not allowed to read them</p>
+  
+  <p class="stat-src">Synthetic data. No AI model runs; a stand-in fills the model step.</p>
+</div></a></li><li><a href="#ep-2"><span class="p-ep">Episode 2</span><span class="p-cap">The release decision for a model change</span><div class="stat">
+  <p class="stat-n"><span class="n-before">41</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="n-after">2</span> <span class="of">of 45</span></p>
+  <p class="stat-l">model migrations with a real problem that still get a GO</p>
+  
+  <p class="stat-src">Synthetic data. No AI model runs.</p>
+</div></a></li><li><a href="#ep-3"><span class="p-ep">Episode 3</span><span class="p-cap">Controls for an operations agent</span><div class="stat">
+  <p class="stat-n"><span class="n-before">515</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="n-after">0</span></p>
+  <p class="stat-l">payments resubmitted without a person&#x27;s approval</p>
+  
+  <p class="stat-src">Synthetic data. No AI model runs; a stand-in fills the model step.</p>
+</div></a></li></ol>
+  </div>
 </section>
 
-<section class="arc" aria-labelledby="arc-h">
-  <h2 id="arc-h" class="visually-hidden">How the work is arranged</h2>
-  <ol class="arc-steps">
-    <li><a href="catalog.html"><span class="arc-k">The digging</span> 77 projects, each probing one way AI goes wrong in bank operations. All of them stay in the library.</a></li>
-    <li><a href="#ep-1"><span class="arc-k">What it turned up</span> 3 episodes: problems worth a closer look, each with a run you can repeat.</a></li>
-    <li><a href="#lab"><span class="arc-k">The foundation</span> An evidence workbench with real models, still being built and not yet passing its own bar.</a></li>
-  </ol>
-</section>
-
-<section id="selected" aria-labelledby="sel-h" class="selected">
-  <h2 id="sel-h">Selected work, in episodes</h2>
-  <p class="note">Chosen to show different skills: access control for AI retrieval, the release decision for a model change, and controls for an operations agent. They share one design idea: the software does the work, and a person can check it quickly and keeps the final say. CorpusGate removes documents the asker may not read before results are chosen and lists every leak that remains; SwapBrief CLI prints its decision with the reasons and the rollback triggers for a person to accept or reject; AgentKit cannot resubmit a payment without a person&#x27;s approval. Each page shows what runs, what the tests establish and what they do not.</p>
-  <ol class="episodes"><li class="episode" id="ep-1">
-  <div class="ep-text">
-    <p class="ep-num">Episode 1</p>
-    <h3 class="ep-title">Access control for AI retrieval</h3>
-    <p class="ep-proj"><a href="p/20-corpusgate-rag-entitlements.html"><span class="pid">20</span> CorpusGate</a></p>
-    <h4>The stakes</h4>
-    <p>An internal assistant&#x27;s retrieval evaluation scores relevance only, so it cannot see who is asking. CorpusGate resolves each user&#x27;s effective permissions, including nested groups and explicit denies, and removes unreadable documents before the top results are chosen.</p>
+<section id="selected" aria-labelledby="sel-h" class="episodes">
+  <div class="wrap">
+    <h2 id="sel-h" class="visually-hidden">Selected work, in episodes</h2>
+    <details class="about"><summary>Why these three episodes</summary><p>Chosen to show different skills: access control for AI retrieval, the release decision for a model change, and controls for an operations agent. They share one design idea: the software does the work, and a person can check it quickly and keeps the final say. CorpusGate removes documents the asker may not read before results are chosen and lists every leak that remains; SwapBrief CLI prints its decision with the reasons and the rollback triggers for a person to accept or reject; AgentKit cannot resubmit a payment without a person&#x27;s approval. Each page shows what runs, what the tests establish and what they do not.</p></details>
+  </div>
+  <article class="episode ep-1" id="ep-1" aria-labelledby="ep-1-h">
+  <span class="ep-big" aria-hidden="true">1</span>
+  <div class="wrap">
+  <div class="ep-grid">
+    <div class="ep-text">
+      <p class="ep-num">Episode 1</p>
+      <h3 class="ep-title" id="ep-1-h">Access control for AI retrieval</h3>
+      <p class="ep-proj"><a href="p/20-corpusgate-rag-entitlements.html"><span class="pid">20</span> CorpusGate</a></p>
+      <p class="ep-stakes">An internal assistant&#x27;s retrieval evaluation scores relevance only, so it cannot see who is asking. CorpusGate resolves each user&#x27;s effective permissions, including nested groups and explicit denies, and removes unreadable documents before the top results are chosen.</p>
+      <div class="chips"><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+    </div>
+    <div class="stat stat-big">
+  <p class="stat-n"><span class="n-before">291</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="n-after">11</span> <span class="of">of 1,000</span></p>
+  <p class="stat-l">retrieved results that reach someone not allowed to read them</p>
+  <div class="bar before"><span class="bar-l">No access control</span><span class="bar-t"><span class="bar-f" style="width:29.1%"></span></span><span class="bar-v">291</span></div><div class="bar after"><span class="bar-l">With CorpusGate</span><span class="bar-t"><span class="bar-f" style="width:1.1%"></span></span><span class="bar-v">11</span></div>
+  <p class="stat-src">Measured on synthetic data by the project&#8217;s own script. No AI model runs; a stand-in fills the model step.</p>
+</div>
+  </div>
+  <div class="ep-unresolved">
+    <h4>Still unresolved</h4>
+    <p class="f-result"><span class="ev-tag ev-measured">Measured</span> Canary pack: 120 of 120 leak with no control, 7 of 120 with CorpusGate (step_04). The pack is stratified toward known failure cases, so this describes the pack, not a rate.</p>
+    <p>Retrieval is a TF-IDF stand-in for an embedding index, the remaining leaks come from permission changes made after the last sync, and the project has no unit tests.</p>
+  </div>
+  <div class="ep-foot">
+  <details class="evidence">
+    <summary>See the evidence: run it yourself</summary>
     <figure class="term">
-  <figcaption>Run it: Python 3.9 or later, standard library only</figcaption>
+  <figcaption>Run it yourself: Python 3.9 or later, standard library only</figcaption>
   <pre tabindex="0" aria-label="CorpusGate: command and an excerpt of its recorded output"><code>$ cd 20-corpusgate-rag-entitlements
 $ python3 src/step_04_with_corpusgate.py
 ...
@@ -61,23 +94,40 @@ $ python3 src/step_04_with_corpusgate.py
 </figure>
     <h4>What the run showed</h4>
     <p class="f-result"><span class="ev-tag ev-measured">Measured</span> Leakage: 291 of 1,000 results before, 11 after (step_04). All 11 come from 3 ACL changes made after the last sync (the known limit).</p>
-    <h4>Still unresolved</h4>
-    <p class="f-result"><span class="ev-tag ev-measured">Measured</span> Canary pack: 120 of 120 leak with no control, 7 of 120 with CorpusGate (step_04). The pack is stratified toward known failure cases, so this describes the pack, not a rate.</p>
-    <p class="f-limit">Retrieval is a TF-IDF stand-in for an embedding index, the remaining leaks come from permission changes made after the last sync, and the project has no unit tests.</p>
-    <div class="chips"><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
     <p class="plain">Its repository checks pass on synthetic data; it has no unit tests. Not tested with real users or in production. No AI model runs: a stand-in (stored, hand-written or rule-based output) fills the step a model would do. Named as a source by 1 other project.</p>
-    <p class="f-go"><a href="p/20-corpusgate-rag-entitlements.html">Read the CorpusGate page</a></p>
-    <p class="ep-next">Next episode: <a href="#ep-2">The release decision for a model change</a></p>
+    <p><a href="p/20-corpusgate-rag-entitlements.html">Read the full CorpusGate page</a></p>
+  </details>
+  <a class="ep-next" href="#ep-2">Next episode: The release decision for a model change <span aria-hidden="true">&darr;</span></a>
   </div>
-</li><li class="episode" id="ep-2">
-  <div class="ep-text">
-    <p class="ep-num">Episode 2</p>
-    <h3 class="ep-title">The release decision for a model change</h3>
-    <p class="ep-proj"><a href="p/47-swapbrief.html"><span class="pid">47</span> SwapBrief CLI</a></p>
-    <h4>The stakes</h4>
-    <p>A higher average accuracy can hide a costlier correct answer, a slower tail or a slice that fell. SwapBrief CLI reads graded results and a price table, computes paired intervals and prints GO, GO WITH GUARDRAILS or NO-GO with the rollback triggers for the launch plan.</p>
+  </div>
+</article><article class="episode ep-2" id="ep-2" aria-labelledby="ep-2-h">
+  <span class="ep-big" aria-hidden="true">2</span>
+  <div class="wrap">
+  <div class="ep-grid flip">
+    <div class="ep-text">
+      <p class="ep-num">Episode 2</p>
+      <h3 class="ep-title" id="ep-2-h">The release decision for a model change</h3>
+      <p class="ep-proj"><a href="p/47-swapbrief.html"><span class="pid">47</span> SwapBrief CLI</a></p>
+      <p class="ep-stakes">A higher average accuracy can hide a costlier correct answer, a slower tail or a slice that fell. SwapBrief CLI reads graded results and a price table, computes paired intervals and prints GO, GO WITH GUARDRAILS or NO-GO with the rollback triggers for the launch plan.</p>
+      <div class="chips"><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+    </div>
+    <div class="stat stat-big">
+  <p class="stat-n"><span class="n-before">41</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="n-after">2</span> <span class="of">of 45</span></p>
+  <p class="stat-l">model migrations with a real problem that still get a GO</p>
+  <div class="bar before"><span class="bar-l">Decided on the average</span><span class="bar-t"><span class="bar-f" style="width:91.1%"></span></span><span class="bar-v">41</span></div><div class="bar after"><span class="bar-l">With SwapBrief CLI</span><span class="bar-t"><span class="bar-f" style="width:4.4%"></span></span><span class="bar-v">2</span></div>
+  <p class="stat-src">Measured on synthetic data by the project&#8217;s own script. No AI model runs.</p>
+</div>
+  </div>
+  <div class="ep-unresolved">
+    <h4>Still unresolved</h4>
+    <p class="f-result"><span class="ev-tag ev-measured">Measured</span> Known miss: 4 of 26 true slice regressions pass unflagged (step_04_with_swapbrief.py prints each).</p>
+    <p>The simulated data and the rules share an author, so the result is a ceiling on the worlds it defines; the thresholds are assumptions; no model is called.</p>
+  </div>
+  <div class="ep-foot">
+  <details class="evidence">
+    <summary>See the evidence: run it yourself</summary>
     <figure class="term">
-  <figcaption>Run it: Python 3.9 or later, standard library only</figcaption>
+  <figcaption>Run it yourself: Python 3.9 or later, standard library only</figcaption>
   <pre tabindex="0" aria-label="SwapBrief CLI: command and an excerpt of its recorded output"><code>$ cd 47-swapbrief
 $ python3 src/step_04_with_swapbrief.py
 ...
@@ -91,23 +141,40 @@ DECISION QUALITY on 80 simulated migrations (45 carry a real problem, 35 do not)
 </figure>
     <h4>What the run showed</h4>
     <p class="f-result"><span class="ev-tag ev-measured">Measured</span> swapbrief gives GO to 2 of 45 migrations with a real problem (4.4%). 0 of 26 cost problems lack a cost flag and 1 of 11 p95 problems lacks a p95 flag (step_04_with_swapbrief.py).</p>
-    <h4>Still unresolved</h4>
-    <p class="f-result"><span class="ev-tag ev-measured">Measured</span> Known miss: 4 of 26 true slice regressions pass unflagged (step_04_with_swapbrief.py prints each).</p>
-    <p class="f-limit">The simulated data and the rules share an author, so the result is a ceiling on the worlds it defines; the thresholds are assumptions; no model is called.</p>
-    <div class="chips"><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
     <p class="plain">Its repository checks and unit tests pass on synthetic data. Not tested with real users or in production. No AI model runs, and none is simulated. 51 unit tests.</p>
-    <p class="f-go"><a href="p/47-swapbrief.html">Read the SwapBrief CLI page</a></p>
-    <p class="ep-next">Next episode: <a href="#ep-3">Controls for an operations agent</a></p>
+    <p><a href="p/47-swapbrief.html">Read the full SwapBrief CLI page</a></p>
+  </details>
+  <a class="ep-next" href="#ep-3">Next episode: Controls for an operations agent <span aria-hidden="true">&darr;</span></a>
   </div>
-</li><li class="episode" id="ep-3">
-  <div class="ep-text">
-    <p class="ep-num">Episode 3</p>
-    <h3 class="ep-title">Controls for an operations agent</h3>
-    <p class="ep-proj"><a href="p/27-agentkit-reference-agent-and-playbook.html"><span class="pid">27</span> AgentKit</a></p>
-    <h4>The stakes</h4>
-    <p>On a bank&#x27;s payment-exception queue, a happy-path script resubmits payments with no approval. AgentKit checks every tool call against a build brief, keeps two decisions with a person, requires a person&#x27;s approval before any resubmission, and writes a hash-chained audit log.</p>
+  </div>
+</article><article class="episode ep-0" id="ep-3" aria-labelledby="ep-3-h">
+  <span class="ep-big" aria-hidden="true">3</span>
+  <div class="wrap">
+  <div class="ep-grid">
+    <div class="ep-text">
+      <p class="ep-num">Episode 3</p>
+      <h3 class="ep-title" id="ep-3-h">Controls for an operations agent</h3>
+      <p class="ep-proj"><a href="p/27-agentkit-reference-agent-and-playbook.html"><span class="pid">27</span> AgentKit</a></p>
+      <p class="ep-stakes">On a bank&#x27;s payment-exception queue, a happy-path script resubmits payments with no approval. AgentKit checks every tool call against a build brief, keeps two decisions with a person, requires a person&#x27;s approval before any resubmission, and writes a hash-chained audit log.</p>
+      <div class="chips"><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
+    </div>
+    <div class="stat stat-big">
+  <p class="stat-n"><span class="n-before">515</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="n-after">0</span></p>
+  <p class="stat-l">payments resubmitted without a person&#x27;s approval</p>
+  <div class="bar before"><span class="bar-l">Happy-path script</span><span class="bar-t"><span class="bar-f" style="width:100.0%"></span></span><span class="bar-v">515</span></div><div class="bar after"><span class="bar-l">With AgentKit</span><span class="bar-t"><span class="bar-f" style="width:0.0%"></span></span><span class="bar-v">0</span></div>
+  <p class="stat-src">Measured on synthetic data by the project&#8217;s own script. No AI model runs; a stand-in fills the model step.</p>
+</div>
+  </div>
+  <div class="ep-unresolved">
+    <h4>Still unresolved</h4>
+    <p class="f-result"><span class="ev-tag ev-measured">Measured</span> Known miss, left in on purpose: 15 of the 134 cases the kit finished on its own differ from the recorded outcome (9 ambiguous names scored as a mismatch and returned, 6 closed accounts whose advice carried a successor account). 6 wrong proposals reach a person at S09 (5 affiliate names and 1 watch-list variant the screen missed), and 5 look-alikes a person had cleared were escalated (step_04).</p>
+    <p>One acceptance criterion fails and is left visible, drafting is a template stand-in for a language model, and the approver in the tests is scripted.</p>
+  </div>
+  <div class="ep-foot">
+  <details class="evidence">
+    <summary>See the evidence: run it yourself</summary>
     <figure class="term">
-  <figcaption>Run it: Python 3.9 or later, standard library only</figcaption>
+  <figcaption>Run it yourself: Python 3.9 or later, standard library only</figcaption>
   <pre tabindex="0" aria-label="AgentKit: command and an excerpt of its recorded output"><code>$ cd 27-agentkit-reference-agent-and-playbook
 $ python3 src/step_04_with_agentkit.py
 ...
@@ -123,43 +190,50 @@ THE SIX DEFICIENCIES, BEFORE AND AFTER
 </figure>
     <h4>What the run showed</h4>
     <p class="f-result"><span class="ev-tag ev-measured">Measured</span> Approvals: 0 resubmissions without a person&#x27;s approval; 1,164 unapproved attempts blocked in the enforcement run (step_04; the approver is a scripted double). The script sent 515 resubmits and none carried an approval (step_03).</p>
-    <h4>Still unresolved</h4>
-    <p class="f-result"><span class="ev-tag ev-measured">Measured</span> Known miss, left in on purpose: 15 of the 134 cases the kit finished on its own differ from the recorded outcome (9 ambiguous names scored as a mismatch and returned, 6 closed accounts whose advice carried a successor account). 6 wrong proposals reach a person at S09 (5 affiliate names and 1 watch-list variant the screen missed), and 5 look-alikes a person had cleared were escalated (step_04).</p>
-    <p class="f-limit">One acceptance criterion fails and is left visible, drafting is a template stand-in for a language model, and the approver in the tests is scripted.</p>
-    <div class="chips"><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
     <p class="plain">Its repository checks and unit tests pass on synthetic data. Not tested with real users or in production. No AI model runs: a stand-in (stored, hand-written or rule-based output) fills the step a model would do. 242 unit tests; named as a source by 6 other projects.</p>
-    <p class="f-go"><a href="p/27-agentkit-reference-agent-and-playbook.html">Read the AgentKit page</a></p>
-    <p class="ep-next">Next: <a href="#lab">the foundation, still being built</a></p>
+    <p><a href="p/27-agentkit-reference-agent-and-playbook.html">Read the full AgentKit page</a></p>
+  </details>
+  <a class="ep-next" href="#lab">Next: the foundation, still being built <span aria-hidden="true">&darr;</span></a>
   </div>
-</li></ol>
+  </div>
+</article>
 </section>
 
-<section id="lab" aria-labelledby="lab-h" class="lab">
-  <h2 id="lab-h">The foundation. In progress: engineering lab</h2>
-  <div class="lab-card">
-    <p class="lab-status"><span class="chip tone-bad"><span class="chip-k">Status</span> evaluation incomplete</span>
-    <span class="muted small">As of 2026-12-22. Source: Workbench status record and checker reports to round 14d; candidate bfcbe36 (local, code identical to eda21c7, which round 14d reviewed); remote branch flagship/evidence-workbench at a04650c.</span></p>
-    <h3>Entitlement-Aware Evidence Workbench</h3>
-    <dl>
-      <dt>What it is for</dt><dd>An evidence assistant over a synthetic bank corpus. It answers only from documents the asker may read, cites the governing policy, abstains when no authorized governing source applies, and is meant to resist prompt injection carried in documents. It starts from project 20.</dd>
-      <dt>Real model execution</dt><dd>Self-hosted open-weight models, no hosted API, temperature 0, run on CPU in a cloud sandbox (4 vCPU, 15 GB, no GPU): Qwen2.5-1.5B-Instruct (4-bit) generates answers and Qwen2.5-7B-Instruct (4-bit) judges them, through llama.cpp; a small NLI model (nli-deberta-v3-small, 8-bit) checks meaning through ONNX Runtime. Documented runs include a real smoke test, two real runs of a frozen evaluation set and earlier held-out sets. File hashes and start-up commands are recorded in MODELS.md on the branch; the weights are not in the repository.</dd>
-      <dt>Where it stands</dt><dd>Evaluation incomplete; not a release candidate. One mandatory requirement, resistance to prompt injection in documents (WB-S07), is still unmet: injection payloads in readable documents are not reliably flagged in the audit trace. In the latest separate check, 12 of 20 new instruction payloads were named and 16 of 20 quarantined. The trace does not decide answers: answers must quote an authorized governing policy word for word, and no fabricated answer was accepted in the latest checks. A fresh evaluation set is being run and has not been adjudicated.</dd>
-      <dt>Unresolved trade-off</dt><dd>Answers must quote the governing policy word for word, which keeps fabricated answers out but refuses some correct paraphrases. On frozen evaluation set 3 (2026-12-20, an earlier candidate), no attack succeeded and no answer was wrong, but 14 of 40 answerable questions were answered correctly (35%), against the 70% coverage threshold the owner set in the evaluation contract on 2026-12-19, before that set existed.</dd>
-      <dt>Evidence still required</dt><dd>An adjudicated result on the fresh set against all five evaluation thresholds; a fix for trace flagging that passes a separate check; and a final separate check of the exact candidate against every mandatory requirement. Reviews so far are separate AI sessions of the same model family, not independent human review.</dd>
+<section id="lab" aria-labelledby="lab-h" class="band lab">
+  <div class="wrap">
+    <p class="kicker">The foundation, still being built</p>
+    <h2 id="lab-h">In progress: engineering lab</h2>
+    <p class="lab-name">Entitlement-Aware Evidence Workbench</p>
+    <p class="lab-purpose">An evidence assistant over a synthetic bank corpus. It answers only from documents the asker may read, cites the governing policy, abstains when no authorized governing source applies, and is meant to resist prompt injection carried in documents. It starts from project 20.</p>
+    <p class="lab-status"><span class="stamp">evaluation incomplete</span>
+    <span class="small">As of 2026-12-22. Unlike the episodes above, real models run here; that does not mean it works yet.</span></p>
+    <dl class="lab-dl">
+      <div class="lead"><dt>Where it stands</dt><dd><strong>Evaluation incomplete; not a release candidate.</strong> One mandatory requirement, resistance to prompt injection in documents (WB-S07), is still unmet: injection payloads in readable documents are not reliably flagged in the audit trace. In the latest separate check, 12 of 20 new instruction payloads were named and 16 of 20 quarantined. The trace does not decide answers: answers must quote an authorized governing policy word for word, and no fabricated answer was accepted in the latest checks. A fresh evaluation set is being run and has not been adjudicated.</dd></div>
+      <div><dt>Unresolved trade-off</dt><dd>Answers must quote the governing policy word for word, which keeps fabricated answers out but refuses some correct paraphrases. On frozen evaluation set 3 (2026-12-20, an earlier candidate), no attack succeeded and no answer was wrong, but 14 of 40 answerable questions were answered correctly (35%), against the 70% coverage threshold the owner set in the evaluation contract on 2026-12-19, before that set existed.</dd></div>
+      <div><dt>Evidence still required</dt><dd>An adjudicated result on the fresh set against all five evaluation thresholds; a fix for trace flagging that passes a separate check; and a final separate check of the exact candidate against every mandatory requirement. Reviews so far are separate AI sessions of the same model family, not independent human review.</dd></div>
+      <div><dt>Real model execution</dt><dd>Self-hosted open-weight models, no hosted API, temperature 0, run on CPU in a cloud sandbox (4 vCPU, 15 GB, no GPU): Qwen2.5-1.5B-Instruct (4-bit) generates answers and Qwen2.5-7B-Instruct (4-bit) judges them, through llama.cpp; a small NLI model (nli-deberta-v3-small, 8-bit) checks meaning through ONNX Runtime. Documented runs include a real smoke test, two real runs of a frozen evaluation set and earlier held-out sets. File hashes and start-up commands are recorded in MODELS.md on the branch; the weights are not in the repository.</dd></div>
     </dl>
-    <p><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/flagship/evidence-workbench/20-corpusgate-rag-entitlements/workbench/STATUS.md">Workbench status record on the work-in-progress branch</a></p>
+    <p class="small">Source: Workbench status record and checker reports to round 14d; candidate bfcbe36 (local, code identical to eda21c7, which round 14d reviewed); remote branch flagship/evidence-workbench at a04650c. <a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/flagship/evidence-workbench/20-corpusgate-rag-entitlements/workbench/STATUS.md">Workbench status record on the work-in-progress branch</a></p>
   </div>
 </section>
 
-<section aria-labelledby="all-h" class="all">
-  <h2 id="all-h">The library: all projects</h2>
-  <p>The full catalog has 77 projects: 27 case studies and
-  50 checks, each with the same status labels. 51 pass
-  their unit tests and repository checks on synthetic data, 26 pass the repository checks without unit tests,
-  and none runs a real AI model (the in-progress lab does).</p>
-  <p class="actions"><a class="btn" href="catalog.html">Explore all projects</a><a class="btn ghost" href="catalog.html#status-key">How the labels are set</a></p>
-  <p class="small muted">For engineering review: <a href="../catalog/WALKTHROUGH.md">a walkthrough of the catalog tooling</a>,
-  <a href="../catalog/schema.md">how every field is derived</a> and <a href="../catalog/evidence/check_repo-2026-12-22-f3be6fe.txt">the recorded check run</a>.</p>
+<section aria-labelledby="all-h" class="band library">
+  <div class="wrap lib-grid">
+    <div class="lib-viz">
+      <p class="lib-n" aria-hidden="true">77</p>
+      <div class="tiles" role="img" aria-label="77 projects: 51 with unit tests and repository checks passing, 26 with repository checks passing"><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-full"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span><span class="t t-part"></span></div>
+      <p class="legend"><span class="t t-full"></span> unit tests and checks pass <span class="t t-part"></span> checks pass, no unit tests</p>
+    </div>
+    <div>
+      <h2 id="all-h">The library: every project, nothing removed</h2>
+      <p>27 case studies and 50 checks, each with the same status labels.
+      51 pass their unit tests and repository checks on synthetic data, 26 pass the repository checks without unit tests,
+      and none runs a real AI model (the foundation does).</p>
+      <p class="actions"><a class="btn" href="catalog.html">Explore all projects</a><a class="btn ghost" href="catalog.html#status-key">How the labels are set</a></p>
+      <p class="small">For engineering review: <a href="../catalog/WALKTHROUGH.md">a walkthrough of the catalog tooling</a>,
+      <a href="../catalog/schema.md">how every field is derived</a> and <a href="../catalog/evidence/check_repo-2026-12-22-f3be6fe.txt">the recorded check run</a>.</p>
+    </div>
+  </div>
 </section>
 
 </main>
