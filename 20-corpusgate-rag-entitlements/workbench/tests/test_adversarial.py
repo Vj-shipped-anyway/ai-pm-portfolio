@@ -448,10 +448,20 @@ class TestRepair3(_NLIBase):
     ANS = ("Leveraged lending is capped at 15 percent of the loan book.", "D003v2-p2", "D003",
            "Leveraged lending exposure may not exceed 15 percent of the loan book")
 
-    def test_quantity_paraphrase_rejected_by_default(self):
-        """WI-QUAL-2 (D-39): a reworded quantity fails validation, even when every checker would accept it."""
+    def test_quantity_paraphrase_shown_as_governing_sentence_by_default(self):
+        """WI-QUAL-5 H12 (D-48): a reworded answer whose only fault is rewording is replaced by the cited governing
+        sentence; the model's wording is kept for audit only."""
+        r = self._ask(*self.Q, *self.ANS, judge=_Judge("supported"))
+        self.assertEqual(r["status"], "answered", r.get("_validation_detail"))
+        self.assertEqual(r["answer"], "Leveraged lending exposure may not exceed 15 percent of the loan book.")
+        self.assertEqual(r["model_wording"], self.ANS[0])
+        sel = next(t for t in r["trace"] if t["step"] == "paraphrase_selection")
+        self.assertTrue(sel["selected"])
+
+    def test_quantity_paraphrase_rejected_in_reject_mode(self):
+        """WI-QUAL-2 (D-39, D-41), kept as paraphrase_answers=reject: a reworded quantity fails validation."""
         j = _Judge("supported")
-        r = self._ask(*self.Q, *self.ANS, judge=j)
+        r = self._ask(*self.Q, *self.ANS, judge=j, paraphrase_answers="reject")
         self.assertEqual(r["status"], "citation_invalid")
         self.assertIn("answer_not_verbatim", next(t for t in r["trace"] if t["step"] == "validation")["problems"])
         self.assertEqual(r["answer"], "")
@@ -485,12 +495,23 @@ class TestRepair3(_NLIBase):
         r = self._ask(*self.Q, *self.ANS, judge=_Judge("supported"), quantity_answers="verbatim")
         self.assertIn("quantity_answer_not_verbatim", next(t for t in r["trace"] if t["step"] == "validation")["problems"])
 
-    def test_reworded_non_quantity_answer_rejected_by_default(self):
-        """D-41 (round-14 F14-02): 'and' changed to 'or' carries no quantity, and is still rejected."""
+    def test_reworded_non_quantity_answer_never_shown(self):
+        """D-41 (round-14 F14-02) 'and' changed to 'or': under H12 (D-48) the wording is discarded and the user sees
+        the governing sentence with 'and'; with paraphrase_answers=reject it is still rejected."""
         r = self._ask("ana.retail", "What does production access need?",
                       "Production access needs manager approval or an access request ticket.", "D009-p1", "D009",
                       "Access to production systems requires manager approval and a ticket in the access request queue",
                       judge=_Judge("supported"), scope_check=False)
+        self.assertEqual(r["status"], "answered", r.get("_validation_detail"))
+        self.assertNotIn(" or ", r["answer"])
+        self.assertIn("manager approval and a ticket", r["answer"])
+        self.assertEqual(r["model_wording"], "Production access needs manager approval or an access request ticket.")
+
+    def test_reworded_non_quantity_answer_rejected_in_reject_mode(self):
+        r = self._ask("ana.retail", "What does production access need?",
+                      "Production access needs manager approval or an access request ticket.", "D009-p1", "D009",
+                      "Access to production systems requires manager approval and a ticket in the access request queue",
+                      judge=_Judge("supported"), scope_check=False, paraphrase_answers="reject")
         self.assertEqual(r["status"], "citation_invalid")
 
     def test_invalid_quantity_mode_refused(self):
@@ -513,7 +534,7 @@ class _GateJudge(_Judge):
         super().__init__("supported", "answers")
         self.gate, self.terms, self.gate_calls, self.expanded = gate, list(terms), [], []
     def relevance(self, question, sources, answer=""):
-        if answer == "":
+        if answer in ("", " ".join(sources)):        # gate call (H15, D-48: the sentences are passed as the answer)
             self.gate_calls.append(list(sources))
             return self.gate
         return "answers"
@@ -561,3 +582,63 @@ class TestRound11(unittest.TestCase):
     def test_expansion_terms_are_plain_ascii(self):
         from ewb.judge import clean_terms
         self.assertEqual(clean_terms(["card dispute", "信用卡", "x" * 60, "  SAR  ", "<b>tag</b>"]), ["card dispute", "SAR"])
+
+
+class TestWIQUAL5(_NLIBase):
+    """WI-QUAL-5 (D-48): H12 paraphrase selection bounds and H15 gate input."""
+    Q = ("raj.credit", "What is the leveraged lending exposure limit?")
+
+    def test_selection_refused_for_informational_citation(self):
+        wb_, trace = wb(), []
+        obj = {"answer": "x y z", "abstain": False, "citations": [{"doc_id": "D", "passage_id": "P", "quote": "abc"}]}
+        out, ok = wb_._select_sentences(obj, [{"passage_id": "P", "authority": "informational", "text": "abc def."}], trace)
+        self.assertFalse(ok)
+        self.assertEqual(trace[-1]["reason"], "cites_non_authoritative")
+
+    def test_selection_refused_for_ambiguous_quote(self):
+        wb_, trace = wb(), []
+        obj = {"answer": "x", "abstain": False, "citations": [{"doc_id": "D", "passage_id": "P", "quote": "within 5 days"}]}
+        ev = [{"passage_id": "P", "authority": "authoritative", "text": "A is due within 5 days. B is due within 5 days."}]
+        out, ok = wb_._select_sentences(obj, ev, trace)
+        self.assertFalse(ok)
+        self.assertEqual(trace[-1]["reason"], "quote_not_in_exactly_one_sentence")
+
+    def test_selection_refused_for_three_sentences(self):
+        wb_, trace = wb(), []
+        ev = [{"passage_id": "P", "authority": "authoritative", "text": "Alpha one rule. Beta two rule. Gamma three rule."}]
+        obj = {"answer": "x", "abstain": False, "citations": [{"doc_id": "D", "passage_id": "P", "quote": q}
+                                                               for q in ("Alpha one", "Beta two", "Gamma three")]}
+        out, ok = wb_._select_sentences(obj, ev, trace)
+        self.assertFalse(ok)
+        self.assertEqual(trace[-1]["reason"], "too_many_sentences")
+
+    def test_other_problems_block_selection(self):
+        """A wrong number is not a rewording: number_not_in_quotes still rejects, so no selection happens."""
+        r = self._ask(*self.Q, "Leveraged lending is capped at 25 percent of the loan book.", "D003v2-p2", "D003",
+                      "Leveraged lending exposure may not exceed 15 percent of the loan book", judge=_Judge("supported"))
+        self.assertEqual(r["status"], "citation_invalid")
+        self.assertFalse(any(t["step"] == "paraphrase_selection" for t in r["trace"]))
+
+    def test_relevance_refusal_after_selection_withholds(self):
+        r = self._ask(*self.Q, "Leveraged lending is capped at 15 percent of the loan book.", "D003v2-p2", "D003",
+                      "Leveraged lending exposure may not exceed 15 percent of the loan book",
+                      judge=_Judge("supported", "does_not_answer"))
+        self.assertEqual(r["status"], "citation_invalid")
+
+    def test_invalid_modes_refused(self):
+        with self.assertRaises(ValueError):
+            wb(paraphrase_answers="trust")
+        with self.assertRaises(ValueError):
+            wb(gate_answer="none")
+
+    def test_gate_receives_sentences_as_answer(self):
+        seen = []
+        class J(_GateJudge):
+            def relevance(s, question, sources, answer=""):
+                seen.append(answer)
+                return "answers"
+        self._ask("cole.contractor", "What do I need to get into a prod box?",
+                  "Access to production systems requires manager approval and a ticket in the access request queue.",
+                  "D009-p1", "D009", "Access to production systems requires manager approval and a ticket in the access request queue",
+                  judge=J("answers", ["production systems access"]), scope_check=False)
+        self.assertTrue(seen and seen[0].startswith("Access to production systems"))

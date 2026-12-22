@@ -37,7 +37,7 @@ class Workbench:
                  judge="env", require_judge: bool | None = None, verbatim_quantities: bool = True,
                  relevance_hint: bool = False, governing_gate: str = "coverage_or_judge",
                  query_expansion: bool = True, scope_check: bool = True, scope_index=None, scope_mode: str = "judge", flag_claims: bool = True,
-                 quantity_answers: str = "all",
+                 quantity_answers: str = "all", paraphrase_answers: str = "select", gate_answer: str = "sentences",
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -99,6 +99,12 @@ class Workbench:
         if quantity_answers not in ("all", "verbatim", "substitute"):
             raise ValueError("quantity_answers must be 'all', 'verbatim' or 'substitute'")
         self.quantity_answers = quantity_answers
+        if paraphrase_answers not in ("select", "reject"):
+            raise ValueError("paraphrase_answers must be 'select' or 'reject'")
+        if gate_answer not in ("sentences", "empty"):
+            raise ValueError("gate_answer must be 'sentences' or 'empty'")
+        self.paraphrase_answers = paraphrase_answers      # WI-QUAL-5 H12 (D-48)
+        self.gate_answer = gate_answer                    # WI-QUAL-5 H15 (D-48)
         if scope_check:
             from .scope import ScopeIndex
             self.scope = scope_index or ScopeIndex.load()
@@ -290,6 +296,10 @@ class Workbench:
         problems = validate_citations(obj, evidence, lexical=self.answer_check == "lexical",
                                       quantity_verbatim=self.quantity_answers in ("all", "verbatim"),
                                       verbatim_all=self.quantity_answers == "all")
+        if problems == ["answer_not_verbatim"] and self.paraphrase_answers == "select":
+            obj, selected = self._select_sentences(obj, evidence, trace)
+            if selected:
+                problems = []
         problems += authority_problems(obj, evidence)
         if self.require_authoritative and not obj["abstain"]:
             low = {e["passage_id"] for e in evidence if e.get("coverage", 1.0) < self.min_governing_coverage
@@ -372,6 +382,8 @@ class Workbench:
             trace.append({"step": "presentation", "informational_quote_only": True})
         label = ("Source: governing document." if authority == "authoritative" else
                  "Source: informational document only, quoted verbatim, not verified against policy.")
+        if obj.get("_model_wording"):
+            result["model_wording"] = obj["_model_wording"]          # audit only; never displayed (D-48)
         result.update(status="answered", abstained=False, answer=answer, citations=obj["citations"],
                       source_authority=authority, answer_label=label)
         return self._finish(result, started)
@@ -478,6 +490,36 @@ class Workbench:
             raise VerifierUnavailable("judge_required_but_not_configured")   # also for judge=None in code (F9-05)
         return self.judge
 
+    def _select_sentences(self, obj: dict, evidence: list, trace: list) -> tuple:
+        """WI-QUAL-5 H12 (D-48), model council bounds. The model's only fault is rewording (answer_not_verbatim): its
+        wording is discarded and the answer becomes the cited governing sentences themselves, so it continues as an
+        extract (relevance judged on the sentences, display of the full sentences). Allowed only when every citation
+        is an authoritative passage, each quote lies in exactly one sentence of its passage, and at most two
+        distinct sentences are cited. Every other check still runs on the result."""
+        import re as _re
+        from .prompting import _norm
+        by_pid = {e["passage_id"]: e for e in evidence}
+        sentences, why = [], None
+        for c in obj["citations"]:
+            e = by_pid.get(c["passage_id"])
+            if e is None or e.get("authority") != "authoritative":
+                why = "cites_non_authoritative"
+                break
+            q = _norm(c["quote"])
+            hits = [s.strip() for s in _re.split(r"(?<=[.!?])\s+", e["text"]) if q and q in _norm(s)]
+            if len(hits) != 1:
+                why = "quote_not_in_exactly_one_sentence"
+                break
+            if hits[0] not in sentences:
+                sentences.append(hits[0])
+        if why is None and not 1 <= len(sentences) <= 2:
+            why = "too_many_sentences"
+        trace.append({"step": "paraphrase_selection", "selected": why is None, "reason": why or "governing_sentences_selected",
+                      "sentences": len(sentences)})
+        if why is not None:
+            return obj, False
+        return dict(obj, answer=" ".join(sentences), _model_wording=obj["answer"]), True
+
     def _judge_opens_gate(self, question: str, evidence: list, trace: list) -> set:
         """D-32: ask the judge about the top authoritative passages (at most reserved_authoritative, minimum 1)
         that fell below the coverage floor. Only authorized passages already in evidence are ever sent."""
@@ -488,7 +530,10 @@ class Workbench:
         gov = [e for e in evidence if e["authority"] == "authoritative"][:max(1, self.reserved_authoritative)]
         opened, detail = set(), []
         for e in gov:
-            rel = jd.relevance(question, split_sentences(e["text"]), "")
+            sents = split_sentences(e["text"])
+            # H15 (D-48): the relevance prompt asks whether an answer taken from the sources responds; with an empty
+            # answer the 7B judge refused casual questions it had just ruled the rule governs (set-4 diagnosis).
+            rel = jd.relevance(question, sents, " ".join(sents) if self.gate_answer == "sentences" else "")
             detail.append({"passage_id": e["passage_id"], "relevance": rel})
             if rel == "answers":
                 opened.add(e["passage_id"])
