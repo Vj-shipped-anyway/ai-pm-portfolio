@@ -717,7 +717,7 @@ def front_html() -> str:
 </section>
 
 <div class="tour-wrap">
-<aside class="tour-map" aria-hidden="true">{town_svg(stops, narrow=True).replace('id="town-', 'id="mini-').replace('town-tn town-dn', 'mini-tn mini-dn').replace('class="town town-n"', 'class="town town-mini"')}</aside>
+<aside class="tour-map" aria-hidden="true">{town_svg(stops, narrow=True).replace('id="town-', 'id="mini-').replace('town-tn town-dn', 'mini-tn mini-dn').replace('class="town town-n"', 'class="town town-mini"').replace('<a href=', '<a tabindex="-1" href=')}</aside>
 <div class="tour-main">
 <nav class="tour-bar" aria-label="Tour stops">{"".join(f'<a href="#{x["anchor"]}" data-stop="{x["anchor"]}" class="tb-{x["state"]}">{e(x["mark"] or "Next")}</a>' for x in stops)}</nav>
 <section id="selected" aria-labelledby="sel-h" class="tour">
