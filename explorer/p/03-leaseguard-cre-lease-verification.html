@@ -6,24 +6,27 @@
 <title>03 LeaseGuard: AI PM Portfolio</title>
 <meta name="description" content="A walkthrough: why deployed lease-abstraction AI silently breaks on non-standard leases, and what an AI Product Manager would build to catch the misses before they show up in a CAM reconciliation dispute two years later.">
 <link rel="icon" href="data:,">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(x){}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
-  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
-  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Vijay Saharan</span></a>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../catalog.html">All projects</a><a href="../catalog.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a><button type="button" class="theme-btn" id="theme-btn" aria-pressed="false">Dark mode</button></nav>
 </header>
+<script src="../assets/theme.js" defer></script>
 <main id="main">
 
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-commercial-real-estate">Commercial real estate</a> / 03</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../catalog.html">All projects</a> / <a href="../catalog.html#cat-commercial-real-estate">Commercial real estate</a> / 03</nav>
 <article class="project">
 <header class="p-head">
   <p class="card-meta"><span class="pid">03</span> case study · Four-step walkthrough + Streamlit app</p>
   <h1>LeaseGuard — CRE Lease Abstraction Error Detector</h1>
   <p class="lede">A walkthrough: why deployed lease-abstraction AI silently breaks on non-standard leases, and what an AI Product Manager would build to catch the misses before they show up in a CAM reconciliation dispute two years later.</p>
   <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
-  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: committed files; generator not found in data/.</p>
+  <p class="plain">In plain terms: All the step scripts exist. Its repository checks pass on synthetic data; it has no unit tests. Not tested with real users or in production. No AI model runs: a stand-in (stored, hand-written or rule-based output) fills the step a model would do. A browser demo you can try without installing anything. <a href="../catalog.html#status-key">How the labels are set</a>.</p>
+  <p class="muted small">Last verified 2026-12-22 on candidate <code>f3be6fe</code>. Data: committed files; generator not found in data/.</p>
   <div class="actions"><a class="btn" href="../../03-leaseguard-cre-lease-verification/demo.html">Open the static demo</a><a class="btn ghost" href="https://leaseguard-cre.streamlit.app">Live demo <span class="muted">(external, link not checked)</span></a><a class="btn ghost" href="https://app.arcade.software/share/hQWTvQIAmgkpQgjHC7iP">60-sec walkthrough <span class="muted">(external, link not checked)</span></a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/03-leaseguard-cre-lease-verification">Source code</a></div>
 </header>
 
@@ -50,7 +53,7 @@
 
 <section aria-labelledby="h-results"><h2 id="h-results">Results</h2>
   <p class="muted">Copied from the README's executive summary with its own evidence tags. These are results on synthetic data the author generated.</p>
-  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> Deployed pipeline: 55/72 fields correct (76.4%) on the 6-lease sample (step_02). After LeaseGuard triage: 71/72 (98.6%) (step_04; counts every routed field as resolved correctly by the paralegal).</li><li><span class="ev-tag ev-measured">Measured</span> 21 of 72 fields routed to triage: 16 of the 17 wrong fields plus 5 false flags. 51 fields auto-cleared. Router mix: 12 DISAGREEMENT, 6 MISSING, 3 SIDE_LETTER_TRIPWIRE, 0 RULE_VIOLATION.</li><li><span class="ev-tag ev-measured">Measured</span> 1 known miss: the lease_06 kick-out. Both models return co_tenancy_kickout; the lease has co-tenancy and sales-based kick-outs; no rule fires.</li><li><span class="ev-tag ev-modeled">Modeled</span> Blended accuracy at portfolio scale: 88% → 98.2% (modeled — assumes paralegal triage clears flagged fields at the published triage accuracy)</li><li><span class="ev-tag ev-modeled">Modeled</span> ~270 field errors caught and corrected per year at 220 leases × 12 fields (~12% blended error × 2,640 fields × ~85% routed to triage successfully); ~$4.2M/yr modeled rent recovery at that shape. At fleet scale (5,000+ leases): ~6,100 field errors/yr and ~$95M/yr.</li></ul>
+  <ul class="results"><li><span class="ev-tag ev-measured">Measured</span> Deployed pipeline: 55/72 fields correct (76.4%) on the 6-lease sample (step_02).</li><li><span class="ev-tag ev-modeled">Modeled</span> After LeaseGuard triage: 71/72 (98.6%) (step_04). Modeled, not measured: it counts every routed field as resolved correctly by the paralegal, and no paralegal review was run.</li><li><span class="ev-tag ev-measured">Measured</span> 21 of 72 fields routed to triage: 16 of the 17 wrong fields plus 5 false flags. 51 fields auto-cleared. Router mix: 12 DISAGREEMENT, 6 MISSING, 3 SIDE_LETTER_TRIPWIRE, 0 RULE_VIOLATION.</li><li><span class="ev-tag ev-measured">Measured</span> 1 known miss: the lease_06 kick-out. Both models return co_tenancy_kickout; the lease has co-tenancy and sales-based kick-outs; no rule fires.</li><li><span class="ev-tag ev-modeled">Modeled</span> Blended accuracy at portfolio scale: 88% → 98.2% (modeled — assumes paralegal triage clears flagged fields at an assumed triage accuracy)</li><li><span class="ev-tag ev-modeled">Modeled</span> ~270 field errors caught and corrected per year at 220 leases × 12 fields (~12% blended error × 2,640 fields × ~85% routed to triage successfully); ~$4.2M/yr modeled rent recovery at that shape. At fleet scale (5,000+ leases): ~6,100 field errors/yr and ~$95M/yr.</li></ul>
 </section>
 
 <section aria-labelledby="h-tech"><h2 id="h-tech">Technology and model use</h2>
@@ -74,13 +77,13 @@ python3 step_04_with_leaseguard.py</code></pre><p>The step scripts use the Pytho
   <dl class="facts">
     <dt>Unit tests</dt><dd>none</dd>
     <dt>Repository check</dt><dd><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; no data generator, so committed data is not regenerated; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; no unit tests.</span></dd>
-    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-22-f3be6fe.txt"><code>catalog/evidence/check_repo-2026-12-22-f3be6fe.txt</code></a></dd>
   </dl>
   
   <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/03-leaseguard-cre-lease-verification/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/03-leaseguard-cre-lease-verification/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/03-leaseguard-cre-lease-verification/README.md">Full README</a></li></ul>
 </section>
 
-<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Caveat: these are modeled, not measured. Every CRE portfolio is different — heavy retail vs heavy office vs industrial moves the deficiency-class mix and changes the lift.</li><li>The write to Yardi only happens after triage clears (design, not built).</li><li>[hypothetical] Triage resolution and write-back are designed in ARCHITECTURE.md, not built in this prototype.</li></ul></section>
+<section aria-labelledby="h-limits"><h2 id="h-limits">Limitations</h2><ul><li>Caveat: these are modeled, not measured. Every CRE portfolio is different — heavy retail vs heavy office vs industrial moves the deficiency-class mix and changes the lift.</li><li>Modeled, not measured: it counts every routed field as resolved correctly by the paralegal, and no paralegal review was run.</li><li>The write to Yardi only happens after triage clears (design, not built).</li><li>[hypothetical] Triage resolution and write-back are designed in ARCHITECTURE.md, not built in this prototype.</li></ul></section>
 
 <section aria-labelledby="h-rel"><h2 id="h-rel">Related projects</h2><h3>Same category: Commercial real estate</h3><ul class="rel"><li><a href="10-dealsentry-cre-underwriting.html"><span class="pid">10</span> DealSentry</a> <span class="muted">case study</span></li></ul></section>
 </div>
@@ -91,8 +94,9 @@ python3 step_04_with_leaseguard.py</code></pre><p>The step scripts use the Pytho
 <footer class="site">
   <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
   (checks recorded on candidate
-  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  <code>f3be6fe</code>, 2026-12-22). All project data is synthetic, except project 26's optional real-data mode on a public event log.
   No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+  <p>This catalog, its tooling and its reviews were written with AI assistance. <a href="../../catalog/AI_ASSISTANCE.md">How AI was used</a>.</p>
 </footer>
 </body>
 </html>

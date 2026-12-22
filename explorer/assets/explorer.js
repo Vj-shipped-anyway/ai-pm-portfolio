@@ -1,4 +1,4 @@
-// Filters and sorts the cards already rendered in index.html. With JavaScript off, every card still shows.
+// Filters and sorts the cards already rendered in catalog.html. With JavaScript off, every card still shows.
 (function () {
   const grid = document.getElementById('grid');
   if (!grid) return;

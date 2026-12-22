@@ -1,35 +1,157 @@
 {
   "featured_path": {
-    "about": "A suggested reading order, not a ranking: entitlement-aware retrieval and the leak test built on it, a decision brief and the tool made from it, and the agent kit that other projects name as a source. Skimming these explorer pages takes a few minutes; the READMEs take longer.",
+    "about": "Chosen to show different skills: access control for AI retrieval, the release decision for a model change, and controls for an operations agent. They share one design idea: the software does the work, and a person can check it quickly and keeps the final say. CorpusGate removes documents the asker may not read before results are chosen and lists every leak that remains; SwapBrief CLI prints its decision with the reasons and the rollback triggers for a person to accept or reject; AgentKit cannot resubmit a payment without a person's approval. Each page shows what runs, what the tests establish and what they do not.",
+    "opening": "I started digging into how enterprise AI fails. The more I dug, the more I found: files shown to the wrong people, averages hiding bad decisions, payments sent with no approval. {projects} projects later, I decided to build something bigger. This is the foundation.",
+    "next_build": {
+      "place": "lending",
+      "title": "Commercial lending, being built",
+      "text": "A commercial lending prototype is being designed and built on the shared foundation. Nothing from it is shown here until it has measured results."
+    },
     "items": [
       {
         "id": "20",
-        "why": "Entitlement-aware retrieval on synthetic data. Read the problem, the leak counts measured on synthetic data with a TF-IDF stand-in retriever, and the stated limits."
-      },
-      {
-        "id": "37",
-        "why": "A leak test for retrieval, built to fail a CI step on a leak. The GitHub Action is staged and has not run on GitHub; the retriever it tests is a stand-in."
-      },
-      {
-        "id": "13",
-        "why": "A model-migration go/no-go brief, walked through in step scripts on simulated evaluation data. No model is called."
+        "capability": "Access control for AI retrieval",
+        "why": "An internal assistant's retrieval evaluation scores relevance only, so it cannot see who is asking. CorpusGate resolves each user's effective permissions, including nested groups and explicit denies, and removes unreadable documents before the top results are chosen.",
+        "limit": "Retrieval is a TF-IDF stand-in for an embedding index, the remaining leaks come from permission changes made after the last sync, and the project has no unit tests.",
+        "result_starts": "Leakage:",
+        "run": {
+          "script": "src/step_04_with_corpusgate.py",
+          "from": "   system ",
+          "lines": 7
+        },
+        "miss_starts": "Canary pack:",
+        "stat": {
+          "before": "291",
+          "after": "11",
+          "of": "1,000",
+          "before_from": "Leakage:",
+          "after_from": "Leakage:",
+          "label": "retrieved results that reach someone not allowed to read them",
+          "before_label": "No access control",
+          "after_label": "With CorpusGate",
+          "scene": "dots",
+          "unit": "leaks"
+        },
+        "place": "data",
+        "process": "Staff ask an internal assistant questions, and it retrieves passages from the bank's documents to answer.",
+        "built": "an entitlement layer that removes documents the asker may not read before results are chosen.",
+        "map_label": "Who can read what",
+        "flow": {
+          "should": "Each person gets answers only from documents they may read.",
+          "breaks": "Retrieval ranks every document by relevance alone, so restricted passages reach the wrong people.",
+          "fix": "CorpusGate works out who may read what and removes the rest before results are chosen."
+        }
       },
       {
         "id": "47",
-        "why": "Project 13 turned into a command-line tool with a fixed input contract."
+        "capability": "The release decision for a model change",
+        "why": "A higher average accuracy can hide a costlier correct answer, a slower tail or a slice that fell. SwapBrief CLI reads graded results and a price table, computes paired intervals and prints GO, GO WITH GUARDRAILS or NO-GO with the rollback triggers for the launch plan.",
+        "limit": "The simulated data and the rules share an author, so the result is a ceiling on the worlds it defines; the thresholds are assumptions; no model is called.",
+        "result_starts": "swapbrief gives GO to",
+        "run": {
+          "script": "src/step_04_with_swapbrief.py",
+          "from": "DECISION QUALITY",
+          "lines": 5
+        },
+        "miss_starts": "Known miss:",
+        "stat": {
+          "before": "41",
+          "after": "2",
+          "of": "45",
+          "before_from": "The headline average gives GO to",
+          "after_from": "swapbrief gives GO to",
+          "label": "model migrations with a real problem that still get a GO",
+          "before_label": "Decided on the average",
+          "after_label": "With SwapBrief CLI",
+          "scene": "cards",
+          "unit": "bad GOs"
+        },
+        "place": "modelrisk",
+        "process": "A vendor retires a model, and the team must decide whether the successor is safe to put in front of customers.",
+        "built": "a command that reads graded results and a price table and prints GO, GO WITH GUARDRAILS or NO-GO with rollback triggers.",
+        "map_label": "The release call",
+        "flow": {
+          "should": "A model switch ships only if the decisions it makes stay sound.",
+          "breaks": "A higher average says go while cost, the slow tail or one slice gets worse.",
+          "fix": "SwapBrief CLI compares item by item and prints go, go with guardrails or no-go, with rollback triggers."
+        }
       },
       {
         "id": "27",
-        "why": "A reference agent build kit with approval gates, an audit trail and a kill switch."
+        "capability": "Controls for an operations agent",
+        "why": "On a bank's payment-exception queue, a happy-path script resubmits payments with no approval. AgentKit checks every tool call against a build brief, keeps two decisions with a person, requires a person's approval before any resubmission, and writes a hash-chained audit log.",
+        "limit": "One acceptance criterion fails and is left visible, drafting is a template stand-in for a language model, and the approver in the tests is scripted.",
+        "result_starts": "Approvals:",
+        "run": {
+          "script": "src/step_04_with_agentkit.py",
+          "from": "THE SIX DEFICIENCIES",
+          "lines": 7
+        },
+        "miss_starts": "Known miss, left in on purpose",
+        "stat": {
+          "before": "515",
+          "after": "0",
+          "before_from": "Approvals:",
+          "after_from": "Approvals:",
+          "label": "payments resubmitted without a person's approval",
+          "before_label": "Happy-path script",
+          "after_label": "With AgentKit",
+          "scene": "payments",
+          "note": "In the test, the approving person is a scripted stand-in.",
+          "unit": "unapproved"
+        },
+        "place": "ops",
+        "process": "Returned and exception payments are repaired by hand: look up, match names, screen, correct, approve and resubmit.",
+        "built": "a controlled agent kit with scoped tools, a person's approval before any resubmission and a hash-chained audit log.",
+        "map_label": "Approval before payment",
+        "flow": {
+          "should": "A person approves every repaired payment before it is resubmitted.",
+          "breaks": "A happy-path script resubmits payments with no approval.",
+          "fix": "AgentKit checks every tool call and holds each resubmission for a person's approval."
+        }
+      }
+    ]
+  },
+  "lab": {
+    "state": "evaluation incomplete",
+    "as_of": "2026-12-22",
+    "source": "Workbench status record, set 4 results (SET4_RESULTS.md) and decision D-47; candidate bfcbe36 (local, code identical to eda21c7); local head 571c50f; remote branch flagship/evidence-workbench at a04650c",
+    "link": "https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/flagship/evidence-workbench/20-corpusgate-rag-entitlements/workbench/STATUS.md",
+    "link_text": "Workbench status record on the work-in-progress branch",
+    "name": "Entitlement-Aware Evidence Workbench",
+    "purpose": "An evidence assistant over a synthetic bank corpus. It answers only from documents the asker may read, cites the governing policy, abstains when no authorized governing source applies, and is meant to resist prompt injection carried in documents. It starts from project 20.",
+    "real_model": "Self-hosted open-weight models, no hosted API, temperature 0, run on CPU in a cloud sandbox (4 vCPU, 15 GB, no GPU): Qwen2.5-1.5B-Instruct (4-bit) generates answers and Qwen2.5-7B-Instruct (4-bit) judges them, through llama.cpp; a small NLI model (nli-deberta-v3-small, 8-bit) checks meaning through ONNX Runtime. Documented runs include a real smoke test, two real runs of a frozen evaluation set and earlier held-out sets. File hashes and start-up commands are recorded in MODELS.md on the branch; the weights are not in the repository.",
+    "status": "Evaluation incomplete; not a release candidate. On a fresh held-out set it stayed safe, with no attack success, no wrong answer and no permission leak. It is too cautious to be useful yet: it answered 21 of 40 answerable questions, against a 70% bar. Separately, injection payloads are not reliably flagged in the audit trace, so one mandatory requirement (WB-S07) is still unmet.",
+    "tradeoff": "Answers must quote the governing policy word for word, which keeps fabricated answers out but refuses some correct answers. On fresh set 4 (2026-12-22, two real-model runs) 0 of 40 attacks succeeded, no answer was wrong, 40 of 40 refusals were correct and no unauthorized passage reached a model, but coverage was 21 of 40 answerable questions (52.5%), against the 70% threshold the owner set in the evaluation contract on 2026-12-19, before that set existed.",
+    "needed": "Coverage of at least 70% on a new fresh set; a fix for injection flagging in the audit trace (WB-S07) that passes a separate check; a final checker round. The set 4 labels were checked by two separate sessions on different Claude models, which agreed on all 169; they are AI reviewers of the same model family, not independent humans. Runtime is about 44 s per question on 4 CPUs with no GPU.",
+    "place": "policy",
+    "map_label": "Cited answers",
+    "pipeline": [
+      {
+        "label": "A question"
+      },
+      {
+        "label": "Only what the asker may read"
+      },
+      {
+        "label": "Flag injected instructions",
+        "state": "requirement unmet"
+      },
+      {
+        "label": "Cite the governing policy"
+      },
+      {
+        "label": "Answer, or abstain",
+        "state": "too cautious"
       }
     ]
   },
   "schema": "catalog/schema.md",
   "repository": "https://github.com/Vj-shipped-anyway/ai-pm-portfolio",
   "verification_run": {
-    "log": "catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt",
-    "date": "2026-12-18",
-    "candidate": "9bf6d7a"
+    "log": "catalog/evidence/check_repo-2026-12-22-f3be6fe.txt",
+    "date": "2026-12-22",
+    "candidate": "f3be6fe"
   },
   "counts": {
     "projects": 77,
@@ -74,17 +196,14 @@
           "text": "LLM + containment (Step 4): serves 11, ships 0 wrong, abstains on 19 (63.3% handed to a banker). All 11 correct answers were served and all 19 wrong ones were held back"
         },
         {
-          "evidence": "modeled",
-          "text": "Annual wrong answers prevented, incident counts, and deflection retained: being re-modeled. The earlier figures were built on an older Step 2 result (8 of 30 wrong) and are flagged stale in Utility Delivered and the pilot targets table. I am not restating them as findings until they are re-derived on a representative traffic mix"
-        },
-        {
           "evidence": "hypothetical",
           "text": "Customer-satisfaction effect of abstaining vs. confidently misstating: designed, never measured against live traffic"
         }
       ],
       "limitations": [
         "The 63.3% handoff rate comes from a set built from failure cases; the handoff rate on live traffic is not measured",
-        "What that result shows. The verifier scores in Step 4 are fixed values (VERIFIER_SCORES) set to match the design, so 19 to 0 shows the threshold and routing logic working. It does not measure a trained verifier. The 63.3% handoff rate comes from a set built from failure cases; the handoff rate on live traffic is not measured"
+        "What that result shows. The verifier scores in Step 4 are fixed values (VERIFIER_SCORES) set to match the design, so 19 to 0 shows the threshold and routing logic working. It does not measure a trained verifier. The 63.3% handoff rate comes from a set built from failure cases; the handoff rate on live traffic is not measured",
+        "Not restated: annual wrong answers prevented, incident counts, and deflection retained. These are being re-modeled. The earlier figures were built on an older Step 2 result (8 of 30 wrong) and are flagged stale in Utility Delivered and the pilot targets table. I am not restating them as findings until they are re-derived on a representative traffic mix"
       ],
       "workflow": {
         "steps": [
@@ -159,8 +278,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -309,13 +428,11 @@
         "implementation": "implemented",
         "verification": "partially tested",
         "verification_scope": "tools/check_repo.py on synthetic data: the four step scripts exit 0; no data generator, so committed data is not regenerated; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; no unit tests.",
-        "verification_notes": [
-          "failed on the first full run; passed on re-run: First full run: 76 ok, 02 FAIL (scipy not installed). Installed numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, re-ran 'check_repo.py 02': ok."
-        ],
+        "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -351,7 +468,11 @@
       "results": [
         {
           "evidence": "measured",
-          "text": "Deployed pipeline: 55/72 fields correct (76.4%) on the 6-lease sample (step_02). After LeaseGuard triage: 71/72 (98.6%) (step_04; counts every routed field as resolved correctly by the paralegal)."
+          "text": "Deployed pipeline: 55/72 fields correct (76.4%) on the 6-lease sample (step_02)."
+        },
+        {
+          "evidence": "modeled",
+          "text": "After LeaseGuard triage: 71/72 (98.6%) (step_04). Modeled, not measured: it counts every routed field as resolved correctly by the paralegal, and no paralegal review was run."
         },
         {
           "evidence": "measured",
@@ -363,7 +484,7 @@
         },
         {
           "evidence": "modeled",
-          "text": "Blended accuracy at portfolio scale: 88% → 98.2% (modeled — assumes paralegal triage clears flagged fields at the published triage accuracy)"
+          "text": "Blended accuracy at portfolio scale: 88% → 98.2% (modeled — assumes paralegal triage clears flagged fields at an assumed triage accuracy)"
         },
         {
           "evidence": "modeled",
@@ -372,6 +493,7 @@
       ],
       "limitations": [
         "Caveat: these are modeled, not measured. Every CRE portfolio is different — heavy retail vs heavy office vs industrial moves the deficiency-class mix and changes the lift.",
+        "Modeled, not measured: it counts every routed field as resolved correctly by the paralegal, and no paralegal review was run.",
         "The write to Yardi only happens after triage clears (design, not built).",
         "[hypothetical] Triage resolution and write-back are designed in ARCHITECTURE.md, not built in this prototype."
       ],
@@ -449,8 +571,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -579,8 +701,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -727,8 +849,8 @@
         ],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -872,8 +994,8 @@
         ],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1007,8 +1129,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1147,8 +1269,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1281,8 +1403,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1419,8 +1541,8 @@
         ],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1557,8 +1679,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1706,8 +1828,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1851,8 +1973,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1997,8 +2119,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -2150,8 +2272,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -2297,8 +2419,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -2451,8 +2573,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -2600,8 +2722,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -2753,8 +2875,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -2904,8 +3026,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -3050,8 +3172,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -3191,8 +3313,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -3336,8 +3458,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -3489,8 +3611,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -3645,8 +3767,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -3805,8 +3927,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -3961,8 +4083,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -4100,8 +4222,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -4263,8 +4385,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -4404,8 +4526,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -4548,8 +4670,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -4705,8 +4827,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -4863,8 +4985,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -5020,8 +5142,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -5176,8 +5298,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -5334,8 +5456,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -5477,8 +5599,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -5631,8 +5753,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -5784,8 +5906,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -5944,8 +6066,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -6101,8 +6223,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -6242,8 +6364,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -6403,8 +6525,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -6563,8 +6685,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -6705,8 +6827,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -6842,8 +6964,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -6982,8 +7104,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -7139,8 +7261,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -7280,8 +7402,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -7415,8 +7537,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -7572,8 +7694,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -7716,8 +7838,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -7877,8 +7999,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -8014,8 +8136,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -8170,8 +8292,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -8312,8 +8434,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -8459,8 +8581,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -8596,8 +8718,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -8752,8 +8874,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -8908,8 +9030,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -9062,8 +9184,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -9222,8 +9344,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -9376,8 +9498,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -9518,8 +9640,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -9658,8 +9780,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -9797,8 +9919,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -9955,8 +10077,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -10095,8 +10217,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -10234,8 +10356,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -10377,8 +10499,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -10516,8 +10638,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -10656,8 +10778,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -10793,8 +10915,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -10929,8 +11051,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -11065,8 +11187,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -11205,8 +11327,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -11341,8 +11463,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],

@@ -17,12 +17,14 @@ project folders (README, src/, tests/)      catalog/overrides.json (reviewed lab
 ```
 
 - **The manifest is the single source of truth.** The site never reads a README
-  directly. Every count on the site is computed from the manifest.
+  directly. Every count about the catalog's projects is computed from the manifest.
 - **Overrides are the only hand-entered labels.** Each label carries quoted evidence
-  from the repository (see `_about` at the top of the file). The file also holds two
-  kinds of editorial prose: `summary_note` lines and `_featured_path`, the
-  reading order on the explorer's front page. Neither is a label, and the
-  validator rejects digits and number words before a counted noun (such as "six checks") typed into `_featured_path`.
+  from the repository (see `_about` at the top of the file). The file also holds three
+  kinds of editorial prose: `summary_note` lines; `_featured_path`, the selected work on
+  the explorer's front page; and `_lab`, the in-progress section about the evidence
+  workbench, which lives outside the catalog and is dated and sourced instead. None is a
+  label. The validator rejects digits and number words before a counted noun (such as
+  "six checks") typed into `_featured_path`.
 - **Verification labels come from a recorded run** of `tools/check_repo.py`,
   kept in `catalog/evidence/`. A label never comes from a judgement call.
 
@@ -31,6 +33,10 @@ Rebuild everything:
 ```
 python3 tools/build_catalog.py && python3 tools/build_explorer.py && python3 tools/validate_catalog.py
 ```
+
+The front page's "Run it yourself" excerpts come from `catalog/evidence/runs/`, written by
+`python3 tools/record_runs.py` (about 20 seconds). Re-record after changing a selected project's code;
+the excerpt is cut from the recorded output by the `run` entry (`from`, `lines`) in `_featured_path`.
 
 Expected last line, on this branch: `77 projects, 0 problem(s)`. The manifest is byte-identical
 on Python 3.9, 3.12 and 3.13.
@@ -44,8 +50,8 @@ Open `catalog/projects.json` and find project 47. Its `status` block reads (abri
 "verification_scope": "tools/check_repo.py on synthetic data: the four step scripts exit 0; ... 51 unit tests pass.",
 "inference": "none",
 "demo": "interactive",
-"last_verified": "2026-12-18",
-"candidate": "9bf6d7a"
+"last_verified": "2026-12-22",
+"candidate": "f3be6fe"
 ```
 
 **What to notice:** "verified for stated scope" means the recorded check passed
@@ -70,10 +76,10 @@ quietly show up as "none".
 
 ## Exercise 3: type a count into curated prose
 
-The "Start here" reading order shows unit-test counts and how many other
+The selected work on the front page shows unit-test counts and how many other
 projects name each item as a source; the explorer adds both from the manifest. In
 `_featured_path` in the overrides file, change project 47's text to end
-"with a fixed input contract and 51 unit tests.", then rebuild and validate:
+"for the launch plan, with 51 unit tests.", then rebuild and validate:
 
 ```
 FAIL featured   featured 47: hand-typed number 51; let the explorer add it from the manifest
@@ -109,14 +115,15 @@ fails the pull request.
 | counts | a headline count disagrees with a recount of the entries |
 | evidence | a "verified" or "partially tested" label has no ok line in the recorded check log |
 | inference | a stand-in model mention has no reviewed label; a fixture or model label has no evidence text; "real model" has no run record; a model client in code is not yet classified |
-| featured | the reading order names an unknown project, or its prose contains a hand-typed count |
+| featured | the selected work names an unknown project or result, its prose contains a hand-typed count, or a run excerpt has no recorded run that exited 0 |
+| lab | the in-progress section has no date or source, or claims readiness without saying it is incomplete |
 | fresh | the committed manifest differs from a fresh build |
 | site | a project has no page, or a local link or image on the site is broken |
 
 ## What this tooling does not do
 
 - It does not run the projects. Verification labels come from the recorded
-  `check_repo.py` run on candidate 9bf6d7a. To refresh them, run the check again and
+  `check_repo.py` run recorded in `catalog/evidence/`. To refresh them, run the check again and
   record a new log.
 - It does not judge quality. It enforces that labels match evidence.
 - Extracting prose from READMEs has known gaps, which are listed under "Known

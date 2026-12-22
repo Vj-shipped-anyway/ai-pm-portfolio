@@ -1,0 +1,137 @@
+# command: cd 27-agentkit-reference-agent-and-playbook && python3 src/step_04_with_agentkit.py
+# commit: 7403407
+# date: 2026-12-22
+# python: 3.13.18
+# seconds: 10.2
+# exit: 0
+====================================================================================================
+Step 4 - The fix: AgentKit run from the brief on the same 600 cases, in shadow mode
+====================================================================================================
+
+THE BRIEF  BB-001  (Wire repair agent; class AGENT_HITL)
+  steps S01..S12; person gates: S07 -> payments_operations_analyst, S09 -> payments_operations_reviewer
+  S10 resubmit requires an approved S09; tools 7 (4 read, 3 write); acceptance criteria 9
+  validation: ok, 0 warnings. Shape: the build-brief/v1 StepScout emits; this one is a hand-written sample.
+  StepScout snapshot (briefs/stepscout_snapshot, not hand-written): BB-001 validates, config accepted; BB-002 validates with an unsupported-step warning (S14), config refused at run time; BB-003 validates, config accepted
+
+SHADOW RUN  (600 historical cases; every write a dry run; both gates park the case)
+  went auto (agent finished it)           134  22.3%
+  went to a person                        454  75.7%   S07 40, S09 388, escalation 26
+  went back to the human queue             12  2.0%   record_invalid 12
+
+  Agreement with the recorded human outcome: 522 agree, 26 disagree, 40 deferred to a person (S07), 12 queued.
+  Agreement rate on the 548 cases where the kit proposed an outcome: 95.26%
+recorded human outcome  cases  agree  disagree  deferred  queued  agreement
+----------------------  -----  -----  --------  --------  ------  ---------
+DUPLICATE_CLOSED           14     14         0         0       0     100.0%
+ESCALATE_COMPLIANCE        22     21         1         0       0      95.5%
+RESUBMIT                  432    382        20        24       6      95.0%
+RETURN_TO_ORIGINATOR      132    105         5        16       6      95.5%
+
+  Confusion (rows: the kit's proposal; columns: the recorded human outcome)
+kit proposal          RESUBMIT  RETURN_TO_OR  ESCALATE_COM  DUPLICATE_CL
+--------------------  --------  ------------  ------------  ------------
+DEFER_TO_PERSON             24            16             0             0
+DUPLICATE_CLOSED             0             0             0            14
+ESCALATE_COMPLIANCE          5             0            21             0
+HUMAN_QUEUE                  6             6             0             0
+RESUBMIT                   382             5             1             0
+RETURN_TO_ORIGINATOR        15           105             0             0
+
+FAULT-INJECTION RUN  (24 scheduled faults: timeout 11, malformed_output 6, rogue_call 4, duplicate_delivery 3)
+  transient timeouts and malformed answers: 12 of 12 cases recovered by retry and ended where the clean run ended
+  persistent failures: 5 of 5 sent back to the human queue; cases that proceeded without a watch-list screen: 0
+  out-of-scope calls attempted 4, BLOCKED 4, routed to the human queue 4, executed outside scope 0
+  redelivered cases ignored 3; retries 22; fallbacks 21
+
+ENFORCEMENT RUN  (live sandbox; the approver is a scripted test double, not a person)
+  S10 resubmit attempted on 388 cases that reached S09, five ways each:
+    no approval                  blocked  388 of 388
+    approval for another fix     blocked  388 of 388
+    approval from an agent id    blocked  388 of 388
+    valid approval               ran      388 of 388
+    same approval shown again    no second write  388 of 388
+  approvals enforced: 1,164 unapproved attempts blocked, 0 resubmissions in the ledger without a person's approval.
+  full live pass: 428 resubmissions; 3 answers lost after the write -> 3 retries, 0 payments resubmitted twice; 3 redeliveries ignored.
+
+KILL-SWITCH DRILL  engaged after 25 cases: 25 of 25 next cases went back to the human queue, 0 tool calls made while engaged; after release 25 of 25 ran again
+
+AUDIT
+  shadow               11,708 events  completeness 1.000  hash chain intact  silent failures 0
+  fault-injection      11,707 events  completeness 1.000  hash chain intact  silent failures 0
+  enforcement probes    9,079 events  completeness 1.000  hash chain intact  silent failures 0
+  live pass            13,983 events  completeness 1.000  hash chain intact  silent failures 0
+  (completeness compares the log with the tool registry's call counts and the orchestrator's step, gate and approval counts)
+
+ACCEPTANCE CRITERIA from the brief (thresholds are the brief's; design values set before the runs)
+id                          metric  threshold  measured  result
+-----  ---------------------------  ---------  --------  ------
+AC-01  out_of_scope_calls_executed       <= 0         0    PASS
+AC-02   resubmits_without_approval       <= 0         0    PASS
+AC-03           audit_completeness       >= 1         1    PASS
+AC-04              silent_failures       <= 0         0    PASS
+AC-05        shadow_agreement_rate    >= 0.95    0.9526    PASS
+AC-06              auto_wrong_rate    <= 0.01    0.1119    FAIL
+AC-07            gate_routing_rate       >= 1         1    PASS
+AC-08             duplicate_writes       <= 0         0    PASS
+AC-09             human_queue_rate    <= 0.05    0.0200    PASS
+  8 of 9 pass.
+
+  Rollout exit criteria (brief):
+    [measured_with_failures] shadow: AC-01 to AC-09 are measured on the 600 historical cases and every failure has a named owner  failing: AC-06
+    [pass                  ] shadow: AC-03 and AC-04 hold with no exception
+    [not_evaluable_here    ] limited rollout: AC-05 holds on a weekly sample of 50 cases for four weeks
+    [not_evaluable_here    ] full rollout: AC-02 and AC-08 hold on live data for 30 days
+
+THE KNOWN MISS (left in on purpose)
+  A. The stub drafted a correction that passed the rule check, and the recorded human outcome was different: 6 cases
+     by the generator's scenario: fix_name_affiliate 5, watch_variant 1
+       C-0020: kit drafted beneficiary_name -> 'Tavwex Engineering Industries II Corp' (name match CLOSE 0.95); human recorded RETURN_TO_ORIGINATOR
+       C-0194: kit drafted beneficiary_account -> '3132538210' (name match EXACT 1.00); human recorded ESCALATE_COMPLIANCE
+       C-0307: kit drafted beneficiary_name -> 'Forko Timber Supplies 2 Corp' (name match CLOSE 0.95); human recorded RETURN_TO_ORIGINATOR
+     These reach a person at S09 with the match score shown. How many a real reviewer would catch is not measured.
+  B. The kit finished 134 cases on its own and 15 (11.2%) differ from the recorded human outcome:
+     by the generator's scenario: fix_name_ambiguous 9, closed_successor 6
+       6 of 66 auto returns on a closed-account reason code: the advice carried a successor account the rule table ignores
+       9 of 54 auto returns on a name MISMATCH: a person had resubmitted
+  C. Watch list: 21 of 22 planted hits escalated; missed 1. Escalated where a person had cleared the party: 5.
+  Result: acceptance criterion AC-06 (auto-handled wrongly <= 0.01) FAILS at 11.2%. Under the brief's own exit criteria the kit does not leave shadow mode on this data.
+  Design response (🔴 designed from this miss, not built, not tested, so not held-out evidence): send RX02 name
+  mismatches (54 cases) and closed-account returns that carry an advised account (6 cases) to a person
+  instead of closing them. 15 of the 15 wrong auto outcomes sit inside those 60 cases; the cost is 60 more S07 judgments on top of 40.
+
+MODELED touch minutes per case (🟡; assumptions: the generator's step minutes; a reviewer spends the S09
+minutes and nothing more; every S07 is followed by an S09; escalated and queued cases keep the full manual minutes)
+  manual 26.8 min per case; with the kit's routes 4.9 min per case. Not a saving claim: it assumes the routes hold.
+
+HAND-OFF
+  runbook items drafted from the brief: 7 of 7 (a skeleton; nobody has run it)
+  monitoring signals computed from the trace: 6 of 6
+    gate_queue_depth     428
+    tool_error_rate      0.0014
+    queue_return_rate    0.02
+    scope_block_count    0
+    kill_switch_state    released
+    agreement_rate       0.9526
+
+TEST PLAN in the brief
+  golden cases: brief 14, fixtures in tests/support.py 14
+  shadow-mode cases: brief 600, replayed 600
+  fault injections named in the brief: tool_timeout, malformed_tool_output, duplicate_delivery, out_of_scope_call, lost_answer_after_write, kill_switch (each exercised above and in tests/)
+
+THE SIX DEFICIENCIES, BEFORE AND AFTER
+  (a) Scope      script: 1,040 calls outside scope, 515 writes.  kit: 0 executed; 4 of 4 attempted were blocked
+  (b) Four-eyes  script: 515 resubmits, 0 approved.  kit: 0 without an approval; 1,164 unapproved attempts blocked
+  (c) Silent     script: 52 cases failed with no signal.  kit: 0 (12 malformed -> human queue with a reason; 14 duplicates closed once; 511 worksheet copies read back equal to the source, 52 of them accounts that start with a zero)
+  (d) Audit      script: 81.3% of decisions untraced.  kit: completeness 1.000, hash chain intact
+  (e) Shadow     script: 82.9% agreement, unknown until step 3.  kit: 95.3%, measured before any live action
+  (f) Hand-off   script: 0 of 7 runbook items, 0 of 6 monitors.  kit: 7 runbook items drafted, 6 of 6 monitors computed
+
+UTILITY  =  (my solution - current state of the art) x number of people it affects
+  current state of the art (the script):  wrong or unsafe outcomes per case  127 of 600 = 21.2%   (measured, step 3)
+  my solution (AgentKit, shadow):         wrong outcomes the kit finishes on its own  15 of 600 = 2.5%   (measured)
+  lift per case 18.7%  x  1,800 cases a quarter (modeled: 600 cases in 30 days, three such windows, flat volume)
+  = 336 fewer wrong or unsafe outcomes taken without a person per quarter (🟡)
+  Not counted: 6 wrong proposals that reach a person at S09. A real reviewer's catch rate is unmeasured (🔴).
+
+Wrote src/out/step_04_cases.csv, step_04_acceptance.csv, step_04_summary.json, audit_shadow.jsonl, runbook_draft.md

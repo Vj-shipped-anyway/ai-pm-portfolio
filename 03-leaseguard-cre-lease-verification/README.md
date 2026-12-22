@@ -25,7 +25,7 @@ Designed to be readable by **both technical and non-technical managers**. Each s
 ![Synthetic leases: 6](https://img.shields.io/badge/synthetic%20leases-6-blue)
 ![Fields per lease: 12](https://img.shields.io/badge/fields%20per%20lease-12-blue)
 ![Named deficiencies: 6](https://img.shields.io/badge/named%20deficiencies-6-orange)
-![Measured accuracy: 76.4% to 98.6%](https://img.shields.io/badge/measured%20accuracy-76.4%25%20%E2%86%92%2098.6%25-success)
+![Accuracy: 76.4% measured; 98.6% after triage, modeled](https://img.shields.io/badge/accuracy-76.4%25%20measured%20%E2%86%92%2098.6%25%20modeled-success)
 ![Wrong fields routed to triage: 16 of 17](https://img.shields.io/badge/wrong%20fields%20routed-16%20of%2017-brightgreen)
 
 [![Open the static demo](https://img.shields.io/badge/▶%20open%20demo.html-clickable-success)](./demo.html)
@@ -48,7 +48,7 @@ Designed to be readable by **both technical and non-technical managers**. Each s
 ## 🔥 Demo in 30 seconds
 
 Open the static, no-Python demo: [`demo.html`](./demo.html).
-Pick one of the six synthetic leases from the dropdown, or use Next lease and Replay all 6 leases. Three cards show the same 12 fields extracted three ways: by a paralegal (time, cost, and an assumed ~96% accuracy, 🟡 modeled), by the deployed vendor-model-over-OCR pipeline (each wrong field, what it returned, and what the lease says), and by that pipeline wrapped in LeaseGuard (which fields were routed to triage and why, which routed fields were false flags, and which wrong field got through). The running totals at the top end at the 🟢 measured numbers: 76.4% for the deployed pipeline, 98.6% after triage, 16 of 17 wrong fields caught, 1 missed.
+Pick one of the six synthetic leases from the dropdown, or use Next lease and Replay all 6 leases. Three cards show the same 12 fields extracted three ways: by a paralegal (time, cost, and an assumed ~96% accuracy, 🟡 modeled), by the deployed vendor-model-over-OCR pipeline (each wrong field, what it returned, and what the lease says), and by that pipeline wrapped in LeaseGuard (which fields were routed to triage and why, which routed fields were false flags, and which wrong field got through). The running totals at the top end at 76.4% for the deployed pipeline (🟢 measured), 16 of 17 wrong fields caught and 1 missed (🟢 measured), and 98.6% after triage (🟡 modeled: it assumes the paralegal resolves every routed field correctly).
 
 To run the four-step walkthrough on your laptop:
 
@@ -72,7 +72,7 @@ Public PropTech writing describes lease-NLP working on standard leases and faili
 
 | Capability | Paralegal only | Deployed lease-NLP alone | Second model alone | **LeaseGuard (layered)** |
 | --- | --- | --- | --- | --- |
-| Per-field accuracy | \~96% (🟡 assumed in Step 1, not measured) | 🟢 76.4% (55/72) on this sample · 🟡 \~88% blended on a mixed portfolio | Not measured on its own in this repo | 🟢 98.6% (71/72) after triage · 🟡 98.2% projected at portfolio scale |
+| Per-field accuracy | \~96% (🟡 assumed in Step 1, not measured) | 🟢 76.4% (55/72) on this sample · 🟡 \~88% blended on a mixed portfolio | Not measured on its own in this repo | 🟡 98.6% (71/72) after triage, assuming every routed field is resolved correctly · 🟡 98.2% projected at portfolio scale |
 | Says which fields to check | No. A senior reviewer spot-checks 5-10% of the work | No. A wrong extraction looks identical to a correct one | No. A second answer with nothing to compare it to | Yes. 🟢 21 of 72 fields routed, including 16 of the 17 wrong ones |
 | Rule checks and side-letter tripwire | n/a | Rarely present downstream of the extractor | None | Yes. 🟢 Tripwire fired 3 times (2 real misses, 1 false flag); rule validators fired 0 times on this sample |
 | Human time | Every field of every lease: 🟡 \~3.7 h and \~$278 per lease; stops scaling past \~500 assets (my assumption) | None. 🟡 \~6 minutes per lease | None | Flagged fields only. 🟢 21 of 72 on this deliberately hard sample |
@@ -119,10 +119,11 @@ I'm a PM who follows this failure mode as a study interest. The point of the lis
 
 **Measured and modeled performance.**
 
-- 🟢 **Deployed pipeline: 55/72 fields correct (76.4%)** on the 6-lease sample (`step_02`). **After LeaseGuard triage: 71/72 (98.6%)** (`step_04`; counts every routed field as resolved correctly by the paralegal).
+- 🟢 **Deployed pipeline: 55/72 fields correct (76.4%)** on the 6-lease sample (`step_02`).
+- 🟡 **After LeaseGuard triage: 71/72 (98.6%)** (`step_04`). Modeled, not measured: it counts every routed field as resolved correctly by the paralegal, and no paralegal review was run.
 - 🟢 **21 of 72 fields routed to triage: 16 of the 17 wrong fields plus 5 false flags.** 51 fields auto-cleared. Router mix: 12 DISAGREEMENT, 6 MISSING, 3 SIDE_LETTER_TRIPWIRE, 0 RULE_VIOLATION.
 - 🟢 **1 known miss:** the `lease_06` kick-out. Both models return `co_tenancy_kickout`; the lease has co-tenancy and sales-based kick-outs; no rule fires.
-- 🟡 **Blended accuracy at portfolio scale: 88% → 98.2%** (modeled — assumes paralegal triage clears flagged fields at the published triage accuracy)
+- 🟡 **Blended accuracy at portfolio scale: 88% → 98.2%** (modeled — assumes paralegal triage clears flagged fields at an assumed triage accuracy)
 - 🟡 **\~270 field errors caught and corrected per year** at 220 leases × 12 fields (\~12% blended error × 2,640 fields × \~85% routed to triage successfully); **\~$4.2M/yr** modeled rent recovery at that shape. At fleet scale (5,000+ leases): **\~6,100 field errors/yr** and **\~$95M/yr**.
 
 🟡 **Modeled cost.** \~$18K in build compute (secondary-extraction tuning and a Mistral 7B fine-tune on 1,200 synthetic lease examples), plus 0.5 FTE labeling lead for 4 weeks and my time as PM. \~$280K/yr at fleet scale (compute plus paralegal triage time), or \~$46 per error caught ($280K ÷ \~6,100) against $226-$328 per lease to re-abstract from scratch (the Step 1 range). Modeled, not measured.
@@ -436,7 +437,7 @@ python src/step_04_with_leaseguard.py
 | `lease_04` redlined retail | 4 / 12 | 12 / 12 |
 | `lease_05` office + side letter | 11 / 12 | 12 / 12 |
 | `lease_06` anchor tenant complex | 8 / 12 | 11 / 12 |
-| 🟢 **Blended on this sample** | **76.4%** (55 / 72) | **98.6%** (71 / 72), counting every routed field as resolved correctly by the paralegal. 16 of the 17 wrong fields were routed to triage |
+| 🟢 **Blended on this sample** | **76.4%** (55 / 72) | 🟡 **98.6%** (71 / 72), modeled: it counts every routed field as resolved correctly by the paralegal. 🟢 16 of the 17 wrong fields were routed to triage (measured) |
 | 🟡 **Projected at portfolio scale** | **88%** | **98.2%** (modeled: 12% blended error × the ~15% not routed to triage = 1.8% residual, so 98.2%; the ~85% routed-successfully rate is an assumption, not a published figure) |
 
 🟢 **LeaseGuard routes 16 of the 17 wrong fields on this sample to paralegal triage.** The 17th is the `lease_06` kick-out clause: both models return the same incomplete value (`co_tenancy_kickout` instead of co-tenancy plus sales-based), so neither the ensemble nor the rules fire. That is the known miss class, left in the mock data on purpose. 21 fields in total are routed, so 5 are false flags (for example, clean leases whose text mentions exclusivity language). 🟡 The remaining 1.8% gap projected at portfolio scale is the residual where both the primary and the secondary agree on a wrong answer and no rule catches it — a known class.

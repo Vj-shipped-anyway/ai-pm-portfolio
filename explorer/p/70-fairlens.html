@@ -6,24 +6,27 @@
 <title>70 FairLens CLI: AI PM Portfolio</title>
 <meta name="description" content="I wanted to know what a validator sees when the decline reasons on a scorecard look consistent across groups, and a feature inside the score still moves approvals by group. This is a command-line tool: give it a CSV of scores with a group column and it prints PASS, REVIEW or FAIL for six tests. On 36 synthetic portfolios, each with a planted mechanism, the reason-code check passed almost every planted proxy, and the proxy ablation caught about half of them.">
 <link rel="icon" href="data:,">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(x){}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
-  <a class="brand" href="../index.html">AI PM Portfolio <span>Project explorer</span></a>
-  <nav aria-label="Site"><a href="../index.html">All projects</a><a href="../index.html#by-category">By category</a><a href="../index.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a></nav>
+  <a class="brand" href="../index.html">AI PM Portfolio <span>Vijay Saharan</span></a>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../catalog.html">All projects</a><a href="../catalog.html#status-key">Status key</a><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio">Repository</a><button type="button" class="theme-btn" id="theme-btn" aria-pressed="false">Dark mode</button></nav>
 </header>
+<script src="../assets/theme.js" defer></script>
 <main id="main">
 
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">All projects</a> / <a href="../index.html#cat-model-risk-and-governance">Model risk and governance</a> / 70</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../catalog.html">All projects</a> / <a href="../catalog.html#cat-model-risk-and-governance">Model risk and governance</a> / 70</nav>
 <article class="project">
 <header class="p-head">
   <p class="card-meta"><span class="pid">70</span> check · Command line</p>
   <h1>FairLens CLI: a six-test pack for a scorecard, run from a scores file</h1>
   <p class="lede">I wanted to know what a validator sees when the decline reasons on a scorecard look consistent across groups, and a feature inside the score still moves approvals by group. This is a command-line tool: give it a CSV of scores with a group column and it prints PASS, REVIEW or FAIL for six tests. On 36 synthetic portfolios, each with a planted mechanism, the reason-code check passed almost every planted proxy, and the proxy ablation caught about half of them.</p>
   <div class="chips"><span class="chip tone-good" title="Four step scripts (and the tool, for checks) exist and run"><span class="chip-k">Implementation</span> implemented</span><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
-  <p class="muted small">Last verified 2026-12-18 on candidate <code>9bf6d7a</code>. Data: synthetic (seeded generator).</p>
+  <p class="plain">In plain terms: All the step scripts exist. Its repository checks and unit tests pass on synthetic data. Not tested with real users or in production. No AI model runs, and none is simulated. A browser demo you can try without installing anything. <a href="../catalog.html#status-key">How the labels are set</a>.</p>
+  <p class="muted small">Last verified 2026-12-22 on candidate <code>f3be6fe</code>. Data: synthetic (seeded generator).</p>
   <div class="actions"><a class="btn" href="../../70-fairlens/demo.html">Open the static demo</a><a class="btn ghost" href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/tree/main/70-fairlens">Source code</a></div>
 </header>
 
@@ -74,7 +77,7 @@ python3 step_04_with_fairlens.py</code></pre><p>The step scripts use the Python 
   <dl class="facts">
     <dt>Unit tests</dt><dd>41 test functions in <code>tests/</code></dd>
     <dt>Repository check</dt><dd><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><br><span class="small">tools/check_repo.py on synthetic data: the four step scripts exit 0; data/_generate.py reproduces the committed data byte for byte; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; 41 unit tests pass.</span></dd>
-    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt"><code>catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt</code></a></dd>
+    <dt>Evidence log</dt><dd><a href="../../catalog/evidence/check_repo-2026-12-22-f3be6fe.txt"><code>catalog/evidence/check_repo-2026-12-22-f3be6fe.txt</code></a></dd>
   </dl>
   
   <h3>Documents</h3><ul><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/70-fairlens/PRD.md">Product requirements (PRD.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/70-fairlens/ARCHITECTURE.md">Architecture (ARCHITECTURE.md)</a></li><li><a href="https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/main/70-fairlens/README.md">Full README</a></li></ul>
@@ -91,8 +94,9 @@ python3 step_04_with_fairlens.py</code></pre><p>The step scripts use the Python 
 <footer class="site">
   <p>Generated by <code>tools/build_explorer.py</code> from <code>catalog/projects.json</code>
   (checks recorded on candidate
-  <code>9bf6d7a</code>, 2026-12-18). All project data is synthetic, except project 26's optional real-data mode on a public event log.
+  <code>f3be6fe</code>, 2026-12-22). All project data is synthetic, except project 26's optional real-data mode on a public event log.
   No project is used in production; some demos are hosted (Streamlit, GitHub Pages).</p>
+  <p>This catalog, its tooling and its reviews were written with AI assistance. <a href="../../catalog/AI_ASSISTANCE.md">How AI was used</a>.</p>
 </footer>
 </body>
 </html>

@@ -16,7 +16,9 @@ Checks:
               inference without naming a recorded run; a stand-in model mention has a reviewed
               label; a model client found in code is classified by hand
   fresh       rebuilding the manifest from the repo gives the same content (build_catalog --check)
-  featured    the Start here reading order names known projects, once each, and types no counts
+  lab         the in-progress section is dated, sourced, says it is incomplete and uses no readiness wording
+  featured    the front page's selected work names known projects and results, once each, and types no counts;
+              each run excerpt comes from a recorded run (tools/record_runs.py) that exited 0
               by hand (digits, or number words before a counted noun)
   site        when explorer/ exists: one page per project, and every local link on it resolves
 
@@ -74,9 +76,62 @@ NUMBER_WORD = (r"(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven
 IDENTIFIERS = [r"\bISO\s+\d+", r"\bPython\s+\d+(?:\.\d+)*", r"\bSR\s+\d+-\d+", r"\bBCBS\s+\d+"]
 
 
+def check_run(iid: str, run: dict, p: dict) -> None:
+    """A selected project's run excerpt must come from a recorded, successful run of a script that exists."""
+    if not (ROOT / p["slug"] / run.get("script", "")).is_file():
+        fail("featured", f"featured {iid}: run script {run.get('script')!r} not in {p['slug']}")
+        return
+    f = ROOT / "catalog" / "evidence" / "runs" / f"{iid}-{Path(run['script']).stem}.txt"
+    if not f.is_file():
+        fail("featured", f"featured {iid}: no recorded run {f.name}; run tools/record_runs.py")
+        return
+    lines = f.read_text(encoding="utf-8").splitlines()
+    head = {}
+    while lines and lines[0].startswith("# "):
+        k, _, v = lines.pop(0)[2:].partition(": ")
+        head[k] = v
+    if head.get("exit") != "0":
+        fail("featured", f"featured {iid}: recorded run exit {head.get('exit')!r}, not 0")
+    for k in ("command", "commit", "date", "python", "seconds"):
+        if not head.get(k):
+            fail("featured", f"featured {iid}: recorded run has no {k}")
+    n = sum(x.startswith(run.get("from") or "\0") for x in lines)
+    if n != 1:
+        fail("featured", f"featured {iid}: run excerpt start {run.get('from')!r} matches {n} lines, not one")
+    if not isinstance(run.get("lines"), int) or run["lines"] < 1:
+        fail("featured", f"featured {iid}: run excerpt needs a positive line count")
+
+
+def check_stat(iid: str, st: dict, p: dict) -> None:
+    """An episode's big numbers: each must appear, as a whole number, in the measured result it names."""
+    for k in ("before", "after", "label", "before_label", "after_label", "before_from", "after_from"):
+        if not str(st.get(k) or "").strip():
+            fail("featured", f"featured {iid}: stat has no {k}")
+            return
+    for side, keys in (("before_from", ("before", "of")), ("after_from", ("after", "of"))):
+        hits = [x for x in p["results"] if x["text"].startswith(st[side])]
+        if len(hits) != 1:
+            fail("featured", f"featured {iid}: stat {side} {st[side]!r} matches {len(hits)} results, not one")
+            continue
+        if hits[0]["evidence"] != "measured":
+            fail("featured", f"featured {iid}: stat {side} names a result that is not measured")
+        for k in keys:
+            v = st.get(k)
+            if v is None:
+                continue
+            if not re.search(r"(?<![\d,.])" + re.escape(str(v)) + r"(?![\d,]\d|\.\d)", hits[0]["text"]):
+                fail("featured", f"featured {iid}: stat {k} {v!r} is not in the result it names")
+    for k in ("label", "before_label", "after_label"):
+        if re.search(r"\d", st[k]):
+            fail("featured", f"featured {iid}: stat {k} types a number")
+
+
 def check_featured(fp: dict, by_id: dict) -> None:
     seen = set()
-    entries = [("about", fp.get("about") or "")]
+    entries = [("about", fp.get("about") or ""), ("opening", (fp.get("opening") or "").replace("{projects}", "")),
+               ("next build", " ".join(str(v) for v in (fp.get("next_build") or {}).values()))]
+    if fp.get("opening") and "{projects}" not in fp["opening"]:
+        fail("featured", "featured opening: name the project count as {projects}, not by hand")
     for it in fp.get("items", []):
         iid = str(it.get("id"))
         if iid not in by_id:
@@ -86,7 +141,32 @@ def check_featured(fp: dict, by_id: dict) -> None:
         seen.add(iid)
         if not (it.get("why") or "").strip():
             fail("featured", f"featured {iid}: no text")
-        entries.append((iid, it.get("why") or ""))
+        for k in ("process", "built", "map_label"):
+            if it.get(k):
+                entries.append((iid, it[k]))
+        for k in ("should", "breaks", "fix"):
+            v = (it.get("flow") or {}).get(k)
+            if not (v or "").strip():
+                fail("featured", f"featured {iid}: flow has no {k}")
+            entries.append((iid, v or ""))
+        for k in ("capability", "why", "limit"):
+            if not (it.get(k) or "").strip():
+                fail("featured", f"featured {iid}: no {k}")
+            entries.append((iid, it.get(k) or ""))
+        for key in ("result_starts", "miss_starts"):
+            rs = it.get(key)
+            if rs is not None and iid in by_id:
+                n = sum(x["text"].startswith(rs) for x in by_id[iid]["results"])
+                if n != 1:
+                    fail("featured", f"featured {iid}: {key} {rs!r} matches {n} results, not one")
+        st = it.get("stat")
+        if st is not None and iid in by_id:
+            check_stat(iid, st, by_id[iid])
+            entries.append((iid, st.get("label") or ""))
+            entries.append((iid, st.get("unit") or ""))
+        run = it.get("run")
+        if run is not None and iid in by_id:
+            check_run(iid, run, by_id[iid])
     for where, text in entries:
         rest = text
         for m in re.finditer(r"\b[Pp]rojects?\s+(\d\d(?:(?:,\s*|\s+and\s+)\d\d)*)\b(?!\s+" + COUNT_NOUN + ")", text):
@@ -148,6 +228,27 @@ def main() -> int:
             fail("inference", f"{pid}: model client found in code; classify by hand")
 
     check_featured(data.get("featured_path", {}), by_id)
+    lab = data.get("lab")
+    if lab:
+        # The in-progress section is dated, sourced prose about work outside the catalog. It must say it is
+        # incomplete and may not use readiness words anywhere, whatever else it says.
+        keys = ("state", "as_of", "source", "name", "purpose", "real_model", "status", "tradeoff", "needed")
+        for k in keys:
+            if not isinstance(lab.get(k), str) or not lab[k].strip():
+                fail("lab", f"lab section missing {k}")
+        if isinstance(lab.get("as_of"), str) and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lab["as_of"]):
+            fail("lab", "lab as_of is not a date")
+        if lab.get("state") not in ("evaluation incomplete", "in progress"):
+            fail("lab", f"lab state {lab.get('state')!r} is not an in-progress state")
+        if isinstance(lab.get("status"), str) and not re.search(r"\bincomplete\b", lab["status"], re.I):
+            fail("lab", "lab status does not say the evaluation is incomplete")
+        ready = re.compile(r"\b(production[- ]ready|ready for (?:production|release)|release[- ]ready|passed all|all (?:mandatory )?(?:criteria|requirements) pass|"
+                           r"(?<!not a )release candidate(?! (?:check|round))|fully (?:tested|validated)|validated)\b", re.I)
+        for k in keys:
+            v = lab.get(k)
+            if isinstance(v, str):
+                for m in ready.finditer(v):
+                    fail("lab", f"lab {k}: readiness wording '{m.group(0)}'")
 
     c = data["counts"]
     recount = {
