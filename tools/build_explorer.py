@@ -351,7 +351,7 @@ DISTRICTS = {
     "lending":    ("Commercial lending", 510, 96, 225, 132),
     "payments":   ("Payments", 750, 96, 220, 132),
     "risk":       ("Risk and compliance", 30, 262, 300, 132),
-    "modelrisk":  ("Model risk and AI governance", 345, 262, 300, 132),
+    "modelrisk":  ("Model and AI governance", 345, 262, 300, 132),
     "policy":     ("Policies and knowledge", 660, 262, 310, 132),
     "ops":        ("Payment and back-office operations", 30, 428, 460, 112),
     "data":       ("Data and documents", 505, 428, 465, 112),
@@ -407,7 +407,7 @@ def landscape_svg(stops: list[dict], narrow: bool = False) -> str:
         cls = "dist" + (" lit" if state == "built" else "") + (" found" if state == "foundation" else "") \
             + (" planned" if state == "planned" else "") + ("" if key in on else " quiet")
         inner = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14"/>'
-                 f'<text class="dl" x="{x + 14}" y="{y + 26}">{e(label)}</text>{_skyline(x, y, w, h, n)}')
+                 f'<text class="dl" x="{x + 14}" y="{y + 28}">{e(label)}</text>{_skyline(x, y, w, h, n)}')
         if state == "planned":
             cx, cy = x + w - 58, y + 40
             inner += (f'<g class="crane"><path d="M{cx} {cy + 64} V{cy} H{cx + 46} M{cx} {cy + 10} L{cx + 14} {cy} M{cx + 38} {cy} V{cy + 26}"/>'
@@ -415,14 +415,15 @@ def landscape_svg(stops: list[dict], narrow: bool = False) -> str:
         if st:
             s = st[0]
             mx, my = x + w - 26, y + 26
-            inner += f'<circle class="pin" cx="{mx}" cy="{my}" r="15"/><text class="pin-n" x="{mx}" y="{my + 5}">{e(s["mark"])}</text>'
+            if s["mark"]:
+                inner += f'<circle class="pin" cx="{mx}" cy="{my}" r="17"/><text class="pin-n" x="{mx}" y="{my + 6}">{e(s["mark"])}</text>'
             if s.get("hook"):
-                inner += f'<text class="hook" x="{x + 14}" y="{y + 48}">{e(s["hook"])}</text>'
+                inner += f'<text class="hook" x="{x + 14}" y="{y + (48 if narrow else 54)}">{e(s["hook"])}</text>'
             if s.get("tag"):
-                tw = (12 + 7.2 * len(s["tag"])) if narrow else (14 + 8.6 * len(s["tag"]))
-                tx, ty = (x + 10, y + h - 38) if narrow else (x + 14, y + h - 40)
-                inner += (f'<rect class="tagbox" x="{tx}" y="{ty}" width="{tw}" height="28" rx="14"/>'
-                          f'<text class="tag" x="{tx + tw / 2}" y="{ty + 19}">{e(s["tag"])}</text>')
+                tw = (12 + 7.2 * len(s["tag"])) if narrow else (16 + 10 * len(s["tag"]))
+                tx, ty = (x + 10, y + h - 38) if narrow else (x + 14, y + h - 44)
+                inner += (f'<rect class="tagbox" x="{tx}" y="{ty}" width="{tw}" height="{28 if narrow else 32}" rx="{14 if narrow else 16}"/>'
+                          f'<text class="tag" x="{tx + tw / 2}" y="{ty + (19 if narrow else 22)}">{e(s["tag"])}</text>')
             parts.append(f'<a href="#{s["anchor"]}" class="{cls}" aria-label="{e(s["desc"])}">{inner}</a>')
         else:
             parts.append(f'<g class="{cls}">{inner}</g>')
@@ -436,15 +437,15 @@ def pipeline_svg(steps: list[dict]) -> str:
     """The foundation's flow as a strip of steps; a step whose requirement is unmet is drawn dashed and says so."""
     if not steps:
         return ""
-    w, gap = 200, 28
-    out = [f'<svg class="pipe" viewBox="0 0 {len(steps) * (w + gap) - gap} 120" role="img" aria-label="{e("; ".join(st["label"] + (" (" + st["state"] + ")" if st.get("state") else "") for st in steps))}">']
+    w, h, gap = 340, 62, 26
+    out = [f'<svg class="pipe" viewBox="0 0 {w} {len(steps) * (h + gap) - gap}" role="img" aria-label="{e("; ".join(st["label"] + (" (" + st["state"] + ")" if st.get("state") else "") for st in steps))}">']
     for i, st in enumerate(steps):
-        x = i * (w + gap)
+        y = i * (h + gap)
         bad = bool(st.get("state"))
-        out.append(f'<rect class="{"step bad" if bad else "step"}" x="{x + 1}" y="10" width="{w - 2}" height="78" rx="12"/>'
-                   f'<text class="st" x="{x + w / 2}" y="46">{e(st["label"])}</text>'
-                   + (f'<text class="ss" x="{x + w / 2}" y="70">{e(st["state"])}</text>' if bad else "")
-                   + (f'<path class="arr" d="M{x + w + 4} 49 h{gap - 10} m-7 -6 l7 6 l-7 6"/>' if i < len(steps) - 1 else ""))
+        out.append(f'<rect class="{"step bad" if bad else "step"}" x="1" y="{y + 1}" width="{w - 2}" height="{h - 2}" rx="12"/>'
+                   f'<text class="st" x="{w / 2}" y="{y + (27 if bad else 37)}">{e(st["label"])}</text>'
+                   + (f'<text class="ss" x="{w / 2}" y="{y + 49}">{e(st["state"])}</text>' if bad else "")
+                   + (f'<path class="arr" d="M{w / 2} {y + h + 3} v{gap - 8} m-6 -7 l6 7 l6 -7"/>' if i < len(steps) - 1 else ""))
     out.append("</svg>")
     return "".join(out)
 
@@ -506,14 +507,15 @@ def front_html() -> str:
       <p class="stop-k"><span class="stop-pin" aria-hidden="true">{n}</span> Stop {n} of {len(items_l)} · {e(place)}</p>
       <h3 class="stop-title" id="ep-{n}-h">{e(it.get("capability") or "")}</h3>
       <p class="stop-process">{e(it.get("process") or "")}</p>
-      <p class="stop-open"><span>Still open:</span> {e(it.get("limit") or "")}</p>
       <div class="chips">{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
     </div>
     {scene_html(p, st) if st else ""}
   </div>
   <div class="wrap">
-    <details class="evidence">
-      <summary>The full story and the evidence</summary>
+    <details class="evidence" id="ev-{n}">
+      <summary>Still open, the full story and the evidence</summary>
+      <h4>Still open</h4>
+      <p>{e(it.get("limit") or "")}</p>
       <h4>What was built</h4>
       <p><a href="p/{e(p["slug"])}.html"><span class="pid">{e(p["id"])}</span> {e(p["short_name"])}</a>, {e(it.get("built") or "")}</p>
       <h4>The stakes</h4>
@@ -535,15 +537,19 @@ def front_html() -> str:
     if lab:
         lab_html = f"""
 <section id="lab" aria-labelledby="lab-h" class="stop foundation">
-  <div class="wrap">
+  <div class="wrap stop-grid">
+  <div>
     <p class="stop-k"><span class="stop-pin" aria-hidden="true">F</span> The foundation · {e(DISTRICTS[lab.get("place", "policy")][0])}</p>
     <h2 id="lab-h" class="stop-title">In progress: engineering lab</h2>
     <p class="lab-name">{e(lab["name"])}</p>
     <p class="stop-process">{e(lab["purpose"])}</p>
     <p class="lab-status"><span class="stamp">{e(lab["state"])}</span>
     <span class="small">As of {e(lab["as_of"])}. Unlike the stops above, real models run here; that does not mean it works yet.</span></p>
-    {pipeline_svg(lab.get("pipeline") or [])}
-    <details class="evidence">
+  </div>
+  {pipeline_svg(lab.get("pipeline") or [])}
+  </div>
+  <div class="wrap">
+    <details class="evidence" id="lab-more">
       <summary>The full status: where it stands, evidence still required, the open trade-off, how the models run</summary>
       <p class="lab-lead">{lead_sentence(lab["status"])}</p>
       <dl class="lab-dl">
@@ -559,10 +565,14 @@ def front_html() -> str:
     if nxt_build:
         next_html = f"""
 <section id="next" aria-labelledby="next-h" class="stop next">
-  <div class="wrap">
+  <div class="wrap stop-grid">
+  <div>
     <p class="stop-k"><span class="stop-pin planned" aria-hidden="true"></span> Next · {e(DISTRICTS[nxt_build.get("place", "lending")][0])}</p>
     <h2 id="next-h" class="stop-title">{e(nxt_build.get("title") or "")}</h2>
     <p class="stop-process">{e(nxt_build.get("text") or "")}</p>
+  </div>
+  <svg class="crane-big" viewBox="0 0 300 200" aria-hidden="true"><path d="M60 190 V30 H250 M60 50 L100 30 M210 30 V100"/><rect x="195" y="100" width="30" height="22" rx="3"/>
+  <rect class="site" x="20" y="150" width="260" height="40" rx="6"/></svg>
   </div>
 </section>"""
 
@@ -581,8 +591,8 @@ def front_html() -> str:
     </div>
     <figure class="land-fig">
       {landscape_svg(stops)}{landscape_svg(stops, narrow=True)}
-      <figcaption><span class="lg lit"></span> built; counts from its own script <span class="lg found"></span> the foundation, evaluation incomplete, real models <span class="lg plan"></span> being built.
-      A fictional bank; every stop runs on synthetic data{"; no AI model runs in the numbered stops" if all(BY_ID[i["id"]]["inference"] in ("none", "fixture") for i in items_l) else ""}.</figcaption>
+      <figcaption><ul class="lgl"><li><span class="lg lit"></span> Built; its counts come from its own script</li><li><span class="lg found"></span> The foundation: real models, evaluation incomplete</li><li><span class="lg plan"></span> Being built</li></ul>
+      A fictional bank. Every stop runs on synthetic data{"; no AI model runs in the numbered stops" if all(BY_ID[i["id"]]["inference"] in ("none", "fixture") for i in items_l) else ""}.</figcaption>
     </figure>
   </div>
 </section>
