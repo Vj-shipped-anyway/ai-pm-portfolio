@@ -27,9 +27,9 @@
   "schema": "catalog/schema.md",
   "repository": "https://github.com/Vj-shipped-anyway/ai-pm-portfolio",
   "verification_run": {
-    "log": "catalog/evidence/check_repo-2026-12-18-9bf6d7a.txt",
-    "date": "2026-12-18",
-    "candidate": "9bf6d7a"
+    "log": "catalog/evidence/check_repo-2026-12-22-f3be6fe.txt",
+    "date": "2026-12-22",
+    "candidate": "f3be6fe"
   },
   "counts": {
     "projects": 77,
@@ -156,8 +156,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -306,13 +306,11 @@
         "implementation": "implemented",
         "verification": "partially tested",
         "verification_scope": "tools/check_repo.py on synthetic data: the four step scripts exit 0; no data generator, so committed data is not regenerated; README green numbers appear in script output; every relative link resolves, every SVG parses; demo.html scripts pass node --check; no unit tests.",
-        "verification_notes": [
-          "failed on the first full run; passed on re-run: First full run: 76 ok, 02 FAIL (scipy not installed). Installed numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, re-ran 'check_repo.py 02': ok."
-        ],
+        "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -451,8 +449,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -581,8 +579,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -729,8 +727,8 @@
         ],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -874,8 +872,8 @@
         ],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1009,8 +1007,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1149,8 +1147,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1283,8 +1281,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1421,8 +1419,8 @@
         ],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1559,8 +1557,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1708,8 +1706,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1853,8 +1851,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -1999,8 +1997,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -2152,8 +2150,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -2299,8 +2297,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -2453,8 +2451,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -2602,8 +2600,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -2755,8 +2753,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -2906,8 +2904,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -3052,8 +3050,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -3193,8 +3191,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -3338,8 +3336,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -3491,8 +3489,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -3647,8 +3645,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -3807,8 +3805,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -3963,8 +3961,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -4102,8 +4100,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -4265,8 +4263,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -4406,8 +4404,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -4550,8 +4548,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -4707,8 +4705,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -4865,8 +4863,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -5022,8 +5020,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -5178,8 +5176,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -5336,8 +5334,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -5479,8 +5477,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -5633,8 +5631,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -5786,8 +5784,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -5946,8 +5944,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -6103,8 +6101,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -6244,8 +6242,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -6405,8 +6403,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -6565,8 +6563,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -6707,8 +6705,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -6844,8 +6842,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -6984,8 +6982,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -7141,8 +7139,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -7282,8 +7280,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -7417,8 +7415,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -7574,8 +7572,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -7718,8 +7716,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -7879,8 +7877,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -8016,8 +8014,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -8172,8 +8170,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -8314,8 +8312,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -8461,8 +8459,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -8598,8 +8596,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -8754,8 +8752,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -8910,8 +8908,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -9064,8 +9062,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -9224,8 +9222,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -9378,8 +9376,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -9520,8 +9518,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -9660,8 +9658,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -9799,8 +9797,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -9957,8 +9955,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -10097,8 +10095,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -10236,8 +10234,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -10379,8 +10377,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -10518,8 +10516,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -10658,8 +10656,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -10795,8 +10793,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -10931,8 +10929,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [
@@ -11067,8 +11065,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -11207,8 +11205,8 @@
         "verification_notes": [],
         "inference": "none",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],
@@ -11343,8 +11341,8 @@
         "verification_notes": [],
         "inference": "fixture",
         "demo": "interactive",
-        "last_verified": "2026-12-18",
-        "candidate": "9bf6d7a"
+        "last_verified": "2026-12-22",
+        "candidate": "f3be6fe"
       },
       "related": {
         "builds_on": [],

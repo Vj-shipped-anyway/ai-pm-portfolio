@@ -1,0 +1,82 @@
+# tools/check_repo.py full run on candidate f3be6fe (branch showcase/round2; project folders as of this commit)
+# Date 2026-12-22 UTC. Cloud container: 4 CPU, Python 3.13.18, node v22.23.5. Full run 5m01s, one pass, all ok.
+
+ok   01-halluguard-bank-chatbot-safety
+ok   02-driftsentinel-model-drift-monitoring
+ok   03-leaseguard-cre-lease-verification
+ok   04-evalforge-llm-eval-platform
+ok   05-agentwatch-agent-observability  (1 green numbers outside the printed output; baseline 1)
+ok   06-promptshield-prompt-injection-defense  (2 green numbers outside the printed output; baseline 2)
+ok   07-inferencelens-inference-finops
+ok   08-oversightops-hitl-workflow
+ok   09-lineagelog-ai-decision-audit
+ok   10-dealsentry-cre-underwriting  (1 green numbers outside the printed output; baseline 1)
+ok   11-tiergate-ai-usecase-intake
+ok   12-valueledger-ai-benefit-tracking
+ok   13-swapbrief-model-migration
+ok   14-policyneedle-long-context-fidelity
+ok   15-schemawatch-tool-schema-drift
+ok   16-controlmap-ai-obligation-crosswalk
+ok   17-fairlens-credit-model-fairness
+ok   18-vendorlens-ai-vendor-due-diligence
+ok   19-incidentledger-ai-incident-response
+ok   20-corpusgate-rag-entitlements
+ok   21-adoptionpulse-ai-enablement-funnel
+ok   22-shadowscan-unsanctioned-ai-discovery
+ok   23-scopekeeper-agent-permission-review
+ok   24-portfolioboard-ai-program-portfolio
+ok   25-killswitch-ai-fallback-drills
+ok   26-stepscout-task-mining-agent-candidates
+ok   27-agentkit-reference-agent-and-playbook
+ok   28-tool-schema-drift
+ok   29-tprm-gap-map
+ok   30-payment-mandate-check
+ok   31-intake-tier-action
+ok   32-evidence-gate
+ok   33-shadow-score
+ok   34-audit-chain
+ok   35-tiergate
+ok   36-payment-repair
+ok   37-entitlement-canary
+ok   38-injection-pack
+ok   39-claims-check
+ok   40-eval-gate
+ok   41-narrative-trace
+ok   42-trajectory-eval
+ok   43-agent-breaker
+ok   44-inventory-check
+ok   45-concentration-register
+ok   46-plan-guard
+ok   47-swapbrief
+ok   48-controlmap
+ok   49-dispute-clock
+ok   50-review-capacity
+ok   51-memo-tieout
+ok   52-prompt-diff-risk
+ok   53-feature-contract
+ok   54-runbook-dryrun
+ok   55-challenge-pack
+ok   56-aigf-checks
+ok   57-recon-agent
+ok   58-plant
+ok   59-scopekeeper
+ok   60-ai-ops-operating-model
+ok   61-mcp-scope-lint
+ok   62-atlas-case-study
+ok   63-call-notes-actions
+ok   64-cost-gate
+ok   65-failover-scorecard
+ok   66-deprecation-impact
+ok   67-credit-policy-needle
+ok   68-kyb-packet-check
+ok   69-smb-faq-abstain
+ok   70-fairlens
+ok   71-tag-chargeback
+ok   72-scam-friction-sim
+ok   73-iso20022-map-check
+ok   74-report-trace
+ok   75-chargeback-packet
+ok   76-name-match-eval
+ok   77-spread-extraction-eval
+
+all checks passed

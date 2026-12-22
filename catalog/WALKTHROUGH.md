@@ -44,8 +44,8 @@ Open `catalog/projects.json` and find project 47. Its `status` block reads (abri
 "verification_scope": "tools/check_repo.py on synthetic data: the four step scripts exit 0; ... 51 unit tests pass.",
 "inference": "none",
 "demo": "interactive",
-"last_verified": "2026-12-18",
-"candidate": "9bf6d7a"
+"last_verified": "2026-12-22",
+"candidate": "f3be6fe"
 ```
 
 **What to notice:** "verified for stated scope" means the recorded check passed
@@ -116,7 +116,7 @@ fails the pull request.
 ## What this tooling does not do
 
 - It does not run the projects. Verification labels come from the recorded
-  `check_repo.py` run on candidate 9bf6d7a. To refresh them, run the check again and
+  `check_repo.py` run recorded in `catalog/evidence/`. To refresh them, run the check again and
   record a new log.
 - It does not judge quality. It enforces that labels match evidence.
 - Extracting prose from READMEs has known gaps, which are listed under "Known

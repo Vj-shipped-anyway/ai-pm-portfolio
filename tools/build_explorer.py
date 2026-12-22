@@ -44,6 +44,29 @@ TONE = {"verified for stated scope": "good", "partially tested": "mid", "failed"
         "implemented": "good", "partial": "mid", "concept": "bad", "interactive": "good", "recorded": "mid",
         "unavailable": "bad", "none": "neutral", "fixture": "mid", "real self-hosted model": "good",
         "hosted model API": "neutral", "unclassified": "bad"}
+# One plain-English sentence per label, shown next to the label wherever a reader meets it.
+PLAIN = {
+    "implementation": {"implemented": "All the step scripts exist and run.", "partial": "Some scripts exist.",
+                       "concept": "Design only; nothing runs."},
+    "verification": {"verified for stated scope": "Runs and passes its unit tests on synthetic data. Not tested on real data or with real users.",
+                     "partially tested": "Runs on synthetic data; it has no unit tests. Not tested on real data or with real users.",
+                     "failed": "Its repository check failed.", "not run": "No recorded check."},
+    "inference": {"none": "No AI model runs, and none is simulated.",
+                  "fixture": "No AI model runs: stored stand-in output fills the step a model would do.",
+                  "real self-hosted model": "A real model ran on hardware the project controls.",
+                  "hosted model API": "A hosted model API was called.", "unclassified": "Model use not yet reviewed."},
+    "demo": {"interactive": "A browser demo you can try without installing anything.", "recorded": "A recorded walkthrough only.",
+             "unavailable": "No demo."},
+}
+
+
+def plain(p: dict, fields=("verification", "inference")) -> str:
+    s = p["status"]
+    vals = {"implementation": s["implementation"], "verification": s["verification"],
+            "inference": p["inference"], "demo": s["demo"]}
+    return " ".join(PLAIN[f].get(vals[f], "") for f in fields)
+
+
 EVIDENCE_LABEL = {"measured": "Measured", "modeled": "Modeled", "hypothetical": "Hypothetical", None: "Untagged"}
 
 
@@ -112,6 +135,7 @@ def card(p: dict) -> str:
     <p class="card-sum">{e(p['summary'] or p['tagline'])}</p>
     {f'<p class="card-note">Built: {e(p["summary_note"].removeprefix("Built: "))}</p>' if p.get('summary_note') else ''}
     <div class="chips">{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
+    <p class="plain">{e(plain(p))}</p>
     {f'<ul class="tags" aria-label="Tags">{tags}</ul>' if tags else ''}
   </article>
 </li>"""
@@ -183,10 +207,10 @@ def index_html() -> str:
              ("check", sum(p["kind"] == "check" for p in PROJECTS))]
     body = f"""
 <section class="intro">
-  <h1>Enterprise AI controls, built as runnable prototypes</h1>
+  <h1>Enterprise AI controls: case studies, prototypes and checks</h1>
   <p class="lede">Every project in the repository, read from its own code and README. Each one takes a failure that
   shows up when AI enters bank operations, shows what the usual approach misses on synthetic data, and runs a
-  fix you can execute. The status labels say what was checked and what was not.</p>
+  fix you can execute. These are prototypes on synthetic data, not deployed products{", and none of them runs a language model" if C['real_model_inference'] == 0 else ""}. The status labels say what was checked and what was not.</p>
   <ul class="counts" aria-label="Collection counts">
     <li><strong>{C['projects']}</strong> projects in the repository ({kinds[0][1]} case studies, {kinds[1][1]} checks)</li>
     <li><strong>{C['implemented']}</strong> implemented</li>
@@ -327,6 +351,7 @@ def project_html(p: dict) -> str:
   <h1>{e(p['name'])}</h1>
   <p class="lede">{e(p['tagline'])}</p>
   <div class="chips">{chip('implementation', s['implementation'])}{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
+  <p class="plain">In plain terms: {e(plain(p, ("implementation", "verification", "inference", "demo")))} <a href="../index.html#status-key">How the labels are set</a>.</p>
   <p class="muted small">Last verified {e(s['last_verified'] or 'never')} on candidate <code>{e(s['candidate'] or 'none')}</code>. Data: {e(p['data'])}.</p>
   <div class="actions">{''.join(demos)}<a class="btn ghost" href="{e(p['links']['source'])}">Source code</a></div>
 </header>
