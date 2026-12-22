@@ -74,17 +74,14 @@
           "text": "LLM + containment (Step 4): serves 11, ships 0 wrong, abstains on 19 (63.3% handed to a banker). All 11 correct answers were served and all 19 wrong ones were held back"
         },
         {
-          "evidence": "modeled",
-          "text": "Annual wrong answers prevented, incident counts, and deflection retained: being re-modeled. The earlier figures were built on an older Step 2 result (8 of 30 wrong) and are flagged stale in Utility Delivered and the pilot targets table. I am not restating them as findings until they are re-derived on a representative traffic mix"
-        },
-        {
           "evidence": "hypothetical",
           "text": "Customer-satisfaction effect of abstaining vs. confidently misstating: designed, never measured against live traffic"
         }
       ],
       "limitations": [
         "The 63.3% handoff rate comes from a set built from failure cases; the handoff rate on live traffic is not measured",
-        "What that result shows. The verifier scores in Step 4 are fixed values (VERIFIER_SCORES) set to match the design, so 19 to 0 shows the threshold and routing logic working. It does not measure a trained verifier. The 63.3% handoff rate comes from a set built from failure cases; the handoff rate on live traffic is not measured"
+        "What that result shows. The verifier scores in Step 4 are fixed values (VERIFIER_SCORES) set to match the design, so 19 to 0 shows the threshold and routing logic working. It does not measure a trained verifier. The 63.3% handoff rate comes from a set built from failure cases; the handoff rate on live traffic is not measured",
+        "Not restated: annual wrong answers prevented, incident counts, and deflection retained. These are being re-modeled. The earlier figures were built on an older Step 2 result (8 of 30 wrong) and are flagged stale in Utility Delivered and the pilot targets table. I am not restating them as findings until they are re-derived on a representative traffic mix"
       ],
       "workflow": {
         "steps": [
@@ -351,7 +348,11 @@
       "results": [
         {
           "evidence": "measured",
-          "text": "Deployed pipeline: 55/72 fields correct (76.4%) on the 6-lease sample (step_02). After LeaseGuard triage: 71/72 (98.6%) (step_04; counts every routed field as resolved correctly by the paralegal)."
+          "text": "Deployed pipeline: 55/72 fields correct (76.4%) on the 6-lease sample (step_02)."
+        },
+        {
+          "evidence": "modeled",
+          "text": "After LeaseGuard triage: 71/72 (98.6%) (step_04). Modeled, not measured: it counts every routed field as resolved correctly by the paralegal, and no paralegal review was run."
         },
         {
           "evidence": "measured",
@@ -372,6 +373,7 @@
       ],
       "limitations": [
         "Caveat: these are modeled, not measured. Every CRE portfolio is different — heavy retail vs heavy office vs industrial moves the deficiency-class mix and changes the lift.",
+        "Modeled, not measured: it counts every routed field as resolved correctly by the paralegal, and no paralegal review was run.",
         "The write to Yardi only happens after triage clears (design, not built).",
         "[hypothetical] Triage resolution and write-back are designed in ARCHITECTURE.md, not built in this prototype."
       ],
