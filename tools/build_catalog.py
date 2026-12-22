@@ -587,10 +587,14 @@ def build() -> dict:
     }
     featured = overrides.get("_featured_path", {})
     featured_path = {"about": featured.get("about"), "opening": featured.get("opening"), "next_build": featured.get("next_build"),
+                     "thread": featured.get("thread"),
+                     "roles": featured.get("roles"),
                      "items": list(featured.get("items", []))}
     return {
         "featured_path": featured_path,
         "lab": overrides.get("_lab"),
+        "journeys": overrides.get("_journeys") or [],
+        "ecosystem": overrides.get("_ecosystem") or [],
         "schema": "catalog/schema.md",
         "repository": REPO_URL,
         "verification_run": check_meta,
