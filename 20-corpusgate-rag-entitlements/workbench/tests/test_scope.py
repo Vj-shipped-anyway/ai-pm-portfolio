@@ -97,6 +97,33 @@ class TestScopeIndex(unittest.TestCase):
         self.assertTrue(chk("whats the max leveraged lendng exposure vs the loan book", "D003v2-p2")["applies"])
 
 
+class TestWIQUAL6VerbalNegation(unittest.TestCase):
+    """D-52: a verbal negation earlier in the question no longer hides a sibling value from the veto."""
+
+    def test_verbal_negation_does_not_hide_sibling(self):
+        for q in ["If I don't use all my sick leave this year, how much of it rolls over to next year?",
+                  "If I do not take all my sick days, how many carry over?",
+                  "I haven't used my sick leave this year; how many days can I carry over?",
+                  "If I didn't take any sick leave, how much rolls over?",
+                  "Without using my sick leave, how much can be carried over?"]:
+            for pid in ("D008-p1", "D008-p2"):
+                r = chk(q, pid)
+                self.assertFalse(r["applies"], (q, pid, r))
+                self.assertEqual(r["reason"], "names_other_scope_value", (q, pid, r))
+
+    def test_direct_and_contrastive_exclusion_still_excused(self):
+        for q, pid in [("How many PTO days carry over, not sick leave?", "D008-p2"),
+                       ("For a sev 1, not a sev 2, within how many minutes must on-call be paged?", "D018-p1"),
+                       ("For card disputes specifically, rather than general service complaints, within how many "
+                        "business days of receipt must the customer be acknowledged?", "D001v2-p1")]:
+            r = S.check(q, pid, *TEXT[pid], word_accounting=False)    # the sibling veto alone, as in scope_mode=judge
+            self.assertTrue(r["applies"], (q, pid, r))
+
+    def test_own_scope_negation_unchanged(self):
+        self.assertFalse(chk("What is the step-up threshold for a card purchase when I don't use a new device?",
+                             "D019-p1")["applies"])
+
+
 class TestScopeInPipeline(unittest.TestCase):
     RAW = json.dumps({"abstain": False, "answer": "Full-time employees accrue 25 days of paid time off per calendar year.",
                       "citations": [{"doc_id": "D008", "passage_id": "D008-p1",

@@ -72,6 +72,10 @@ _NEGATORS = ("not", "isn't", "isnt", "aren't", "arent", "wasn't", "wasnt", "were
              "doesnt", "didn't", "didnt", "haven't", "havent", "hasn't", "hasnt", "hadn't", "won't", "wont", "can't",
              "cant", "cannot", "never", "no longer", "without", "rather than", "instead of", "excluding", "except",
              "other than", "non", "as opposed to", "unlike")
+# Phrases that contrast one scope value with another ("rather than X"). After any other negator ("don't use all my
+# sick leave") a scope term is excused only when it follows directly (WI-QUAL-6, D-52).
+_CONTRAST = frozenset(("rather than", "instead of", "as opposed to", "other than", "unlike", "excluding", "except",
+                       "non"))
 _NEG_FILLER = frozenset("a an the for on of from in by to at being yet one".split())
 # Numbers after these labels, and years, are scope (tier 5, sev 0, in 2025) and must match the passage (S2 H2).
 _NUMBER_LABELS = frozenset("tier tiers sev severity priority p level levels q quarter phase class category grade "
@@ -178,6 +182,45 @@ class ScopeIndex:
                     negated.update(range(j, min(j + 2, len(qwords))))
         return neg_words, negated - neg_words
 
+    def contrast_excluded(self, question: str) -> set:
+        """WI-QUAL-6 (D-52, model council 3-0 on set-5 S5-AU-18): positions the sibling veto ignores. A scope term
+        is excused when a negator stands directly before it (articles allowed: "sev 1, not a sev 2"), or inside the
+        old window after a contrast phrase ("rather than general service complaints"). Verbal negation further away no longer hides it: in "if I don't use all my sick
+        leave" the old two-word window after "don't use all my" excused "sick leave", so the PTO rule was not vetoed.
+        negated_positions() is unchanged and still serves own-scope negation and word accounting."""
+        qwords = _words(question)
+        neg_words, _ = self.negated_positions(question)
+        raw = re.findall(r"[a-z0-9'’]+(?:-[a-z0-9'’]+)*", question.lower().replace("’", "'"))
+        aligned = []
+        for r in raw:
+            aligned.extend(["#"] * len(_words(r)) if "-" in r else _words(r))
+        if len(aligned) != len(qwords):
+            aligned = qwords
+        term_words = sorted({tuple(_words(term)) for terms in self._terms.values() for term, _ in terms},
+                            key=len, reverse=True)
+        out = set()
+        for neg in _NEGATORS:
+            n = neg.split()
+            for i in range(len(aligned) - len(n) + 1):
+                if aligned[i:i + len(n)] != n:
+                    continue
+                out.update(range(i, i + len(n)))
+                j = i + len(n)
+                if neg in _CONTRAST:       # "rather than general service complaints": the old window still applies
+                    k = 0
+                    while j < len(qwords) and (qwords[j] in _NEG_FILLER or qwords[j] in GENERIC) and k < 4:
+                        out.add(j)
+                        j += 1
+                        k += 1
+                    out.update(range(j, min(j + 2, len(qwords))))
+                while j < len(qwords) and qwords[j] in ("a", "an", "the"):
+                    j += 1
+                for tw in term_words:
+                    if tw and tuple(qwords[j:j + len(tw)]) == tw:
+                        out.update(range(j, j + len(tw)))
+                        break
+        return out
+
     # -- layer 1: sibling veto -------------------------------------------------------------------------------
     def mentions(self, question: str, dimension: str) -> list:
         """Values of `dimension` that the question names, as (value, term) pairs; longest phrase claims words first."""
@@ -195,8 +238,8 @@ class ScopeIndex:
         constrained dimension rules the passage out even when its own value is also named (S2 M3: "tier 1 and
         tier 3"); a negated mention ("sev 1, not a sev 2") is not a naming."""
         qwords = _words(question)
-        neg_words, negated = self.negated_positions(question)
-        kept = " ".join(w for i, w in enumerate(qwords) if i not in negated and i not in neg_words)
+        excluded = self.contrast_excluded(question)
+        kept = " ".join(w for i, w in enumerate(qwords) if i not in excluded)
         conflicts, own_terms = [], []
         for c in constraints:
             for v, t in self.mentions(kept, c["dimension"]):
