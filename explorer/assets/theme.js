@@ -19,3 +19,19 @@
   label();
 })();
 
+
+// Home page tour: mark the stop being read on the small map and the stop bar.
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var marks = document.querySelectorAll('.town-mini [data-stop], .tour-bar [data-stop]');
+  if (!marks.length) return;
+  var ids = [];
+  marks.forEach(function (m) { var id = m.getAttribute('data-stop'); if (ids.indexOf(id) < 0) ids.push(id); });
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      marks.forEach(function (m) { m.classList.toggle('on', m.getAttribute('data-stop') === en.target.id); });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ids.forEach(function (id) { var el = document.getElementById(id); if (el) obs.observe(el); });
+})();

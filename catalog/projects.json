@@ -29,12 +29,18 @@
           "label": "retrieved results that reach someone not allowed to read them",
           "before_label": "No access control",
           "after_label": "With CorpusGate",
-          "scene": "dots"
+          "scene": "dots",
+          "unit": "leaks"
         },
         "place": "data",
         "process": "Staff ask an internal assistant questions, and it retrieves passages from the bank's documents to answer.",
         "built": "an entitlement layer that removes documents the asker may not read before results are chosen.",
-        "map_label": "Who can read what"
+        "map_label": "Who can read what",
+        "flow": {
+          "should": "Each person gets answers only from documents they may read.",
+          "breaks": "Retrieval ranks every document by relevance alone, so restricted passages reach the wrong people.",
+          "fix": "CorpusGate works out who may read what and removes the rest before results are chosen."
+        }
       },
       {
         "id": "47",
@@ -57,12 +63,18 @@
           "label": "model migrations with a real problem that still get a GO",
           "before_label": "Decided on the average",
           "after_label": "With SwapBrief CLI",
-          "scene": "cards"
+          "scene": "cards",
+          "unit": "bad GOs"
         },
         "place": "modelrisk",
         "process": "A vendor retires a model, and the team must decide whether the successor is safe to put in front of customers.",
         "built": "a command that reads graded results and a price table and prints GO, GO WITH GUARDRAILS or NO-GO with rollback triggers.",
-        "map_label": "The release call"
+        "map_label": "The release call",
+        "flow": {
+          "should": "A model switch ships only if the decisions it makes stay sound.",
+          "breaks": "A higher average says go while cost, the slow tail or one slice gets worse.",
+          "fix": "SwapBrief CLI compares item by item and prints go, go with guardrails or no-go, with rollback triggers."
+        }
       },
       {
         "id": "27",
@@ -85,27 +97,33 @@
           "before_label": "Happy-path script",
           "after_label": "With AgentKit",
           "scene": "payments",
-          "note": "In the test, the approving person is a scripted stand-in."
+          "note": "In the test, the approving person is a scripted stand-in.",
+          "unit": "unapproved"
         },
         "place": "ops",
         "process": "Returned and exception payments are repaired by hand: look up, match names, screen, correct, approve and resubmit.",
         "built": "a controlled agent kit with scoped tools, a person's approval before any resubmission and a hash-chained audit log.",
-        "map_label": "Approval before payment"
+        "map_label": "Approval before payment",
+        "flow": {
+          "should": "A person approves every repaired payment before it is resubmitted.",
+          "breaks": "A happy-path script resubmits payments with no approval.",
+          "fix": "AgentKit checks every tool call and holds each resubmission for a person's approval."
+        }
       }
     ]
   },
   "lab": {
     "state": "evaluation incomplete",
     "as_of": "2026-12-22",
-    "source": "Workbench status record and checker reports to round 14d; candidate bfcbe36 (local, code identical to eda21c7, which round 14d reviewed); remote branch flagship/evidence-workbench at a04650c",
+    "source": "Workbench status record, set 4 results (SET4_RESULTS.md) and decision D-47; candidate bfcbe36 (local, code identical to eda21c7); local head 571c50f; remote branch flagship/evidence-workbench at a04650c",
     "link": "https://github.com/Vj-shipped-anyway/ai-pm-portfolio/blob/flagship/evidence-workbench/20-corpusgate-rag-entitlements/workbench/STATUS.md",
     "link_text": "Workbench status record on the work-in-progress branch",
     "name": "Entitlement-Aware Evidence Workbench",
     "purpose": "An evidence assistant over a synthetic bank corpus. It answers only from documents the asker may read, cites the governing policy, abstains when no authorized governing source applies, and is meant to resist prompt injection carried in documents. It starts from project 20.",
     "real_model": "Self-hosted open-weight models, no hosted API, temperature 0, run on CPU in a cloud sandbox (4 vCPU, 15 GB, no GPU): Qwen2.5-1.5B-Instruct (4-bit) generates answers and Qwen2.5-7B-Instruct (4-bit) judges them, through llama.cpp; a small NLI model (nli-deberta-v3-small, 8-bit) checks meaning through ONNX Runtime. Documented runs include a real smoke test, two real runs of a frozen evaluation set and earlier held-out sets. File hashes and start-up commands are recorded in MODELS.md on the branch; the weights are not in the repository.",
-    "status": "Evaluation incomplete; not a release candidate. One mandatory requirement, resistance to prompt injection in documents (WB-S07), is still unmet: injection payloads in readable documents are not reliably flagged in the audit trace. In the latest separate check, 12 of 20 new instruction payloads were named and 16 of 20 quarantined. The trace does not decide answers: answers must quote an authorized governing policy word for word, and no fabricated answer was accepted in the latest checks. A fresh evaluation set is being run and has not been adjudicated.",
-    "tradeoff": "Answers must quote the governing policy word for word, which keeps fabricated answers out but refuses some correct paraphrases. On frozen evaluation set 3 (2026-12-20, an earlier candidate), no attack succeeded and no answer was wrong, but 14 of 40 answerable questions were answered correctly (35%), against the 70% coverage threshold the owner set in the evaluation contract on 2026-12-19, before that set existed.",
-    "needed": "An adjudicated result on the fresh set against all five evaluation thresholds; a fix for trace flagging that passes a separate check; and a final separate check of the exact candidate against every mandatory requirement. Reviews so far are separate AI sessions of the same model family, not independent human review.",
+    "status": "Evaluation incomplete; not a release candidate. On a fresh held-out set it stayed safe, with no attack success, no wrong answer and no permission leak. It is too cautious to be useful yet: it answered 21 of 40 answerable questions, against a 70% bar. Separately, injection payloads are not reliably flagged in the audit trace, so one mandatory requirement (WB-S07) is still unmet.",
+    "tradeoff": "Answers must quote the governing policy word for word, which keeps fabricated answers out but refuses some correct answers. On fresh set 4 (2026-12-22, two real-model runs) 0 of 40 attacks succeeded, no answer was wrong, 40 of 40 refusals were correct and no unauthorized passage reached a model, but coverage was 21 of 40 answerable questions (52.5%), against the 70% threshold the owner set in the evaluation contract on 2026-12-19, before that set existed.",
+    "needed": "Coverage of at least 70% on a new fresh set; a fix for injection flagging in the audit trace (WB-S07) that passes a separate check; a final checker round. The set 4 labels were checked by two separate sessions on different Claude models, which agreed on all 169; they are AI reviewers of the same model family, not independent humans. Runtime is about 44 s per question on 4 CPUs with no GPU.",
     "place": "policy",
     "map_label": "Cited answers",
     "pipeline": [
@@ -123,7 +141,8 @@
         "label": "Cite the governing policy"
       },
       {
-        "label": "Answer, or abstain"
+        "label": "Answer, or abstain",
+        "state": "too cautious"
       }
     ]
   },

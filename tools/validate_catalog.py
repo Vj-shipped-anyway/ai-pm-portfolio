@@ -144,6 +144,11 @@ def check_featured(fp: dict, by_id: dict) -> None:
         for k in ("process", "built", "map_label"):
             if it.get(k):
                 entries.append((iid, it[k]))
+        for k in ("should", "breaks", "fix"):
+            v = (it.get("flow") or {}).get(k)
+            if not (v or "").strip():
+                fail("featured", f"featured {iid}: flow has no {k}")
+            entries.append((iid, v or ""))
         for k in ("capability", "why", "limit"):
             if not (it.get(k) or "").strip():
                 fail("featured", f"featured {iid}: no {k}")
@@ -158,6 +163,7 @@ def check_featured(fp: dict, by_id: dict) -> None:
         if st is not None and iid in by_id:
             check_stat(iid, st, by_id[iid])
             entries.append((iid, st.get("label") or ""))
+            entries.append((iid, st.get("unit") or ""))
         run = it.get("run")
         if run is not None and iid in by_id:
             check_run(iid, run, by_id[iid])

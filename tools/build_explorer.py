@@ -346,91 +346,204 @@ def bar(v: int, scale: int, cls: str, label: str, shown: str) -> str:
 # The bank landscape on the front page: a fictional bank drawn as districts, with each story stop pinned where it happens.
 # Positions are layout only; names are generic functions of a bank, not any real institution.
 DISTRICTS = {
-    "consumer":   ("Consumer and cards", 30, 96, 225, 132),
-    "wealth":     ("Wealth management", 270, 96, 225, 132),
-    "lending":    ("Commercial lending", 510, 96, 225, 132),
-    "payments":   ("Payments", 750, 96, 220, 132),
-    "risk":       ("Risk and compliance", 30, 262, 300, 132),
-    "modelrisk":  ("Model and AI governance", 345, 262, 300, 132),
-    "policy":     ("Policies and knowledge", 660, 262, 310, 132),
-    "ops":        ("Payment and back-office operations", 30, 428, 460, 112),
-    "data":       ("Data and documents", 505, 428, 465, 112),
+    "data": "Data and documents", "modelrisk": "Model and AI governance", "ops": "Payment and back-office operations",
+    "policy": "Policies and knowledge", "lending": "Commercial lending", "consumer": "Consumer and cards",
+    "wealth": "Wealth management", "payments": "Payments", "risk": "Risk and compliance",
 }
-# The same bank for a phone: two columns, the tour's districts first, nothing to scroll.
-NARROW = {
-    "data": (10, 40, 185, 120), "modelrisk": (205, 40, 185, 120),
-    "ops": (10, 170, 185, 120), "policy": (205, 170, 185, 120),
-    "lending": (10, 300, 185, 120), "payments": (205, 300, 185, 120),
-    "consumer": (10, 430, 185, 90), "wealth": (205, 430, 185, 90),
-    "risk": (10, 530, 380, 80),
-}
-NARROW_LABEL = {"ops": "Payment operations", "modelrisk": "Model risk and AI", "policy": "Policies"}
+FILLERS = [("consumer", 1.3), ("wealth", 3.6), ("payments", 2.0), ("risk", 2.4)]
+COS30 = 0.8660254
 
 
-def _skyline(x: int, y: int, w: int, h: int, seed: int) -> str:
-    """A few buildings along the bottom of a district: a fixed pattern, no randomness."""
-    out, cx, i = [], x + 14, 0
-    heights = [0.34, 0.52, 0.28, 0.44, 0.6, 0.3, 0.4, 0.5, 0.26, 0.46]
-    while cx < x + w - 30:
-        bw = 18 + ((seed + i) % 3) * 6
-        bh = int((h - 40) * heights[(seed + i) % len(heights)] * 0.8)
-        out.append(f'<rect class="bld" x="{cx}" y="{y + h - 8 - bh}" width="{bw}" height="{bh}" rx="2"/>')
-        cx += bw + 7
-        i += 1
-    return "".join(out)
+class _Iso:
+    """Isometric projection on a plain grid: x runs down-right, y down-left, z up. No randomness."""
+
+    def __init__(self, ox: float, oy: float, u: float):
+        self.ox, self.oy, self.u = ox, oy, u
+
+    def p(self, x, y, z=0.0):
+        return (self.ox + (x - y) * COS30 * self.u, self.oy + (x + y) * 0.5 * self.u - z * self.u)
+
+    def pts(self, ps):
+        return " ".join(f"{a:.1f},{b:.1f}" for a, b in ps)
+
+    def plate(self, x, y, w, d, cls):
+        P = self.p
+        return f'<polygon class="{cls}" points="{self.pts([P(x, y), P(x + w, y), P(x + w, y + d), P(x, y + d)])}"/>'
+
+    def box(self, x, y, w, d, h, cls, z=0.0, rows=0):
+        P = self.p
+        top = [P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)]
+        lf = [P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)]
+        rt = [P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)]
+        o = [f'<polygon class="{cls} fr" points="{self.pts(rt)}"/>', f'<polygon class="{cls} fl" points="{self.pts(lf)}"/>',
+             f'<polygon class="{cls} ft" points="{self.pts(top)}"/>']
+        step = 0.62
+        for r in range(rows):
+            zz = z + h - (r + 1) * h / (rows + 1)
+            for i in range(int(w / step)):
+                a = x + (i + 0.3) * step
+                o.append(f'<polygon class="win" points="{self.pts([P(a, y + d, zz), P(a + 0.3, y + d, zz), P(a + 0.3, y + d, zz + 0.2), P(a, y + d, zz + 0.2)])}"/>')
+            for i in range(int(d / step)):
+                a = y + (i + 0.3) * step
+                o.append(f'<polygon class="win" points="{self.pts([P(x + w, a, zz), P(x + w, a + 0.3, zz), P(x + w, a + 0.3, zz + 0.2), P(x + w, a, zz + 0.2)])}"/>')
+        return "".join(o)
+
+    def person(self, x, y, cls):
+        a, b = self.p(x, y)
+        u = self.u
+        return (f'<g class="{cls}"><circle cx="{a:.1f}" cy="{b - u * 0.62:.1f}" r="{u * 0.12:.1f}"/>'
+                f'<rect x="{a - u * 0.11:.1f}" y="{b - u * 0.48:.1f}" width="{u * 0.22:.1f}" height="{u * 0.48:.1f}" rx="{u * 0.09:.1f}"/></g>')
 
 
-def landscape_svg(stops: list[dict], narrow: bool = False) -> str:
-    vb = "0 0 400 620" if narrow else "0 0 1000 560"
-    sid = "n" if narrow else "w"
-    parts = [f'<svg class="land land-{sid}" viewBox="{vb}" aria-labelledby="land-t{sid} land-d{sid}">',
-             f'<title id="land-t{sid}">A fictional bank, drawn as a map of its functions</title>',
-             f'<desc id="land-d{sid}">{e(" ".join(s["desc"] for s in stops))}</desc>']
-    geo = {}
-    for n, (key, (label, x, y, w, h)) in enumerate(DISTRICTS.items()):
-        if narrow:
-            x, y, w, h = NARROW[key]
-            label = NARROW_LABEL.get(key, label)
-        geo[key] = (label, x, y, w, h)
-    if not narrow:
-        for yy in (244, 410):
-            parts.append(f'<path class="road" d="M20 {yy} H980"/>')
-        parts.append('<g class="people">' + "".join(
-            f'<circle cx="{40 + i * 40}" cy="34" r="7"/><rect x="{32 + i * 40}" y="43" width="16" height="20" rx="7"/>' for i in range(24))
-            + '</g><text class="tier" x="30" y="86">Customers and staff</text>')
-    else:
-        parts.append('<text class="tier" x="10" y="26">A fictional bank, synthetic data</text>')
-    on = {s["place"] for s in stops}
-    for n, (key, (label, x, y, w, h)) in enumerate(geo.items()):
-        st = [s for s in stops if s["place"] == key]
-        state = st[0]["state"] if st else ""
-        cls = "dist" + (" lit" if state == "built" else "") + (" found" if state == "foundation" else "") \
-            + (" planned" if state == "planned" else "") + ("" if key in on else " quiet")
-        inner = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14"/>'
-                 f'<text class="dl" x="{x + 14}" y="{y + 28}">{e(label)}</text>{_skyline(x, y, w, h, n)}')
-        if state == "planned":
-            cx, cy = x + w - 58, y + 40
-            inner += (f'<g class="crane"><path d="M{cx} {cy + 64} V{cy} H{cx + 46} M{cx} {cy + 10} L{cx + 14} {cy} M{cx + 38} {cy} V{cy + 26}"/>'
-                      f'<rect x="{cx + 32}" y="{cy + 26}" width="12" height="9" rx="1"/></g>')
-        if st:
-            s = st[0]
-            mx, my = x + w - 26, y + 26
-            if s["mark"]:
-                inner += f'<circle class="pin" cx="{mx}" cy="{my}" r="17"/><text class="pin-n" x="{mx}" y="{my + 6}">{e(s["mark"])}</text>'
-            if s.get("hook"):
-                inner += f'<text class="hook" x="{x + 14}" y="{y + (48 if narrow else 54)}">{e(s["hook"])}</text>'
-            if s.get("tag"):
-                tw = (12 + 7.2 * len(s["tag"])) if narrow else (16 + 10 * len(s["tag"]))
-                tx, ty = (x + 10, y + h - 38) if narrow else (x + 14, y + h - 44)
-                inner += (f'<rect class="tagbox" x="{tx}" y="{ty}" width="{tw}" height="{28 if narrow else 32}" rx="{14 if narrow else 16}"/>'
-                          f'<text class="tag" x="{tx + tw / 2}" y="{ty + (19 if narrow else 22)}">{e(s["tag"])}</text>')
-            parts.append(f'<a href="#{s["anchor"]}" class="{cls}" aria-label="{e(s["desc"])}">{inner}</a>')
+def _vignette(I: _Iso, kind: str, cx: float, cy: float, narrow: bool = False) -> str:
+    """Each district looks different and shows its problem happening."""
+    P, o = I.p, []
+    if kind == "data":       # an archive; files fly out to people who may not read them
+        o.append(I.box(cx - 1.2, cy - 1.0, 2.2, 2.0, 2.3, "b hot", rows=3))
+        sx, sy = P(cx + 1.0, cy - 0.4, 2.1)
+        ex, ey = P(cx + 2.9, cy - 0.2, 0.9)
+        for i in range(6):
+            t = (i + 0.5) / 6
+            x = sx + (ex - sx) * t
+            y = sy + (ey - sy) * t - (1 - (2 * t - 1) ** 2) * I.u * 1.4
+            o.append(f'<rect class="sheet" x="{x - I.u * 0.19:.1f}" y="{y - I.u * 0.25:.1f}" width="{I.u * 0.38:.1f}" height="{I.u * 0.5:.1f}" rx="2" transform="rotate({-24 + 48 * t:.0f} {x:.1f} {y:.1f})"/>')
+        o.append(I.person(cx + 2.8, cy - 0.1, "pp warn"))
+        o.append(I.person(cx + 3.3, cy - 0.6, "pp warn"))
+    elif kind == "modelrisk":  # a control tower with a GO sign on the roof
+        th = 3.0 if narrow else 4.6
+        o.append(I.box(cx - 0.9, cy - 0.9, 1.8, 1.8, th, "b hot", rows=4 if narrow else 6))
+        tx, ty = P(cx, cy, th)
+        u = I.u * (0.7 if narrow else 1.0)
+        o.append(f'<g class="bill"><line x1="{tx:.1f}" y1="{ty:.1f}" x2="{tx:.1f}" y2="{ty - u * 0.8:.1f}"/>'
+                 f'<rect x="{tx - u * 1.3:.1f}" y="{ty - u * 2.1:.1f}" width="{u * 2.6:.1f}" height="{u * 1.4:.1f}" rx="{u * 0.2:.1f}"/>'
+                 f'<text x="{tx:.1f}" y="{ty - u * 1.05:.1f}" font-size="{u * 0.9:.1f}">GO</text></g>')
+    elif kind == "ops":      # a payment dock; packets roll out through an open gate past an empty chair
+        o.append(I.box(cx - 1.4, cy - 1.3, 1.7, 2.4, 1.9, "b hot", rows=2))
+        o.append(I.box(cx + 0.3, cy - 0.1, 1.5, 0.12, 0.05, "belt"))
+        for i in range(5):
+            o.append(I.box(cx + 0.35 + i * 0.28, cy - 0.17, 0.2, 0.22, 0.24, "pk", z=0.05))
+        o.append(I.box(cx + 1.3, cy - 1.0, 0.1, 0.6, 0.9, "gate"))
+        gx, gy = P(cx + 1.0, cy + 0.9)
+        u = I.u
+        o.append(f'<path class="chair" d="M{gx - u * 0.2:.1f} {gy - u * 0.8:.1f} v{u * 0.55:.1f} h{u * 0.4:.1f} v{u * 0.3:.1f} M{gx - u * 0.2:.1f} {gy - u * 0.25:.1f} v{u * 0.3:.1f}"/>')
+    elif kind == "policy":   # the foundation: a slab, columns, and the outline of what will stand there
+        o.append(I.box(cx - 1.3, cy - 1.3, 2.6, 2.6, 0.2, "b fnd"))
+        for ax in (cx - 1.1, cx + 0.8):
+            for ay in (cy - 1.1, cy + 0.8):
+                o.append(I.box(ax, ay, 0.3, 0.3, 1.5, "b fnd", z=0.2))
+        top = [P(cx - 1.3, cy - 1.3, 3.2), P(cx + 1.3, cy - 1.3, 3.2), P(cx + 1.3, cy + 1.3, 3.2), P(cx - 1.3, cy + 1.3, 3.2)]
+        o.append(f'<polygon class="ghost" points="{I.pts(top)}"/>')
+        for (a, b) in ((cx + 1.3, cy - 1.3), (cx + 1.3, cy + 1.3), (cx - 1.3, cy + 1.3)):
+            x1, y1 = P(a, b, 0.2)
+            x2, y2 = P(a, b, 3.2)
+            o.append(f'<line class="ghost" x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"/>')
+    elif kind == "lending":  # an empty site and a crane
+        bx, by = P(cx - 0.6, cy + 0.6)
+        u = I.u
+        o.append(f'<g class="crane"><path d="M{bx:.1f} {by:.1f} V{by - u * 3.8:.1f} H{bx + u * 2.6:.1f} M{bx:.1f} {by - u * 3.2:.1f} L{bx + u * 0.6:.1f} {by - u * 3.8:.1f} M{bx + u * 2.1:.1f} {by - u * 3.8:.1f} V{by - u * 2.4:.1f}"/>'
+                 f'<rect x="{bx + u * 1.8:.1f}" y="{by - u * 2.4:.1f}" width="{u * 0.6:.1f}" height="{u * 0.45:.1f}" rx="2"/></g>')
+    return "".join(o)
+
+
+def _wrap(text: str, n: int) -> list[str]:
+    lines, cur = [], ""
+    for w in text.split():
+        if cur and len(cur) + 1 + len(w) > n:
+            lines.append(cur)
+            cur = w
         else:
-            parts.append(f'<g class="{cls}">{inner}</g>')
-    if not narrow:
-        parts.append('<text class="synth" x="970" y="86" text-anchor="end">Synthetic data · every number from a project&#8217;s own script</text>')
-    parts.append("</svg>")
-    return "".join(parts)
+            cur = (cur + " " + w).strip()
+    return lines + ([cur] if cur else [])
+
+
+def town_svg(stops: list[dict], narrow: bool = False) -> str:
+    """The bank as a small town. The route runs past every stop in tour order; the next district is a dashed site."""
+    sid = "n" if narrow else "w"
+    if narrow:
+        u, step, W = 20.0, 6.4, 390
+        I = _Iso(150, 70, u)
+        centers = [(1.5 + k * step, 1.5 + k * step) for k in range(len(stops))]
+    else:
+        u, step, W = 31.0, 4.3, 1280
+        I = _Iso(270, 120, u)
+        centers = [(1.5 + k * step, 9.0 - k * step) for k in range(len(stops))]
+    o = []
+    # fillers sit behind the stops (smaller x + y), faded, with their names
+    fill = []
+    for k, (key, h) in enumerate(FILLERS[:max(0, len(stops) - 1)]):
+        cx, cy = centers[k]
+        fx, fy = (cx - 1.6, cy + 2.9) if narrow else (cx + 0.3, cy - 3.6)
+        fill.append((fx, fy, key, h))
+    ground = []
+    for (cx, cy) in centers:
+        ground.append(I.plate(cx - 1.6, cy - 1.6, 3.2, 3.2, "lot"))
+    for (fx, fy, key, h) in fill:
+        ground.append(I.plate(fx - 1.2, fy - 1.2, 2.4, 2.4, "lot quiet"))
+    o.extend(ground)
+    names = []
+    for (fx, fy, key, h) in fill:
+        o.append(f'<g class="filler">{I.box(fx - 0.8, fy - 0.8, 1.6, 1.6, h, "b dim", rows=int(h * 1.4))}</g>')
+        a, b = I.p(fx - 0.8, fy - 0.8, h)
+        if not narrow:
+            names.append(f'<text class="fname" x="{a:.1f}" y="{b - 12:.1f}">{e(DISTRICTS[key])}</text>')
+    # the route: along the front and right edges of each lot, in tour order
+    pts = []
+    for k, (cx, cy) in enumerate(centers):
+        if narrow:
+            pts += [(cx + 1.6, cy - 1.6)]
+        else:
+            pts += [(cx - 1.0, cy + 1.9), (cx + 1.9, cy + 1.9), (cx + 1.9, cy - 1.0)]
+    built = [k for k, s in enumerate(stops) if s["state"] != "planned"]
+    per = 1 if narrow else 3
+    last = per * (built[-1] + 1) if built else 0
+    sp = [I.p(x, y) for x, y in pts]
+    o.append(f'<polyline class="route" points="{I.pts(sp[:last])}"/><polyline class="route-flow" points="{I.pts(sp[:last])}"/>')
+    if last < len(sp):
+        o.append(f'<polyline class="route next" points="{I.pts(sp[last - 1:])}"/>')
+    # districts, back to front
+    for k, s in enumerate(stops):
+        cx, cy = centers[k]
+        kind = "lending" if s["state"] == "planned" else s["place"]
+        cls = {"built": "stop-g lit", "foundation": "stop-g found", "planned": "stop-g plan"}[s["state"]]
+        inner = I.plate(cx - 1.6, cy - 1.6, 3.2, 3.2, "lot-ring") + _vignette(I, kind, cx, cy, narrow)
+        # pin on the front corner, label beside it
+        px, py = I.p(cx + 1.6, cy - 1.6) if narrow else I.p(cx + 1.6, cy + 1.6)
+        r = u * (0.62 if narrow else 0.52)
+        lab = ""
+        if s["mark"]:
+            lab += f'<circle class="pin" cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}"/><text class="pin-n" x="{px:.1f}" y="{py + r * 0.36:.1f}">{e(s["mark"])}</text>'
+        if narrow:
+            lx, ly = px + r + 13, py - 2
+            lines = _wrap(s["hook"], 14)
+            anchor = ""
+        else:
+            lx, ly = px, py + r + 22
+            lines = [s["hook"]]
+            anchor = ' text-anchor="middle"'
+        for j, ln in enumerate(lines):
+            lab += f'<text class="hook" x="{lx:.1f}" y="{ly + j * (17 if narrow else 20):.1f}"{anchor}>{e(ln)}</text>'
+        if s.get("tag"):
+            ty = ly + len(lines) * (17 if narrow else 20) - (4 if narrow else 2)
+            tw = (10 + 6.7 * len(s["tag"])) if narrow else (16 + 9.2 * len(s["tag"]))
+            th = 22 if narrow else 30
+            tx = lx - 2 if narrow else lx - tw / 2
+            lab += (f'<rect class="tagbox" x="{tx:.1f}" y="{ty:.1f}" width="{tw:.1f}" height="{th}" rx="{th / 2}"/>'
+                    f'<text class="tag" x="{tx + tw / 2:.1f}" y="{ty + th * 0.68:.1f}">{e(s["tag"])}</text>')
+        o.append(f'<a href="#{s["anchor"]}" class="{cls}" data-stop="{s["anchor"]}" aria-label="{e(s["desc"])}">{inner}{lab}</a>')
+    # crowd along the front edge
+    o.extend(names)
+    # fit the view to what was drawn
+    xs = [I.p(cx + dx, cy + dy)[0] for cx, cy in centers + [(f[0], f[1]) for f in fill] for dx, dy in ((-2, 2), (2, -2))]
+    if narrow:
+        y0, y1 = I.p(*centers[0])[1] - u * 6.6, I.p(*centers[-1])[1] + u * 2.4
+        vb = f"0 {y0:.0f} {W} {y1 - y0:.0f}"
+    else:
+        y0, y1 = I.p(*centers[-1])[1] - u * 7.0, I.p(*centers[0])[1] + u * 4.4
+        vb = f"{min(xs) - 90:.0f} {y0:.0f} {max(xs) - min(xs) + 180:.0f} {y1 - y0:.0f}"
+    head = (f'<svg class="town town-{sid}" viewBox="{vb}" aria-labelledby="town-t{sid} town-d{sid}">'
+            f'<title id="town-t{sid}">A fictional bank, drawn as a small town</title>'
+            f'<desc id="town-d{sid}">{e(" ".join(s["desc"] for s in stops))}</desc>')
+    return head + "".join(o) + "</svg>"
 
 
 def pipeline_svg(steps: list[dict]) -> str:
@@ -448,6 +561,15 @@ def pipeline_svg(steps: list[dict]) -> str:
                    + (f'<path class="arr" d="M{w / 2} {y + h + 3} v{gap - 8} m-6 -7 l6 7 l6 -7"/>' if i < len(steps) - 1 else ""))
     out.append("</svg>")
     return "".join(out)
+
+
+def flow_html(fl: dict, name: str) -> str:
+    """What should happen, where it breaks, what the project does about it: three steps, read left to right."""
+    if not fl:
+        return ""
+    return (f'<ol class="flow"><li class="fl-ok"><span class="fl-k">Should happen</span>{e(fl.get("should", ""))}</li>'
+            f'<li class="fl-bad"><span class="fl-k">Where it breaks</span>{e(fl.get("breaks", ""))}</li>'
+            f'<li class="fl-fix"><span class="fl-k">The fix</span>{e(fl.get("fix", ""))}</li></ol>')
 
 
 def front_html() -> str:
@@ -468,14 +590,14 @@ def front_html() -> str:
     for i, it in enumerate(items_l):
         st = stat_of(BY_ID[it["id"]], it.get("stat")) or {}
         stops.append({"place": it.get("place", "data"), "state": "built", "anchor": f"ep-{i + 1}", "mark": str(i + 1),
-                      "tag": f'{st.get("before", "")} → {st.get("after", "")}' if st else "", "hook": it.get("map_label", ""),
-                      "desc": f'Stop {i + 1}, {DISTRICTS[it.get("place", "data")][0]}: {it.get("capability", "")}.'})
+                      "tag": (f'{st.get("before", "")} → {st.get("after", "")}' + (f' {st["unit"]}' if st.get("unit") else "")) if st else "", "hook": it.get("map_label", ""),
+                      "desc": f'Stop {i + 1}, {DISTRICTS[it.get("place", "data")]}: {it.get("capability", "")}.'})
     if lab:
         stops.append({"place": lab.get("place", "policy"), "state": "foundation", "anchor": "lab", "mark": "F",
-                      "tag": lab.get("state", ""), "hook": lab.get("map_label", ""), "desc": f'The foundation, {DISTRICTS[lab.get("place", "policy")][0]}: {lab["name"]}, {lab["state"]}.'})
+                      "tag": lab.get("state", ""), "hook": lab.get("map_label", ""), "desc": f'The foundation, {DISTRICTS[lab.get("place", "policy")]}: {lab["name"]}, {lab["state"]}.'})
     if nxt_build:
         stops.append({"place": nxt_build.get("place", "lending"), "state": "planned", "anchor": "next", "mark": "",
-                      "tag": "", "hook": "being built", "desc": f'Next, {DISTRICTS[nxt_build.get("place", "lending")][0]}: {nxt_build.get("title", "")}, being built.'})
+                      "tag": "", "hook": "being built", "desc": f'Next, {DISTRICTS[nxt_build.get("place", "lending")]}: {nxt_build.get("title", "")}, being built.'})
 
     def episode(n: int, it: dict) -> str:
         p = BY_ID[it["id"]]
@@ -500,18 +622,14 @@ def front_html() -> str:
   <p class="small">Excerpt, as printed. Recorded {e(h.get("date", ""))} at commit {e(h.get("commit", ""))}, Python {e(h.get("python", ""))}, {e(h.get("seconds", ""))} s.
   <a href="../catalog/evidence/runs/{e(h["file"])}">Full output</a></p>
 </figure>"""
-        place = DISTRICTS[it.get("place", "data")][0]
+        place = DISTRICTS[it.get("place", "data")]
         return f"""<article class="stop" id="ep-{n}" aria-labelledby="ep-{n}-h">
   <div class="wrap stop-grid">
     <div class="stop-text">
       <p class="stop-k"><span class="stop-pin" aria-hidden="true">{n}</span> Stop {n} of {len(items_l)} · {e(place)}</p>
       <h3 class="stop-title" id="ep-{n}-h">{e(it.get("capability") or "")}</h3>
-      <p class="stop-process">{e(it.get("process") or "")}</p>
+      {flow_html(it.get("flow") or {}, p["short_name"])}
       <div class="chips">{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
-    </div>
-    {scene_html(p, st) if st else ""}
-  </div>
-  <div class="wrap">
     <details class="evidence" id="ev-{n}">
       <summary>Still open, the full story and the evidence</summary>
       <h4>Still open</h4>
@@ -528,6 +646,8 @@ def front_html() -> str:
       <p class="plain">{e(plain(p))}{(" " + e("; ".join(bits)).capitalize() + ".") if bits else ""}</p>
       <p><a href="p/{e(p["slug"])}.html">Read the full {e(p["short_name"])} page</a></p>
     </details>
+    </div>
+    {scene_html(p, st) if st else ""}
   </div>
 </article>"""
 
@@ -539,7 +659,7 @@ def front_html() -> str:
 <section id="lab" aria-labelledby="lab-h" class="stop foundation">
   <div class="wrap stop-grid">
   <div>
-    <p class="stop-k"><span class="stop-pin" aria-hidden="true">F</span> The foundation · {e(DISTRICTS[lab.get("place", "policy")][0])}</p>
+    <p class="stop-k"><span class="stop-pin" aria-hidden="true">F</span> The foundation · {e(DISTRICTS[lab.get("place", "policy")])}</p>
     <h2 id="lab-h" class="stop-title">In progress: engineering lab</h2>
     <p class="lab-name">{e(lab["name"])}</p>
     <p class="stop-process">{e(lab["purpose"])}</p>
@@ -567,7 +687,7 @@ def front_html() -> str:
 <section id="next" aria-labelledby="next-h" class="stop next">
   <div class="wrap stop-grid">
   <div>
-    <p class="stop-k"><span class="stop-pin planned" aria-hidden="true"></span> Next · {e(DISTRICTS[nxt_build.get("place", "lending")][0])}</p>
+    <p class="stop-k"><span class="stop-pin planned" aria-hidden="true"></span> Next · {e(DISTRICTS[nxt_build.get("place", "lending")])}</p>
     <h2 id="next-h" class="stop-title">{e(nxt_build.get("title") or "")}</h2>
     <p class="stop-process">{e(nxt_build.get("text") or "")}</p>
   </div>
@@ -582,27 +702,32 @@ def front_html() -> str:
                     else '<span class="t t-part"></span>' for q in order)
     body = f"""
 <section class="hero" aria-labelledby="hero-h">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <h1 id="hero-h">Enterprise AI: product judgment, engineering discipline, and evidence.</h1>
-      <p class="lede">I build and evaluate AI workflow prototypes, documenting the architecture, trade-offs, test results, and limitations.</p>
-      {f'<p class="opening">{e(fp["opening"].format(projects=C["projects"]))}</p>' if fp.get("opening") else ""}
-      <p class="actions"><a class="btn" href="#ep-1">Start the tour</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
-    </div>
-    <figure class="land-fig">
-      {landscape_svg(stops)}{landscape_svg(stops, narrow=True)}
-      <figcaption><ul class="lgl"><li><span class="lg lit"></span> Built; its counts come from its own script</li><li><span class="lg found"></span> The foundation: real models, evaluation incomplete</li><li><span class="lg plan"></span> Being built</li></ul>
-      A fictional bank. Every stop runs on synthetic data{"; no AI model runs in the numbered stops" if all(BY_ID[i["id"]]["inference"] in ("none", "fixture") for i in items_l) else ""}.</figcaption>
-    </figure>
+  <div class="wrap hero-top">
+    <h1 id="hero-h">Enterprise AI: product judgment, engineering discipline, and evidence.</h1>
+    <p class="lede">I build and evaluate AI workflow prototypes, documenting the architecture, trade-offs, test results, and limitations.</p>
+  </div>
+  <figure class="town-fig">
+    {town_svg(stops)}{town_svg(stops, narrow=True)}
+    <figcaption class="wrap">A fictional bank on synthetic data · each count from the project's own script{" · no AI model runs in the numbered stops" if all(BY_ID[i["id"]]["inference"] in ("none", "fixture") for i in items_l) else ""}</figcaption>
+  </figure>
+  <div class="wrap hero-bottom">
+    {f'<p class="opening">{e(fp["opening"].format(projects=C["projects"]))}</p>' if fp.get("opening") else ""}
+    <p class="actions"><a class="btn" href="#ep-1">Start the tour</a><a class="btn ghost" href="catalog.html">Explore all projects</a></p>
   </div>
 </section>
 
+<div class="tour-wrap">
+<aside class="tour-map" aria-hidden="true">{town_svg(stops, narrow=True).replace('id="town-', 'id="mini-').replace('town-tn town-dn', 'mini-tn mini-dn').replace('class="town town-n"', 'class="town town-mini"')}</aside>
+<div class="tour-main">
+<nav class="tour-bar" aria-label="Tour stops">{"".join(f'<a href="#{x["anchor"]}" data-stop="{x["anchor"]}" class="tb-{x["state"]}">{e(x["mark"] or "Next")}</a>' for x in stops)}</nav>
 <section id="selected" aria-labelledby="sel-h" class="tour">
   <div class="wrap"><h2 id="sel-h" class="tour-h">The tour: where AI breaks inside a bank, stop by stop</h2></div>
   {episodes}
 </section>
 {lab_html}
 {next_html}
+</div>
+</div>
 
 <section aria-labelledby="all-h" class="library">
   <div class="wrap lib-grid">
