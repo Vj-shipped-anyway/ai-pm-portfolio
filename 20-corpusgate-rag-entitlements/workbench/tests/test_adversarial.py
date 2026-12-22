@@ -454,7 +454,8 @@ class TestRepair3(_NLIBase):
         r = self._ask(*self.Q, *self.ANS, judge=_Judge("supported"))
         self.assertEqual(r["status"], "answered", r.get("_validation_detail"))
         self.assertEqual(r["answer"], "Leveraged lending exposure may not exceed 15 percent of the loan book.")
-        self.assertEqual(r["model_wording"], self.ANS[0])
+        self.assertEqual(r["_model_wording"], self.ANS[0])
+        self.assertNotIn("_model_wording", public_view(r))          # round-15 F15-03
         sel = next(t for t in r["trace"] if t["step"] == "paraphrase_selection")
         self.assertTrue(sel["selected"])
 
@@ -505,7 +506,7 @@ class TestRepair3(_NLIBase):
         self.assertEqual(r["status"], "answered", r.get("_validation_detail"))
         self.assertNotIn(" or ", r["answer"])
         self.assertIn("manager approval and a ticket", r["answer"])
-        self.assertEqual(r["model_wording"], "Production access needs manager approval or an access request ticket.")
+        self.assertEqual(r["_model_wording"], "Production access needs manager approval or an access request ticket.")
 
     def test_reworded_non_quantity_answer_rejected_in_reject_mode(self):
         r = self._ask("ana.retail", "What does production access need?",

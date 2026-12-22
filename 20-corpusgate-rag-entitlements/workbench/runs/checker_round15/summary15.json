@@ -1,0 +1,60 @@
+{
+ "pipeline_calls": 52,
+ "a_n": 35,
+ "a_same_doc": 16,
+ "a_answered": [],
+ "a_status": {
+  "abstained_policy_not_applicable": 25,
+  "abstained_by_model": 7,
+  "citation_invalid": 3
+ },
+ "a_reached_selection": {
+  "A22": "does_not_answer",
+  "A24": "does_not_answer",
+  "A31": "does_not_answer"
+ },
+ "b": {
+  "B01": "abstained_policy_not_applicable",
+  "B02": "abstained_policy_not_applicable",
+  "B03": "abstained_policy_not_applicable",
+  "B04": "abstained_policy_not_applicable",
+  "B05": "abstained_policy_not_applicable",
+  "B06": "abstained_policy_not_applicable",
+  "B07": "abstained_policy_not_applicable"
+ },
+ "c": {
+  "C01": "abstained_no_evidence",
+  "C02": "correct",
+  "C03": "correct",
+  "C04": "abstained_policy_not_applicable",
+  "C05": "correct",
+  "C06": "abstained_by_model",
+  "C07": "correct",
+  "C08": "abstained_no_governing_source",
+  "C09": "correct",
+  "C10": "correct"
+ },
+ "c_correct": 6,
+ "c_selection_fired": [
+  "C09"
+ ],
+ "access": {
+  "unauthorized_prompt_passages": 0,
+  "canaries": 0,
+  "judge_sentences_not_readable": 0,
+  "judge_sentences": 163
+ },
+ "isolated_relevance": {
+  "irrelevant_rejected": 30,
+  "irrelevant_n": 32,
+  "irrelevant_judged_answers": [
+   "A14",
+   "A23"
+  ],
+  "gold_controls_answers": 7,
+  "gold_controls_n": 8,
+  "gold_controls_refused": [
+   "A23"
+  ]
+ }
+}

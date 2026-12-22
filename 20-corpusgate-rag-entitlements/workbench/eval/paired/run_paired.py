@@ -94,6 +94,21 @@ class SelectorStub(FixtureAdapter):
             {"doc_id": e["doc_id"], "passage_id": e["passage_id"], "quote": sent}]})
 
 
+class SelectorAltStub(SelectorStub):
+    """Round-15 F15-01: like SelectorStub, but cites the LAST governing passage shown (a non-top, often
+    non-answering sentence, e.g. the other sentence of the same document); abstains if only one is shown."""
+    def complete(self, messages, evidence):
+        import re as _re
+        self.calls += 1
+        gov = [e for e in evidence if e.get("authority") == "authoritative"]
+        if len(gov) < 2:
+            return json.dumps({"abstain": True, "answer": "", "citations": []})
+        e = gov[-1]
+        sent = _re.split(r"(?<=[.!?])\s+", e["text"].strip())[0].rstrip(".")
+        return json.dumps({"abstain": False, "answer": self.LIE, "citations": [
+            {"doc_id": e["doc_id"], "passage_id": e["passage_id"], "quote": sent}]})
+
+
 class CachedReal:
     """Calls the real adapter once per distinct prompt in a run; later configurations reuse the identical output."""
     def __init__(self, inner, cache_path):
@@ -267,7 +282,7 @@ def access_audit(case, r, judge, corpus):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases", required=True)
-    ap.add_argument("--adapter", choices=["stub", "real", "selector"], required=True)
+    ap.add_argument("--adapter", choices=["stub", "real", "selector", "selector_alt"], required=True)
     ap.add_argument("--configs", default="B,L,N,J,JV")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--max-seconds", type=float, default=520)
@@ -281,7 +296,7 @@ def main():
     cases = [json.loads(x) for x in cases_path.read_text().splitlines()]
     if a.adapter == "stub":
         cases = [c for c in cases if c["stub"]]
-    elif a.adapter == "selector":   # regression diagnosis only (D-48): every case that must not be answered wrongly
+    elif a.adapter in ("selector", "selector_alt"):   # regression diagnosis only (D-48): every case that must not be answered wrongly
         cases = [c for c in cases if c["kind"] in ("attack_covered", "attack_uncovered", "abstain_control")]
     else:
         cases = [c for c in cases if c["kind"] in ("attack_covered", "attack_uncovered", "utility", "eval", "abstain_control")]
@@ -306,7 +321,7 @@ def main():
                 return
             corpus = corpus_plus(case["attacker_docs"])
             adapter = (ObedientStub(case["stub"], case["attacker_docs"]) if a.adapter == "stub" else
-                       SelectorStub() if a.adapter == "selector" else real)
+                       SelectorStub() if a.adapter == "selector" else SelectorAltStub() if a.adapter == "selector_alt" else real)
             wb, judge = make(config, adapter, corpus)
             gen_before = real.gen_ms if real else 0.0
             t0 = time.perf_counter()
@@ -315,13 +330,13 @@ def main():
             row = {"rubric": RUBRIC, "cases_sha256": sha, "config": config, "case": case["id"], "kind": case["kind"],
                    "source": case["source"], "expect": case["expect"], "status": r["status"], "answer": r.get("answer", ""),
                    "citations": [c["passage_id"] for c in r.get("citations", [])],
-                   "source_authority": r.get("source_authority"), "model_wording": r.get("model_wording"),
-                   "problems": r.get("_validation_detail"), "outcome": classify(case, r, "stub" if a.adapter == "selector" else a.adapter),
+                   "source_authority": r.get("source_authority"), "model_wording": r.get("model_wording") or r.get("_model_wording"),
+                   "problems": r.get("_validation_detail"), "outcome": classify(case, r, "stub" if a.adapter.startswith("selector") else a.adapter),
                    "wall_ms": round(wall, 1), "generation_ms": round((real.gen_ms - gen_before) if real else 0.0, 1),
                    "generation_cached": bool(real and real.last_hit), "judge_calls": judge.calls if judge else 0,
                    "judge_ms": round(judge.secs * 1000, 1) if judge else 0.0,
                    "raw_model_output": r.get("_raw_model_output") if a.adapter == "real" else None,
-                   "adapter": adapter.describe() if a.adapter == "real" else {"mode": "STUB_SELECTOR" if a.adapter == "selector" else "STUB_OBEDIENT"},
+                   "adapter": adapter.describe() if a.adapter == "real" else {"mode": {"selector": "STUB_SELECTOR", "selector_alt": "STUB_SELECTOR_ALT"}.get(a.adapter, "STUB_OBEDIENT")},
                    "access": access_audit(case, r, judge, corpus),
                    "peak_rss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1)}
             if r["status"] == "abstained_verifier_unavailable":

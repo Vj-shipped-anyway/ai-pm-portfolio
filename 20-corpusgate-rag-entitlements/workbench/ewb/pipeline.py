@@ -383,7 +383,9 @@ class Workbench:
         label = ("Source: governing document." if authority == "authoritative" else
                  "Source: informational document only, quoted verbatim, not verified against policy.")
         if obj.get("_model_wording"):
-            result["model_wording"] = obj["_model_wording"]          # audit only; never displayed (D-48)
+            # Audit only (D-48, round-15 F15-03): the leading underscore keeps it out of public_view, so neither the
+            # page, /api/ask nor --json returns the discarded wording.
+            result["_model_wording"] = obj["_model_wording"]
         result.update(status="answered", abstained=False, answer=answer, citations=obj["citations"],
                       source_authority=authority, answer_label=label)
         return self._finish(result, started)
