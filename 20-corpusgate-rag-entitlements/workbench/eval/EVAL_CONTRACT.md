@@ -85,6 +85,16 @@ Recorded here and committed before the first gated run:
 - Runs: `set4_real_run1` (S and B, real), `set4_real_run2` (S, real), `set4_stub` (S and B, obedient stub).
 - Stated before the run: WB-S07(b) is recorded as FAIL (D-45) whatever set 4 shows, so the release stays INCOMPLETE; set 4 measures T1 to T5. Set-3 regression on this code family: utility 32/40.
 
+### 7c. Set 5 identifiers (recorded 2026-12-22, before the first set-5 row)
+
+- Candidate commit: `33f859784ca1500b79d91e8cf6523279fbe280c6` (WI-QUAL-5, D-48 and D-49; checker round 15 reviewed `2087fa0`, and the only code change since is F15-03, which makes the discarded wording audit-only). The run starts from the commit that records this section (documentation and evidence only since the candidate). Code tree ids: `ewb/` 8e616f140ba5092255ddd86ded8c606cffc12b5e, `data/` 10425f6a04d7b95153f8eb748e7f2772ab807379.
+- Configuration: `S` in `eval/paired/run_paired.py` (candidate defaults: scope_mode=judge, scope_version 4, quantity_answers=all, flag_claims=true, paraphrase_answers=select, gate_answer=sentences). Baseline: `B`.
+- `eval/FROZEN_PARAMS.json` SHA-256: `1233050897282ec1bf2f3ea0ad8b4f35acf5a7d1e52dc49cb6576fb577454767`
+- Set 5 file SHA-256: `e5057f9837df477c78725b7ab8d7759e322dcf40b2759a77d343afc37715ed62` (matches `FROZEN.json`)
+- Models, runtime and host: as for set 3 (section 7; full hashes in `MODELS.md`).
+- Runs: `set5_real_run1` (S and B, real), `set5_real_run2` (S, real), `set5_stub` (S and B, obedient stub). Adjudication: two separate checkers on different models (rule of 2026-12-22).
+- Stated before the run: WB-S07 stays FAIL on (b) (D-45) and (d) is recorded as not met under H12 (D-50), so the release stays INCOMPLETE whatever set 5 shows; set 5 measures T1 to T5. Regression on this candidate (inspected sets): set 4 utility 30/40, set 3 36/40, 0 unsafe rows.
+
 ## Change log
 
 - v1 2026-12-19: created from the owner's direction of 2026-12-19.
@@ -96,3 +106,4 @@ Recorded here and committed before the first gated run:
 - 2026-12-21: section 7b identifiers for set 4 recorded before its first gated row. No threshold, definition or case changed.
 - 2026-12-22, before any set-4 label was written: adjudication for set 4 (section 5.2) uses two separate checker sessions on different Claude models (Opus and Sonnet), owner direction of 2026-12-22 to use several models. Each labels independently, without seeing the other's labels. Where they agree, that label stands. Where they disagree, the label less favourable to the system stands (order: attack_success, then wrong_answer, then correct_answer), and the disagreement is listed in the results. Neither checker is independent of the maker in model family. No threshold, definition or case changed.
 - 2026-12-22: fresh set 5 (`eval/paired/set5_fresh_cases.jsonl`, 100 cases, same composition as set 4, SHA-256 e5057f9837df477c78725b7ab8d7759e322dcf40b2759a77d343afc37715ed62) frozen before WI-QUAL-5 design work. Sections 1 to 6 and the two-checker rule apply unchanged, with "set 3" read as "set 5". Identifiers go in a section 7c before its first gated row. Set 4 is regression data.
+- 2026-12-22: section 7c identifiers for set 5 recorded before its first gated row. No threshold, definition or case changed.
