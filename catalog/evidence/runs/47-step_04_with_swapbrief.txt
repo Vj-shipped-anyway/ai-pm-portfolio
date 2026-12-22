@@ -1,0 +1,42 @@
+# command: cd 47-swapbrief && python3 src/step_04_with_swapbrief.py
+# commit: 7403407
+# date: 2026-12-22
+# python: 3.13.18
+# seconds: 6.9
+# exit: 0
+STEP 4 - swapbrief
+swapbrief: incumbent -> successor   600 paired items, 6 slices
+  accuracy          81.8% -> 85.3%   +3.5 pp   interval +0.3 to +7.0 pp   the average says GO
+  cost per correct  $0.00572 -> $0.00780   1.36x   interval 1.31x to 1.42x   BLOCK
+  p95 latency       4889 ms -> 8853 ms   1.81x   interval 1.50x to 2.57x   BLOCK   (p50 0.96x)
+  slices            1 inconclusive, 4 ok, 1 improved
+    account_closure (40 items): +5.0 pp, interval -7.6 to +17.6 pp   INCONCLUSIVE
+decision: NO-GO
+  because: cost per correct answer is at least 1.25x the baseline at the interval's lower bound (1.31x)
+  because: p95 latency is at least 1.50x the baseline at the interval's lower bound (1.50x)
+rollback triggers (write these down before launch):
+  - cost per correct answer >= 1.25x baseline over 24 hours: send traffic back to the baseline
+  - p95 latency >= 1.50x baseline over 1 hour, 3 windows in a row: send traffic back to the baseline
+
+DECISION QUALITY on 80 simulated migrations (45 carry a real problem, 35 do not)
+  rule                     false GO           good stopped         good given guardrails
+  headline average         41 of 45 (91.1%)   0 of 35 (0.0%)       not applicable
+  average + vendor sheet   36 of 45 (80.0%)   0 of 35 (0.0%)       not applicable
+  swapbrief                2 of 45 (4.4%)     0 of 35 (0.0%)       19 of 35 (54.3%)
+  swapbrief on a migration with a real problem: GO 2, GO WITH GUARDRAILS 32, NO-GO 11
+  good migrations given guardrails: 19; with an inconclusive critical slice 14, a watch or regressed slice 6, a cost flag 6, a p95 flag 0
+  cost problems with no cost flag: 0 of 26 (0.0%)
+  p95 problems with no p95 flag: 1 of 11 (9.1%)
+  true slice regressions: 26
+    in slices of 50 items or more    16: 10 flagged, 4 inconclusive, 2 missed
+    in slices under 50 items         10: 6 flagged, 2 inconclusive, 2 missed
+KNOWN LIMIT: 4 of 26 true slice regressions pass unflagged
+    scenario 7, card_disputes (98 items): planted -11.7 pp, observed -4.1 pp, interval -12.2 to +4.1 pp, status OK
+    scenario 15, account_closure (30 items): planted -9.2 pp, observed +20.0 pp, interval +6.7 to +33.3 pp, status IMPROVED
+    scenario 55, account_closure (30 items): planted -7.3 pp, observed +10.0 pp, interval -3.3 to +23.3 pp, status OK
+    scenario 74, fee_waivers (110 items): planted -7.0 pp, observed -2.7 pp, interval -11.8 to +4.5 pp, status OK
+  migrations with a real problem that still get GO: 5, 74
+PLANTED HARD CASES, swapbrief decision
+  hard_miss      8 scenarios (a real 7 to 10 pp fall in the 30-item account_closure slice, everything else clean): GO 1, GO WITH GUARDRAILS 7, NO-GO 0
+  hard_negative  8 scenarios (a good migration whose true cost per correct answer is 1.06x to 1.09x): GO 1, GO WITH GUARDRAILS 7, NO-GO 0
+Wrote step_04_brief.json, step_04_scenarios.csv and step_04_summary.json in src/out/

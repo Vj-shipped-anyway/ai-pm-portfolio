@@ -34,6 +34,10 @@ Rebuild everything:
 python3 tools/build_catalog.py && python3 tools/build_explorer.py && python3 tools/validate_catalog.py
 ```
 
+The front page's "Run it yourself" excerpts come from `catalog/evidence/runs/`, written by
+`python3 tools/record_runs.py` (about 20 seconds). Re-record after changing a selected project's code;
+the excerpt is cut from the recorded output by the `run` entry (`from`, `lines`) in `_featured_path`.
+
 Expected last line, on this branch: `77 projects, 0 problem(s)`. The manifest is byte-identical
 on Python 3.9, 3.12 and 3.13.
 
@@ -111,7 +115,7 @@ fails the pull request.
 | counts | a headline count disagrees with a recount of the entries |
 | evidence | a "verified" or "partially tested" label has no ok line in the recorded check log |
 | inference | a stand-in model mention has no reviewed label; a fixture or model label has no evidence text; "real model" has no run record; a model client in code is not yet classified |
-| featured | the selected work names an unknown project or result, or its prose contains a hand-typed count |
+| featured | the selected work names an unknown project or result, its prose contains a hand-typed count, or a run excerpt has no recorded run that exited 0 |
 | lab | the in-progress section has no date or source, or claims readiness without saying it is incomplete |
 | fresh | the committed manifest differs from a fresh build |
 | site | a project has no page, or a local link or image on the site is broken |

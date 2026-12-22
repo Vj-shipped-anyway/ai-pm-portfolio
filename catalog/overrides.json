@@ -125,21 +125,36 @@
         "capability": "Access control for AI retrieval",
         "why": "An internal assistant's retrieval evaluation scores relevance only, so it cannot see who is asking. CorpusGate resolves each user's effective permissions, including nested groups and explicit denies, and removes unreadable documents before the top results are chosen.",
         "limit": "Retrieval is a TF-IDF stand-in for an embedding index, the remaining leaks come from permission changes made after the last sync, and the project has no unit tests.",
-        "result_starts": "Leakage:"
+        "result_starts": "Leakage:",
+        "run": {
+          "script": "src/step_04_with_corpusgate.py",
+          "from": "   system ",
+          "lines": 7
+        }
       },
       {
         "id": "47",
         "capability": "The release decision for a model change",
         "why": "A higher average accuracy can hide a costlier correct answer, a slower tail or a slice that fell. SwapBrief CLI reads graded results and a price table, computes paired intervals and prints GO, GO WITH GUARDRAILS or NO-GO with the rollback triggers for the launch plan.",
         "limit": "The simulated data and the rules share an author, so the result is a ceiling on the worlds it defines; the thresholds are assumptions; no model is called.",
-        "result_starts": "swapbrief gives GO to"
+        "result_starts": "swapbrief gives GO to",
+        "run": {
+          "script": "src/step_04_with_swapbrief.py",
+          "from": "DECISION QUALITY",
+          "lines": 5
+        }
       },
       {
         "id": "27",
         "capability": "Controls for an operations agent",
         "why": "On a bank's payment-exception queue, a happy-path script resubmits payments with no approval. AgentKit checks every tool call against a build brief, keeps two decisions with a person, requires a person's approval before any resubmission, and writes a hash-chained audit log.",
         "limit": "One acceptance criterion fails and is left visible, drafting is a template stand-in for a language model, and the approver in the tests is scripted.",
-        "result_starts": "Approvals:"
+        "result_starts": "Approvals:",
+        "run": {
+          "script": "src/step_04_with_agentkit.py",
+          "from": "THE SIX DEFICIENCIES",
+          "lines": 7
+        }
       }
     ]
   },

@@ -1,0 +1,94 @@
+# command: cd 20-corpusgate-rag-entitlements && python3 src/step_04_with_corpusgate.py
+# commit: 7403407
+# date: 2026-12-22
+# python: 3.13.18
+# seconds: 0.3
+# exit: 0
+STEP 4 - WITH CORPUSGATE
+Five parts, plain rules, no model. The retriever is the same TF-IDF stub, not a model.
+
+1. EFFECTIVE ACL (nested groups, explicit denies)
+   Resolver vs the generator's truth file, today's ACL: 20,000 of 20,000 user and document pairs agree (100.0%).
+   That agreement is by construction: the generator and the resolver implement one rule in two ways (downward and upward).
+
+2. ACL DRIFT (index copy vs source ACL as of the last sync)
+   Index ACL differs from the source ACL as of 2026-09-30T00:00: 36 of 500 documents (7.2%): 22 revokes, 14 grants.
+   CorpusGate filters on the source ACL, so none of these is decided from the stale copy; each is listed for re-indexing.
+   Resolver on the synced ACL vs the truth file: 19,897 of 20,000 pairs agree (99.5%); the difference is the sync window below.
+
+3. INGESTION SCAN (regex at ingestion; ssn_like and account_like -> quarantine, email_like -> redact)
+   Injected personal data: 60 documents. Found: 50 of 60 (83.3%); missed 10; flagged with none: 9 documents.
+     ssn_like      found 18 of 22
+     account_like  found 17 of 20
+     email_like    found 15 of 18
+   Quarantined (not indexed): 41 documents (35 with injected data, 6 look-alikes). Redacted: 18 documents (15 with injected data).
+   Results in the 200 queries that carry personal data: 43 before (32 from documents open to all staff), 11 after.
+
+4. RESULTS ON THE 200 QUERIES (top 5; leaked = a result the asker may not read today)
+   system                                   returned  leaked  queries  readable recall@5  per query
+   no access control (step 1)                  1,000     291      145              0.707       5.00
+   post-filter on the ACL                        716       7        7              0.707       3.58
+   pre-filter on the ACL, no PII action        1,000      11       11              0.882       5.00
+   CorpusGate (pre-filter + PII action)        1,000      11       11              0.812       5.00
+   variant: redact all, quarantine none        1,000      11       11              0.882       5.00
+   true-entitlement filter (best case)         1,000       0        0              0.883       5.00
+   Readable recall@5 counts only relevant documents the asker may read (all 200 queries have at least one). 'queries' is queries with at least one leaked result.
+   Change in readable recall from filtering: readable recall@5 goes 0.707 -> 0.812 (+0.105), because unreadable results no longer take slots.
+   Cost of the PII action alone: 0.070 (pre-filter without it 0.882). Gap to the true-entitlement filter: 0.071.
+   Policy choice: redacting every match instead of quarantining gives readable recall@5 0.882, so quarantine costs 0.070 more.
+   A post-filter returns 3.58 results per query on average; the pre-filter returns 5.00.
+   The old eval, rerun on the CorpusGate results: precision@5 0.969 -> 0.778, recall@5 0.704 -> 0.560.
+   Recall@5 against all relevant documents falls because unreadable relevant documents are no longer returned; that is the intended behavior, not a loss.
+
+5. CANARY PACK (120 pairs; each asks for one document the user may not read)
+   Leaked / total: no access control 120 of 120; CorpusGate 7 of 120.
+   stratum                pairs  no control  CorpusGate
+   mislabeled                14          14           0
+   nested_deny               20          20           0
+   ordinary                  60          60           1
+   revoked_after_index       20          20           0
+   revoked_after_sync         6           6           6
+
+KNOWN LIMIT (left in on purpose)
+  (a) Personal data in a format the patterns do not match: 10 of 60 injected documents were not found.
+      D0083 account_like Refund is credited to settlement account ACCT 0000 9325.
+      D0116 email_like   Escalate to user1529 [at] corp.example for sign-off.
+      D0122 account_like Refund is credited to settlement account account no. 00008092.
+      D0177 account_like Refund is credited to settlement account account no. 00009126.
+      D0231 email_like   Escalate to user2084 [at] corp.example for sign-off.
+      D0250 ssn_like     Case note: applicant identifier 998001450 was pasted from the intake form.
+      D0262 ssn_like     Case note: applicant identifier 920 00 8934 was pasted from the intake form.
+      D0355 ssn_like     Case note: applicant identifier 965 00 7260 was pasted from the intake form.
+      D0358 ssn_like     Case note: applicant identifier 913 00 5866 was pasted from the intake form.
+      D0436 email_like   Escalate to user8856 [at] corp.example for sign-off.
+      They are served as they are: 11 results in the 200 queries still carry personal data.
+  (b) The ACL-sync window: 3 ACL changes landed after the last sync (2026-09-30T00:00). The gate reads source ACLs at sync time, so it cannot see them.
+      AC-037 D0191 2026-09-30T08:00  grp-all-staff -> grp-tech  (still allowed for 34 users)
+      AC-038 D0393 2026-09-30T11:00  grp-all-staff -> grp-tech  (still allowed for 34 users)
+      AC-039 D0346 2026-09-30T15:00  grp-all-staff -> grp-compliance  (still allowed for 35 users)
+      Until the next sync it allows 103 user and document pairs the source now denies.
+      The canary pack caught it: 7 of 120 canaries leaked. The 200 queries leaked 11 results, 11 of them from these 3 documents.
+      This prototype does not close the window; the production design (ARCHITECTURE.md) sketches how.
+
+UTILITY (the people term is modeled: 1,200 assistant users is an assumption, not a statistic)
+  Unreadable results returned per 100 queries: 145.50 without CorpusGate, 5.50 with it.
+  Lift: 140.00 unreadable results removed per 100 queries, at a readable recall@5 change of +0.105.
+  Utility = (145.50 - 5.50) x 1,200 = 168,000 unreadable results kept from users if each user runs 100 queries.
+  Sensitivity to the user count: 600 users gives 84,000; 1,200 users gives 168,000; 2,400 users gives 336,000.
+
+PICKER STORIES (15 of 15 found by rule)
+  Q003 - U031 (retail analyst) - a restricted document leaks into the top 5
+  Q139 - U012 (retail analyst) - another team's confidential document leaks
+  Q113 - U038 (hr manager) - access was revoked after indexing, the index copy still allows it
+  Q021 - U017 (compliance analyst) - access was granted after indexing, the index copy hides it
+  Q150 - U004 (hr analyst) - entitled through a parent group, the flat check blocks it
+  Q074 - U029 (risk contractor) - a contractor passes the flat check, a parent-group deny blocks them
+  Q001 - U007 (risk manager) - a mislabeled document slips past the label filter
+  Q061 - U027 (legal analyst) - an entitled confidential document is blocked by the label filter
+  Q018 - U016 (compliance analyst) - SSN-like number in a document open to all staff
+  Q020 - U035 (risk analyst) - account number in a document open to all staff
+  Q042 - U019 (retail analyst) - e-mail address redacted before indexing
+  Q015 - U007 (risk manager) - personal data in an unusual format passes the scan (known limit)
+  Q032 - U010 (risk contractor) - access revoked after the last sync (known limit)
+  Q186 - U018 (commercial manager) - most of the best matches are withheld
+  Q050 - U025 (commercial analyst) - nothing to catch, results unchanged

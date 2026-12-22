@@ -32,6 +32,7 @@
   <h3><a href="p/20-corpusgate-rag-entitlements.html"><span class="pid">20</span> CorpusGate</a></h3>
   <p>An internal assistant&#x27;s retrieval evaluation scores relevance only, so it cannot see who is asking. CorpusGate resolves each user&#x27;s effective permissions, including nested groups and explicit denies, and removes unreadable documents before the top results are chosen.</p>
   <p class="f-result"><span class="ev-tag ev-measured">Measured</span> Leakage: 291 of 1,000 results before, 11 after (step_04). All 11 come from 3 ACL changes made after the last sync (the known limit).</p>
+  <p class="f-run"><a href="#run-20">See the command and its output</a></p>
   <p class="f-limit"><strong>Limits:</strong> Retrieval is a TF-IDF stand-in for an embedding index, the remaining leaks come from permission changes made after the last sync, and the project has no unit tests.</p>
   <div class="chips"><span class="chip tone-mid" title="tools/check_repo.py passed the checks that apply to it (each page lists them); the project has no unit tests"><span class="chip-k">Verification</span> partially tested</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
   <p class="plain">Its repository checks pass on synthetic data; it has no unit tests. Not tested with real users or in production. No AI model runs: a stand-in (stored, hand-written or rule-based output) fills the step a model would do. Named as a source by 1 other project.</p>
@@ -41,6 +42,7 @@
   <h3><a href="p/47-swapbrief.html"><span class="pid">47</span> SwapBrief CLI</a></h3>
   <p>A higher average accuracy can hide a costlier correct answer, a slower tail or a slice that fell. SwapBrief CLI reads graded results and a price table, computes paired intervals and prints GO, GO WITH GUARDRAILS or NO-GO with the rollback triggers for the launch plan.</p>
   <p class="f-result"><span class="ev-tag ev-measured">Measured</span> swapbrief gives GO to 2 of 45 migrations with a real problem (4.4%). 0 of 26 cost problems lack a cost flag and 1 of 11 p95 problems lacks a p95 flag (step_04_with_swapbrief.py).</p>
+  <p class="f-run"><a href="#run-47">See the command and its output</a></p>
   <p class="f-limit"><strong>Limits:</strong> The simulated data and the rules share an author, so the result is a ceiling on the worlds it defines; the thresholds are assumptions; no model is called.</p>
   <div class="chips"><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-neutral" title="No model is called, and no step of the project&#x27;s own workflow is filled with stand-in model output (synthetic records of model results may be its input data)"><span class="chip-k">Inference</span> none</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
   <p class="plain">Its repository checks and unit tests pass on synthetic data. Not tested with real users or in production. No AI model runs, and none is simulated. 51 unit tests.</p>
@@ -50,6 +52,7 @@
   <h3><a href="p/27-agentkit-reference-agent-and-playbook.html"><span class="pid">27</span> AgentKit</a></h3>
   <p>On a bank&#x27;s payment-exception queue, a happy-path script resubmits payments with no approval. AgentKit checks every tool call against a build brief, keeps two decisions with a person, requires a person&#x27;s approval before any resubmission, and writes a hash-chained audit log.</p>
   <p class="f-result"><span class="ev-tag ev-measured">Measured</span> Approvals: 0 resubmissions without a person&#x27;s approval; 1,164 unapproved attempts blocked in the enforcement run (step_04; the approver is a scripted double). The script sent 515 resubmits and none carried an approval (step_03).</p>
+  <p class="f-run"><a href="#run-27">See the command and its output</a></p>
   <p class="f-limit"><strong>Limits:</strong> One acceptance criterion fails and is left visible, drafting is a template stand-in for a language model, and the approver in the tests is scripted.</p>
   <div class="chips"><span class="chip tone-good" title="tools/check_repo.py passed the checks that apply to it, including its unit tests, on synthetic data"><span class="chip-k">Verification</span> verified for stated scope</span><span class="chip tone-mid" title="A model&#x27;s step is filled by stored, hand-written or rule-based stand-in output; no model runs"><span class="chip-k">Inference</span> fixture</span><span class="chip tone-good" title="Static demo.html in the folder, no install"><span class="chip-k">Demo</span> interactive</span></div>
   <p class="plain">Its repository checks and unit tests pass on synthetic data. Not tested with real users or in production. No AI model runs: a stand-in (stored, hand-written or rule-based output) fills the step a model would do. 242 unit tests; named as a source by 6 other projects.</p>
@@ -57,6 +60,53 @@
 </li></ul>
 </section>
 
+<section id="run" aria-labelledby="run-h" class="runs">
+  <h2 id="run-h">Run it yourself</h2>
+  <p class="note">Each selected project prints its own evidence. Clone the repository with
+  <code>git clone https://github.com/Vj-shipped-anyway/ai-pm-portfolio</code>, go to the project folder and run one command. The output below
+  was recorded from that command, not retyped; the full output is linked under each excerpt.</p>
+  <div class="run" id="run-20">
+  <h3><span class="pid">20</span> CorpusGate <span class="muted small">Python 3.9 or later, standard library only</span></h3>
+  <pre tabindex="0" aria-label="CorpusGate: command and an excerpt of its recorded output"><code>$ cd 20-corpusgate-rag-entitlements
+$ python3 src/step_04_with_corpusgate.py
+...
+   system                                   returned  leaked  queries  readable recall@5  per query
+   no access control (step 1)                  1,000     291      145              0.707       5.00
+   post-filter on the ACL                        716       7        7              0.707       3.58
+   pre-filter on the ACL, no PII action        1,000      11       11              0.882       5.00
+   CorpusGate (pre-filter + PII action)        1,000      11       11              0.812       5.00
+   variant: redact all, quarantine none        1,000      11       11              0.882       5.00
+   true-entitlement filter (best case)         1,000       0        0              0.883       5.00</code></pre>
+  <p class="small muted">Excerpt, as printed. Recorded 2026-12-22 at commit 7403407, Python 3.13.18, 0.3 s.
+  <a href="../catalog/evidence/runs/20-step_04_with_corpusgate.txt">Full output of the CorpusGate run</a></p>
+</div><div class="run" id="run-47">
+  <h3><span class="pid">47</span> SwapBrief CLI <span class="muted small">Python 3.9 or later, standard library only</span></h3>
+  <pre tabindex="0" aria-label="SwapBrief CLI: command and an excerpt of its recorded output"><code>$ cd 47-swapbrief
+$ python3 src/step_04_with_swapbrief.py
+...
+DECISION QUALITY on 80 simulated migrations (45 carry a real problem, 35 do not)
+  rule                     false GO           good stopped         good given guardrails
+  headline average         41 of 45 (91.1%)   0 of 35 (0.0%)       not applicable
+  average + vendor sheet   36 of 45 (80.0%)   0 of 35 (0.0%)       not applicable
+  swapbrief                2 of 45 (4.4%)     0 of 35 (0.0%)       19 of 35 (54.3%)</code></pre>
+  <p class="small muted">Excerpt, as printed. Recorded 2026-12-22 at commit 7403407, Python 3.13.18, 6.9 s.
+  <a href="../catalog/evidence/runs/47-step_04_with_swapbrief.txt">Full output of the SwapBrief CLI run</a></p>
+</div><div class="run" id="run-27">
+  <h3><span class="pid">27</span> AgentKit <span class="muted small">Python 3.9 or later, standard library only</span></h3>
+  <pre tabindex="0" aria-label="AgentKit: command and an excerpt of its recorded output"><code>$ cd 27-agentkit-reference-agent-and-playbook
+$ python3 src/step_04_with_agentkit.py
+...
+THE SIX DEFICIENCIES, BEFORE AND AFTER
+  (a) Scope      script: 1,040 calls outside scope, 515 writes.  kit: 0 executed; 4 of 4 attempted were blocked
+  (b) Four-eyes  script: 515 resubmits, 0 approved.  kit: 0 without an approval; 1,164 unapproved attempts blocked
+  (c) Silent     script: 52 cases failed with no signal.  kit: 0 (12 malformed -&gt; human queue with a reason; 14 duplicates closed once; 511 worksheet copies read back equal to the source, 52 of them accounts that start with a zero)
+  (d) Audit      script: 81.3% of decisions untraced.  kit: completeness 1.000, hash chain intact
+  (e) Shadow     script: 82.9% agreement, unknown until step 3.  kit: 95.3%, measured before any live action
+  (f) Hand-off   script: 0 of 7 runbook items, 0 of 6 monitors.  kit: 7 runbook items drafted, 6 of 6 monitors computed</code></pre>
+  <p class="small muted">Excerpt, as printed. Recorded 2026-12-22 at commit 7403407, Python 3.13.18, 10.2 s.
+  <a href="../catalog/evidence/runs/27-step_04_with_agentkit.txt">Full output of the AgentKit run</a></p>
+</div>
+</section>
 <section id="lab" aria-labelledby="lab-h" class="lab">
   <h2 id="lab-h">In progress: engineering lab</h2>
   <div class="lab-card">

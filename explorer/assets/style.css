@@ -155,3 +155,11 @@ figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
 .lab-card dd{margin:0}
 @media (max-width:700px){.lab-card dl{grid-template-columns:1fr}.lab-card dd{margin-bottom:.4rem}}
 .all{margin-top:2.4rem;max-width:60rem}
+/* Run it yourself: each selected project's command and an excerpt of its recorded output */
+.runs{margin:2.5rem 0}
+.run{margin:1.2rem 0}
+.run h3{font-size:1rem;margin:0 0 .4rem}
+.run pre{font-size:.8rem;line-height:1.45;margin:0 0 .3rem;white-space:pre;overflow-x:auto;max-width:100%}
+.run pre:focus{outline:2px solid var(--accent);outline-offset:2px}
+.f-run{margin:.4rem 0}
+.feature{min-width:0}

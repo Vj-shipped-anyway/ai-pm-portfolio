@@ -17,7 +17,8 @@ Checks:
               label; a model client found in code is classified by hand
   fresh       rebuilding the manifest from the repo gives the same content (build_catalog --check)
   lab         the in-progress section is dated, sourced, says it is incomplete and uses no readiness wording
-  featured    the front page's selected work names known projects and results, once each, and types no counts
+  featured    the front page's selected work names known projects and results, once each, and types no counts;
+              each run excerpt comes from a recorded run (tools/record_runs.py) that exited 0
               by hand (digits, or number words before a counted noun)
   site        when explorer/ exists: one page per project, and every local link on it resolves
 
@@ -75,6 +76,32 @@ NUMBER_WORD = (r"(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven
 IDENTIFIERS = [r"\bISO\s+\d+", r"\bPython\s+\d+(?:\.\d+)*", r"\bSR\s+\d+-\d+", r"\bBCBS\s+\d+"]
 
 
+def check_run(iid: str, run: dict, p: dict) -> None:
+    """A selected project's run excerpt must come from a recorded, successful run of a script that exists."""
+    if not (ROOT / p["slug"] / run.get("script", "")).is_file():
+        fail("featured", f"featured {iid}: run script {run.get('script')!r} not in {p['slug']}")
+        return
+    f = ROOT / "catalog" / "evidence" / "runs" / f"{iid}-{Path(run['script']).stem}.txt"
+    if not f.is_file():
+        fail("featured", f"featured {iid}: no recorded run {f.name}; run tools/record_runs.py")
+        return
+    lines = f.read_text(encoding="utf-8").splitlines()
+    head = {}
+    while lines and lines[0].startswith("# "):
+        k, _, v = lines.pop(0)[2:].partition(": ")
+        head[k] = v
+    if head.get("exit") != "0":
+        fail("featured", f"featured {iid}: recorded run exit {head.get('exit')!r}, not 0")
+    for k in ("command", "commit", "date", "python", "seconds"):
+        if not head.get(k):
+            fail("featured", f"featured {iid}: recorded run has no {k}")
+    n = sum(x.startswith(run.get("from") or "\0") for x in lines)
+    if n != 1:
+        fail("featured", f"featured {iid}: run excerpt start {run.get('from')!r} matches {n} lines, not one")
+    if not isinstance(run.get("lines"), int) or run["lines"] < 1:
+        fail("featured", f"featured {iid}: run excerpt needs a positive line count")
+
+
 def check_featured(fp: dict, by_id: dict) -> None:
     seen = set()
     entries = [("about", fp.get("about") or "")]
@@ -96,6 +123,9 @@ def check_featured(fp: dict, by_id: dict) -> None:
             n = sum(x["text"].startswith(rs) for x in by_id[iid]["results"])
             if n != 1:
                 fail("featured", f"featured {iid}: result_starts {rs!r} matches {n} results, not one")
+        run = it.get("run")
+        if run is not None and iid in by_id:
+            check_run(iid, run, by_id[iid])
     for where, text in entries:
         rest = text
         for m in re.finditer(r"\b[Pp]rojects?\s+(\d\d(?:(?:,\s*|\s+and\s+)\d\d)*)\b(?!\s+" + COUNT_NOUN + ")", text):

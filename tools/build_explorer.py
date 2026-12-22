@@ -232,9 +232,27 @@ def catalog_html() -> str:
                 f"{C['projects']} enterprise AI control prototypes with honest status labels.", "catalog")
 
 
+def run_record(pid: str, run: dict) -> tuple[dict, list[str]] | None:
+    """Header and the excerpt lines of a recorded run (tools/record_runs.py), or None if it can't be found."""
+    f = ROOT / "catalog" / "evidence" / "runs" / f"{pid}-{Path(run['script']).stem}.txt"
+    if not f.exists():
+        return None
+    lines = f.read_text(encoding="utf-8").splitlines()
+    head = {}
+    while lines and lines[0].startswith("# "):
+        k, _, v = lines.pop(0)[2:].partition(": ")
+        head[k] = v
+    hits = [i for i, x in enumerate(lines) if x.startswith(run["from"])]
+    if len(hits) != 1:
+        return None
+    head["file"] = f.name
+    return head, lines[hits[0]:hits[0] + int(run["lines"])]
+
+
 def front_html() -> str:
     fp = DATA.get("featured_path") or {}
     lab = DATA.get("lab") or {}
+    RUNS: list[str] = []
 
     def feature(it: dict) -> str:
         p = BY_ID[it["id"]]
@@ -252,11 +270,25 @@ def front_html() -> str:
         n = len(p["related"].get("built_on_by") or [])
         if n:
             bits.append(f"named as a source by {n} other project{'s' if n != 1 else ''}")
+        run_html = ""
+        rec = run_record(p["id"], it["run"]) if it.get("run") else None
+        if rec:
+            h, ex = rec
+            libs = "standard library only" if not p["technology"].get("third_party_imports") else "see the project's requirements"
+            cmd = f"$ cd {p['slug']}\n$ python3 {it['run']['script']}\n...\n"
+            RUNS.append(f"""<div class="run" id="run-{e(p["id"])}">
+  <h3><span class="pid">{e(p["id"])}</span> {e(p["short_name"])} <span class="muted small">Python 3.9 or later, {e(libs)}</span></h3>
+  <pre tabindex="0" aria-label="{e(p["short_name"])}: command and an excerpt of its recorded output"><code>{e(cmd + chr(10).join(ex))}</code></pre>
+  <p class="small muted">Excerpt, as printed. Recorded {e(h.get("date", ""))} at commit {e(h.get("commit", ""))}, Python {e(h.get("python", ""))}, {e(h.get("seconds", ""))} s.
+  <a href="../catalog/evidence/runs/{e(h["file"])}">Full output of the {e(p["short_name"])} run</a></p>
+</div>""")
+            run_html = f'<p class="f-run"><a href="#run-{e(p["id"])}">See the command and its output</a></p>'
         return f"""<li class="feature">
   <p class="f-cap">{e(it.get("capability") or "")}</p>
   <h3><a href="p/{e(p["slug"])}.html"><span class="pid">{e(p["id"])}</span> {e(p["short_name"])}</a></h3>
   <p>{e(it["why"])}</p>
   {res}
+  {run_html}
   <p class="f-limit"><strong>Limits:</strong> {e(it.get("limit") or "")}</p>
   <div class="chips">{chip('verification', s['verification'])}{chip('inference', p['inference'])}{chip('demo', s['demo'])}</div>
   <p class="plain">{e(plain(p))}{(" " + e("; ".join(bits)).capitalize() + ".") if bits else ""}</p>
@@ -264,6 +296,16 @@ def front_html() -> str:
 </li>"""
 
     items = "".join(feature(it) for it in fp.get("items", []) if it["id"] in BY_ID)
+    run_sec = ""
+    if RUNS:
+        run_sec = f"""
+<section id="run" aria-labelledby="run-h" class="runs">
+  <h2 id="run-h">Run it yourself</h2>
+  <p class="note">Each selected project prints its own evidence. Clone the repository with
+  <code>git clone {e(DATA["repository"])}</code>, go to the project folder and run one command. The output below
+  was recorded from that command, not retyped; the full output is linked under each excerpt.</p>
+  {"".join(RUNS)}
+</section>"""
     lab_html = ""
     if lab:
         lab_html = f"""
@@ -297,7 +339,7 @@ def front_html() -> str:
   <p class="note">{e(fp.get("about") or "")}</p>
   <ul class="features">{items}</ul>
 </section>
-{lab_html}
+{run_sec}{lab_html}
 
 <section aria-labelledby="all-h" class="all">
   <h2 id="all-h">All projects</h2>
