@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blindspot loan desk</title>
+<meta name="claude:search" content="A working desk for real commercial property loans from public SEC filings. Call whether a past loan was repaid on time, have Claude call it from the same facts, then see the real ending. A second view shows a skyline of loans due in 2027 with an interest-rate slider that turns windows dark when a new loan would no longer cover the old one. A third shows how the test did. Coral dusk sky, dark buildings, cream windows.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--sky:#f3a183;--haze:#fbd9c0;--ink:#12302f;--deep:#0c2322;--cream:#fff3dc;--flag:#b3200f;--line:#12302f33;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--haze);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.band{padding-inline:max(4vw,16px)}.in{max-width:1240px;margin:auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.12;margin:0 0 12px;letter-spacing:-.01em}h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}a{color:inherit}small,.small{font-size:14px;line-height:1.45}
+header{background:var(--sky);padding-block:14px}header .in{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+header strong{font-size:19px}nav{display:flex;flex-wrap:wrap;gap:6px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:transparent;border-radius:6px;cursor:pointer;font-weight:600}
+button:hover{background:#12302f18}button[aria-pressed=true],button[aria-current=page],.go{background:var(--ink);color:var(--cream)}.go:hover{background:var(--deep)}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+.view[hidden]{display:none}
+.sky{background:linear-gradient(var(--sky),var(--haze) 85%);padding-top:22px}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,3vw,44px);align-items:end}
+.stage svg{display:block;width:100%;height:auto;max-height:440px}
+.ask{padding-bottom:26px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px;margin:16px 0 18px}
+.facts div{border-top:2px solid var(--ink);padding-top:6px}.facts b{display:block;font-size:21px;line-height:1.15}.facts span{font-size:14px}
+.dark{background:var(--ink);color:var(--cream);--line:#fff3dc33}.dark button{border-color:var(--cream)}.dark button:hover{background:#fff3dc1c}.dark .go,.dark button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.pad{padding-block:clamp(26px,4vw,48px)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.bar{margin-bottom:12px}.bar i{display:block;height:20px;background:currentColor;min-width:2px}.bar.over i{background:repeating-linear-gradient(45deg,currentColor 0 4px,transparent 4px 8px)}
+.bar span{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.fig{display:inline;margin-inline:1px;min-height:0;padding:0 4px;border:0;border-bottom:2px solid currentColor;border-radius:3px 3px 0 0;background:#fff3dc22;font-weight:700}
+.fig:hover{background:#fff3dc44}.typed{background:var(--flag);color:#fff;padding:0 4px;border-radius:3px}
+.out ul{margin:0 0 14px;padding-left:20px}.out li{margin-bottom:6px;max-width:70ch}.out{overflow-wrap:anywhere}.trace{font-size:14px;opacity:.85;margin:0 0 14px;padding:0;list-style:none}
+.callout{border:2px solid currentColor;border-radius:8px;padding:14px 16px;margin-bottom:16px}.big{font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.1}
+.verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}.verdicts div{border:2px solid currentColor;border-radius:8px;padding:10px 12px}.verdicts b{display:block;font-size:18px}
+.right{background:var(--cream);color:var(--ink)}
+.scroll{overflow-x:auto}canvas{display:block;cursor:pointer}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+textarea{width:100%;min-height:84px;padding:10px 12px;border:2px solid currentColor;border-radius:6px;background:transparent}textarea::placeholder{color:inherit;opacity:.65}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child,th:last-child{text-align:right;padding-right:0}
+.power{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin-bottom:10px}.track{position:relative;height:22px;background:linear-gradient(90deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),#12302f14}
+.track i{position:absolute;top:9px;height:4px;background:currentColor}.track b{position:absolute;top:3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--flag)}
+select{min-height:44px;padding:6px 10px;border:2px solid var(--ink);border-radius:6px;background:var(--cream);max-width:100%}.finder label{font-size:14px;font-weight:600}.finder select{display:block;margin-top:2px;font-size:16px;font-weight:400}
+.link{min-height:44px;padding:0;border:0;text-decoration:underline;text-align:left}tr[aria-selected=true]{background:#fff3dc}
+details{margin-bottom:12px}summary{cursor:pointer;min-height:32px}
+#pop{position:fixed;z-index:9;max-width:300px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;font-size:14px;box-shadow:0 6px 0 #0c232255}
+footer{background:var(--deep);color:var(--cream);padding-block:22px}
+@media(max-width:760px){.stage,.two{grid-template-columns:minmax(0,1fr)}.stage svg{max-height:270px}.ask{order:-1;padding-bottom:0}.power{grid-template-columns:minmax(0,1fr) 3em}.power .track{grid-column:1/-1;grid-row:2}}
+</style></head><body>
+<header class="band"><div class="in"><strong>Blindspot loan desk</strong><nav aria-label="Views">
+<button data-view="call" aria-current="page">Call a past loan</button><button data-view="due">Due in 2027</button><button data-view="proof">How it did</button></nav></div></header>
+
+<main>
+<section class="view" id="v-call">
+ <div class="band sky"><div class="in stage">
+  <div id="building" aria-hidden="true"></div>
+  <div class="ask"><p id="step" style="margin:0 0 4px;font-weight:700"></p><h1>Did the owner repay on time?</h1>
+   <p id="intro" style="margin-top:10px"></p><div class="facts" id="facts"></div>
+   <div class="row" id="calls"><button class="go" id="yes">Repaid on time</button><button class="go" id="no">Not on time</button><button id="skip">Another loan</button></div></div>
+ </div></div>
+ <div class="band dark pad"><div class="in" id="after"></div></div>
+ <div class="band pad"><div class="in two" id="detail"></div></div>
+</section>
+
+<section class="view" id="v-due" hidden>
+ <div class="band sky"><div class="in"><h1 id="dueTitle"></h1><p id="dueNote" style="margin-top:10px"></p>
+  <div class="row"><label for="rate"><b id="rateText"></b></label></div><input type="range" id="rate" min="3" max="10" step="0.05">
+  <p class="small" id="cityNote">These are the 240 largest, each one a real loan above the month it is due. Taller means more debt. Its windows are lit while a new loan at this rate would cover the debt, and dark when it would not. An outline means the filings do not say enough. Pick a building to open its file.</p></div>
+  <div class="scroll" id="cityBox" tabindex="0" aria-label="Skyline of loans due in 2027"><canvas id="city"></canvas></div></div>
+ <div class="band pad file"><div class="in"><h2>Find a loan</h2><div class="row finder"><label>Property <select id="fKind"></select></label><label>State <select id="fState"></select></label><label>Order <select id="fSort"><option value="close">Closest calls at this rate</option><option value="size">Largest debt</option><option value="due">Due soonest</option></select></label></div>
+  <p class="small" id="fCount" aria-live="polite" style="margin-top:12px"></p><table><thead><tr><th>Loan</th><th>Due</th><th>Owed</th><th>Covered up to</th></tr></thead><tbody id="fRows"></tbody></table><p style="margin-top:14px"><button id="fMore">Show more</button></p></div></div>
+ <div class="band dark pad file"><div class="in" id="dueAsk"></div></div>
+ <div class="band pad file"><div class="in two" id="dueDetail"></div></div>
+</section>
+
+<section class="view" id="v-proof" hidden><div class="band sky pad"><div class="in"><h1 id="proofTitle"></h1><p id="proofLead" style="margin-top:12px"></p></div></div>
+ <div class="band pad"><div class="in two" id="proof"></div></div><div class="band dark pad"><div class="in two" id="limits"></div></div></section>
+</main>
+<footer class="band"><div class="in small"><p>Loans come from public SEC filings on commercial mortgage pools, read through a public copy. Property names, addresses and tenants are left out here. Nothing on this page is a credit decision or a judgment of any borrower.</p></div></footer>
+<div id="pop" hidden role="status"></div>
+<script src="engine.js"></script><script src="casefile.js"></script><script src="app.js"></script>
+</body></html>

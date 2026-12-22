@@ -1,0 +1,63 @@
+{
+ "cases": 64,
+ "inputs_since_corrected": 3,
+ "not_repaid": 24,
+ "groups": 57,
+ "rank": {
+  "opus": [
+   0.808,
+   0.685,
+   0.908
+  ],
+  "sonnet": [
+   0.796,
+   0.673,
+   0.898
+  ],
+  "haiku": [
+   0.708,
+   0.56,
+   0.848
+  ],
+  "average": [
+   0.785,
+   0.658,
+   0.895
+  ],
+  "debt yield": [
+   0.745,
+   0.613,
+   0.868
+  ]
+ },
+ "minus_debt_yield": {
+  "opus": [
+   -0.037,
+   0.16
+  ],
+  "sonnet": [
+   -0.043,
+   0.143
+  ],
+  "haiku": [
+   -0.138,
+   0.065
+  ],
+  "average": [
+   -0.054,
+   0.132
+  ]
+ },
+ "right": {
+  "opus": 48,
+  "sonnet": 47,
+  "haiku": 43,
+  "average": 47,
+  "always repaid": 40,
+  "arithmetic": 45
+ },
+ "best": "opus",
+ "split": 7,
+ "split_and_best_wrong": 1,
+ "best_wrong": 16
+}
