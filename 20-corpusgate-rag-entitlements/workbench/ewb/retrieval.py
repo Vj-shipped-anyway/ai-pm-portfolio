@@ -137,6 +137,54 @@ def bm25(query: str, docs: list, k1: float = 1.2, b: float = 0.75) -> list:
     return out
 
 
+def normalized_tokens(text: str, abbreviations: dict) -> list:
+    """Tokens with owner-listed abbreviations expanded ("dscr" stays, "ack" -> "acknowledge") and a light topic
+    stem, so "acknowledged" and "ack" meet "acknowledge" (WI-QUAL-7 A, D-53)."""
+    out = []
+    for w in tokens(text):
+        for x in abbreviations.get(w, w).split():
+            if x not in STOP:
+                out.append(_topic_stem(x))
+    return out
+
+
+def bm25_normalized(query: str, docs: list, abbreviations: dict, k1: float = 1.2, b: float = 0.75) -> list:
+    """BM25 over normalized tokens (WI-QUAL-7 A, D-53). Used only as a last resort, after plain search and the
+    judge's search terms found no governing passage. A query word also matches when it is the initials of a run
+    of the passage's own words ("dscr" -> "debt service coverage ratio"), or the unique prefix of one of its
+    words (4+ letters). Same authorized pool as bm25(): authorization has already run."""
+    passages = [(d, p, normalized_tokens(d["title"] + " " + p["text"], abbreviations))
+                for d in docs for p in d.get("passages", [])]
+    if not passages:
+        return []
+    n = len(passages)
+    avg = sum(len(t) for _, _, t in passages) / n
+    df = Counter(w for _, _, t in passages for w in set(t))
+    q = normalized_tokens(query, abbreviations)
+    out = []
+    for d, p, t in passages:
+        tf = Counter(t)
+        acr = _acronyms(d["title"] + " " + p["text"])
+        s = 0.0
+        for w in q:
+            if w in tf:
+                idf = math.log(1 + (n - df[w] + 0.5) / (df[w] + 0.5))
+                s += idf * tf[w] * (k1 + 1) / (tf[w] + k1 * (1 - b + b * len(t) / avg))
+            elif len(w) >= 3 and w.isalpha() and w in acr:
+                idf = math.log(1 + (n - 1 + 0.5) / (1 + 0.5))
+                s += idf * (k1 + 1) / (1 + k1 * (1 - b + b * len(t) / avg))
+            elif len(w) >= 4 and w.isalpha():
+                m = [x for x in tf if x.startswith(w)]
+                if len(m) == 1:
+                    x = m[0]
+                    idf = math.log(1 + (n - df[x] + 0.5) / (df[x] + 0.5))
+                    s += idf * tf[x] * (k1 + 1) / (tf[x] + k1 * (1 - b + b * len(t) / avg))
+        if s > 0:
+            out.append((s, d, p))
+    out.sort(key=lambda x: (-x[0], x[2]["passage_id"]))
+    return out
+
+
 class RetrievalCache:
     """LRU cache. The key includes identity, policy version and corpus version, so an entry can
     never be served to another identity or survive a revocation."""

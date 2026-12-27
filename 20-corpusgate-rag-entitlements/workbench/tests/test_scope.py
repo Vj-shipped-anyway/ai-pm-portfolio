@@ -124,6 +124,35 @@ class TestWIQUAL6VerbalNegation(unittest.TestCase):
                              "D019-p1")["applies"])
 
 
+class TestWIQUAL7ContextSiblings(unittest.TestCase):
+    """D-53 B: a sibling named only in a context sentence no longer vetoes when the asking sentence names the
+    passage's own value of the same dimension."""
+
+    def veto_only(self, q, pid):
+        return S.check(q, pid, *TEXT[pid], word_accounting=False)
+
+    def test_context_sibling_no_longer_vetoes(self):
+        q = ("I go back to full-time hours in February after a part-time year. "
+             "How many PTO days does a full-time employee accrue in a calendar year?")
+        self.assertTrue(self.veto_only(q, "D008-p1")["applies"])
+
+    def test_sibling_in_asking_sentence_still_vetoes(self):
+        for q in ["I work full-time. How many PTO days does a part-time employee accrue?",
+                  "How many PTO days do full-time and part-time employees accrue?",
+                  "I was part-time last year. How many PTO days do I accrue?"]:
+            r = self.veto_only(q, "D008-p1")
+            self.assertFalse(r["applies"], (q, r))
+
+    def test_switch_off_restores_d52(self):
+        q = ("I go back to full-time hours in February after a part-time year. "
+             "How many PTO days does a full-time employee accrue in a calendar year?")
+        S.context_siblings = False
+        try:
+            self.assertFalse(self.veto_only(q, "D008-p1")["applies"])
+        finally:
+            S.context_siblings = True
+
+
 class TestScopeInPipeline(unittest.TestCase):
     RAW = json.dumps({"abstain": False, "answer": "Full-time employees accrue 25 days of paid time off per calendar year.",
                       "citations": [{"doc_id": "D008", "passage_id": "D008-p1",

@@ -133,6 +133,7 @@ class ScopeIndex:
         self.vocabulary = raw["vocabulary"]
         self.passages = raw["passages"]
         self.abbreviations = raw.get("abbreviations", {})
+        self.context_siblings = True        # WI-QUAL-7 B (D-53); False restores the D-52 veto exactly
         self._terms = {}
         for dim, values in self.vocabulary.items():
             pairs = [(_norm(t).strip(), v) for v, ts in values.items() for t in ts]
@@ -249,7 +250,36 @@ class ScopeIndex:
                 else:
                     conflicts.append({"dimension": c["dimension"], "question_names": v, "term": t,
                                       "passage_applies_to": c["applies"]})
+        if conflicts and self.context_siblings:
+            conflicts = self._drop_context_siblings(question, constraints, conflicts)
         return conflicts, own_terms
+
+    @staticmethod
+    def asking_sentence(question: str) -> str:
+        """The last sentence of the question: the one that asks. Earlier sentences give context."""
+        parts = [s for s in re.split(r"[.?!;]+(?:\s|$)", question) if s.strip()]
+        return parts[-1] if parts else question
+
+    def _drop_context_siblings(self, question: str, constraints: list, conflicts: list) -> list:
+        """WI-QUAL-7 B (D-53): a sibling value named only in a context sentence does not veto the passage when the
+        asking sentence names the passage's own value of that same dimension and no sibling of it ("The schedule
+        lists a foreign transaction fee and a replacement card fee. For the replacement fee, how much is it?").
+        Any sibling in the asking sentence still vetoes, and so does a context sibling when the asking sentence
+        does not name the own value. The passage then still goes to the applicability judge."""
+        ask = self.asking_sentence(question)
+        if ask.strip() == question.strip():
+            return conflicts
+        ask_words = _words(ask)
+        excluded = self.contrast_excluded(ask)
+        ask_kept = " ".join(w for i, w in enumerate(ask_words) if i not in excluded)
+        kept = []
+        for cf in conflicts:
+            c = next((c for c in constraints if c["dimension"] == cf["dimension"]), None)
+            named = [v for v, _ in self.mentions(ask_kept, cf["dimension"])] if c else []
+            if c and named and all(v in c["applies"] for v in named) and not c.get("veto_only"):
+                continue
+            kept.append(cf)
+        return kept
 
     # -- layer 2: closed-world word accounting -----------------------------------------------------------------
     def _known(self, passage_id: str, passage_text: str, title: str, own_terms=()) -> tuple:

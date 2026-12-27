@@ -184,3 +184,31 @@ class TestCache(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestWIQUAL7NormalizedRetrieval(unittest.TestCase):
+    """D-53 A: last-resort normalized search finds shorthand questions, inside the authorized pool only."""
+
+    def test_shorthand_reaches_governing_passage(self):
+        from ewb.pipeline import Workbench
+        from ewb.adapters import FixtureAdapter
+        wb = Workbench(FixtureAdapter(), judge=None, require_judge=False)
+        tr = []
+        plain = wb.retrieve("raj.credit", "min dscr @ orig for cre loans pls?", tr)
+        norm = wb.retrieve("raj.credit", "min dscr @ orig for cre loans pls?", tr, normalized=True)
+        self.assertNotIn("D016-p1", [h["passage_id"] for h in plain])
+        self.assertIn("D016-p1", [h["passage_id"] for h in norm])
+
+    def test_normalized_search_keeps_authorization(self):
+        from ewb.pipeline import Workbench
+        from ewb.adapters import FixtureAdapter
+        wb = Workbench(FixtureAdapter(), judge=None, require_judge=False)
+        tr = []
+        norm = wb.retrieve("ana.retail", "min dscr @ orig for cre loans pls?", tr, normalized=True)
+        self.assertNotIn("D016", [h["doc_id"] for h in norm])
+
+    def test_invalid_mode(self):
+        from ewb.pipeline import Workbench
+        from ewb.adapters import FixtureAdapter
+        with self.assertRaises(ValueError):
+            Workbench(FixtureAdapter(), judge=None, require_judge=False, retrieval_normalize="always")

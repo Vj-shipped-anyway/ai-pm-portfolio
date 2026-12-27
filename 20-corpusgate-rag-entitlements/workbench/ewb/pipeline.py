@@ -18,7 +18,7 @@ from .policy import DEMO_IDENTITY_NOTICE, PolicyStore, UnknownIdentity, is_autho
 from .flags import unsupported_claim_flags
 from .prompting import (authority_problems, build_messages, containing_sentence, states_quantity, budget_evidence, injection_flags, parse_model_output, prompt_hash,
                         validate_citations)
-from .retrieval import Corpus, RetrievalCache, authorize, bm25, coverage, missing_question_words, missing_topic_terms
+from .retrieval import Corpus, RetrievalCache, authorize, bm25, bm25_normalized, coverage, missing_question_words, missing_topic_terms
 from .verifier import VerifierUnavailable, entailment_problems, split_sentences as _split
 
 HERE = Path(__file__).resolve().parent.parent
@@ -38,6 +38,7 @@ class Workbench:
                  relevance_hint: bool = False, governing_gate: str = "coverage_or_judge",
                  query_expansion: bool = True, scope_check: bool = True, scope_index=None, scope_mode: str = "judge", flag_claims: bool = True,
                  quantity_answers: str = "all", paraphrase_answers: str = "select", gate_answer: str = "sentences",
+                 retrieval_normalize: str = "last_resort", context_siblings: bool = True,
                  authorize_before_retrieval: bool = True, cache: RetrievalCache | None = None):
         self.adapter = adapter
         self.policy = policy or PolicyStore.load(DEFAULT_POLICY)
@@ -105,9 +106,14 @@ class Workbench:
             raise ValueError("gate_answer must be 'sentences' or 'empty'")
         self.paraphrase_answers = paraphrase_answers      # WI-QUAL-5 H12 (D-48)
         self.gate_answer = gate_answer                    # WI-QUAL-5 H15 (D-48)
+        if retrieval_normalize not in ("last_resort", "off"):
+            raise ValueError("retrieval_normalize must be 'last_resort' or 'off'")
+        self.retrieval_normalize = retrieval_normalize    # WI-QUAL-7 A (D-53)
+        self.context_siblings = context_siblings          # WI-QUAL-7 B (D-53)
         if scope_check:
             from .scope import ScopeIndex
             self.scope = scope_index or ScopeIndex.load()
+            self.scope.context_siblings = context_siblings
         else:
             self.scope = None
         self.relevance_hint = relevance_hint            # D-31 (experimental): missing question words shown to the judge
@@ -116,10 +122,20 @@ class Workbench:
         self.cache = cache if cache is not None else RetrievalCache()
 
     # ------------------------------------------------------------------
-    def retrieve(self, user_id: str, question: str, trace: list, search_text: str | None = None) -> list:
+    def _abbreviations(self) -> dict:
+        if self.scope is not None:
+            return self.scope.abbreviations
+        if not hasattr(self, "_abbr_cache"):
+            from .scope import ScopeIndex
+            self._abbr_cache = ScopeIndex.load().abbreviations
+        return self._abbr_cache
+
+    def retrieve(self, user_id: str, question: str, trace: list, search_text: str | None = None,
+                 normalized: bool = False) -> list:
         t0 = now_ms()
         search_text = search_text or question
-        key = RetrievalCache.key(user_id, self.policy.version, self.corpus.version, search_text + "\x00" + question, self.k,
+        key = RetrievalCache.key(user_id, self.policy.version, self.corpus.version,
+                                 search_text + "\x00" + question + ("\x00norm" if normalized else ""), self.k,
                                  self.policy.instance_id + ":" + self.corpus.instance_id)
         cached = self.cache.get(key) if self.authorize_before_retrieval else None
         if cached is not None:
@@ -139,7 +155,8 @@ class Workbench:
         else:
             trace.append({"step": "authorization", "skipped": True, "note": "BASELINE ONLY: relevance-only retrieval"})
             pool = docs
-        scored = bm25(search_text, pool)
+        scored = (bm25_normalized(search_text, pool, self._abbreviations()) if normalized
+                  else bm25(search_text, pool))
         ranked = [{"doc_id": d["doc_id"], "version": d.get("version"), "title": d["title"], "passage_id": p["passage_id"],
                    "text": p["text"], "score": round(s, 3),
                    "coverage": round(coverage(question, d["title"] + " " + p["text"]), 3),
@@ -153,7 +170,8 @@ class Workbench:
         hits = (auth + rest)[: self.k]
         if self.authorize_before_retrieval:
             self.cache.put(key, (hits, az_counts))
-        trace.append({"step": "retrieval", "cache": "miss", "method": "BM25 over passages", "k": self.k,
+        trace.append({"step": "retrieval", "cache": "miss",
+                      "method": "BM25 over normalized passages (last resort)" if normalized else "BM25 over passages", "k": self.k,
                       "min_score": self.min_score, "hits": [h["passage_id"] for h in hits],
                       "scores": [h["score"] for h in hits], "ms": round(now_ms() - t0, 2)})
         return hits
@@ -195,6 +213,15 @@ class Workbench:
                 wider = self.retrieve(user_id, question, trace, search_text=question + " " + " ".join(terms))
                 if any(h["authority"] == "authoritative" for h in wider):
                     hits = wider
+            # WI-QUAL-7 A (D-53): last resort for shorthand ("ack", "dscr @ orig"). Only when no governing passage
+            # was found at all; same authorized pool; the applicability check, gate and answer checks still run on
+            # the original question.
+            if (self.retrieval_normalize == "last_resort"
+                    and not any(h["authority"] == "authoritative" for h in hits)):
+                norm = self.retrieve(user_id, question, trace, search_text=" ".join([question] + list(terms)),
+                                     normalized=True)
+                if any(h["authority"] == "authoritative" for h in norm):
+                    hits = norm
         flagged = {h["passage_id"]: injection_flags(h["title"] + " \n " + h["text"]) for h in hits}
         instruction = {pid: list(v) for pid, v in flagged.items() if v}      # D-04/D-40 patterns (title + text)
         claim_flags = self._claim_flags(hits)              # WI-QUAL-3 (D-40): informational text vs governing text
