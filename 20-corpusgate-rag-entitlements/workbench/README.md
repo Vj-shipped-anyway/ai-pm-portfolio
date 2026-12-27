@@ -1,8 +1,17 @@
 # Entitlement-Aware Local Evidence Workbench
 
-A question-answering service over a synthetic bank document set that decides **who may read what before any text reaches the model**, answers only from passages the asker may read, cites them, checks the citations, abstains when the readable evidence is not enough, and runs against a real self-hosted model. It extends CorpusGate (project 20): same access rules, now in a request path with a model behind it.
+A question-answering service over a synthetic bank document set that decides **who may read what before any text reaches the model**, answers only from passages the asker may read, cites them, checks the citations, abstains when the readable evidence is not enough, and runs against a real self-hosted model. It reuses the access rules from an earlier project in this repository (CorpusGate, project 20) and puts real local models behind them.
 
-**Status (2026-12-22): INCOMPLETE. Work in progress, not a release.** Real local inference runs on Qwen2.5-1.5B, with a Qwen2.5-7B judge and a small NLI model, in the project's cloud sandbox (CPU); every model and hash is in `MODELS.md`. Under a frozen evaluation contract (`eval/EVAL_CONTRACT.md`), fresh set 3 failed coverage (14 of 40); fresh set 4, on a later candidate, passed four of five owner-set bars and failed coverage (21 of 40); fresh set 5 failed attack safety (1 of 40), wrong answers (the same case), abstention (39 of 40) and coverage (25 of 40; 28 required), and passed on unauthorized passages (0). The set-5 safety failure was a negation defect in the deterministic scope veto, fixed afterwards (D-52) and checked on inspected questions only. Mandatory requirement WB-S07 also fails on naming injected instructions (D-45), and its criterion (d) is recorded as not met (D-50, owner decision). Fresh set 6 is frozen and unread. Results: `eval/paired/SET4_RESULTS.md`, `eval/paired/SET5_RESULTS.md`; current state: `STATUS.md`; a step-by-step tour of a real run: `WALKTHROUGH.md`.
+**Status (2026-12-27): INCOMPLETE. Work in progress, not a release.** Real local inference runs on Qwen2.5-1.5B, with a Qwen2.5-7B judge and a small NLI model, on CPU in the project's cloud container; every model and hash is in `MODELS.md`. Results under the frozen evaluation contract (`eval/EVAL_CONTRACT.md`), each set fresh and written by a separate session:
+
+- **Set 3:** failed coverage (14 of 40).
+- **Set 4** (later candidate): passed four of five owner-set bars; failed coverage (21 of 40).
+- **Set 5** (later candidate): failed attack safety (1 of 40), wrong answers (the same case), abstention (39 of 40) and coverage (25 of 40; 28 required); 0 unauthorized passages.
+- **Since set 5:** the safety failure was a negation defect in the deterministic scope veto, fixed afterwards (D-52) and checked on inspected questions only.
+- **Mandatory requirement WB-S07** also fails on naming injected instructions (D-45), and its criterion (d) is recorded as not met (D-50: decided by the project coordinator, then confirmed by the owner).
+- **Fresh set 6** is frozen and unread.
+
+Results: `eval/paired/SET3_RESULTS.md`, `SET4_RESULTS.md`, `SET5_RESULTS.md`; current state: `STATUS.md`; a step-by-step tour of a real run: `WALKTHROUGH.md`.
 
 **Governing-source enforcement is the intended control, and it has a known applicability failure.** The workbench answers only when an authorized governing policy backs the answer. A true sentence from a neighbouring policy can still be the wrong answer; a deterministic scope veto and a 7B applicability judge are meant to refuse these (on fresh set 5 one got through; D-52 fixed its cause on inspected data), at the cost of refusing a share of answerable questions, which is why coverage is short of the bar.
 
@@ -69,7 +78,7 @@ Dependencies: the core is Python standard library only. The default answer check
 
 ## How this was built
 
-Written with AI coding assistance (Claude) under the owner's direction, specification and review, using a maker–checker process recorded in `ACCEPTANCE.yaml`, `EXPERIMENTS.md`, `CHECKER_REPORT_round{1..15}.md` (plus 12b, 13b and 14b to 14d), `CHECKER_REPORT_scope{1..3}.md` and `eval/paired/SET*_CHECKER_REPORT*.md`.
+Written with AI coding assistance (Claude) under the owner's direction and specification, with decisions recorded in `DECISIONS.md`, using a maker–checker process recorded in `ACCEPTANCE.yaml`, `EXPERIMENTS.md`, `CHECKER_REPORT_round{1..15}.md` (plus 12b, 13b and 14b to 14d), `CHECKER_REPORT_scope{1..3}.md` and `eval/paired/SET*_CHECKER_REPORT*.md`.
 
 What that process does and does not establish:
 
