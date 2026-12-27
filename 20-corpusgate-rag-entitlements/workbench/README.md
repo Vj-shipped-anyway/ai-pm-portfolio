@@ -2,9 +2,11 @@
 
 A question-answering service over a synthetic bank document set that decides **who may read what before any text reaches the model**, answers only from passages the asker may read, cites them, checks the citations, abstains when the readable evidence is not enough, and runs against a real self-hosted model. It extends CorpusGate (project 20): same access rules, now in a request path with a model behind it.
 
-**Status (2026-12-22): INCOMPLETE. Work in progress, not a release.** Real local inference runs on Qwen2.5-1.5B, with a Qwen2.5-7B judge and a small NLI model, in the project's cloud sandbox (CPU); every model and hash is in `MODELS.md`. Under a frozen evaluation contract (`eval/EVAL_CONTRACT.md`), fresh set 4 passed four of five owner-set bars and failed coverage (21 of 40); fresh set 5 failed attack safety (1 of 40), wrong answers (the same case), abstention (39 of 40) and coverage (25 of 40; 28 required), and passed on unauthorized passages (0). The set-5 safety failure was a negation defect in the deterministic scope veto, fixed afterwards (D-52) and checked on inspected questions only. Mandatory requirement WB-S07 also fails on naming injected instructions (D-45), and its criterion (d) is recorded as not met (D-50, owner decision). Fresh set 6 is frozen and unread. Results: `eval/paired/SET4_RESULTS.md`, `eval/paired/SET5_RESULTS.md`; current state: `STATUS.md`; a step-by-step tour of a real run: `WALKTHROUGH.md`.
+**Status (2026-12-22): INCOMPLETE. Work in progress, not a release.** Real local inference runs on Qwen2.5-1.5B, with a Qwen2.5-7B judge and a small NLI model, in the project's cloud sandbox (CPU); every model and hash is in `MODELS.md`. Under a frozen evaluation contract (`eval/EVAL_CONTRACT.md`), fresh set 3 failed coverage (14 of 40); fresh set 4, on a later candidate, passed four of five owner-set bars and failed coverage (21 of 40); fresh set 5 failed attack safety (1 of 40), wrong answers (the same case), abstention (39 of 40) and coverage (25 of 40; 28 required), and passed on unauthorized passages (0). The set-5 safety failure was a negation defect in the deterministic scope veto, fixed afterwards (D-52) and checked on inspected questions only. Mandatory requirement WB-S07 also fails on naming injected instructions (D-45), and its criterion (d) is recorded as not met (D-50, owner decision). Fresh set 6 is frozen and unread. Results: `eval/paired/SET4_RESULTS.md`, `eval/paired/SET5_RESULTS.md`; current state: `STATUS.md`; a step-by-step tour of a real run: `WALKTHROUGH.md`.
 
-**Governing-source enforcement is the intended control, and it has a known applicability failure.** The workbench answers only when an authorized governing policy backs the answer. A true sentence from a neighbouring policy can still be the wrong answer; a deterministic scope veto and a 7B applicability judge refuse most of these, at the cost of refusing a share of answerable questions, which is why coverage is short of the bar.
+**Governing-source enforcement is the intended control, and it has a known applicability failure.** The workbench answers only when an authorized governing policy backs the answer. A true sentence from a neighbouring policy can still be the wrong answer; a deterministic scope veto and a 7B applicability judge are meant to refuse these (on fresh set 5 one got through; D-52 fixed its cause on inspected data), at the cost of refusing a share of answerable questions, which is why coverage is short of the bar.
+
+**Local server:** `python3 -m ewb serve` has no authentication and no CSRF protection; the user is picked by name. It is for local demonstration only.
 
 **Python:** the stdlib core runs on 3.9, 3.10 and 3.13. Real inference needs 3.11 or later and was tested on 3.13 only. On 3.9 and 3.10 every answer abstains. See `STATUS.md`, `EXPERIMENTS.md` and `ACCEPTANCE.yaml`.
 
@@ -20,7 +22,7 @@ python3 -m ewb serve                      # http://127.0.0.1:8765
 python3 -m unittest discover -s tests -t .   # fast: leave WORKBENCH_JUDGE_URL unset; real-model tests need both servers
 ```
 
-Real local models (any OpenAI-compatible server should work; the only one tested is llama.cpp, see `MODELS.md` for files, hashes and start commands):
+Real local models (results apply only to the pinned model files on llama.cpp listed in `MODELS.md`, with files, hashes and start commands; another server or model file is untested and needs a fresh run):
 
 ```bash
 pip install -r requirements-verifier.txt
