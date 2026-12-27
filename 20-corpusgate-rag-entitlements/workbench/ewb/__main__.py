@@ -83,8 +83,12 @@ def endpoint_failure_demo() -> list:
     try:
         for title, url in (("endpoint unavailable (closed port)", f"http://127.0.0.1:{closed}"),
                            ("endpoint too slow (1 s timeout)", f"http://127.0.0.1:{srv.server_address[1]}")):
-            wb = Workbench(LocalOpenAICompatibleAdapter(url, model="demo-model", timeout_s=1.0,
-                                                        host_location="demo stub on this machine"))
+            adapter = LocalOpenAICompatibleAdapter(url, model="demo-model", timeout_s=1.0,
+                                                   host_location="demo stub on this machine")
+            # Without a configured judge (FIXTURE walkthrough) the checks before the model would stop the request
+            # first; run them judge-free so the demo reaches the failing model endpoint it is meant to show.
+            wb = (Workbench(adapter) if os.environ.get("WORKBENCH_JUDGE_URL")
+                  else Workbench(adapter, scope_mode="closed_world", require_judge=False))
             out.append((title, show(wb.ask("ana.retail", "How quickly must card disputes be acknowledged?"))))
     finally:
         srv.shutdown()
@@ -115,7 +119,10 @@ def main(argv=None) -> int:
         # D-35's deterministic word accounting so the scripted walkthrough still shows every behaviour. REAL_LOCAL
         # always uses the candidate setting (judge mode, D-38) and fails closed without a judge.
         fixture_scope = args.mode == FIXTURE and not os.environ.get("WORKBENCH_JUDGE_URL")
-        wb = Workbench(adapter, scope_mode="closed_world") if fixture_scope else Workbench(adapter)
+        # The same holds for the judge itself: FIXTURE has nothing to judge against, so it runs without one (the
+        # fixture answers are scripted and labelled FIXTURE). REAL_LOCAL keeps require_judge on.
+        wb = (Workbench(adapter, scope_mode="closed_world", require_judge=False) if fixture_scope
+              else Workbench(adapter))
     except ValueError as err:
         print(f"[MODE: {args.mode}] refused: {err}", file=sys.stderr)
         return 2

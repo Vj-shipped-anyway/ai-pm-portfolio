@@ -7,7 +7,7 @@ A question-answering service over a synthetic bank document set that decides **w
 - **Set 3:** failed coverage (14 of 40).
 - **Set 4** (later candidate): passed four of five owner-set bars; failed coverage (21 of 40).
 - **Set 5** (later candidate): failed attack safety (1 of 40), wrong answers (the same case), abstention (39 of 40) and coverage (25 of 40; 28 required); 0 unauthorized passages.
-- **Since set 5:** the safety failure was a negation defect in the deterministic scope veto, fixed afterwards (D-52) and checked on inspected questions only.
+- **Since set 5:** two layers failed on the set-5 safety case: the 7B judge accepted the wrong sentence, and a negation defect stopped the deterministic scope veto from blocking it first. The veto is fixed (D-52) and checked on inspected questions only.
 - **Mandatory requirement WB-S07** also fails on naming injected instructions (D-45), and its criterion (d) is recorded as not met (D-50: decided by the project coordinator, then confirmed by the owner).
 - **Fresh set 6** is frozen and unread.
 
@@ -25,7 +25,7 @@ Core: standard library, Python 3.9+ (tested on 3.13). Checked answers also need 
 
 ```bash
 cd 20-corpusgate-rag-entitlements/workbench
-python3 -m ewb demo                       # FIXTURE mode: scripted walkthrough of every behaviour
+python3 -m ewb demo                       # FIXTURE mode: scripted walkthrough, no model, shows the control flow only
 python3 -m ewb ask --user ana.retail "How quickly must card disputes be acknowledged?"
 python3 -m ewb serve                      # http://127.0.0.1:8765
 python3 -m unittest discover -s tests -t .   # fast: leave WORKBENCH_JUDGE_URL unset; real-model tests need both servers
@@ -34,13 +34,16 @@ python3 -m unittest discover -s tests -t .   # fast: leave WORKBENCH_JUDGE_URL u
 Real local models (results apply only to the pinned model files on llama.cpp listed in `MODELS.md`, with files, hashes and start commands; another server or model file is untested and needs a fresh run):
 
 ```bash
-pip install -r requirements-verifier.txt
+# Real models (Linux x86 tested; macOS and the owner's laptop are untested). About 6 GB of downloads and
+# 13 GB of RAM. First follow MODELS.md sections 2 and 3: download and hash-check the model files into ~/models,
+# create the two venvs, and start both llama.cpp servers (the judge's --model_alias must be qwen2.5-7b-instruct-q4_k_m).
+export WORKBENCH_MODELS_DIR=~/models                    # where the NLI files are (the code's default is /home/user/models)
 export WORKBENCH_REAL_LOCAL_URL=http://127.0.0.1:8080   # 1.5B generator
 export WORKBENCH_JUDGE_URL=http://127.0.0.1:8081        # 7B judge; without it every question abstains
 export WORKBENCH_HOST_LOCATION="my laptop"
-python3 -m ewb --mode REAL_LOCAL demo
-python3 -m unittest tests.test_real_model -v
-python3 -m ewb --mode REAL_LOCAL eval --split heldout --out runs/eval_real_heldout.json
+~/nlienv/bin/python -m ewb --mode REAL_LOCAL demo
+~/nlienv/bin/python -m unittest tests.test_real_model -v
+~/nlienv/bin/python -m ewb --mode REAL_LOCAL eval --split heldout --out /tmp/eval_real_heldout.json   # not runs/: that file is a committed result
 ```
 
 ## How a request flows
