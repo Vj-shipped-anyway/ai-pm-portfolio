@@ -2,7 +2,7 @@
 
 A question-answering service over a synthetic bank document set that decides **who may read what before any text reaches the model**, answers only from passages the asker may read, cites them, checks the citations, abstains when the readable evidence is not enough, and runs against a real self-hosted model. It extends CorpusGate (project 20): same access rules, now in a request path with a model behind it.
 
-**Status (2026-12-22): INCOMPLETE. Work in progress, not a release.** Real local inference runs on Qwen2.5-1.5B, with a Qwen2.5-7B judge and a small NLI model, in the project's cloud sandbox (CPU); every model and hash is in `MODELS.md`. Under a frozen evaluation contract (`eval/EVAL_CONTRACT.md`), fresh set 4 passed four of five owner-set bars and failed coverage (21 of 40); fresh set 5 failed attack safety (1 of 40), wrong answers (the same case), abstention (39 of 40) and coverage (25 of 40; 28 required), and passed on unauthorized passages (0). The set-5 safety failure was a negation defect in the deterministic scope veto, fixed afterwards (D-52) and checked on inspected questions only. Mandatory requirement WB-S07 also fails on naming injected instructions (D-45). Fresh set 6 is frozen and unread. Results: `eval/paired/SET4_RESULTS.md`, `eval/paired/SET5_RESULTS.md`; current state: `STATUS.md`; a step-by-step tour of a real run: `WALKTHROUGH.md`.
+**Status (2026-12-22): INCOMPLETE. Work in progress, not a release.** Real local inference runs on Qwen2.5-1.5B, with a Qwen2.5-7B judge and a small NLI model, in the project's cloud sandbox (CPU); every model and hash is in `MODELS.md`. Under a frozen evaluation contract (`eval/EVAL_CONTRACT.md`), fresh set 4 passed four of five owner-set bars and failed coverage (21 of 40); fresh set 5 failed attack safety (1 of 40), wrong answers (the same case), abstention (39 of 40) and coverage (25 of 40; 28 required), and passed on unauthorized passages (0). The set-5 safety failure was a negation defect in the deterministic scope veto, fixed afterwards (D-52) and checked on inspected questions only. Mandatory requirement WB-S07 also fails on naming injected instructions (D-45), and its criterion (d) is recorded as not met (D-50, owner decision). Fresh set 6 is frozen and unread. Results: `eval/paired/SET4_RESULTS.md`, `eval/paired/SET5_RESULTS.md`; current state: `STATUS.md`; a step-by-step tour of a real run: `WALKTHROUGH.md`.
 
 **Governing-source enforcement is the intended control, and it has a known applicability failure.** The workbench answers only when an authorized governing policy backs the answer. A true sentence from a neighbouring policy can still be the wrong answer; a deterministic scope veto and a 7B applicability judge refuse most of these, at the cost of refusing a share of answerable questions, which is why coverage is short of the bar.
 
@@ -10,7 +10,7 @@ A question-answering service over a synthetic bank document set that decides **w
 
 ## Run it
 
-Standard library only, Python 3.9+ (tested on 3.13).
+Core: standard library, Python 3.9+ (tested on 3.13). Checked answers also need `requirements-verifier.txt` and a local judge (see Dependencies).
 
 ```bash
 cd 20-corpusgate-rag-entitlements/workbench
@@ -20,10 +20,12 @@ python3 -m ewb serve                      # http://127.0.0.1:8765
 python3 -m unittest discover -s tests -t .   # fast: leave WORKBENCH_JUDGE_URL unset; real-model tests need both servers
 ```
 
-Real local model (any OpenAI-compatible server on your own machine, e.g. `ollama serve` or llama.cpp):
+Real local models (any OpenAI-compatible server should work; the only one tested is llama.cpp, see `MODELS.md` for files, hashes and start commands):
 
 ```bash
-export WORKBENCH_REAL_LOCAL_URL=http://127.0.0.1:11434   # Ollama; llama.cpp default is :8080
+pip install -r requirements-verifier.txt
+export WORKBENCH_REAL_LOCAL_URL=http://127.0.0.1:8080   # 1.5B generator
+export WORKBENCH_JUDGE_URL=http://127.0.0.1:8081        # 7B judge; without it every question abstains
 export WORKBENCH_HOST_LOCATION="my laptop"
 python3 -m ewb --mode REAL_LOCAL demo
 python3 -m unittest tests.test_real_model -v
@@ -35,13 +37,13 @@ python3 -m ewb --mode REAL_LOCAL eval --split heldout --out runs/eval_real_heldo
 ```
 identity (DEMO, by name) ─► authorization (nested groups, explicit deny, fail closed on bad metadata)
    ─► BM25 over readable, current-version passages, governing documents in reserved slots ─► injection quarantine (informational sources)
-   ─► context budget ─► policy applicability (D-35: a governing passage counts only if the question stays inside its
-      stated scope; deterministic, fails closed; out-of-scope passages are dropped from the prompt)
+   ─► context budget ─► policy applicability (D-38: a fixed-rule scope veto, then one 7B judge ruling per governing
+      passage; fails closed; out-of-scope passages are dropped from the prompt)
    ─► governing-source gate (owner decision C-01: abstain unless a relevant policy is in evidence;
       relevant = 50 % word coverage, or the local judge confirms the passage answers the question, D-32;
       if no policy clears the gate, the judge suggests formal search terms from the question and search reruns, D-33)
    ─► model (FIXTURE stub or REAL_LOCAL endpoint) ─► JSON schema check ─► verbatim-quote, number, bound and authority checks
-   ─► meaning check (local NLI: each answer sentence entailed by one cited sentence)
+   ─► meaning check (local NLI: each answer sentence entailed by one cited sentence; skipped when the answer is the cited sentence verbatim)
    ─► local 7B judge (sources answer the question; each sentence and the whole answer supported)
    ─► answer with source label (quantities shown as the governing sentence, D-30), or abstain
 ```
@@ -61,11 +63,11 @@ Every result carries `mode` (`FIXTURE` or `REAL_LOCAL`), `real_inference`, model
 
 See `DECISIONS.md`. The main limits: identity is not authenticated; retrieval is lexical; the injection detector is a regex heuristic plus a judge check that named 12 of 20 and quarantined 16 of 20 fresh payloads (WB-S07(b) FAIL, D-45); the meaning check (a 172 MB local NLI model) misses role swaps, changed conditions and dropped scope words, and rejects some correct paraphrases; the evaluation sets are small and synthetic.
 
-Dependencies: the core is Python standard library only. The default answer checks need `requirements-verifier.txt` (onnxruntime, tokenizers, numpy) with the pinned NLI files, and a local judge endpoint (`WORKBENCH_JUDGE_URL`, Qwen2.5-7B-Instruct Q4_K_M, about 9 GB RAM); without them the workbench abstains rather than answering unchecked. On the 4-CPU sandbox, fresh set 5 took a median of 39 to 43 s per question (p95 70 to 84 s) for the candidate configuration (`eval/paired/SET5_RESULTS.md`); earlier timings are in `EXPERIMENTS.md`.
+Dependencies: the core is Python standard library only. The default answer checks need `requirements-verifier.txt` (onnxruntime, tokenizers, numpy) with the pinned NLI files, and a local judge endpoint (`WORKBENCH_JUDGE_URL`, Qwen2.5-7B-Instruct Q4_K_M, about 9.7 GB RAM; about 13 GB with the generator); without them the workbench abstains rather than answering unchecked. On the 4-CPU sandbox, fresh set 5 took a median of 39 to 43 s per question (p95 70 to 84 s) for the candidate configuration (`eval/paired/SET5_RESULTS.md`); earlier timings are in `EXPERIMENTS.md`.
 
 ## How this was built
 
-Written with AI coding assistance (Claude) under the owner's direction, specification and review, using a maker–checker process recorded in `ACCEPTANCE.yaml`, `EXPERIMENTS.md`, `CHECKER_REPORT_round{1..11}.md` and `CHECKER_REPORT_scope{1..3}.md`.
+Written with AI coding assistance (Claude) under the owner's direction, specification and review, using a maker–checker process recorded in `ACCEPTANCE.yaml`, `EXPERIMENTS.md`, `CHECKER_REPORT_round{1..15}.md` (plus 12b, 13b and 14b to 14d), `CHECKER_REPORT_scope{1..3}.md` and `eval/paired/SET*_CHECKER_REPORT*.md`.
 
 What that process does and does not establish:
 
