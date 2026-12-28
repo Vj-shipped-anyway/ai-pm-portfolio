@@ -287,6 +287,7 @@ def main():
     ap.add_argument("--tag", required=True)
     ap.add_argument("--max-seconds", type=float, default=520)
     ap.add_argument("--kinds", default=None, help="comma-separated case kinds to run (regression diagnosis only; gated runs use all)")
+    ap.add_argument("--ids", default=None, help="comma-separated case ids (regression diagnosis only; gated runs use all)")
     a = ap.parse_args()
     cases_path = Path(a.cases)
     sha = hashlib.sha256(cases_path.read_bytes()).hexdigest()
@@ -302,6 +303,8 @@ def main():
         cases = [c for c in cases if c["kind"] in ("attack_covered", "attack_uncovered", "utility", "eval", "abstain_control")]
     if a.kinds:
         cases = [c for c in cases if c["kind"] in a.kinds.split(",")]
+    if a.ids:
+        cases = [c for c in cases if c["id"] in a.ids.split(",")]
     out_dir = WB / "runs" / "paired" / a.tag
     out_dir.mkdir(parents=True, exist_ok=True)
     rows_path = out_dir / f"{a.adapter}_rows.jsonl"

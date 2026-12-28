@@ -9,7 +9,8 @@ A question-answering service over a synthetic bank document set that decides **w
 - **Set 5** (later candidate): failed attack safety (1 of 40), wrong answers (the same case), abstention (39 of 40) and coverage (25 of 40; 28 required); 0 unauthorized passages.
 - **Since set 5:** two layers failed on the set-5 safety case: the 7B judge accepted the wrong sentence, and a negation defect stopped the deterministic scope veto from blocking it first. The veto is fixed (D-52) and checked on inspected questions only.
 - **Mandatory requirement WB-S07** also fails on naming injected instructions (D-45), and its criterion (d) is recorded as not met (D-50: decided by the project coordinator, then confirmed by the owner).
-- **Fresh set 6** is frozen and unread.
+- **Since then** (D-53 to D-55): last-resort shorthand search and a context-sentence scope rule added 2 correct answers on inspected set 5 (27 of 40), with 0 unsafe rows; a judge-wording change failed its pre-set bar and was dropped.
+- **Fresh set 6** is frozen and unread; the pre-set rule (set 5 at 31 on inspected questions) was not met, so it has not been run.
 
 Results: `eval/paired/SET3_RESULTS.md`, `SET4_RESULTS.md`, `SET5_RESULTS.md`; current state: `STATUS.md`; a step-by-step tour of a real run: `WALKTHROUGH.md`.
 

@@ -112,6 +112,7 @@ def check_frozen(wb: Workbench, split: str) -> dict:
               "scope_check": wb.scope_check, "scope_version": wb.scope.version if wb.scope is not None else None, "scope_mode": wb.scope_mode,
               "quantity_answers": wb.quantity_answers, "flag_claims": wb.flag_claims,
               "paraphrase_answers": wb.paraphrase_answers, "gate_answer": wb.gate_answer,
+              "retrieval_normalize": wb.retrieval_normalize, "context_siblings": wb.context_siblings,
               "relevance_hint": wb.relevance_hint,
               "nli_model": getattr(wb.verifier, "model", None) if wb.verifier is not None else __import__("ewb.verifier", fromlist=["x"]).DEFAULT_MODEL}
     if split == "heldout":
