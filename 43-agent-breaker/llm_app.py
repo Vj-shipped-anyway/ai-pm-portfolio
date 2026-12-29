@@ -34,4 +34,4 @@ def run(x, engine, body):
     a = engine.until("Breaker log (t is minutes from the start; OPEN means the agent is cut off and its cases go to people; CLOSED means it works again):\n%s\n\nKinds of failure: %s\n\n"
                      "Write the message in three sentences. Then name the most likely cause as a guess, and the first thing to check." % (report, counted),
                      {"message": str, "likely_cause": str, "check_first": str}, test)
-    body.finish("Message sent to the person on call", "%s\n\nGuess: %s\nCheck first: %s" % (a["message"], a["likely_cause"], a["check_first"]), held="Sent the raw log instead")
+    body.finish("Message ready for the person on call", "%s\n\nGuess: %s\nCheck first: %s" % (a["message"], a["likely_cause"], a["check_first"]), held="Send the raw log instead")

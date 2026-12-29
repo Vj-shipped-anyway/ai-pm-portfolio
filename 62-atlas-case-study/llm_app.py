@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, load, project, strays
+from engine import about, app, load, project, strays
 
 atlas = project(__file__, "atlas_case_study")
 BUNDLE = load(__file__, "example_bundle.json")
@@ -33,6 +33,8 @@ def run(x, engine, body):
         text = " ".join(r.values())
         leaks = atlas.find_leaks(text, bundle)
         body.check("No customer or case identifier in the report", not leaks, ", ".join(leaks) or "none found")
+        body.check("The report is about this trace", about(r["what_happened"], steps, x.analyst_note), r["what_happened"])
+        body.check("It has a headline and a fix", len(r["headline"].split()) >= 3 and len(r["fix"].split()) >= 4, r["headline"])
         new = strays(text, " ".join(steps) + x.analyst_note)
         body.check("Every figure comes from the trace", not new, new)
 

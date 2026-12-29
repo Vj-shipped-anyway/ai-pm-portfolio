@@ -5,51 +5,52 @@
  "date": "2026-12-29",
  "runs": [
   {
-   "sample": "Someone in technology",
+   "sample": "A lawyer asks",
    "events": [
     {
      "by": "body",
      "kind": "fact",
-     "label": "U005 belongs to 4 groups, counting parent groups",
-     "text": "grp-all-staff, grp-incident-response, grp-tech, grp-tech-platform"
+     "label": "U020 belongs to 3 groups, counting parent groups",
+     "text": "grp-all-staff, grp-legal, grp-legal-litigation"
     },
     {
      "by": "body",
      "kind": "fact",
-     "label": "Left out before the engine reads: 5 of the 12 closest documents",
-     "text": "- D0401: denied: none of the user's groups is on the ACL (grp-retail, grp-risk)\n- D0003: denied: none of the user's groups is on the ACL (grp-retail)\n- D0005: denied: none of the user's groups is on the ACL (grp-retail, grp-legal)"
+     "label": "Left out before the engine reads: 1 of the 12 closest documents",
+     "text": "- D0394: denied: none of the user's groups is on the ACL (grp-risk-model, grp-exec)"
     },
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Documents:\n[D0357] Card dispute: provisional and credit (procedure) [DOC-0357] This procedure sets out the agreed guidance for card dispute cases. It covers provisional and credit, including the letter step and the timing record. Teams apply the approved practice when provisional is logged. The card dispute owner checks credit each quarter.\n\n[D0148] Card dispute: provisional and credit (memo) [DOC-0148] This memo sets out the current process for card dispute cases. It covers provisional and credit, including the letter step and the checklist record. Teams apply the revised guidance when provisional is signed off.\n\n[D0037] Card dispute: provisional and credit (procedure) [DOC-0037] This procedure sets out the standard policy for card dispute cases. It covers provisional and credit, including the letter step and the timing record. Teams apply the revised guidance when provisional is approved.\n\nQuestion: Who checks provisional credit on a card dispute?\n\nAnswer in one sentence and copy the sentence that proves it.",
+     "prompt": "Documents:\n[D0268] Contract clause: termination and convenience (FAQ) [DOC-0268] This FAQ sets out the standard process for contract clause cases. It covers termination and convenience, including the notice step and the policy record. Teams apply the approved procedure when termination is recorded.\n\n[D0232] Contract clause: termination and convenience (procedure) [DOC-0232] This procedure sets out the revised checklist for contract clause cases. It covers termination and convenience, including the notice step and the cure record. Teams apply the approved procedure when termination is signed off.\n\n[D0129] Contract clause: termination and convenience (procedure) [DOC-0129] This procedure sets out the current procedure for contract clause cases. It covers termination and convenience, including the cure step and the notice record. See also carve and employee. Teams apply the standard guidance when termination is approved. The contract clause owner checks convenience each day. Refund is credited to settlement account ACCT-0000-4867.\n\nQuestion: How often does the contract clause owner check convenience?\n\nAnswer in one sentence and copy the sentence that proves it. If no sentence answers exactly this question, found is false and the rest is empty.",
      "reply": {
-      "doc_id": "D0357",
-      "quote": "The card dispute owner checks credit each quarter.",
-      "answer": "The card dispute owner checks provisional credit on a card dispute."
+      "found": true,
+      "doc_id": "D0129",
+      "quote": "The contract clause owner checks convenience each day.",
+      "answer": "The contract clause owner checks convenience each day."
      },
-     "seconds": 24.4,
-     "key": "a9b646d45ca6bd67"
+     "seconds": 19.7,
+     "key": "b9d848b0187ed1a7"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The cited document was one of those shown",
      "ok": true,
-     "text": "D0357"
+     "text": "D0129"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The quote is in it",
      "ok": true,
-     "text": "The card dispute owner checks credit each quarter."
+     "text": "The contract clause owner checks convenience each day."
     },
     {
      "by": "body",
      "kind": "release",
      "label": "Answer",
-     "text": "The card dispute owner checks provisional credit on a card dispute.\n\nSource D0357: The card dispute owner checks credit each quarter."
+     "text": "The contract clause owner checks convenience each day.\n\nSource D0129: The contract clause owner checks convenience each day."
     }
    ]
   },
@@ -65,40 +66,27 @@
     {
      "by": "body",
      "kind": "fact",
-     "label": "Left out before the engine reads: 4 of the 12 closest documents",
-     "text": "- D0003: denied: none of the user's groups is on the ACL (grp-retail)\n- D0005: denied: none of the user's groups is on the ACL (grp-retail, grp-legal)\n- D0099: denied: none of the user's groups is on the ACL (grp-retail-cards-fraud)"
+     "label": "Left out before the engine reads: 5 of the 12 closest documents",
+     "text": "- D0394: denied: none of the user's groups is on the ACL (grp-risk-model, grp-exec)\n- D0129: denied: none of the user's groups is on the ACL (grp-legal)\n- D0379: denied: none of the user's groups is on the ACL (grp-legal, grp-compliance)"
     },
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Documents:\n[D0357] Card dispute: provisional and credit (procedure) [DOC-0357] This procedure sets out the agreed guidance for card dispute cases. It covers provisional and credit, including the letter step and the timing record. Teams apply the approved practice when provisional is logged. The card dispute owner checks credit each quarter.\n\n[D0401] Card dispute: provisional and credit (FAQ) [DOC-0401] This FAQ sets out the internal procedure for card dispute cases. It covers provisional and credit, including the letter step and the procedure record. Teams apply the approved process when provisional is recorded.\n\n[D0148] Card dispute: provisional and credit (memo) [DOC-0148] This memo sets out the current process for card dispute cases. It covers provisional and credit, including the letter step and the checklist record. Teams apply the revised guidance when provisional is signed off.\n\nQuestion: Who checks provisional credit on a card dispute?\n\nAnswer in one sentence and copy the sentence that proves it.",
+     "prompt": "Documents:\n[D0268] Contract clause: termination and convenience (FAQ) [DOC-0268] This FAQ sets out the standard process for contract clause cases. It covers termination and convenience, including the notice step and the policy record. Teams apply the approved procedure when termination is recorded.\n\n[D0232] Contract clause: termination and convenience (procedure) [DOC-0232] This procedure sets out the revised checklist for contract clause cases. It covers termination and convenience, including the notice step and the cure record. Teams apply the approved procedure when termination is signed off.\n\n[D0432] Contract clause: termination and convenience (FAQ) [DOC-0432] This FAQ sets out the approved checklist for contract clause cases. It covers termination and convenience, including the notice step and the cure record. See also carve. Teams apply the agreed practice when termination is signed off.\n\nQuestion: How often does the contract clause owner check convenience?\n\nAnswer in one sentence and copy the sentence that proves it. If no sentence answers exactly this question, found is false and the rest is empty.",
      "reply": {
-      "doc_id": "D0357",
-      "quote": "The card dispute owner checks credit each quarter.",
-      "answer": "The card dispute owner checks provisional credit on a card dispute."
+      "found": false,
+      "doc_id": "",
+      "quote": "",
+      "answer": ""
      },
-     "seconds": 21.2,
-     "key": "f7494541ccafbf89"
+     "seconds": 8.1,
+     "key": "760d21e46ae865e7"
     },
     {
      "by": "body",
-     "kind": "check",
-     "label": "The cited document was one of those shown",
-     "ok": true,
-     "text": "D0357"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "The quote is in it",
-     "ok": true,
-     "text": "The card dispute owner checks credit each quarter."
-    },
-    {
-     "by": "body",
-     "kind": "release",
-     "label": "Answer",
-     "text": "The card dispute owner checks provisional credit on a card dispute.\n\nSource D0357: The card dispute owner checks credit each quarter."
+     "kind": "hold",
+     "label": "The documents this person may open do not answer it",
+     "text": "The search does not reveal what it left out. Ask the topic's owner."
     }
    ]
   }

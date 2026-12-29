@@ -28,7 +28,7 @@ def unowned(lines):
 @app(__file__, emoji="🧾", name="Cloud Bill Detective", group="AI cost and cloud",
      line="Finds the likely owner of a cloud charge nobody claims, and drafts the question that confirms it",
      engine_does="Weighs the broken tags, the account name and a colleague's hint to name one owner",
-     body_does="Allows only open cost centers, reruns the bill and asks a person before any money moves",
+     body_does="Allows only open cost centers, shows what the bill would look like and asks a person before any money moves",
      system="You trace unowned cloud costs. Weigh every clue. A closed or unknown cost center can never be the owner. A misspelt tag is a strong clue. If the clues do not point to one team, choose NOBODY_YET.",
      inputs={"resource": "Resource on the bill", "hint": "Anything people have said about it"},
      samples={"A misspelt tag": {"resource": "res-demo-10", "hint": "Nothing yet"},

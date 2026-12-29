@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, load, rows, strays
+from engine import about, app, load, rows, strays
 
 SPEC = json.loads(load(__file__, "example_report_spec.json"))
 FILED = {r["cell_id"]: int(r["value"]) for r in rows(load(__file__, "example_report_filed.csv"))}
@@ -44,6 +44,7 @@ def run(x, engine, body):
     def test(a):
         known = "\n".join(facts) + SPEC["as_of"] + c["label"]
         body.check("Every figure is traced", not strays(a["explanation"], known), ", ".join(strays(a["explanation"], known)))
+        body.check("The explanation is about this figure", about(a["explanation"], known), a["explanation"])
         body.check("It says whether the number adds up", a["adds_up"] == (gap == 0), "it said %s" % a["adds_up"])
     a = engine.until("Product %s, loans %s to %s days past due.\n%s" % (c["product"], b["min"], b["max"] if b["max"] is not None else "any number of", "\n".join(facts)), {"adds_up": bool, "explanation": str}, test)
     if gap and not body.failed:

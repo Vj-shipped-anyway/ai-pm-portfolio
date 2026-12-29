@@ -34,7 +34,7 @@ def run(x, engine, body):
     def test(a):
         body.check("Every date and number is on record", not strays(a["answer"], known + x.question), ", ".join(strays(a["answer"], known + x.question)))
         body.check("The version of the model is named", str(model.get("snapshot_id")) in a["answer"], model.get("snapshot_id"))
-        named = [w for w in a["documents_cited"] if not any(w.split()[0] in doc for doc in docs)] if a["documents_cited"] else []
+        named = [w for w in a["documents_cited"] if not w.strip() or not any(w.split()[0] in doc for doc in docs)] if a["documents_cited"] else []
         body.check("Only documents on record are cited", not named, ", ".join(named))
     a = engine.until("Record:\n%s\n\nThe examiner asks: %s" % (known, x.question), {"answer": str, "documents_cited": [str], "part_we_cannot_answer": str}, test)
     body.finish("Answer for the examiner", [a["answer"], "What we cannot show: " + (a["part_we_cannot_answer"] or "nothing for this question")], held="Do not send. Check the record by hand")

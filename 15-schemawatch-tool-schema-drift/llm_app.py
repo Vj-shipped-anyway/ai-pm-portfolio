@@ -1,5 +1,6 @@
 """Tool Description Writer. The engine documents a tool; the body proves the text matches the schema by calling it."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -33,7 +34,7 @@ def run(x, engine, body):
         for k, spec in props.items():
             said = docs.get(k, "").replace(",", "")
             needs = [str(spec[b]) for b in ("minimum", "maximum") if b in spec] + spec.get("enum", [])
-            lost = [n for n in needs if n not in said]
+            lost = [n for n in needs if not re.search(r"(?<![\w.])%s(?!\w|\.\d)" % re.escape(n), said)]
             if needs:
                 body.check("%s states its limits" % k, not lost, "not mentioned: " + ", ".join(lost) if lost else "")
         try:

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, as_file, load, printed, project, rows
+from engine import about, app, as_file, load, printed, project, rows
 
 reg = project(__file__, "concentration_register")
 SERVICES, DEPS = load(__file__, "example_services.csv"), load(__file__, "example_deps.csv")
@@ -19,13 +19,24 @@ def report(services):
     return printed(reg.main, ["check", as_file(out.getvalue(), "services.csv"), "--deps", as_file(DEPS, "deps.csv")])
 
 
+def falls_with(sid):
+    """Every service that stops when this one stops, following hard dependencies all the way."""
+    out, todo = set(), [sid]
+    while todo:
+        one = todo.pop()
+        new = {d["service_id"] for d in rows(DEPS) if d["kind"] == "hard" and d["depends_on"] == one} - out
+        out |= new
+        todo += new
+    return out
+
+
 def lost(text, provider):
     line = next((l for l in text.splitlines() if l.split()[:1] == ["P:" + provider]), "")
     return line.strip()
 
 
 @app(__file__, emoji="🌩️", name="Outage What-If", group="Governance and audit",
-     line="What goes dark if this cloud provider fails? Proposes one standby and proves how much it would save",
+     line="What goes dark if this cloud provider fails? Proposes one standby and shows how many services it would keep running",
      engine_does="Picks the one service whose standby would protect the most others, and says where to put it",
      body_does="Follows every dependency through an outage, then runs the same outage with the fix in place",
      system="You plan resilience for a bank's systems. Prefer fixing the shared service many others depend on. The standby must be with a different provider than the primary.",
@@ -46,9 +57,10 @@ def run(x, engine, body):
         fixed = [dict(s, resilience="active_active", standby_provider=where[0], standby_region=where[1]) if s["service_id"] == a["service_id"] else s for s in services]
         after = lost(report(fixed), p)
         body.fact("The same outage with a standby for %s in %s" % (a["service_id"], a["standby"]), after)
+        body.check("The reason is about these services", about(a["why"], [s["name"] for s in services], "service provider depend standby region fail outage"), a["why"])
         body.check("The fix changes the outcome", after != before, "a standby for %s protects nothing that others depend on" % a["service_id"] if after == before else "")
         body.check("Losses are now under the limit", "OVER" not in after, after)
-    a = engine.until("Services on %s with no standby:\n%s\n\nWho depends on whom (service, depends on, kind):\n%s\n\nProviders and regions in use: %s"
-                   % (p, "\n".join("%s %s, %s" % (s["service_id"], s["name"], s["criticality"]) for s in down), DEPS, ", ".join("%s/%s" % h for h in homes)),
+    a = engine.until("Services on %s with no standby:\n%s\n\nProviders and regions in use: %s"
+                   % (p, "\n".join("%s %s, %s. Services that fail with it: %s" % (s["service_id"], s["name"], s["criticality"], ", ".join(sorted(falls_with(s["service_id"]))) or "none") for s in down), ", ".join("%s/%s" % h for h in homes)),
                    {"service_id": tuple(s["service_id"] for s in down), "standby": tuple("%s/%s" % h for h in homes if h[0] != p), "why": str}, test)
     body.finish("Add one standby: %s in %s" % (a["service_id"], a["standby"]), a["why"], held="That standby is not enough")

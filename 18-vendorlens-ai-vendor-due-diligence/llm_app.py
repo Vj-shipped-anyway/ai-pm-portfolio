@@ -40,7 +40,7 @@ def run(x, engine, body):
         if ok and not cite(i["quote"], x.documents):
             ok, why = False, "the quote is not in the documents: " + why
         elif ok:
-            line = next((l for l in x.documents.splitlines() if cite(i["quote"], l)), "")
+            line = next((l for l in x.documents.splitlines() if cite(i["quote"], l) or cite(l, i["quote"])), "")
             when = re.search(r"(?:\b(%s)[a-z]*\.? )?\b(20\d\d)\b" % MONTHS, line, re.I)
             months = when and 12 * (now.year - int(when.group(2))) + now.month - (MONTHS.split("|").index(when.group(1).lower()) + 1 if when.group(1) else 1)
             if when and months > 24:

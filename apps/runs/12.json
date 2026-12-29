@@ -1,0 +1,150 @@
+{
+ "id": "12",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "A big round number",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Claim:\nThe drafting assistant saves 12 minutes per use. 250 people use it 4 times a day. At $50 an hour that is $2.5 million a year. Licences are $32 per person per month. Users love it.",
+     "reply": {
+      "people": 250,
+      "minutes_saved_per_use": 12,
+      "uses_per_person_per_day": 4,
+      "hourly_cost_usd": 50,
+      "licence_per_person_per_month_usd": 32,
+      "claimed_yearly_usd": 2500000,
+      "has_comparison_group": false,
+      "rework_mentioned": false,
+      "weakest_sentence": "Users love it.",
+      "question_to_ask": "How much time is saved per use and how many times do people use the tool in a day?"
+     },
+     "seconds": 45.7,
+     "key": "409f7476265e29b3"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The sentence is in the claim",
+     "ok": true,
+     "text": "Users love it."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the claim",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Recomputed over 260 working days",
+     "text": "- 52,000 hours\n- time worth $2,600,000\n- licences $96,000\n- left over $2,504,000"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The claim matches its own numbers",
+     "ok": true,
+     "text": "claimed $2,500,000, recomputed $2,600,000"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "People with and without the tool were compared",
+     "ok": false,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Time spent fixing its output is counted",
+     "ok": false,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Do not book this as savings. Ask: How much time is saved per use and how many times do people use the tool in a day?",
+     "text": "- People with and without the tool were compared\n- Time spent fixing its output is counted"
+    }
+   ]
+  },
+  {
+   "sample": "A careful claim",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Claim:\nWe compared 200 people with the assistant to 90 without it. It saved 6 minutes per use after rework, at 3 uses a day. At $48 an hour the time is worth $748,800 a year over 260 days, before licences of $24 per person per month.",
+     "reply": {
+      "people": 200,
+      "minutes_saved_per_use": 6,
+      "uses_per_person_per_day": 3,
+      "hourly_cost_usd": 48,
+      "licence_per_person_per_month_usd": 24,
+      "claimed_yearly_usd": 748800,
+      "has_comparison_group": true,
+      "rework_mentioned": false,
+      "weakest_sentence": "At $48 an hour the time is worth $748,800 a year over 260 days, before licences of $24 per person per month.",
+      "question_to_ask": "How was the yearly value calculated?"
+     },
+     "seconds": 54.9,
+     "key": "16dc149159df0921"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The sentence is in the claim",
+     "ok": true,
+     "text": "At $48 an hour the time is worth $748,800 a year over 260 days, before licences of $24 per person per month."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the claim",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Recomputed over 260 working days",
+     "text": "- 15,600 hours\n- time worth $748,800\n- licences $57,600\n- left over $691,200"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The claim matches its own numbers",
+     "ok": true,
+     "text": "claimed $748,800, recomputed $748,800"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "People with and without the tool were compared",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Time spent fixing its output is counted",
+     "ok": false,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Do not book this as savings. Ask: How was the yearly value calculated?",
+     "text": "- Time spent fixing its output is counted"
+    }
+   ]
+  }
+ ]
+}

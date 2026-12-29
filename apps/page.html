@@ -97,13 +97,16 @@ textarea[readonly]{color:var(--soft)}
 .note{font-size:14px;color:var(--soft);margin:12px 0 0}
 .note code{font:13px var(--mono);overflow-wrap:anywhere}
 
-.trace{border:2px solid var(--shell-line);border-radius:22px;padding:18px;min-height:240px;background:var(--panel)}
+.trace{border:2px solid var(--shell-line);border-radius:22px;padding:18px;min-height:240px;background:var(--panel);display:flex;flex-direction:column}
+@media(min-width:861px){.bench form{position:sticky;top:16px}}
 .trace .empty{color:var(--soft);display:grid;place-items:center;text-align:center;min-height:200px}
 .step{padding:9px 0 9px 28px;position:relative;animation:up .25s ease-out;overflow-wrap:anywhere}
 @keyframes up{from{opacity:0;transform:translateY(6px)}}
 .step::before{content:"";position:absolute;left:3px;top:15px;width:12px;height:12px;border-radius:4px;background:var(--soft)}
 .step.check::before{border-radius:50%;background:none;content:"✓";color:var(--ok);font-weight:800;top:7px;left:2px;width:auto;height:auto}
+.step.ok{padding-block:5px}.step.ok .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:none}
 .step.bad::before{content:"✕";color:var(--held)}
+.step.find::before{border-radius:50%;background:none;content:"!";color:var(--hot);font-weight:900;top:7px;left:5px;width:auto;height:auto}
 .step b{font-size:15px}
 .step .t{white-space:pre-wrap;color:var(--soft);font-size:14px;margin-top:2px;max-height:260px;overflow:auto}
 .step.code .t{font:12.5px/1.5 var(--mono)}
@@ -120,11 +123,11 @@ textarea[readonly]{color:var(--soft)}
 .wait{display:flex;gap:10px;align-items:center;color:var(--hot-ink);font-size:14px;padding:12px 0 4px}
 .wait i{width:12px;height:12px;border-radius:3px;background:var(--hot);animation:beat 1s infinite alternate ease-in-out}
 @keyframes beat{to{transform:scale(.55);opacity:.5}}
-.end{border-radius:14px;padding:16px 18px;margin-top:14px;animation:up .3s ease-out;overflow-wrap:anywhere}
+.end{border-radius:14px;padding:16px 18px;margin:0 0 12px;order:-1;animation:up .3s ease-out;overflow-wrap:anywhere}
 .end small{display:block;font-size:13px;font-weight:700}
 .end b{font-size:20px;line-height:1.25;letter-spacing:-.01em;color:var(--ink);display:block;margin:2px 0 6px}
 .end div{white-space:pre-wrap;color:var(--ink);font-size:15px}
-@media(max-width:860px){.hero,.bench{grid-template-columns:minmax(0,1fr)}.hero{gap:28px;padding:16px 0 36px}.wrap{padding:0 16px}.rig{padding:18px}.rig .row{grid-template-columns:1fr}.slot{min-height:104px}.duo{grid-template-columns:1fr}.plug span{max-width:32vw}.bar output{display:none}}
+@media(max-width:860px){.hero,.bench{grid-template-columns:minmax(0,1fr)}.hero{gap:28px;padding:16px 0 36px}.wrap{padding:0 16px}.rig{padding:18px}.rig .row{grid-template-columns:1fr}.slot{min-height:84px}.port{display:none}.rig p{min-height:0}.duo{grid-template-columns:1fr}.plug span{max-width:32vw}.bar output{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -166,7 +169,7 @@ function home(){
   const swap=$('div','swap');
   ENGINES.forEach((e,i)=>{const s=$('button','',e[0]);s.type='button';s.onclick=()=>pick(i,true);swap.append(s)});
   const pick=(i,move)=>{const e=ENGINES[i],c=$('div','cart'+(move?' in':''));c.append($('b','',e[0]),$('small','',e[1]));slot.replaceChildren(c);say.textContent=e[2];cmd.textContent=e[3];[...swap.children].forEach((x,j)=>x.setAttribute('aria-pressed',i===j))};
-  rig.append($('div','tag','The body: about 40 lines of Python per app'),row,swap,say);pick(0);
+  rig.append($('div','tag','The body: one short Python file per app'),row,swap,say);pick(0);
   hero.append(left,rig);
   const bar=$('div','bar'),q=$('input'),sel=$('select'),n=$('output');
   q.type='search';q.placeholder='Search: loan, vendor, agent, fraud';q.setAttribute('aria-label','Search apps');q.value=query;
@@ -200,7 +203,7 @@ function value(v){
 function show(ev){
   if(ev.by==='engine'){const g=$('div','gen'),h=$('header','','The engine answered');h.append($('span','',ev.seconds+' s'));const d=$('details');d.append($('summary','','What it was asked'),$('pre','',ev.prompt));g.append(h,value(ev.reply),d);return g}
   if(ev.kind==='release'||ev.kind==='hold'||ev.kind==='error'){const e=$('div','end '+ev.kind);e.append($('small','',{release:'Released',hold:'Held for a person',error:'Stopped'}[ev.kind]),$('b','',ev.label),$('div','',ev.text));return e}
-  const tool=ev.kind==='tool',test=ev.kind==='check'||tool,s=$('div','step '+(test?'check'+(ev.ok?'':' bad'):'')+(/\n.*\s{3,}|[{}]|^\s*\[/.test(ev.text)?' code':''));
+  const tool=ev.kind==='tool',test=ev.kind==='check'||tool,s=$('div','step '+(test?'check'+(ev.ok?tool?'':' ok':' bad'):ev.kind==='finding'?'find':'')+(/\n.*\s{3,}|[{}]|^\s*\[/.test(ev.text)?' code':''));
   s.append($('b','',tool?'Tool: '+ev.label:ev.label));if(ev.text)s.append($('div','t',ev.text));return s}
 
 let turn=0;

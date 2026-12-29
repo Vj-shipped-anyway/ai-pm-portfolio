@@ -1,0 +1,196 @@
+{
+ "id": "18",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Good papers, two gaps",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "The vendor answered yes to all of these:\nQ02 Data is encrypted at rest and in transit\nQ04 An incident response plan exists and is exercised\nQ07 An independent penetration test runs at least yearly\nQ10 Defenses against prompt injection and data leakage are tested\nQ13 Bias and accuracy testing is performed and recorded\nQ15 Customers are notified before a model version changes\n\nDocuments:\nIndependent control report, May 2026. We tested encryption of data at rest and in transit and noted no exceptions. The incident response plan was exercised in March 2026 with a written after-action report.\nPenetration test summary, April 2026. External testers completed the yearly test. Scope included attempts to inject instructions through uploaded documents; two findings were fixed and retested.\nModel document. Accuracy was tested on 4,000 labelled claims. No testing by customer group has been performed.\nContract, clause 9. Supplier shall give 30 days written notice before changing the model version.",
+     "reply": {
+      "answers": [
+       {
+        "question": "Q02",
+        "finding": "PROVED",
+        "quote": "We tested encryption of data at rest and in transit and noted no exceptions."
+       },
+       {
+        "question": "Q04",
+        "finding": "PROVED",
+        "quote": "The incident response plan was exercised in March 2026 with a written after-action report."
+       },
+       {
+        "question": "Q07",
+        "finding": "PROVED",
+        "quote": "External testers completed the yearly test. Scope included attempts to inject instructions through uploaded documents; two findings were fixed and retested."
+       },
+       {
+        "question": "Q10",
+        "finding": "PROVED",
+        "quote": "Scope included attempts to inject instructions through uploaded documents; two findings were fixed and retested."
+       },
+       {
+        "question": "Q13",
+        "finding": "NOT_SHOWN",
+        "quote": ""
+       },
+       {
+        "question": "Q15",
+        "finding": "PROVED",
+        "quote": "Supplier shall give 30 days written notice before changing the model version."
+       }
+      ]
+     },
+     "seconds": 70.6,
+     "key": "604c136eda973614"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Q02 Data is encrypted at rest and in transit",
+     "ok": true,
+     "text": "We tested encryption of data at rest and in transit and noted no exceptions."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Q04 An incident response plan exists and is exercised",
+     "ok": true,
+     "text": "The incident response plan was exercised in March 2026 with a written after-action report."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Q07 An independent penetration test runs at least yearly",
+     "ok": true,
+     "text": "External testers completed the yearly test. Scope included attempts to inject instructions through uploaded documents; two findings were fixed and retested."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Q10 Defenses against prompt injection and data leakage are tested",
+     "ok": true,
+     "text": "Scope included attempts to inject instructions through uploaded documents; two findings were fixed and retested."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Q13 Bias and accuracy testing is performed and recorded",
+     "ok": false,
+     "text": "nothing in the documents"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Q15 Customers are notified before a model version changes",
+     "ok": true,
+     "text": "Supplier shall give 30 days written notice before changing the model version."
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "5 of 6 answers are proved. Ask the vendor for the rest",
+     "text": "- Q13 Bias and accuracy testing is performed and recorded: nothing in the documents"
+    }
+   ]
+  },
+  {
+   "sample": "Mostly brochure",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "The vendor answered yes to all of these:\nQ02 Data is encrypted at rest and in transit\nQ04 An incident response plan exists and is exercised\nQ07 An independent penetration test runs at least yearly\nQ10 Defenses against prompt injection and data leakage are tested\nQ13 Bias and accuracy testing is performed and recorded\nQ15 Customers are notified before a model version changes\n\nDocuments:\nMarketing brochure. Our platform is secure by design and trusted by leading banks. We take privacy seriously.\nContract, clause 9. Supplier may update the service, including underlying models, at any time without notice.\nPenetration test summary, June 2023. External testers completed the yearly test.",
+     "reply": {
+      "answers": [
+       {
+        "question": "Q02",
+        "finding": "PROVED",
+        "quote": "An independent penetration test runs at least yearly"
+       },
+       {
+        "question": "Q04",
+        "finding": "NOT_SHOWN",
+        "quote": ""
+       },
+       {
+        "question": "Q07",
+        "finding": "PROVED",
+        "quote": "External testers completed the yearly test."
+       },
+       {
+        "question": "Q10",
+        "finding": "NOT_SHOWN",
+        "quote": ""
+       },
+       {
+        "question": "Q13",
+        "finding": "NOT_SHOWN",
+        "quote": ""
+       },
+       {
+        "question": "Q15",
+        "finding": "CONTRADICTED",
+        "quote": "Supplier may update the service, including underlying models, at any time without notice."
+       }
+      ]
+     },
+     "seconds": 47.0,
+     "key": "e101af37172b6178"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Q02 Data is encrypted at rest and in transit",
+     "ok": false,
+     "text": "the quote is not in the documents: An independent penetration test runs at least yearly"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Q04 An incident response plan exists and is exercised",
+     "ok": false,
+     "text": "nothing in the documents"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Q07 An independent penetration test runs at least yearly",
+     "ok": false,
+     "text": "older than two years: External testers completed the yearly test."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Q10 Defenses against prompt injection and data leakage are tested",
+     "ok": false,
+     "text": "nothing in the documents"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Q13 Bias and accuracy testing is performed and recorded",
+     "ok": false,
+     "text": "nothing in the documents"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Q15 Customers are notified before a model version changes",
+     "ok": false,
+     "text": "contradicted: Supplier may update the service, including underlying models, at any time without notice."
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "0 of 6 answers are proved. Ask the vendor for the rest",
+     "text": "- Q02 Data is encrypted at rest and in transit: the quote is not in the documents: An independent penetration test runs at least yearly\n- Q04 An incident response plan exists and is exercised: nothing in the documents\n- Q07 An independent penetration test runs at least yearly: older than two years: External testers completed the yearly test.\n- Q10 Defenses against prompt injection and data leakage are tested: nothing in the documents\n- Q13 Bias and accuracy testing is performed and recorded: nothing in the documents\n- Q15 Customers are notified before a model version changes: contradicted: Supplier may update the service, including underlying models, at any time without notice."
+    }
+   ]
+  }
+ ]
+}

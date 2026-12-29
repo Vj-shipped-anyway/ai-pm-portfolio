@@ -1,5 +1,6 @@
 """Dispute Intake. The engine reads the complaint; the body starts the clocks the bank must keep."""
 import datetime
+import re
 import sys
 from pathlib import Path
 
@@ -11,6 +12,8 @@ DATA = Path(__file__).parent / "data"
 POLICY, HOLIDAYS = clock.load_policy(str(DATA / "policy.csv")), clock.load_holidays(str(DATA / "holidays.csv"))
 KINDS = {"a card payment the customer did not make": "unauthorized_card", "a transfer the customer did not make": "unauthorized_transfer",
          "charged twice": "duplicate_charge", "wrong amount or fee on the bill": "billing_error", "problem with the goods or the seller": "merchant_dispute"}
+SIGNS = {"unauthorized_card": r"never|didn.t|did not|not me|stolen|lost|don.t recogni", "unauthorized_transfer": r"transfer|zelle|sent|wire", "duplicate_charge": r"twice|two|double|again|duplicate",
+         "billing_error": r"wrong|fee|amount|instead of|charged me|overcharg", "merchant_dispute": r"arriv|deliver|broken|refund|seller|shop|store|cancel|answering"}   # each kind starts different deadlines
 
 
 @app(__file__, emoji="⏱️", name="Dispute Intake", group="Fraud and disputes",
@@ -26,6 +29,8 @@ KINDS = {"a card payment the customer did not make": "unauthorized_card", "a tra
 def run(x, engine, body):
     def test(d):
         body.check("The quote is in the message", cite(d["proof_quote"], x.message), d["proof_quote"])
+
+        body.check("The message has words for that kind of dispute", re.search(SIGNS[KINDS[d["kind"]]], x.message, re.I), d["kind"])
 
     d = engine.until("Message:\n%s\n\nWhat kind of dispute is this? Copy the words that show it. Then write a two sentence reply that says the case is open and "
                      "asks for the one fact you still need." % x.message, {"kind": tuple(KINDS), "proof_quote": str, "reply": str}, test)

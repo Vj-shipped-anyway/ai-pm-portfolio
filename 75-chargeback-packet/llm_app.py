@@ -33,7 +33,7 @@ def run(x, engine, body):
     for i, f in enumerate(d["files"], 1):
         doc = {"doc_id": "File %d" % i, "doc_type": f["type"], "ref_id": f["order_number"] or "none", "doc_date": f["date"], "pages": 1}
         docs.append(dict(doc, amount_cents=round(f["amount"] * 100)) if f["amount"] else doc)
-        body.check("File %d was read as written" % i, f["order_number"] in x.files and f["date"] in x.files, "%s, %s, %s" % (f["type"], f["order_number"], f["date"]))
+        body.check("File %d was read as written" % i, f["date"].strip() and f["date"] in x.files and f["order_number"] in x.files, "%s, %s, %s" % (f["type"], f["order_number"], f["date"]))
     if body.failed:
         return body.hold("A person reads the files")
     case = {"case_id": "NEW", "order_id": x.order_id, "amount_cents": round(float(x.amount) * 100), "reason_code": "RC-02", "received_date": x.received,

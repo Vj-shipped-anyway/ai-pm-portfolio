@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, project, strays
+from engine import about, app, project, strays
 
 pulse = project(__file__, "step_04_with_adoptionpulse")
 UNITS = {}
@@ -35,8 +35,9 @@ def run(x, engine, body):
     body.fact("Biggest drop: " + leak, r.get("action", ""))
 
     def test(a):
+        body.check("The message fits this team", about(a["message"], x.work, facts, str(r.get("action", ""))), a["message"])
         body.check("Every number is measured", not strays(a["message"], "\n".join(facts) + str(r.get("action", ""))), ", ".join(strays(a["message"], "\n".join(facts))))
         body.check("Short enough to read", len(a["message"].split()) <= 120, "%d words" % len(a["message"].split()))
-        body.check("It asks for one thing", a["one_action"].strip() != "" and "\n" not in a["one_action"])
-    a = engine.until("Team: %s. Their work: %s\n%s\nBiggest drop: %s. %s\n\nWrite the message in under 100 words." % (x.team, x.work, "\n".join(facts), leak, r.get("action", "")), {"message": str, "one_action": str}, test)
-    body.finish("Send this to the manager", [a["message"], "This week: " + a["one_action"]], held="Rewrite the message")
+        body.check("It asks for one thing", len(a["one_action_as_a_full_sentence"].split()) >= 4 and "\n" not in a["one_action_as_a_full_sentence"], a["one_action_as_a_full_sentence"])
+    a = engine.until("Team: %s. Their work: %s\n%s\nBiggest drop: %s. %s\n\nWrite the message in under 100 words." % (x.team, x.work, "\n".join(facts), leak, r.get("action", "")), {"message": str, "one_action_as_a_full_sentence": str}, test)
+    body.finish("Send this to the manager", [a["message"], "This week: " + a["one_action_as_a_full_sentence"]], held="Rewrite the message")

@@ -24,11 +24,15 @@ def run(x, engine, body):
         return body.hold("Unknown tier", "Use 1, 2, 3 or 4.")
     due = ["%s %s" % (i, name) for i, name, low in PLAN if int(low) <= tier]
     body.fact("Evidence a tier %d model must have" % tier, due)
-    a = engine.until("Write-up:\n%s" % x.writeup, {"challenges": [{"claim_quote": str, "what_could_be_wrong": str, "test_that_settles_it": str}], "verdict": ("sound", "needs work", "do not use")},
+    a = engine.until("Write-up:\n%s\n\nEvidence this tier must have:\n%s\n\nFor each required item copy the sentence of the write-up that shows it was done, or leave it empty. Then challenge the weakest claims, three at most." % (x.writeup, "\n".join(due)), {"evidence": [{"required": tuple(due), "sentence_that_shows_it": str}], "challenges": [{"claim_quote": str, "what_could_be_wrong": str, "test_that_settles_it": str}]},
                      lambda a: [body.check("The claim is in the write-up", cite(c["claim_quote"], x.writeup), c["claim_quote"]) for c in a["challenges"]])
     if body.failed:
         return body.hold("Challenge it by hand")
     text = ["\"%s\" %s Test: %s" % (c["claim_quote"], c["what_could_be_wrong"], c["test_that_settles_it"]) for c in a["challenges"]]
-    if a["verdict"] == "sound" and tier < 3:
-        return body.release("Sound for its tier", text)
-    body.hold("%d challenges for the owner to answer" % len(text), text)
+    shown = {e["required"] for e in a["evidence"] if cite(e["sentence_that_shows_it"], x.writeup)}
+    missing = [d for d in due if d not in shown]
+    for d in missing:
+        body.finding("Not in the write-up: " + d)
+    if not missing and tier < 3:
+        return body.release("Every required item is mentioned. Questions for the owner", text)
+    body.hold("%d required items missing, %d challenges to answer" % (len(missing), len(text)), text)

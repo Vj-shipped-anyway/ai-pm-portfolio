@@ -41,6 +41,7 @@ def run(x, engine, body):
         found = tie.check_memo("\n".join(s.get("linked", s["text"]) for s in memo["sentences"]), spread)
         wrong = [r["text"] + ": " + r["why"] for r in found if r["status"] != "tied"]
         body.check("Every figure ties to the spread", found and not wrong, wrong or "%d figures, all tie" % len(found))
+        body.check("The memo is long enough to use", len(memo["sentences"]) >= 3, "%d sentences, four are asked for" % len(memo["sentences"]))
         body.check("The view agrees with debt coverage", coverage >= 1 or memo["view"] == "CONCERN",
                    "cash flow covers debt payments %.1f times and the memo says %s" % (coverage, memo["view"]))
 

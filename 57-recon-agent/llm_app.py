@@ -48,4 +48,4 @@ def run(x, engine, body):
     if not body.failed and recon.GATE_POLICY[m["rule"]] != "auto":
         return body.hold("Match found, waiting for a reviewer", "%s = %s\n%s, so a person confirms it."
                          % (bank["id"], " + ".join(m["book_ids"]), recon.GATE_WHY[m["rule"]].capitalize()))
-    body.finish("Posted", "%s = %s\n%s" % (bank["id"], " + ".join(m["book_ids"]), m["why"]), held="Left open for an analyst")
+    body.finish("Ready to post", "%s = %s\n%s" % (bank["id"], " + ".join(m["book_ids"]), m["why"]), held="Left open for an analyst")

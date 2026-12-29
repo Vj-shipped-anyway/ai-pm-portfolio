@@ -80,6 +80,8 @@ def check(a):
                 problems.append("%s: replay ended in %s, the recording in %s" % (label, end["label"], events[-1]["label"]))
         except Changed as e:
             problems.append("%s: %s. Record it again" % (label, e))
+        except Exception as e:
+            problems.append("%s: replay crashed it: %s: %s" % (label, type(e).__name__, e))
     return problems
 
 

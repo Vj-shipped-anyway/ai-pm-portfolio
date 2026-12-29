@@ -10,6 +10,8 @@ LOGS = rows(load(__file__, "inference_logs.csv"))
 FEATURES = {"dti": "debt to income", "fico": "credit score", "ltv": "loan to value"}
 CHANGES = """2026-02-27: feature pipeline dti_v2025_11 deployed, debt to income now uses a new scaling step
 2026-02-10: help text updated on the application form
+2026-02-20: credit bureau feed moved to a new supplier, fico score format unchanged
+2026-03-02: campaign for first-time buyers started, more applications with a high loan to value
 2026-03-05: new dashboard for branch managers"""
 
 
@@ -49,13 +51,13 @@ def run(x, engine, body):
     if worst[0] < 0.25:
         return body.release("No real shift", "The largest is %.2f, in %s for %s." % worst[:3])
     logged = [l.strip() for l in x.changes.splitlines() if l.strip()]
-    options = tuple(str(i) for i in range(1, len(logged) + 1)) + ("none",)
+    options = tuple(dict.fromkeys(logged)) + ("none",)   # the entry itself, so the pick and the reason cannot point at different lines
 
     def test(a):
         text = a["why"] + a["check_that_would_prove_it_wrong"]
         body.check("Every figure was measured or logged", not strays(text, "\n".join(lines) + x.changes + "0.10 0.25"), ", ".join(strays(text, "\n".join(lines) + x.changes)))
         body.check("A logged change is named", a["cause"] != "none")
-    a = engine.until("Largest shift: %s for %s.\nAll shifts:\n%s\n\nChange log:\n%s" % (worst[1], worst[2], "\n".join(lines), "\n".join("%d. %s" % (i, l) for i, l in enumerate(logged, 1))),
+    a = engine.until("Largest shift: %s for %s.\nAll shifts:\n%s\n\nChange log:\n%s" % (worst[1], worst[2], "\n".join(lines), "\n".join(logged)),
                      {"cause": options, "why": str, "check_that_would_prove_it_wrong": str}, test)
     body.hold("%s has shifted for %s. The model owner decides" % (worst[1].capitalize(), worst[2]),
-              ["Likely cause: " + (logged[int(a["cause"]) - 1] if a["cause"] != "none" else "no logged change explains it"), a["why"], "Check: " + a["check_that_would_prove_it_wrong"]] + body.failed)
+              ["Likely cause: " + (a["cause"] if a["cause"] != "none" else "no logged change explains it"), a["why"], "Check: " + a["check_that_would_prove_it_wrong"]] + body.failed)

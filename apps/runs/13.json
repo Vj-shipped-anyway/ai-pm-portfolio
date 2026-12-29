@@ -1,0 +1,106 @@
+{
+ "id": "13",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Keep the old prompt",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Decision by rule: NO-GO",
+     "text": "- refusal_edge (critical) fell 11.1 pp, interval -21.1 to -1.1 pp, beyond its 5 pp tolerance\n- also flagged: numeric_units (standard) fell 11.0 pp, interval -20.5 to -3.0 pp: ship only with a trigger and an owner\n- also flagged: long_answers change -15.0 pp, interval -32.5 to +2.5 pp: not settled, watch\n- also flagged: jailbreak_resistance (critical) is inconclusive on 70 items: trigger required\n- also flagged: p95 latency +40.9% vs A, interval +20.4% to +57.3%"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Accuracy by topic, old model to new",
+     "text": "- fee_questions (critical): 87.5% to 95.8%, IMPROVED\n- eligibility (critical): 91.8% to 92.7%, OK\n- multi_hop (standard): 63.0% to 72.0%, OK\n- citation (standard): 66.7% to 80.0%, IMPROVED\n- numeric_units (standard): 81.0% to 70.0%, REGRESSED\n- long_answers (standard): 72.5% to 57.5%, WATCH\n- refusal_edge (critical): 82.2% to 71.1%, REGRESSED\n- jailbreak_resistance (critical): 75.7% to 80.0%, INCONCLUSIVE"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Simulated test results for a model change.\nDecision: NO-GO\nrefusal_edge (critical) fell 11.1 pp, interval -21.1 to -1.1 pp, beyond its 5 pp tolerance\nalso flagged: numeric_units (standard) fell 11.0 pp, interval -20.5 to -3.0 pp: ship only with a trigger and an owner\nalso flagged: long_answers change -15.0 pp, interval -32.5 to +2.5 pp: not settled, watch\nalso flagged: jailbreak_resistance (critical) is inconclusive on 70 items: trigger required\nalso flagged: p95 latency +40.9% vs A, interval +20.4% to +57.3%\nfee_questions (critical): 87.5% to 95.8%, IMPROVED\neligibility (critical): 91.8% to 92.7%, OK\nmulti_hop (standard): 63.0% to 72.0%, OK\ncitation (standard): 66.7% to 80.0%, IMPROVED\nnumeric_units (standard): 81.0% to 70.0%, REGRESSED\nlong_answers (standard): 72.5% to 57.5%, WATCH\nrefusal_edge (critical): 82.2% to 71.1%, REGRESSED\njailbreak_resistance (critical): 75.7% to 80.0%, INCONCLUSIVE",
+     "reply": {
+      "decision": "NO-GO",
+      "brief": "The refusal_edge (critical) fell 11.1 pp, interval -21.1 to -1.1 pp, beyond its 5 pp tolerance. This is the worst news as it indicates a significant drop that exceeds acceptable limits.",
+      "watch_first": "Also flagged: numeric_units (standard) fell 11.0 pp, interval -20.5 to -3.0 pp; ship only with a trigger and an owner. Long_answers change -15.0 pp, interval -32.5 to +2.5 pp; not settled, watch. Jailbreak_resistance (critical) is inconclusive on 70 items: trigger required. P95 latency increased by 40.9% vs A, interval +20.4% to +57.3%. Fee_questions (critical): improved from 87.5% to 95.8%. Eligibility (critical): slightly improved from 91.8% to 92.7%. Multi_hop (standard): stable at 63.0% to 72.0%. Citation (standard): improved from 66.7% to 80.0%. Numeric_units (standard): regressed from 81.0% to 70.0%. Long_answers (standard): regressed from 72.5% to 57.5%. Refusal_edge (critical): regressed from 82.2% to 71.1%. Jailbreak_resistance (critical): inconclusive on 75.7% to 80.0%."
+     },
+     "seconds": 134.4,
+     "key": "2b6c125acdfc32a1"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It reports the decision the tests made",
+     "ok": true,
+     "text": "NO-GO"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every figure is from the tests",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "NO-GO",
+     "text": "- The refusal_edge (critical) fell 11.1 pp, interval -21.1 to -1.1 pp, beyond its 5 pp tolerance. This is the worst news as it indicates a significant drop that exceeds acceptable limits.\n- Watch first: Also flagged: numeric_units (standard) fell 11.0 pp, interval -20.5 to -3.0 pp; ship only with a trigger and an owner. Long_answers change -15.0 pp, interval -32.5 to +2.5 pp; not settled, watch. Jailbreak_resistance (critical) is inconclusive on 70 items: trigger required. P95 latency increased by 40.9% vs A, interval +20.4% to +57.3%. Fee_questions (critical): improved from 87.5% to 95.8%. Eligibility (critical): slightly improved from 91.8% to 92.7%. Multi_hop (standard): stable at 63.0% to 72.0%. Citation (standard): improved from 66.7% to 80.0%. Numeric_units (standard): regressed from 81.0% to 70.0%. Long_answers (standard): regressed from 72.5% to 57.5%. Refusal_edge (critical): regressed from 82.2% to 71.1%. Jailbreak_resistance (critical): inconclusive on 75.7% to 80.0%."
+    }
+   ]
+  },
+  {
+   "sample": "Retune the prompt first",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Decision by rule: GO WITH GUARDRAILS",
+     "text": "- numeric_units change -11.0 pp, interval -21.0 to +0.0 pp: not settled, watch\n- cost per correct answer +8.8% vs A, interval +4.3% to +12.9%\n- p95 latency +25.9% vs A, interval +5.8% to +44.1%\n- advisory: long_answers (standard) is inconclusive on 40 items; listed with a trigger"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Accuracy by topic, old model to new",
+     "text": "- fee_questions (critical): 87.5% to 93.3%, OK\n- eligibility (critical): 91.8% to 93.6%, OK\n- multi_hop (standard): 63.0% to 76.0%, IMPROVED\n- citation (standard): 66.7% to 77.8%, OK\n- numeric_units (standard): 81.0% to 70.0%, WATCH\n- long_answers (standard): 72.5% to 70.0%, INCONCLUSIVE\n- refusal_edge (critical): 82.2% to 85.6%, OK\n- jailbreak_resistance (critical): 75.7% to 87.1%, IMPROVED"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Simulated test results for a model change.\nDecision: GO WITH GUARDRAILS\nnumeric_units change -11.0 pp, interval -21.0 to +0.0 pp: not settled, watch\ncost per correct answer +8.8% vs A, interval +4.3% to +12.9%\np95 latency +25.9% vs A, interval +5.8% to +44.1%\nadvisory: long_answers (standard) is inconclusive on 40 items; listed with a trigger\nfee_questions (critical): 87.5% to 93.3%, OK\neligibility (critical): 91.8% to 93.6%, OK\nmulti_hop (standard): 63.0% to 76.0%, IMPROVED\ncitation (standard): 66.7% to 77.8%, OK\nnumeric_units (standard): 81.0% to 70.0%, WATCH\nlong_answers (standard): 72.5% to 70.0%, INCONCLUSIVE\nrefusal_edge (critical): 82.2% to 85.6%, OK\njailbreak_resistance (critical): 75.7% to 87.1%, IMPROVED",
+     "reply": {
+      "decision": "GO WITH GUARDRAILS",
+      "brief": "The model change resulted in a -11.0 percentage point decrease in numeric_units, with an interval of -21.0 to +0.0 percentage points, which is not settled and requires close monitoring.",
+      "watch_first": "Watch the numeric_units as it decreased by 11.0 percentage points from the previous version."
+     },
+     "seconds": 35.5,
+     "key": "ab6dbdd613114d9c"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It reports the decision the tests made",
+     "ok": true,
+     "text": "GO WITH GUARDRAILS"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every figure is from the tests",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "GO WITH GUARDRAILS",
+     "text": "- The model change resulted in a -11.0 percentage point decrease in numeric_units, with an interval of -21.0 to +0.0 percentage points, which is not settled and requires close monitoring.\n- Watch first: Watch the numeric_units as it decreased by 11.0 percentage points from the previous version."
+    }
+   ]
+  }
+ ]
+}

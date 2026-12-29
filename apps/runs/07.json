@@ -1,0 +1,78 @@
+{
+ "id": "07",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "A simple question, asked often",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Request: What time does the Main Street branch open on Saturday?",
+     "reply": {
+      "difficulty": "lookup",
+      "topic": "credit",
+      "why": "To provide accurate business hours information for customers."
+     },
+     "seconds": 11.8,
+     "key": "0fc22b45817dcef3"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Raised from fast to balanced",
+     "text": "credit questions never go to the cheapest model"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Monthly bill at 1,200 tokens in and 300 out",
+     "text": "- fast: $1,080\n- balanced: $3,240\n- frontier: $16,200"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Send to the balanced model",
+     "text": "To provide accurate business hours information for customers. It costs $3,240 a month instead of $16,200 on the largest model."
+    }
+   ]
+  },
+  {
+   "sample": "A short but serious one",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Request: Why was my loan application declined?",
+     "reply": {
+      "difficulty": "lookup",
+      "topic": "credit",
+      "why": "Your loan application was declined due to poor credit history as indicated in your recent credit report."
+     },
+     "seconds": 12.5,
+     "key": "a9766d942148615f"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Raised from fast to balanced",
+     "text": "credit questions never go to the cheapest model"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Monthly bill at 1,200 tokens in and 300 out",
+     "text": "- fast: $54\n- balanced: $162\n- frontier: $810"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Send to the balanced model",
+     "text": "Your loan application was declined due to poor credit history as indicated in your recent credit report. It costs $162 a month instead of $810 on the largest model."
+    }
+   ]
+  }
+ ]
+}

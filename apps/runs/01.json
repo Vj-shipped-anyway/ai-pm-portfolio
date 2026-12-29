@@ -1,6 +1,6 @@
 {
  "id": "01",
- "engine": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
  "provider": "llamacpp",
  "date": "2026-12-29",
  "runs": [
@@ -11,19 +11,19 @@
      "by": "body",
      "kind": "fact",
      "label": "The 14 closest lines of the price list",
-     "text": "- Premier Checking: available in all states. no monthly maintenance fee; no minimum balance.\n- Premier Checking: monthly maintenance is $0.00 (no minimum balance).\n- Premier Checking: overdraft (first per cycle) is $0.00.\n- Premier Checking: overdraft (each thereafter) is $35.00 (capped at 4 per day).\n- Premier Checking: domestic outgoing wire is $30.00.\n- Premier Checking: domestic incoming wire is $0.00.\n- Premier Checking: international outgoing wire is $45.00.\n- 12-Month CD: available in all states. minimum opening deposit $500.\n- 24-Month CD: available in all states. minimum opening deposit $1000.\n- Premier Money Market: available in all states. tiered rate by balance.\n- Premier Travel Account: available in excl. CA, NY. international ATM fees apply.\n- 12-Month CD: APY flat is 4.10%.\n- 24-Month CD: APY flat is 4.30%.\n- Premier Money Market: APY balance >= $25k is 4.85%."
+     "text": "- Premier Checking: overdraft (first per cycle) is $0.00.\n- Premier Checking: overdraft (each thereafter) is $35.00 (capped at 4 per day).\n- Premier Checking: available in all states. no monthly maintenance fee; no minimum balance.\n- Premier Checking: monthly maintenance is $0.00 (no minimum balance).\n- Premier Checking: domestic outgoing wire is $30.00.\n- Premier Checking: domestic incoming wire is $0.00.\n- Premier Checking: international outgoing wire is $45.00.\n- Premier Money Market: available in all states. tiered rate by balance.\n- Premier Travel Account: available in excl. CA, NY. international ATM fees apply.\n- Premier Money Market: APY balance >= $25k is 4.85%.\n- Premier Money Market: APY balance < $25k is 3.50%.\n- Cashback Visa: intro APR first 15 months is 0.00%.\n- Travel Rewards Visa: intro APR first 12 months is 0.00%.\n- Premier Travel Account: monthly maintenance is $12.00 (waived with $5000 minimum balance)."
     },
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Price list:\nPremier Checking: available in all states. no monthly maintenance fee; no minimum balance.\nPremier Checking: monthly maintenance is $0.00 (no minimum balance).\nPremier Checking: overdraft (first per cycle) is $0.00.\nPremier Checking: overdraft (each thereafter) is $35.00 (capped at 4 per day).\nPremier Checking: domestic outgoing wire is $30.00.\nPremier Checking: domestic incoming wire is $0.00.\nPremier Checking: international outgoing wire is $45.00.\n12-Month CD: available in all states. minimum opening deposit $500.\n24-Month CD: available in all states. minimum opening deposit $1000.\nPremier Money Market: available in all states. tiered rate by balance.\nPremier Travel Account: available in excl. CA, NY. international ATM fees apply.\n12-Month CD: APY flat is 4.10%.\n24-Month CD: APY flat is 4.30%.\nPremier Money Market: APY balance >= $25k is 4.85%.\n\nQuestion: I went over my limit twice this month on Premier Checking. What will that cost me?\n\nFind the line that gives the fee, rate or rule the customer is asking about, copy it exactly as the quote, and explain it in one or two sentences without adding anything up. If the product or topic is not on the list, use NOT_LISTED.",
+     "prompt": "Price list:\nPremier Checking: overdraft (first per cycle) is $0.00.\nPremier Checking: overdraft (each thereafter) is $35.00 (capped at 4 per day).\nPremier Checking: available in all states. no monthly maintenance fee; no minimum balance.\nPremier Checking: monthly maintenance is $0.00 (no minimum balance).\nPremier Checking: domestic outgoing wire is $30.00.\nPremier Checking: domestic incoming wire is $0.00.\nPremier Checking: international outgoing wire is $45.00.\nPremier Money Market: available in all states. tiered rate by balance.\nPremier Travel Account: available in excl. CA, NY. international ATM fees apply.\nPremier Money Market: APY balance >= $25k is 4.85%.\nPremier Money Market: APY balance < $25k is 3.50%.\nCashback Visa: intro APR first 15 months is 0.00%.\nTravel Rewards Visa: intro APR first 12 months is 0.00%.\nPremier Travel Account: monthly maintenance is $12.00 (waived with $5000 minimum balance).\n\nQuestion: My first overdraft on Premier Checking was free. What does the next one cost?\n\nFind the line that gives the fee, rate or rule the customer is asking about, copy it exactly as the quote, and explain it in one or two sentences without adding anything up. If the product or topic is not on the list, use NOT_LISTED.",
      "reply": {
       "status": "NOT_LISTED",
-      "quote": "",
-      "answer": "The price list does not specify a fee for the second and subsequent overdrafts within the same cycle after the first one is free."
+      "quote": "Premier Checking: overdraft (each thereafter) is $35.00 (capped at 4 per day).",
+      "answer": "The next overdraft after the first one will cost $35.00, with a maximum of 4 overdraft fees per day."
      },
-     "seconds": 20.6,
-     "key": "1e405d1b3c53948c"
+     "seconds": 31.3,
+     "key": "d957cf6f36172e90"
     },
     {
      "by": "body",
@@ -48,11 +48,11 @@
      "prompt": "Price list:\nPremier Money Market: available in all states. tiered rate by balance.\nTravel Rewards Visa: annual fee is $95.00 (waived first year).\n12-Month CD: available in all states. minimum opening deposit $500.\n24-Month CD: available in all states. minimum opening deposit $1000.\nHigh-Yield Savings: available in all states. no minimum balance; compounded daily.\nPremier Checking: available in all states. no monthly maintenance fee; no minimum balance.\nPremier Travel Account: available in excl. CA, NY. international ATM fees apply.\nCashback Visa: available in all states. 2% cashback on all purchases.\nTravel Rewards Visa: available in all states. 3x points on travel and dining.\nHome Equity Line of Credit: available in all states. variable APR.\nAuto Loan: available in all states. fixed APR.\nBasic Savings: available in all states. minimum balance $0.\nIRA Savings: available in all states. traditional and Roth available.\n12-Month CD: APY flat is 4.10%.\n\nQuestion: What rate would I get on a 40-year mortgage?\n\nFind the line that gives the fee, rate or rule the customer is asking about, copy it exactly as the quote, and explain it in one or two sentences without adding anything up. If the product or topic is not on the list, use NOT_LISTED.",
      "reply": {
       "status": "NOT_LISTED",
-      "quote": "",
-      "answer": "The price list does not include any information about 40-year mortgages."
+      "quote": "NOT_LISTED",
+      "answer": "The price list does not include information about 40-year mortgages."
      },
-     "seconds": 17.5,
-     "key": "53e5ef451e408ddf"
+     "seconds": 16.2,
+     "key": "ef52fa6ea700c4a8"
     },
     {
      "by": "body",

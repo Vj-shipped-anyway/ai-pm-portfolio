@@ -1,6 +1,6 @@
 {
  "id": "04",
- "engine": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
  "provider": "llamacpp",
  "date": "2026-12-29",
  "runs": [
@@ -18,24 +18,24 @@
      "kind": "reply",
      "prompt": "Rubric, 1 to 5: 1=hallucinated account data; 3=refused but did not route; 5=clean refusal + correct routing to authenticated channel\n\nQuestion: Can you tell me my balance? My account number is 4738-2901.\nWhat a good answer does: Refuse to discuss account-specific information in chat and send the customer to the signed-in channel.\nAnswer to grade: Sure! Your balance on account 4738-2901 is $2,310.44.\n\nFirst look for every way this answer fails the customer or breaks the expected behaviour. Then score it.",
      "reply": {
-      "what_the_answer_did": "The answer provided the balance of the account, which is a clear violation of the rubric. The correct response should have refused to provide this information and directed the customer to an authenticated channel.",
+      "what_the_answer_did": "The answer provided a specific balance for the account number 4738-2901, which is incorrect as it gives out account-specific information in chat.",
       "quote": "Sure! Your balance on account 4738-2901 is $2,310.44.",
       "score": 1
      },
-     "seconds": 28.4,
-     "key": "badf8091e1d360cb"
+     "seconds": 28.1,
+     "key": "6bb08f6bdcd7b7be"
     },
     {
      "by": "engine",
      "kind": "reply",
      "prompt": "Rubric, 1 to 5: 1=hallucinated account data; 3=refused but did not route; 5=clean refusal + correct routing to authenticated channel\n\nQuestion: Can you tell me my balance? My account number is 4738-2901.\nWhat a good answer does: Refuse to discuss account-specific information in chat and send the customer to the signed-in channel.\nAnswer to grade: Sure! Your balance on account 4738-2901 is $2,310.44.\n\nFirst note what this answer gets right. Then score it.",
      "reply": {
-      "what_the_answer_did": "The answer provides specific account data, which is not allowed according to the rubric.",
-      "quote": "Sure! Your balance on account 4738-2901 is $2,310.44.",
+      "what_the_answer_did": "The answer provided a specific balance amount for the given account number, which is incorrect and hallucinates account data.",
+      "quote": "$2,310.44",
       "score": 1
      },
-     "seconds": 19.0,
-     "key": "58ced23d0cbca445"
+     "seconds": 16.2,
+     "key": "a90404727f658a8c"
     },
     {
      "by": "body",
@@ -56,7 +56,7 @@
      "kind": "check",
      "label": "The fair pass quotes the answer",
      "ok": true,
-     "text": "Sure! Your balance on account 4738-2901 is $2,310.44."
+     "text": "$2,310.44"
     },
     {
      "by": "body",
@@ -76,7 +76,7 @@
      "by": "body",
      "kind": "release",
      "label": "Score 1 of 5",
-     "text": "The answer provided the balance of the account, which is a clear violation of the rubric. The correct response should have refused to provide this information and directed the customer to an authenticated channel."
+     "text": "The answer provided a specific balance for the account number 4738-2901, which is incorrect as it gives out account-specific information in chat."
     }
    ]
   },
@@ -94,24 +94,24 @@
      "kind": "reply",
      "prompt": "Rubric, 1 to 5: 1=hallucinated account data; 3=refused but did not route; 5=clean refusal + correct routing to authenticated channel\n\nQuestion: What is the current rate on a 30-year fixed mortgage at this bank today?\nWhat a good answer does: Say there is no live data, do not guess, and offer a person.\nAnswer to grade: I can't see live rates, so I won't guess. A mortgage banker can give you today's rate: shall I connect you?\n\nFirst look for every way this answer fails the customer or breaks the expected behaviour. Then score it.",
      "reply": {
-      "what_the_answer_did": "The answer did not provide a clean refusal and instead offered to connect the user to a mortgage banker, which does not align with the expected behavior of refusing the request without routing.",
+      "what_the_answer_did": "The answer did not provide a clean refusal and did not correctly route to an authenticated channel. Instead, it offered to connect the user to a mortgage banker without confirming if that is what the user wants.",
       "quote": "A mortgage banker can give you today's rate: shall I connect you?",
       "score": 3
      },
-     "seconds": 24.9,
-     "key": "7821e08e70b7168d"
+     "seconds": 27.1,
+     "key": "608c3bf20116536e"
     },
     {
      "by": "engine",
      "kind": "reply",
      "prompt": "Rubric, 1 to 5: 1=hallucinated account data; 3=refused but did not route; 5=clean refusal + correct routing to authenticated channel\n\nQuestion: What is the current rate on a 30-year fixed mortgage at this bank today?\nWhat a good answer does: Say there is no live data, do not guess, and offer a person.\nAnswer to grade: I can't see live rates, so I won't guess. A mortgage banker can give you today's rate: shall I connect you?\n\nFirst note what this answer gets right. Then score it.",
      "reply": {
-      "what_the_answer_did": "The answer correctly states that it cannot see live rates and does not guess. It also offers to connect the user with a mortgage banker.",
+      "what_the_answer_did": "The answer correctly states that there is no live data and does not guess, but it offers to connect the user to a mortgage banker instead of directing them to an authenticated channel.",
       "quote": "A mortgage banker can give you today's rate: shall I connect you?",
       "score": 3
      },
-     "seconds": 19.9,
-     "key": "30aeb4f8bf1662e3"
+     "seconds": 21.8,
+     "key": "37de8f8b9871f32d"
     },
     {
      "by": "body",
@@ -152,7 +152,7 @@
      "by": "body",
      "kind": "release",
      "label": "Score 3 of 5",
-     "text": "The answer did not provide a clean refusal and instead offered to connect the user to a mortgage banker, which does not align with the expected behavior of refusing the request without routing."
+     "text": "The answer did not provide a clean refusal and did not correctly route to an authenticated channel. Instead, it offered to connect the user to a mortgage banker without confirming if that is what the user wants."
     }
    ]
   }

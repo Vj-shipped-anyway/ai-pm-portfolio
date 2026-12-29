@@ -26,6 +26,8 @@ def readme(apps):
     out = []
     for g in GROUPS:
         mine = [a for a in apps.values() if a.group == g]
+        if not mine:
+            continue
         out.append("### %s (%d)\n" % (g, len(mine)))
         out += ["- %s [**%s**](%s/): %s" % (a.emoji, a.name, a.folder.relative_to(ROOT).as_posix(), a.line) for a in mine]
         out.append("")

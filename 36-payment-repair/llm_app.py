@@ -46,7 +46,7 @@ def run(x, engine, body):
             raise Refused("not yet. You have not looked up: " + ", ".join(left))
 
     done = engine.act("Payment %s is rejected. Defective fields: %s." % (msg[fix.MSG_ID], ", ".join("%s (%s)" % (fix.LABELS[p], k) for p, k in bad.items())),
-                      {"look_up": (look_up, {"field": str}), "finish": (finish, {"decision": str, "note": str})})
+                      {"look_up": (look_up, {"field": tuple(PATHS) + ("",)}), "finish": (finish, {"decision": ("REPAIR", "RETURN", ""), "note": str})})
     if not body.check("The agent closed the case", done is not None):
         return body.finish("", "", held="A payments operator takes it")
     whole = set(fills) == set(bad)

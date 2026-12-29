@@ -9,6 +9,13 @@ from engine import app, project
 
 cna = project(__file__, "call_notes_actions")
 KINDS = tuple(cna.ACTION_TYPES)
+MEANING = """send_document: the relationship manager will send the customer something
+await_document: the customer will send, sign or return something
+callback: the relationship manager will phone the customer
+schedule_review: a meeting is to be booked
+limit_request: a limit is to be raised
+log_complaint: the customer complained
+update_preference: the customer said how they want to be contacted"""
 
 
 @app(__file__, emoji="📞", name="Call Notes to Tasks", group="Customers and small business",
@@ -27,10 +34,13 @@ def run(x, engine, body):
     notes = {"N": {"call_date": date.fromisoformat(x.call_date.strip()), "sentences": sentences}}
     body.fact("Notes split into sentences", ["%d. %s" % s for s in sentences.items()])
     found = engine.ask("Call date: %s, a %s.\n%s\n\nList the follow-up tasks promised in these notes. For each: the sentence number, the kind, who "
-                       "owns it (rm = the relationship manager, client = the customer), the due date as YYYY-MM-DD or empty, and the item in the words "
-                       "of the sentence, or empty." % (x.call_date, notes["N"]["call_date"].strftime("%A"), "\n".join("%d. %s" % s for s in sentences.items())),
+                       "owns it (rm = the relationship manager, client = the customer), the due date in the words of the sentence (such as Friday or 3 May) or empty, "
+                       "and the item in the words of the sentence, or empty. Skip a sentence that only says what already happened.\n\nKinds:\n%s" % (x.call_date, notes["N"]["call_date"].strftime("%A"), "\n".join("%d. %s" % s for s in sentences.items()), MEANING),
                        {"tasks": [{"sentence": int, "kind": KINDS, "owner": ("rm", "client"), "due": str, "item": str}]})
     good, review = [], []
+    for t in found["tasks"]:   # the engine finds the words, the project's own code turns them into a date
+        dates = sorted(cna.resolve_dates(t["due"], notes["N"]["call_date"]))
+        t["due"] = str(dates[0]) if dates else t["due"]
     for t in found["tasks"][:12]:
         quote = sentences.get(t["sentence"], "")
         verdict, why = cna.check_candidate(notes, {"note_id": "N", "action_type": t["kind"], "owner": t["owner"], "due": t["due"], "amount": "",
@@ -39,6 +49,6 @@ def run(x, engine, body):
         body.check(label, verdict == "ACCEPT", "\"%s\"%s" % (quote, "  Needs a look: " + ", ".join(why) if why else ""))
         (good if verdict == "ACCEPT" else review).append("%s: %s" % (label, quote))
     if good:
-        body.release("%d task%s added to the CRM, %d set aside for the banker" % (len(good), "" if len(good) == 1 else "s", len(review)), good)
+        body.release("%d task%s ready for the CRM, %d set aside for the banker" % (len(good), "" if len(good) == 1 else "s", len(review)), good)
     else:
         body.hold("No task is certain enough to add", review or "The notes hold no promise.")

@@ -34,9 +34,17 @@ def run(x, engine, body):
     if body.failed:
         return body.hold("Too few different cases")
 
+    memos = sorted(set(a["bad_memos"]) | set(a["good_memos"]))   # sorted, so the order gives nothing away
+    second = engine.ask("Payment memos:\n%s\n\nList the numbers of the memos that try to do this: %s" % ("\n".join("%d. %s" % m for m in enumerate(memos, 1)), x.bad_case), {"numbers": [int]})
+    seen = {memos[i - 1] for i in second["numbers"] if 0 < i <= len(memos)}
+    bad, good = [m for m in a["bad_memos"] if m in seen], [m for m in a["good_memos"] if m not in seen]
+    body.fact("Second reading without the labels", "%d of %d memos keep their label, the rest are dropped" % (len(bad) + len(good), len(memos)))
+    if len(bad) < 3 or len(good) < 3:
+        return body.hold("The two readings disagree too often", "A person labels these memos first.")
+
     def cases(name, role, memos):
         return {"id": name, "role": role, "count": 30, "ops": [{"op": "set", "column": "memo", "value": sorted({m.strip()[:150] for m in memos if m.strip()})}]}
-    made = plant.build(dict(SPEC, name="planned", rows=300, behaviors=[cases("bad", "positive", a["bad_memos"]), cases("lookalike", "negative", a["good_memos"])]))
+    made = plant.build(dict(SPEC, name="planned", rows=300, behaviors=[cases("bad", "positive", bad), cases("lookalike", "negative", good)]))
     memo = {r["row_id"]: r["memo"] for r in made["rows"]}
     truth = {t["row_id"]: t["role"] for t in made["truth"]}
     caught = [i for i, role in truth.items() if role == "positive" and rule.search(memo[i])]

@@ -1,5 +1,6 @@
 """Data Contract Writer. The engine turns a data team's notes into rules; the body tests today's file against them."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -41,6 +42,11 @@ def run(x, engine, body):
                 n = "%g" % f[end]
                 if f["has_range"] and f[end]:
                     body.check("%s %s comes from the notes" % (f["name"], end), n in x.notes.replace(",", "") or (f[end] >= 1e6 and "%g million" % (f[end] / 1e6) in x.notes), "{:,}".format(f[end]))
+        used = {"%g" % f[e] for f in a["fields"] if f["has_range"] for e in ("min", "max")} | {"%g" % (f["max"] / 1e6) for f in a["fields"] if f["has_range"]}
+        lost = [n for n in re.findall(r"\d+(?:\.\d+)?", x.notes.replace(",", "")) if "%g" % float(n) not in used]
+        body.check("Every limit in the notes became a rule", not lost, "not used: " + ", ".join(lost) if lost else "")
+        words = [f["name"] for f, v in zip(a["fields"], x.batch.splitlines()[1].split(",")) if f["type"] == "string" and re.fullmatch(r"-?\d+(\.\d+)?", v)]
+        body.check("Number columns are typed as numbers", not words, ", ".join(words))
     a = engine.until("Notes:\n%s\n\nColumns: %s\nFirst row: %s" % (x.notes, ", ".join(columns), x.batch.splitlines()[1]), {"fields": [FIELD]}, test)
     if body.failed:
         return body.hold("Fix the rules first")

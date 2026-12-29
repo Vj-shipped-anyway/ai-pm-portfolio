@@ -1,0 +1,68 @@
+{
+ "id": "02",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "March, after a pipeline change",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "January against 2026-03 (0.10 is worth a look, 0.25 is a real shift)",
+     "text": "- debt to income, all customers: shift 0.03, average 0.325 to 0.341\n- debt to income, prime (720 and up): shift 0.00, average 0.321 to 0.321\n- debt to income, subprime (650 to 680): shift 1.08, average 0.343 to 0.437\n- credit score, all customers: shift 0.01, average 719 to 718\n- credit score, prime (720 and up): shift 0.00, average 731 to 730\n- credit score, subprime (650 to 680): shift 0.02, average 660 to 659\n- loan to value, all customers: shift 0.01, average 0.624 to 0.614\n- loan to value, prime (720 and up): shift 0.02, average 0.63 to 0.617\n- loan to value, subprime (650 to 680): shift 0.10, average 0.6 to 0.599"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Largest shift: debt to income for subprime (650 to 680).\nAll shifts:\ndebt to income, all customers: shift 0.03, average 0.325 to 0.341\ndebt to income, prime (720 and up): shift 0.00, average 0.321 to 0.321\ndebt to income, subprime (650 to 680): shift 1.08, average 0.343 to 0.437\ncredit score, all customers: shift 0.01, average 719 to 718\ncredit score, prime (720 and up): shift 0.00, average 731 to 730\ncredit score, subprime (650 to 680): shift 0.02, average 660 to 659\nloan to value, all customers: shift 0.01, average 0.624 to 0.614\nloan to value, prime (720 and up): shift 0.02, average 0.63 to 0.617\nloan to value, subprime (650 to 680): shift 0.10, average 0.6 to 0.599\n\nChange log:\n1. 2026-02-27: feature pipeline dti_v2025_11 deployed, debt to income now uses a new scaling step\n2. 2026-02-10: help text updated on the application form\n3. 2026-03-05: new dashboard for branch managers",
+     "reply": {
+      "cause": "2",
+      "why": "The change log entry from 2026-02-27 mentions the deployment of a new feature pipeline for debt to income (dti_v2025_11), which likely caused the significant shift in the debt to income ratio for subprime customers. The other changes do not explain the large shift observed.",
+      "check_that_would_prove_it_wrong": "Review the code and implementation details of the feature pipeline dti_v2025_11 deployed on 2026-02-27 to confirm if it indeed caused a change in the debt to income calculation for subprime customers."
+     },
+     "seconds": 60.5,
+     "key": "267b0ce927c611ca"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every figure was measured or logged",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "A logged change is named",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Debt to income has shifted for subprime (650 to 680). The model owner decides",
+     "text": "- Likely cause: 2026-02-10: help text updated on the application form\n- The change log entry from 2026-02-27 mentions the deployment of a new feature pipeline for debt to income (dti_v2025_11), which likely caused the significant shift in the debt to income ratio for subprime customers. The other changes do not explain the large shift observed.\n- Check: Review the code and implementation details of the feature pipeline dti_v2025_11 deployed on 2026-02-27 to confirm if it indeed caused a change in the debt to income calculation for subprime customers."
+    }
+   ]
+  },
+  {
+   "sample": "February, nothing special",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "January against 2026-02 (0.10 is worth a look, 0.25 is a real shift)",
+     "text": "- debt to income, all customers: shift 0.02, average 0.325 to 0.324\n- debt to income, prime (720 and up): shift 0.01, average 0.321 to 0.322\n- debt to income, subprime (650 to 680): shift 0.15, average 0.343 to 0.332\n- credit score, all customers: shift 0.00, average 719 to 720\n- credit score, prime (720 and up): shift 0.00, average 731 to 732\n- credit score, subprime (650 to 680): shift 0.06, average 660 to 659\n- loan to value, all customers: shift 0.02, average 0.624 to 0.64\n- loan to value, prime (720 and up): shift 0.02, average 0.63 to 0.638\n- loan to value, subprime (650 to 680): shift 0.16, average 0.6 to 0.653"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "No real shift",
+     "text": "The largest is 0.16, in loan to value for subprime (650 to 680)."
+    }
+   ]
+  }
+ ]
+}

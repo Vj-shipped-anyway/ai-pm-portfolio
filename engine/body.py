@@ -6,8 +6,8 @@ An app is one function, run(x, engine, body):
     engine   the language model.  engine.ask(question, shape) returns JSON in that shape.
              engine.until(question, shape, test) also runs your checks, and gives the engine one more try.
              engine.act(goal, tools) lets the model choose tools, one step at a time.
-    body     plain code around it. body.fact() shows what the code looked up, body.check() tests the
-             answer, and body.release() or body.hold() decides whether a person gets to use it.
+    body     plain code around it. body.fact() shows what the code looked up, body.finding() shows
+             a problem in the input, body.check() tests the engine's answer, and body.release() or body.hold() decides whether a person gets to use it.
 
 Each call is also an event, so the page, the command line and the recorded runs all show the same trace.
 """
@@ -92,6 +92,10 @@ class Body:
             self.failed.append("%s: %s" % (label, as_text(detail)) if detail else label)
         return bool(ok)
 
+    def finding(self, label, detail=""):
+        """Something wrong with the input itself: a bad comp in a memo, a permission nobody needs. It is not a mark against the engine."""
+        self._emit({"by": "body", "kind": "finding", "label": label, "text": as_text(detail)})
+
     def retry(self):
         """Forget earlier failures, because the engine is about to answer again. Returns them."""
         old, self.failed = self.failed, []
@@ -132,7 +136,7 @@ class Driver:
         self._messages.append({"role": "user", "content": question})
         value, seconds = self._engine.reply(self._system, self._messages, shape)
         self._messages.append({"role": "assistant", "content": json.dumps(value)})
-        self._body._emit({"by": "engine", "kind": "reply", "prompt": question, "reply": value, "seconds": seconds,
+        self._body._emit({"by": "engine", "kind": "reply", "prompt": question, "reply": json.loads(self._messages[-1]["content"]), "seconds": seconds,
                           "key": fingerprint(self._system, self._messages[:-1])})
         return value
 
@@ -158,7 +162,7 @@ class Driver:
         """
         menu = "\n".join("- %s(%s): %s" % (n, ", ".join(a), (f.__doc__ or "").strip().split("\n")[0]) for n, (f, a) in tools.items())
         question = "%s\n\nTools:\n%s\n\nReply with the one tool to call next and its arguments." % (goal, menu)
-        shape = {"tool": tuple(tools), "args": {k: str for _, a in tools.values() for k in a}}
+        shape = {"tool": tuple(tools), "args": {k: v for _, a in tools.values() for k, v in a.items()}}
         for i in range(steps):
             call = self.ask(question, shape, new=(i == 0))
             fn, wants = tools[call["tool"]]
@@ -255,11 +259,25 @@ def number(text):
     return float(m.group(1).replace(",", "")) * {"": 1, "k": 1e3, "t": 1e3, "m": 1e6, "b": 1e9}[(m.group(2) or "")[:1].lower()]
 
 
+def about(text, *sources):
+    """True when the text is a real sentence about these sources: six words or more, two of them (by their first five letters) from the sources.
+
+    It stops an empty or lazy answer such as "Approved, nothing to do". It does not prove that the text is right."""
+    def stems(s):
+        return {w[:5] for w in re.findall(r"[a-z]{4,}", s.lower())} - {"this", "that", "with", "from", "have", "will", "your", "they", "them", "were", "been", "what", "when"}
+    return len(text.split()) >= 6 and len(stems(text) & stems(" ".join(as_text(s) for s in sources))) >= 2
+
+
 def cite(quote, source):
-    """True when the quote is really in the source, ignoring case, spacing and quote marks."""
+    """True when the quote is really in the source, ignoring case, spacing and quote marks.
+
+    A scrap proves nothing, so it takes whole words and at least three of them, or the whole of a shorter line."""
     def flat(s):
         return re.sub(r"[\s\"'\u2018\u2019\u201c\u201d]+", " ", s).strip(" .").lower()
-    return len(flat(quote)) > 3 and flat(quote) in flat(source)
+    q = flat(quote)
+    if len(q.split()) < 3 and len(q) < 15 and q not in {flat(line) for line in source.splitlines()}:
+        return False
+    return bool(q) and re.search(r"(?<!\w)%s(?!\w)" % re.escape(q), flat(source)) is not None
 
 
 def strays(text, source):

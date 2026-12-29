@@ -23,6 +23,7 @@ SIGN = ("approv", "sign off", "signs off", "signed off", "sign-off", "signoff", 
               "Opening a small business account": {"job": "I pull the company record from the state register, 3 minutes. I type the owner names into our onboarding system, 6 minutes. I call the owner to go through anything odd, 12 minutes. The branch manager approves the account, 3 minutes."}})
 def run(x, engine, body):
     def test(a):
+        body.check("The work was split into steps", len(a["steps"]) >= 2, "%d steps" % len(a["steps"]))
         for i, s in enumerate(a["steps"], 1):
             body.check("Step %d is in the description" % i, cite(s["quote"], x.job), s["quote"])
         signed = [s for s in a["steps"] if any(w in s["quote"].lower() for w in SIGN)]

@@ -12,7 +12,7 @@ LEASES = {n: load(__file__, "leases/" + f) for n, f in (("retail", "lease_01_sta
 @app(__file__, emoji="🏬", name="Lease Reader", group="Commercial real estate",
      line="Pulls the terms that move value out of a commercial lease, each with the sentence that proves it",
      engine_does="Reads long clauses and side letters and picks out rent, escalation, caps and special rights",
-     body_does="Checks each quote is really in the lease, works out yearly rent, and warns when a side letter changes the deal",
+     body_does="Checks each quote is really in the lease, works out yearly rent, and points out a side letter if there is one",
      system="You read commercial leases for a real estate investor. You quote the lease word for word.",
      inputs={"lease": "Lease text, with any side letter"},
      samples={"Office lease with a side letter": {"lease": LEASES["office"]}, "Standard retail lease": {"lease": LEASES["retail"]}})

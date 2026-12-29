@@ -75,7 +75,7 @@ def to_schema(shape):
 def bounded(schema):
     """The same schema with an end to every list. A small local model can otherwise add items for ever."""
     if schema["type"] == "array":
-        return dict(schema, items=bounded(schema["items"]), maxItems=20)
+        return dict(schema, items=bounded(schema["items"]), maxItems=12)
     if schema["type"] == "object":
         return dict(schema, properties={k: bounded(v) for k, v in schema["properties"].items()})
     return schema
@@ -134,7 +134,8 @@ class Engine:
     def reply(self, system, messages, shape):
         schema, start = to_schema(shape), time.time()
         for last_try in (False, True):
-            text = getattr(self, "_" + self.provider)(system, messages, schema)
+            warmer = (0.5,) if last_try and self.local else ()   # at temperature 0 a local model would only repeat itself
+            text = getattr(self, "_" + self.provider)(system, messages, schema, *warmer)
             try:
                 value = json.loads(text)
             except ValueError:
@@ -145,9 +146,9 @@ class Engine:
                 raise EngineError("the model did not return the JSON shape this app needs: %r" % text[:200])
 
     # ---- one short method per place a model can run ----
-    def _ollama(self, system, messages, schema):
+    def _ollama(self, system, messages, schema, temperature=0):
         r = _post(OLLAMA + "/api/chat", {"model": self.model, "stream": False, "format": bounded(schema),
-                                         "options": {"temperature": 0, "num_ctx": 16384 if len(json.dumps(messages)) > 14000 else 8192},
+                                         "options": {"temperature": temperature, "num_ctx": 16384 if len(json.dumps(messages)) > 14000 else 8192},
                                          "messages": [{"role": "system", "content": system}] + messages})
         return r["message"]["content"]
 
@@ -161,9 +162,9 @@ class Engine:
             raise EngineError("the answer was cut off because it was too long")
         return choice["message"].get("content") or ""
 
-    def _llamacpp(self, system, messages, schema):
+    def _llamacpp(self, system, messages, schema, temperature=0):
         return self._chat(LLAMACPP + "/v1/chat/completions", None, system, messages,
-                          {"temperature": 0, "max_tokens": 1500, "response_format": {"type": "json_object", "schema": bounded(schema)}})
+                          {"temperature": temperature, "max_tokens": 1500, "response_format": {"type": "json_object", "schema": bounded(schema)}})
 
     def _openai(self, system, messages, schema):
         return self._chat("https://api.openai.com/v1/chat/completions", os.environ["OPENAI_API_KEY"], system, messages,

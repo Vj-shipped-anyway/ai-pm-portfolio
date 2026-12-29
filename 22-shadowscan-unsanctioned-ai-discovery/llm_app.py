@@ -35,5 +35,5 @@ def run(x, engine, body):
     if a["what_it_is"] != "AI tool":
         return body.hold("The rules say AI, the engine disagrees. A person decides", a["why"])
     names = [c["tool"] for c in DATA["catalog"] if c["tool"].split(" ", 1)[1].lower() in a["note"].lower()]
-    body.check("The note recommends only the approved tool", all(n == tool for n in names), names or "no tool named")
+    body.check("The note recommends the approved tool and no other" if tool else "The note sends them to security", all(n == tool for n in names) and (names if tool else "security" in a["note"].lower()), names or "no approved tool named")
     body.finish("Note ready to send", a["note"], held="Security rewrites the note")

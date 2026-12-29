@@ -28,4 +28,4 @@ def run(x, engine, body):
 
     d = engine.until("Passage about %s:\n%s\n\nOwner asks: %s\n\nWrite the reply. If the passage does not answer it, say a banker will call back."
                      % (fact.product, fact.text, x.question), {"reply": str}, test)
-    body.finish("Reply sent", d["reply"], held="A banker calls back")
+    body.finish("Reply ready to send", d["reply"], held="A banker calls back")

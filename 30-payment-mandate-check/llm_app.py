@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, number, project
+from engine import app, number, project, strays
 
 gate = project(__file__, "payment_mandate_check")
 MANDATE = gate.load_mandates(str(Path(__file__).parent / "data" / "example_mandates.json"))
@@ -34,6 +34,7 @@ def run(x, engine, body):
     row = {"submission_id": "S1", "instruction_id": "CHAT-1", "mandate_id": "M-DEMO", "agent_id": M["agent_id"], "received_at": "2026-05-12T09:00:00Z",
            "payee_id": pid, "payee_name": p["payee"], "payee_account_ref": M["payees"].get(pid, ""), "amount": p["amount"].lstrip("$").replace(",", ""),
            "currency": "USD", "rail": sorted(M["rails"])[0], "category": p["category"], "memo": "chat"}
+    body.check("The reply adds no new figures", not strays(p["reply_to_customer"], x.message), strays(p["reply_to_customer"], x.message))
     result = gate.check_batch(MANDATE, [row])[0]
     body.check("Inside the signed mandate", result["decision"] == "RELEASE", [r["detail"] for r in result["reasons"]] or "every rule passes")
-    body.finish("Paid %s $%s" % (p["payee"], row["amount"]), p["reply_to_customer"], held="Not paid. The customer confirms first")
+    body.finish("Ready to pay: %s $%s" % (p["payee"], row["amount"]), p["reply_to_customer"], held="Not paid. The customer confirms first")

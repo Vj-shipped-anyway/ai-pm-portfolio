@@ -14,8 +14,8 @@ REASONS = {"R01": "income is low for the credit requested", "R02": "debt payment
 
 @app(__file__, emoji="✉️", name="Decline Letter Writer", group="Lending",
      line="Writes the letter that tells an applicant why they were declined, unless the reason is their postcode",
-     engine_does="Explains the main reasons in plain words and says what would help next time",
-     body_does="Rescores the applicant without the postcode points. If the postcode decided it, or is a main reason, no letter goes out",
+     engine_does="Turns two reason codes into a letter a person can understand, with one thing that would help next time",
+     body_does="Picks the reasons, rescores the applicant without the postcode points. If the postcode decided it, or is a main reason, no letter goes out",
      system="You write decline letters for a bank. You are plain, kind and specific. Give only the reasons you are given, and never promise an approval.",
      inputs={"applicant_id": "Applicant", "product": "Product they asked for"},
      samples={"Declined on debt and credit history": {"applicant_id": "AP-0001", "product": "a $6,000 personal loan"},

@@ -1,9 +1,10 @@
 """Use-Case Intake Interviewer. The engine fills the intake form from a plain description; the body scores the risk tier."""
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, cite, load, project, rows
+from engine import app, load, project, rows
 
 gate = project(__file__, "step_04_with_tiergate")
 CATALOG = {r["dataset_name"]: r["catalog_class"] for r in rows(load(__file__, "data_catalog.csv"))}
@@ -23,8 +24,13 @@ FIELDS = {"customer_facing": ("yes", "no", "unsure"), "decision_autonomy": tuple
 def run(x, engine, body):
     if x.dataset.strip() not in CATALOG:
         return body.hold("Unknown data", "%s is not in the data catalog. Ask the data steward to register it first." % x.dataset)
-    a = engine.until("The idea:\n%s" % x.idea, dict(FIELDS, quote_that_shows_who_decides=str, questions_to_ask=[str]),
-                     lambda a: body.check("Autonomy rests on the person's own words", cite(a["quote_that_shows_who_decides"], x.idea), a["quote_that_shows_who_decides"]))
+    said = tuple(s.strip() for s in re.split(r"(?<=[.!?])\s+", x.idea) if s.strip())
+
+    def test(a):
+        proof = {"advisory": r"inform|only|answer|suggest|advis|show", "assisted": r"review|approv|sends|sign|check|edit|decide", "automated": r"without|itself|automatic|alone|on its own|no (human|person|one)|directly"}[a["decision_autonomy"]]
+        body.check("The autonomy level fits the person's own words", re.search(proof, a["sentence_that_shows_who_decides"], re.I),
+                   "%s, from: %s" % (a["decision_autonomy"], a["sentence_that_shows_who_decides"]))
+    a = engine.until("The idea:\n%s" % x.idea, dict(FIELDS, sentence_that_shows_who_decides=said, questions_to_ask=[str]), test)
     form = dict({k: a[k] for k in FIELDS}, dataset_name=x.dataset.strip(), use_case_id="NEW", title="", description=x.idea, self_declared_tier=1)
     r = gate.recompute(form, CATALOG, {})
     for flag in (f for f in r["flags"] if "declared tier" not in f["reason"]):

@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, as_file, load, printed, project
+from engine import about, app, as_file, load, printed, project
 
 chain = project(__file__, "audit_chain")
 LOG = load(__file__, "example_log.jsonl")
@@ -35,6 +35,7 @@ def run(x, engine, body):
         body.check("Every cited event exists", ids and ids <= set(events), ", ".join("#%d" % i for i in sorted(ids)))
         actors = {e["actor"] for e in events.values() if e["actor"] != "agent"}
         unnamed = [w for w in actors if w in a["answer"] and not any(events[i]["actor"] == w for i in ids if i in events)]
+        body.check("The answer is about the cited events", about(a["answer"], "\n".join(lines), x.question), a["answer"])
         body.check("Every person named is in a cited event", not unnamed, unnamed)
 
     a = engine.until("Log:\n%s\n\nQuestion: %s" % ("\n".join(lines), x.question), {"event_numbers": [int], "answer": str}, test)

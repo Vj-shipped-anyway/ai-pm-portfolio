@@ -1,6 +1,6 @@
 {
  "id": "03",
- "engine": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
  "provider": "llamacpp",
  "date": "2026-12-29",
  "runs": [
@@ -39,8 +39,15 @@
        }
       ]
      },
-     "seconds": 84.8,
-     "key": "0c7ead20279c3f98"
+     "seconds": 98.5,
+     "key": "3f2c1fa9e46871fe"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "At least one term was found",
+     "ok": true,
+     "text": ""
     },
     {
      "by": "body",
@@ -99,7 +106,7 @@
      "kind": "reply",
      "prompt": "RETAIL LEASE AGREEMENT\nICSC-Standard Form, March 2024 Edition\n\nLANDLORD:  Northbridge Retail Holdings, LLC\nTENANT:    Brewmoor Coffee Roasters, Inc., a Delaware corporation\n\nPROPERTY:  Northbridge Town Center, Suite 140\n           1450 Market Crossing Blvd, Charlotte, NC 28203\n\nPREMISES:  Approximately 2,400 rentable square feet on the ground floor.\n\nTERM:      Sixty (60) full calendar months, commencing on April 1, 2025\n           (\"Commencement Date\") and expiring on March 31, 2030.\n\nBASE RENT: Forty Dollars ($40.00) per rentable square foot per annum,\n           payable in equal monthly installments of $8,000.00.\n\nESCALATION: Base Rent shall increase by three percent (3.0%) per annum on\n           each anniversary of the Commencement Date, compounding annually.\n\nCAM:       Tenant shall pay Tenant's Pro Rata Share of Common Area\n           Maintenance (\"CAM\") expenses. CAM cap of twelve dollars\n           ($12.00) per rentable square foot per annum on controllable\n           CAM, with a base year of 2025.\n\nPERMITTED USE: Specialty coffee retail and ancillary food service.\n\nOPTIONS:   None. No renewal options. No expansion rights. No right of\n           first refusal.\n\nCO-TENANCY: None.\n\nEXCLUSIVITY: None.\n\nASSIGNMENT: Tenant may not assign this Lease without Landlord's prior\n           written consent, which shall not be unreasonably withheld.\n\nThis Lease is entered into as of January 12, 2025.\n\n[Signature blocks omitted for brevity]\n\n\nGive the first-year rent per square foot and the leased area. Then quote one short passage, under 20 words, copied exactly, for each term that is present: escalation, expense_cap, renewal_option, first_offer_right.",
      "reply": {
-      "rent_per_sf": 40,
+      "rent_per_sf": 40.0,
       "square_feet": 2400,
       "terms": [
        {
@@ -120,8 +127,15 @@
        }
       ]
      },
-     "seconds": 53.5,
-     "key": "6e8039edbe62e95c"
+     "seconds": 68.2,
+     "key": "6696a42aac93ec6e"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "At least one term was found",
+     "ok": true,
+     "text": ""
     },
     {
      "by": "body",

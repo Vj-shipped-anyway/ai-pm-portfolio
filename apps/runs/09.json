@@ -1,0 +1,128 @@
+{
+ "id": "09",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Which documents did it use?",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The record",
+     "text": "decision: loan_approval, DENY on 2026-03-12T18:41:32Z\nmodel: Personal Loan Approval (PD), version internal-xgb-3.2.1, risk tier 1\ndocuments read: [\"policy_credit_v2_3 v2.3\", \"rate_card_2026q1 v1.0\", \"disclosure_truth_in_lending v4.1\", \"internal_underwriting_guide v8.7\"]\nwhat happened later: none_observed on 2026-05-17"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Never recorded",
+     "text": "- The exact prompt that was used\n- The input values at the time of the decision\n- The name of the person who reviewed it"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Record:\ndecision: loan_approval, DENY on 2026-03-12T18:41:32Z\nmodel: Personal Loan Approval (PD), version internal-xgb-3.2.1, risk tier 1\ndocuments read: ['policy_credit_v2_3 v2.3', 'rate_card_2026q1 v1.0', 'disclosure_truth_in_lending v4.1', 'internal_underwriting_guide v8.7']\nwhat happened later: none_observed on 2026-05-17\nNever recorded: The exact prompt that was used; The input values at the time of the decision; The name of the person who reviewed it\n\nThe examiner asks: Which policy documents did the system read before this decision, and which model made it?",
+     "reply": {
+      "answer": "The system read the following policy documents before this decision: ['policy_credit_v2_3 v2.3', 'rate_card_2026q1 v1.0', 'disclosure_truth_in_lending v4.1', 'internal_underwriting_guide v8.7']. The model that made this decision is Personal Loan Approval (PD), version internal-xgb-3.2.1, risk tier 1.",
+      "documents_cited": [
+       "policy_credit_v2_3 v2.3",
+       "rate_card_2026q1 v1.0",
+       "disclosure_truth_in_lending v4.1",
+       "internal_underwriting_guide v8.7"
+      ],
+      "part_we_cannot_answer": "The exact prompt that was used; The input values at the time of the decision; The name of the person who reviewed it"
+     },
+     "seconds": 65.5,
+     "key": "36540de372531e90"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every date and number is on record",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The version of the model is named",
+     "ok": true,
+     "text": "internal-xgb-3.2.1"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Only documents on record are cited",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Answer for the examiner",
+     "text": "- The system read the following policy documents before this decision: ['policy_credit_v2_3 v2.3', 'rate_card_2026q1 v1.0', 'disclosure_truth_in_lending v4.1', 'internal_underwriting_guide v8.7']. The model that made this decision is Personal Loan Approval (PD), version internal-xgb-3.2.1, risk tier 1.\n- What we cannot show: The exact prompt that was used; The input values at the time of the decision; The name of the person who reviewed it"
+    }
+   ]
+  },
+  {
+   "sample": "Why was this one rejected?",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The record",
+     "text": "decision: kyc_review, REJECT on 2026-03-12T17:24:05Z\nmodel: KYC Document Review, version gpt-4o-2025-08-06, risk tier 1\ndocuments read: [\"edd_criteria_high_risk v3.2\", \"kyc_policy_2026 v5.0\"]\nwhat happened later: sar_filed_later on 2026-04-10"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Never recorded",
+     "text": "- The exact prompt that was used\n- The input values at the time of the decision\n- The name of the person who reviewed it"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Record:\ndecision: kyc_review, REJECT on 2026-03-12T17:24:05Z\nmodel: KYC Document Review, version gpt-4o-2025-08-06, risk tier 1\ndocuments read: ['edd_criteria_high_risk v3.2', 'kyc_policy_2026 v5.0']\nwhat happened later: sar_filed_later on 2026-04-10\nNever recorded: The exact prompt that was used; The input values at the time of the decision; The name of the person who reviewed it\n\nThe examiner asks: Why was this customer rejected, and who reviewed it?",
+     "reply": {
+      "answer": "The customer was rejected by the model named KYC Document Review, version gpt-4o-2025-08-06, which operates at risk tier 1. The rejection decision was made on 2026-03-12T17:24:05Z based on documents read from edd_criteria_high_risk v3.2 and kyc_policy_2026 v5.0.",
+      "documents_cited": [
+       "edd_criteria_high_risk v3.2",
+       "kyc_policy_2026 v5.0"
+      ],
+      "part_we_cannot_answer": "The exact prompt that was used; The input values at the time of the decision; The name of the person who reviewed it"
+     },
+     "seconds": 60.2,
+     "key": "de96edb60806a7a3"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every date and number is on record",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The version of the model is named",
+     "ok": true,
+     "text": "gpt-4o-2025-08-06"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Only documents on record are cited",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Answer for the examiner",
+     "text": "- The customer was rejected by the model named KYC Document Review, version gpt-4o-2025-08-06, which operates at risk tier 1. The rejection decision was made on 2026-03-12T17:24:05Z based on documents read from edd_criteria_high_risk v3.2 and kyc_policy_2026 v5.0.\n- What we cannot show: The exact prompt that was used; The input values at the time of the decision; The name of the person who reviewed it"
+    }
+   ]
+  }
+ ]
+}

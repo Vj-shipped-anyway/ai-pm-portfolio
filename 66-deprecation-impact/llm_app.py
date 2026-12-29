@@ -28,7 +28,7 @@ def run(x, engine, body):
     paths = [l.split(",")[4] for l in x.usages.splitlines()[1:] if l.count(",") >= 7]
 
     def test(a):
-        body.check("The file it names exists", any(a["config_file"] in p or p in a["config_file"] for p in paths) and a["config_file"], a["config_file"])
+        body.check("The file it names exists", a["config_file"].strip() and any(a["config_file"] in p or p in a["config_file"] for p in paths if p), a["config_file"])
         said = " ".join([a["title"], a["why_now"]] + a["steps"])
         body.check("Every date and number is in the report", not strays(said, known), ", ".join(strays(said, known)))
         body.check("It includes a test step", any("test" in s.lower() or "eval" in s.lower() for s in a["steps"]))

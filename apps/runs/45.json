@@ -22,7 +22,7 @@
       "standby": "CP-3/R1",
       "why": "To ensure resilience by using a different provider than the primary."
      },
-     "seconds": 21.3,
+     "seconds": 19.4,
      "key": "d176f0ecc871bf44"
     },
     {
@@ -36,7 +36,39 @@
      "kind": "check",
      "label": "The fix changes the outcome",
      "ok": false,
-     "text": "same result as before"
+     "text": "a standby for P-2 protects nothing that others depend on"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Losses are now under the limit",
+     "ok": false,
+     "text": "P:CP-2       1 of 7 (14.3%)   6 of 7 (85.7%)  OVER"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- The fix changes the outcome: a standby for P-2 protects nothing that others depend on\n- Losses are now under the limit: P:CP-2       1 of 7 (14.3%)   6 of 7 (85.7%)  OVER\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "reply": {
+      "service_id": "P-2",
+      "standby": "CP-3/R1",
+      "why": "To ensure resilience by using a different provider than the primary."
+     },
+     "seconds": 15.2,
+     "key": "416b046b96dc7afa"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The same outage with a standby for P-2 in CP-3/R1",
+     "text": "P:CP-2       1 of 7 (14.3%)   6 of 7 (85.7%)  OVER"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix changes the outcome",
+     "ok": false,
+     "text": "a standby for P-2 protects nothing that others depend on"
     },
     {
      "by": "body",
@@ -48,8 +80,8 @@
     {
      "by": "body",
      "kind": "hold",
-     "label": "One standby is not enough",
-     "text": "- The fix changes the outcome: same result as before\n- Losses are now under the limit: P:CP-2       1 of 7 (14.3%)   6 of 7 (85.7%)  OVER"
+     "label": "That standby is not enough",
+     "text": "- The fix changes the outcome: a standby for P-2 protects nothing that others depend on\n- Losses are now under the limit: P:CP-2       1 of 7 (14.3%)   6 of 7 (85.7%)  OVER"
     }
    ]
   },
@@ -71,7 +103,7 @@
       "standby": "CP-3/R1",
       "why": "Fixing the shared service S-01 that multiple critical services depend on ensures a broader impact and resilience."
      },
-     "seconds": 23.4,
+     "seconds": 19.5,
      "key": "5a5ae14456423841"
     },
     {

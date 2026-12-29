@@ -1,4 +1,5 @@
 """Risk Tier Appeal. A sponsor argues their project is low risk; the engine finds which facts they dispute, the body rescores."""
+import re
 import sys
 from pathlib import Path
 
@@ -33,7 +34,9 @@ def run(x, engine, body):
                    % (case["description"], case["customer_facing"], case["decision_autonomy"], case["financial_exposure_band"], x.appeal),
                    {"has_new_fact": bool, "fact_quote": str, "field": tuple(CAN), "new_value": str, "reply_to_sponsor": str})
     if not a["has_new_fact"]:
-        return body.release("Tier stands", a["reply_to_sponsor"])
+        if re.search(r"\b(design|now only|no longer|changed since|we (have )?(removed|added|switched))\b", x.appeal, re.I):
+            return body.hold("A person hears this appeal", "The engine found no new fact, but the appeal talks about a change of design.")
+        return body.release("Tier stands", "Thank you for your appeal. It gives no new fact about how the system works, so the tier does not change. If the design changes, tell us what changed and we will score it again.")
     body.check("The new fact is in the appeal", cite(a["fact_quote"], x.appeal), a["fact_quote"])
     if not body.check("The new value is allowed on the form", a["new_value"] in CAN[a["field"]], a["new_value"]):
         return body.hold("A person hears this appeal")

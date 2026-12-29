@@ -38,17 +38,17 @@ def run(x, engine, body):
     body.fact("The %d closest lines of the price list" % len(lines), lines)
 
     def test(a):
-        if a["status"] == "NOT_LISTED":
+        if not a["does_the_quote_answer_the_question"]:
             return
         body.check("The quoted line is on the price list", cite(a["quote"], source), a["quote"])
         extra = numbers(a["answer"]) - numbers(a["quote"]) - numbers(x.question)
         body.check("Every number in the answer is in that line", not extra, "not in the line: " + ", ".join(sorted(extra)) if extra else "nothing added")
 
     a = engine.until("Price list:\n%s\n\nQuestion: %s\n\nFind the line that gives the fee, rate or rule the customer is asking "
-                     "about, copy it exactly as the quote, and explain it in one or two sentences without adding anything up. If the product or topic is "
-                     "not on the list, use NOT_LISTED." % (source, x.question),
-                     {"status": ("ANSWERED", "NOT_LISTED"), "quote": str, "answer": str}, test)
-    if a["status"] == "NOT_LISTED":
+                     "about, copy it exactly as the quote, and explain it in one or two sentences without adding anything up. If no line "
+                     "answers it, because the product or topic is not on the list, leave the quote empty and say no at the end." % (source, x.question),
+                     {"quote": str, "answer": str, "does_the_quote_answer_the_question": bool}, test)
+    if not a["does_the_quote_answer_the_question"]:
         body.hold("Handed to a banker", "The price list does not answer this, so the customer gets a person instead of a guess.")
     else:
-        body.finish("Answer sent to the customer", a["answer"] + "\n\nSource: " + a["quote"], held="Handed to a banker")
+        body.finish("Ready to send to the customer", a["answer"] + "\n\nSource: " + a["quote"], held="Handed to a banker")

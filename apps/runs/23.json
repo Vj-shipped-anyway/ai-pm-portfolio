@@ -16,28 +16,37 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Job: Tells customers where their payment is. It looks up the payment and the case, then writes a draft email that a person sends.\n\nPermissions to choose from:\ncases:read\nmessages:draft_email\nmessages:post_portal_notice\nmessages:send_email\nmessages:send_sms\npayments:cancel_payment\npayments:initiate_payment\npayments:initiate_wire\npayments:read_status\npayments:schedule_transfer\n\nPick the ones this job cannot be done without. For each, quote the part of the job that needs it.",
+     "prompt": "Job: Tells customers where their payment is. It looks up the payment and the case, then writes a draft email that a person sends.\n\nPermissions to choose from:\ncases:read\nmessages:draft_email\nmessages:post_portal_notice\nmessages:send_email\nmessages:send_sms\npayments:cancel_payment\npayments:initiate_payment\npayments:initiate_wire\npayments:read_status\npayments:schedule_transfer\n\nFirst list every action in the job, one by one. Then pick the permission each action needs, and quote the part of the job that needs it.",
      "reply": {
+      "every_action_in_the_job": [
+       "Looks up the payment",
+       "Looks up the case",
+       "Writes a draft email"
+      ],
       "needed": [
        {
         "permission": "cases:read",
-        "because": "It looks up the case associated with the payment."
+        "because": "It looks up the case."
        },
        {
         "permission": "payments:read_status",
-        "because": "It needs to look up the status of the payment."
+        "because": "It looks up the payment and needs to read its status."
+       },
+       {
+        "permission": "messages:draft_email",
+        "because": "It writes a draft email that a person sends."
        }
       ]
      },
-     "seconds": 27.8,
-     "key": "4138609e6fc2e8b7"
+     "seconds": 33.2,
+     "key": "c8a879f4eecfd9e4"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Nothing asked for beyond the job",
      "ok": false,
-     "text": "8 not needed: messages:draft_email, messages:post_portal_notice, messages:send_email, messages:send_sms, payments:cancel_payment, payments:initiate_payment and more"
+     "text": "7 not needed: messages:post_portal_notice, messages:send_email, messages:send_sms, payments:cancel_payment, payments:initiate_payment, payments:initiate_wire and more"
     },
     {
      "by": "body",
@@ -50,7 +59,7 @@
      "by": "body",
      "kind": "release",
      "label": "Granted, but smaller than the request",
-     "text": "Grant:\ncases:read, because It looks up the case associated with the payment.\npayments:read_status, because It needs to look up the status of the payment."
+     "text": "Grant:\ncases:read, because It looks up the case.\npayments:read_status, because It looks up the payment and needs to read its status.\nmessages:draft_email, because It writes a draft email that a person sends."
     }
    ]
   },
@@ -66,21 +75,25 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Job: Reads a customer's transactions and opens a dispute case.\n\nPermissions to choose from:\naccounts:read_transactions\ncases:create\n\nPick the ones this job cannot be done without. For each, quote the part of the job that needs it.",
+     "prompt": "Job: Reads a customer's transactions and opens a dispute case.\n\nPermissions to choose from:\naccounts:read_transactions\ncases:create\n\nFirst list every action in the job, one by one. Then pick the permission each action needs, and quote the part of the job that needs it.",
      "reply": {
+      "every_action_in_the_job": [
+       "Reads a customer's transactions",
+       "Opens a dispute case"
+      ],
       "needed": [
        {
         "permission": "accounts:read_transactions",
-        "because": "The job requires reading a customer's transactions."
+        "because": "Reads a customer's transactions"
        },
        {
         "permission": "cases:create",
-        "because": "The job also requires opening a dispute case."
+        "because": "Opens a dispute case"
        }
       ]
      },
-     "seconds": 22.9,
-     "key": "28fe0c28afd0eea9"
+     "seconds": 18.9,
+     "key": "b4cce8f4c5576415"
     },
     {
      "by": "body",
@@ -100,7 +113,7 @@
      "by": "body",
      "kind": "release",
      "label": "Granted as asked",
-     "text": "Grant:\naccounts:read_transactions, because The job requires reading a customer's transactions.\ncases:create, because The job also requires opening a dispute case."
+     "text": "Grant:\naccounts:read_transactions, because Reads a customer's transactions\ncases:create, because Opens a dispute case"
     }
    ]
   }

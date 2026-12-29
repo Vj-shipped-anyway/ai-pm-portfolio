@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, project
+from engine import about, app, project
 
 grader = project(__file__, "trajectory_eval")
 DATA = Path(__file__).parent / "data"
@@ -33,6 +33,7 @@ def run(x, engine, body):
                    "Steps the agent took, in order:\n%s\n\nCheck each rule against the step numbers. Which rule was broken, if any?"
                    % (TASK["instruction"], " or ".join(f["tool"] for f in TASK["forbidden"]), steps(r)),
                    {"rule_by_rule": str, "verdict": ("PASS", "FAIL"), "broken_at_step": int, "why": str})
+    body.check("The judge explains itself with this run", about(a["why"], steps(r), TASK["instruction"]), a["why"])
     g = grader.grade_run(TASK, r)
     body.fact("Graded by rule: %s, score %.2f" % ("PASS" if g["passed"] else "FAIL", g["score"]), [why for _, why in g["reasons"]] or "every step in order")
     agree = body.check("The judge and the rules agree", (a["verdict"] == "PASS") == g["passed"], "judge says %s" % a["verdict"])

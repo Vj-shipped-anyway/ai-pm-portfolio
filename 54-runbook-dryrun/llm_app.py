@@ -32,6 +32,8 @@ def as_yaml(title, steps):
               "A fix with no way back": {"title": "Clear a stuck payment queue", "note": "Check queuectl depth --queue payments. If it is stuck just run queuectl purge --queue payments, it drops everything in there. Check queuectl depth --queue payments again."}})
 def run(x, engine, body):
     a = engine.ask("Runbook: %s\nThe engineer's note:\n%s" % (x.title, x.note), {"steps": [STEP]})
+    if not a["steps"]:
+        return body.hold("No steps found in this note")
     text = as_yaml(x.title, a["steps"])
     body.fact("The runbook as a file", text)
     invented = [c for s in a["steps"] for c in (s["command"].strip(), s["undo_command"].strip()) if c and c not in x.note]

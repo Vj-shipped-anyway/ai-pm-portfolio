@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, as_file, load, printed, project, strays
+from engine import about, app, as_file, load, printed, project, strays
 
 ops = project(__file__, "ops_model_review")
 DATA = Path(__file__).parent / "data"
@@ -31,6 +31,7 @@ def run(x, engine, body):
         body.check("It says whether the claim holds", a["claim_holds"] == (not over), "it said %s" % a["claim_holds"])
         said = " ".join([a["note"]] + a["next_three"])
         body.check("Every figure is in the report", not strays(said, report + x.program), ", ".join(strays(said, report + x.program)))
+        body.check("The note is about this program", about(a["note"], report, x.program), a["note"])
         body.check("The first gap is named", not gaps or gaps[0] in said, gaps[0] if gaps else "")
     a = engine.until("Report:\n%s\n\nWrite the note to the program's leader. OVERCLAIM means the claimed stage is ahead of the evidence." % report, {"claim_holds": bool, "note": str, "next_three": [str]}, test)
     if body.failed:

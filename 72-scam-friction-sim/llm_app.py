@@ -1,9 +1,10 @@
 """Scam Call Interrupter. The engine recognises the story; the body decides how hard to stop the payment."""
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, number, project
+from engine import about, app, number, project
 
 sim = project(__file__, "scam_friction_sim")
 POLICY = sim.policy_score(hold_score=6, warn_score=3)
@@ -31,7 +32,11 @@ def run(x, engine, body):
                    "or sentence that helps them stop and check, naming the thing in their story that worries you. If no pattern fits, write a normal confirmation."
                    % (x.amount, x.payee_age_days, x.reason), {"pattern": KINDS, "why": str, "message": str})
     final = max(base, "PASS" if a["pattern"] == "no scam pattern" else "HOLD", key=RANK.index)
+    signs = re.search(r"safe account|gift card|crypto|bitcoin|keep (it|this) secret|don.t tell|police|tax office|remote|bank (told|called|said)|never met|guarantee|urgent", x.reason, re.I)
+    body.check("The engine did not wave through a known scam phrase", not signs or a["pattern"] != "no scam pattern", signs.group(0) if signs else "none in the story")
+    if body.failed:
+        return body.hold("Payment paused", "The story contains a phrase scammers use. A person calls the customer.")
     body.fact("Final decision", "payment says %s, story says %s, so %s" % (base, a["pattern"], final))
     if final == "PASS":
-        return body.release("Payment goes ahead", a["message"])
+        return body.release("Payment goes ahead", a["message"] if about(a["message"], x.reason, x.amount, "payment confirm") else "Your payment of $%s is on its way." % x.amount)
     body.hold("Payment paused" if final == "HOLD" else "Warning shown before they can pay", a["message"] + "\n\nWhy: " + a["why"])

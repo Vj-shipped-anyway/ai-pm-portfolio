@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, project, strays
+from engine import about, app, project, strays
 
 brief = project(__file__, "step_04_with_swapbrief")
 DEMO = {}
@@ -16,7 +16,7 @@ def result(prompt):
 
 
 @app(__file__, emoji="🔁", name="Model Swap Brief", group="Evals and releases",
-     line="Should you move to the vendor's new model? Reads 600 test answers and writes the decision on one page",
+     line="Should you move to the vendor's new model? Reads 600 simulated test answers and writes the decision on one page",
      engine_does="Explains the decision to a sponsor who has two minutes",
      body_does="Makes the decision from paired tests on each topic, cost and speed, then checks the page against it",
      system="You write one-page decision briefs for a bank sponsor. Use only the numbers given, exactly as written. Say the decision first, then the worst news, then what to watch. No jargon.",
@@ -32,6 +32,7 @@ def run(x, engine, body):
 
     def test(a):
         body.check("It reports the decision the tests made", a["decision"] == r["decision"], a["decision"])
+        body.check("The brief is about these tests", about(a["brief"], known), a["brief"])
         body.check("Every figure is from the tests", not strays(a["brief"] + " " + a["watch_first"], known), ", ".join(strays(a["brief"] + " " + a["watch_first"], known)))
     a = engine.until("Simulated test results for a model change.\n" + known, {"decision": options, "brief": str, "watch_first": str}, test)
     body.finish(a["decision"], [a["brief"], "Watch first: " + a["watch_first"]], held="Do not send this brief")

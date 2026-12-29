@@ -1,4 +1,5 @@
 """Steering Note Checker. A status note says green; the engine reads its tone and the body reads the evidence."""
+import re
 import sys
 from pathlib import Path
 
@@ -29,8 +30,14 @@ def run(x, engine, body):
         return body.hold("Unknown program", "Pick a program from P-01.")
     waiting = [i["program_id"] for i in r["blocked_by"]]
     body.fact("What the evidence shows: %s" % r["board"], ["evidence %s" % str(r["evidence_status"]).lower(), "waiting for %s" % (", ".join(waiting) or "nobody"), "%d stale evidence items" % len(r["stale"])])
-    a = engine.until("Status note:\n%s\n\nEvidence shows: %s. Waiting for: %s. Stale evidence items: %d." % (x.note, r["board"], ", ".join(waiting) or "nobody", len(r["stale"])),
+    # The engine never sees the evidence. When it did, it reported the evidence's colour as the note's own.
+    said = {c for c in ("GREEN", "AMBER", "RED") if re.search(r"\b%s\b" % c, x.note, re.I)}
+
+    def test(a):
+        body.check("The sentence is in the note", cite(a["vague_sentence"], x.note), a["vague_sentence"])
+        body.check("The colour is the one the note uses", not said or a["claimed"] in said, "read %s, the note says %s" % (a["claimed"], ", ".join(sorted(said)) or "no colour"))
+    a = engine.until("Status note:\n%s" % x.note,
                      {"claimed": ("GREEN", "AMBER", "RED"), "vague_sentence": str, "question_for_the_owner": str},
-                     lambda a: body.check("The sentence is in the note", cite(a["vague_sentence"], x.note), a["vague_sentence"]))
+                     test)
     body.check("The note and the evidence agree", a["claimed"] == r["board"], "note says %s, evidence says %s" % (a["claimed"], r["board"]))
     body.finish("The note holds: " + r["board"], "Nothing in the evidence contradicts it.", held="Ask this in the meeting: " + a["question_for_the_owner"])

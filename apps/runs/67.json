@@ -22,15 +22,56 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Policy clauses:\n1.5 Notwithstanding clause 3.2, the limit stated there is 72 months for an applicant with annual business revenue of at least $150,000.\n\n3.2 The maximum loan term for Quill Business Line is 48 months.\n\nQuestion: What is the maximum loan term for Quill Business Line for an applicant with annual business revenue of $200,000?\n\nFirst compare the applicant's figure with the condition, using the numbers. Then give the limit that applies, copied exactly, and the clause number it comes from.",
+     "prompt": "Policy clauses:\n1.5 Notwithstanding clause 3.2, the limit stated there is 72 months for an applicant with annual business revenue of at least $150,000.\n\n3.2 The maximum loan term for Quill Business Line is 48 months.\n\nQuestion: What is the maximum loan term for Quill Business Line for an applicant with annual business revenue of $200,000?\n\nFirst compare the applicant's figure with the condition, using the numbers. Then give the limit that applies, only the figure and its unit such as 12 months, and the clause number it comes from.",
      "reply": {
-      "comparison": "The applicant's annual business revenue is $200,000, which meets the condition of at least $150,000.",
+      "comparison": "The applicant's annual business revenue of $200,000 meets the condition of at least $150,000.",
+      "meets_the_exception": true,
+      "limit": "{72} months",
+      "clause": "1.5"
+     },
+     "seconds": 21.1,
+     "key": "57d38217b81c9c72"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause exists",
+     "ok": true,
+     "text": "1.5"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The limit is printed in that clause",
+     "ok": false,
+     "text": "{72} months"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The engine compared the figures correctly",
+     "ok": true,
+     "text": "it said met"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause is the one that applies",
+     "ok": true,
+     "text": "1.5"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- The limit is printed in that clause: {72} months\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "reply": {
+      "comparison": "The applicant's annual business revenue of $200,000 meets the condition of at least $150,000.",
       "meets_the_exception": true,
       "limit": "72 months",
       "clause": "1.5"
      },
-     "seconds": 30.0,
-     "key": "9eebaede7dd02322"
+     "seconds": 18.6,
+     "key": "509d567400acd560"
     },
     {
      "by": "body",
@@ -64,7 +105,7 @@
      "by": "body",
      "kind": "release",
      "label": "72 months applies (clause 1.5)",
-     "text": "The applicant's annual business revenue is $200,000, which meets the condition of at least $150,000."
+     "text": "The applicant's annual business revenue of $200,000 meets the condition of at least $150,000."
     }
    ]
   },
@@ -86,15 +127,56 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Policy clauses:\n2.2 The minimum credit score for Juniper Personal Loan is 640 points.\n\n2.3 Exception to clause 2.2: the minimum credit score for Juniper Personal Loan is 620 points for an applicant with verified annual income of at least $60,000.\n\nQuestion: What is the minimum credit score for Juniper Personal Loan for an applicant with verified annual income of $45,000?\n\nFirst compare the applicant's figure with the condition, using the numbers. Then give the limit that applies, copied exactly, and the clause number it comes from.",
+     "prompt": "Policy clauses:\n2.2 The minimum credit score for Juniper Personal Loan is 640 points.\n\n2.3 Exception to clause 2.2: the minimum credit score for Juniper Personal Loan is 620 points for an applicant with verified annual income of at least $60,000.\n\nQuestion: What is the minimum credit score for Juniper Personal Loan for an applicant with verified annual income of $45,000?\n\nFirst compare the applicant's figure with the condition, using the numbers. Then give the limit that applies, only the figure and its unit such as 12 months, and the clause number it comes from.",
      "reply": {
       "comparison": "The applicant's verified annual income of $45,000 does not meet the condition of at least $60,000.",
       "meets_the_exception": false,
-      "limit": "2.2 The minimum credit score for Juniper Personal Loan is 640 points.",
+      "limit": "{2.2} 640 points",
+      "clause": "{2.2}"
+     },
+     "seconds": 21.7,
+     "key": "beaec3610d02271e"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause exists",
+     "ok": false,
+     "text": "{2.2}"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The limit is printed in that clause",
+     "ok": false,
+     "text": "{2.2} 640 points"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The engine compared the figures correctly",
+     "ok": true,
+     "text": "it said not met"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause is the one that applies",
+     "ok": true,
+     "text": "{2.2}"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- The clause exists: {2.2}\n- The limit is printed in that clause: {2.2} 640 points\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "reply": {
+      "comparison": "The applicant's verified annual income of $45,000 does not meet the condition of at least $60,000.",
+      "meets_the_exception": false,
+      "limit": "640 points",
       "clause": "2.2"
      },
-     "seconds": 29.0,
-     "key": "642bc62721ee9940"
+     "seconds": 20.0,
+     "key": "3925bd7bf2f049ed"
     },
     {
      "by": "body",
@@ -108,7 +190,7 @@
      "kind": "check",
      "label": "The limit is printed in that clause",
      "ok": true,
-     "text": "2.2 The minimum credit score for Juniper Personal Loan is 640 points."
+     "text": "640 points"
     },
     {
      "by": "body",
@@ -127,7 +209,7 @@
     {
      "by": "body",
      "kind": "release",
-     "label": "2.2 The minimum credit score for Juniper Personal Loan is 640 points. applies (clause 2.2)",
+     "label": "640 points applies (clause 2.2)",
      "text": "The applicant's verified annual income of $45,000 does not meet the condition of at least $60,000."
     }
    ]

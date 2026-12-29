@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, project, strays
+from engine import about, app, project, strays
 
 audit = project(__file__, "step_04_with_dealsentry")
 COMPS, STATS = audit.load_sot_comps(), audit.load_sot_stats()
@@ -67,17 +67,20 @@ def run(x, engine, body):
         if ok is None:
             unchecked.append(name)
             body.fact("Not checked: " + name, said)
-        elif not body.check(name, ok, said):
+        elif ok:
+            body.fact(name, said)
+        else:
+            body.finding(name, said)
             problems.append("%s: FAILED, %s" % (name, said))
-    body.retry()  # those were findings about the memo; from here on the checks are about the engine's note
     found = "\n".join(problems + ["%s: could not be checked" % u for u in unchecked]) or "none"
 
     def test(n):
         body.check("No \"pursue\" on a memo with failed or unchecked facts", n["call"] != "PURSUE" or found == "none", n["call"])
+        body.check("The note is about this property", about(n["note"], x.memo), n["note"])
         new = strays(n["note"] + n["ask_the_broker"], x.memo + found)
         body.check("The note uses only figures from the memo or the checks", not new, new or "all traced")
 
     n = engine.until("Memo:\n%s\n\nProblems our checks found in it:\n%s\n\nWrite the screening note in three sentences: what the property is, the biggest reason "
-                     "for your call with its figures, and what would change your mind. PURSUE means bid, REPRICE means bid only at a lower price, PASS means do not buy."
+                     "for your call with its figures, and what would change your mind. The note must argue for the same call you give. PURSUE means bid, REPRICE means bid only at a lower price, PASS means do not buy."
                      % (x.memo, found), {"note": str, "call": ("PURSUE", "REPRICE", "PASS"), "ask_the_broker": str}, test)
     body.finish({"PURSUE": "Pursue it", "REPRICE": "Rework the price before bidding", "PASS": "Pass on this deal"}[n["call"]], n["note"] + "\n\nAsk the broker: " + n["ask_the_broker"], held="An analyst reads the memo")

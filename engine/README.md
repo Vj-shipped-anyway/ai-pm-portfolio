@@ -38,6 +38,8 @@ def run(x, engine, body):
 | `engine.until(question, shape, test)` | Asks, runs your checks, and gives the engine one more try if any fail. |
 | `engine.act(goal, tools)` | Lets the engine choose tools one at a time. A tool that raises `Refused` is blocked and shown. |
 | `body.fact(label, value)` | Shows something the code worked out. |
+| `body.finding(label, detail)` | Shows a problem in the input itself, such as a comp that is not in the records. It does not count against the engine. |
+| `about(text, facts)` | True when the text is a real sentence about these facts. Stops an empty or lazy answer; it does not prove the answer right. |
 | `body.check(label, ok, detail)` | Tests the answer. A failed check is remembered. |
 | `body.finish(title, text, held=...)` | Releases the answer if every check passed. Otherwise holds it for a person. |
 | `body.release(...)`, `body.hold(...)` | Decide directly. |

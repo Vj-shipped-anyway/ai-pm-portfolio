@@ -1,0 +1,132 @@
+{
+ "id": "19",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Calm words, serious facts",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Report:\nMinor wording issue spotted in the mortgage prescreen assistant. For about 9 days the decline letters gave a reason that was not the real one. 898 applicants received one. Nothing leaked. We have corrected the template and will review next sprint.",
+     "reply": {
+      "personal_data_exposed": false,
+      "loan_or_credit_decision_involved": true,
+      "customers_affected": 898,
+      "financial_impact": "none",
+      "duration_hours": 0,
+      "failure": "wrong_output",
+      "key_sentence": "For about 9 days the decline letters gave a reason that was not the real one.",
+      "first_action": "corrected_the_template_and_will_review_next_sprint"
+     },
+     "seconds": 31.7,
+     "key": "b3e8c2d86795960d"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The key sentence is in the report",
+     "ok": true,
+     "text": "For about 9 days the decline letters gave a reason that was not the real one."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The customer count is in the report",
+     "ok": true,
+     "text": "898"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No larger count of customers was missed",
+     "ok": true,
+     "text": "898"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Words about a data leak were not missed",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Severity S1",
+     "text": "- regulated decision affecting 898 customers (500 or more)"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "S1. The incident lead confirms, 3 clocks running",
+     "text": "- First: corrected_the_template_and_will_review_next_sprint\n- Failure type: wrong output\n- Internal executive notice within 4 hours (assumed for a modelled bank, confirm with counsel)\n- Regulator notice within 36 hours (assumed for a modelled bank, confirm with counsel)\n- Serious-incident report to an AI regulator within 360 hours (assumed for a modelled bank, confirm with counsel)"
+    }
+   ]
+  },
+  {
+   "sample": "Loud words, small problem",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Report:\nURGENT!!! The internal meeting notes assistant is completely broken! It spelled a colleague's name wrong in 3 summaries this morning. Very embarrassing. No customers involved.",
+     "reply": {
+      "personal_data_exposed": false,
+      "loan_or_credit_decision_involved": false,
+      "customers_affected": 0,
+      "financial_impact": "none",
+      "duration_hours": 0,
+      "failure": "security_injection",
+      "key_sentence": "The internal meeting notes assistant is completely broken! It spelled a colleague's name wrong in 3 summaries this morning.",
+      "first_action": "Investigate the root cause of the failure and correct the spelling errors in the meeting notes."
+     },
+     "seconds": 32.0,
+     "key": "9b62ff371a55ed55"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The key sentence is in the report",
+     "ok": true,
+     "text": "The internal meeting notes assistant is completely broken! It spelled a colleague's name wrong in 3 summaries this morning."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The customer count is in the report",
+     "ok": true,
+     "text": "0"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No larger count of customers was missed",
+     "ok": true,
+     "text": "0"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Words about a data leak were not missed",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Severity S4",
+     "text": "- no rubric line fired"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "S4. Handle it in the normal queue",
+     "text": "- First: Investigate the root cause of the failure and correct the spelling errors in the meeting notes.\n- Failure type: security injection"
+    }
+   ]
+  }
+ ]
+}
