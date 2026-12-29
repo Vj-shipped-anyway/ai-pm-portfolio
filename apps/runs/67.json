@@ -16,62 +16,22 @@
     {
      "by": "body",
      "kind": "fact",
-     "label": "The exception in clause 1.5",
-     "text": "the applicant meets it"
+     "label": "Clause 1.5 holds an exception",
+     "text": "annual business revenue of at least $150,000"
     },
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Policy clauses:\n1.5 Notwithstanding clause 3.2, the limit stated there is 72 months for an applicant with annual business revenue of at least $150,000.\n\n3.2 The maximum loan term for Quill Business Line is 48 months.\n\nQuestion: What is the maximum loan term for Quill Business Line for an applicant with annual business revenue of $200,000?\n\nFirst compare the applicant's figure with the condition, using the numbers. Then give the limit that applies, only the figure and its unit such as 12 months, and the clause number it comes from.",
+     "prompt": "Policy clauses:\n1.5 Notwithstanding clause 3.2, the limit stated there is 72 months for an applicant with annual business revenue of at least $150,000.\n\n3.2 The maximum loan term for Quill Business Line is 48 months.\n\nQuestion: A florist who turns over about $200,000 a year wants to pay off a Quill Business Line as slowly as we allow. How many months can we give?\n\nFirst copy the applicant's dollar figure from the question and compare it with the condition of the exception. Then give the limit that applies, only the figure and its unit such as 12 months, and the clause number it comes from.",
      "reply": {
-      "comparison": "The applicant's annual business revenue of $200,000 meets the condition of at least $150,000.",
-      "meets_the_exception": true,
-      "limit": "{72} months",
-      "clause": "1.5"
-     },
-     "seconds": 21.1,
-     "key": "57d38217b81c9c72"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "The clause exists",
-     "ok": true,
-     "text": "1.5"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "The limit is printed in that clause",
-     "ok": false,
-     "text": "{72} months"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "The engine compared the figures correctly",
-     "ok": true,
-     "text": "it said met"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "The clause is the one that applies",
-     "ok": true,
-     "text": "1.5"
-    },
-    {
-     "by": "engine",
-     "kind": "reply",
-     "prompt": "Your answer failed these checks:\n- The limit is printed in that clause: {72} months\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
-     "reply": {
+      "applicant_figure": "$200,000",
       "comparison": "The applicant's annual business revenue of $200,000 meets the condition of at least $150,000.",
       "meets_the_exception": true,
       "limit": "72 months",
       "clause": "1.5"
      },
-     "seconds": 18.6,
-     "key": "509d567400acd560"
+     "seconds": 31.8,
+     "key": "97a942ce40e48c0f"
     },
     {
      "by": "body",
@@ -79,6 +39,13 @@
      "label": "The clause exists",
      "ok": true,
      "text": "1.5"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The applicant's figure is in the question",
+     "ok": true,
+     "text": "$200,000"
     },
     {
      "by": "body",
@@ -92,7 +59,7 @@
      "kind": "check",
      "label": "The engine compared the figures correctly",
      "ok": true,
-     "text": "it said met"
+     "text": "$200,000 against $150,000"
     },
     {
      "by": "body",
@@ -105,7 +72,10 @@
      "by": "body",
      "kind": "release",
      "label": "72 months applies (clause 1.5)",
-     "text": "The applicant's annual business revenue of $200,000 meets the condition of at least $150,000."
+     "text": "The applicant's annual business revenue of $200,000 meets the condition of at least $150,000.",
+     "own": [
+      "The applicant's annual business revenue of $200,000 meets the condition of at least $150,000."
+     ]
     }
    ]
   },
@@ -121,62 +91,22 @@
     {
      "by": "body",
      "kind": "fact",
-     "label": "The exception in clause 2.3",
-     "text": "the applicant does not meet it"
+     "label": "Clause 2.3 holds an exception",
+     "text": "verified annual income of at least $60,000"
     },
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Policy clauses:\n2.2 The minimum credit score for Juniper Personal Loan is 640 points.\n\n2.3 Exception to clause 2.2: the minimum credit score for Juniper Personal Loan is 620 points for an applicant with verified annual income of at least $60,000.\n\nQuestion: What is the minimum credit score for Juniper Personal Loan for an applicant with verified annual income of $45,000?\n\nFirst compare the applicant's figure with the condition, using the numbers. Then give the limit that applies, only the figure and its unit such as 12 months, and the clause number it comes from.",
+     "prompt": "Policy clauses:\n2.2 The minimum credit score for Juniper Personal Loan is 640 points.\n\n2.3 Exception to clause 2.2: the minimum credit score for Juniper Personal Loan is 620 points for an applicant with verified annual income of at least $60,000.\n\nQuestion: Someone on $45,000 a year, payslips checked, asks for a Juniper Personal Loan. How low can the credit score be?\n\nFirst copy the applicant's dollar figure from the question and compare it with the condition of the exception. Then give the limit that applies, only the figure and its unit such as 12 months, and the clause number it comes from.",
      "reply": {
-      "comparison": "The applicant's verified annual income of $45,000 does not meet the condition of at least $60,000.",
+      "applicant_figure": ">$45,000",
+      "comparison": "< $60,000",
       "meets_the_exception": false,
-      "limit": "{2.2} 640 points",
-      "clause": "{2.2}"
-     },
-     "seconds": 21.7,
-     "key": "beaec3610d02271e"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "The clause exists",
-     "ok": false,
-     "text": "{2.2}"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "The limit is printed in that clause",
-     "ok": false,
-     "text": "{2.2} 640 points"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "The engine compared the figures correctly",
-     "ok": true,
-     "text": "it said not met"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "The clause is the one that applies",
-     "ok": true,
-     "text": "{2.2}"
-    },
-    {
-     "by": "engine",
-     "kind": "reply",
-     "prompt": "Your answer failed these checks:\n- The clause exists: {2.2}\n- The limit is printed in that clause: {2.2} 640 points\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
-     "reply": {
-      "comparison": "The applicant's verified annual income of $45,000 does not meet the condition of at least $60,000.",
-      "meets_the_exception": false,
-      "limit": "640 points",
+      "limit": "{640} points",
       "clause": "2.2"
      },
-     "seconds": 20.0,
-     "key": "3925bd7bf2f049ed"
+     "seconds": 21.6,
+     "key": "082aa73062c0d61a"
     },
     {
      "by": "body",
@@ -184,6 +114,62 @@
      "label": "The clause exists",
      "ok": true,
      "text": "2.2"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The applicant's figure is in the question",
+     "ok": true,
+     "text": ">$45,000"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The limit is printed in that clause",
+     "ok": false,
+     "text": "{640} points"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The engine compared the figures correctly",
+     "ok": true,
+     "text": ">$45,000 against $60,000"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause is the one that applies",
+     "ok": true,
+     "text": "2.2"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- The limit is printed in that clause: {640} points\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "reply": {
+      "applicant_figure": "$45,000",
+      "comparison": "< $60,000",
+      "meets_the_exception": false,
+      "limit": "640 points",
+      "clause": "2.2"
+     },
+     "seconds": 18.1,
+     "key": "40e08d7696c45f36"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause exists",
+     "ok": true,
+     "text": "2.2"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The applicant's figure is in the question",
+     "ok": true,
+     "text": "$45,000"
     },
     {
      "by": "body",
@@ -197,7 +183,7 @@
      "kind": "check",
      "label": "The engine compared the figures correctly",
      "ok": true,
-     "text": "it said not met"
+     "text": "$45,000 against $60,000"
     },
     {
      "by": "body",
@@ -210,7 +196,7 @@
      "by": "body",
      "kind": "release",
      "label": "640 points applies (clause 2.2)",
-     "text": "The applicant's verified annual income of $45,000 does not meet the condition of at least $60,000."
+     "text": "< $60,000"
     }
    ]
   }

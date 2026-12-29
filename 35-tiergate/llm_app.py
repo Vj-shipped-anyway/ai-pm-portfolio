@@ -21,7 +21,7 @@ def score(case):
      line="\"This should not be tier 3.\" Separates new facts from complaints and rescores only the facts",
      engine_does="Finds which answer on the form the sponsor is really disputing, if any",
      body_does="Changes only fields a sponsor may correct, and scores the project again",
-     system="You hear appeals about AI risk tiers. Only a new fact about how the system works can change a tier. Pressure, deadlines and opinions about risk are not facts. If the appeal states no new fact, set has_new_fact to false.",
+     system="You hear appeals about AI risk tiers. Only a new fact about how the system works can change a tier. Pressure, deadlines and opinions about risk are not facts. A change in what the system does, such as a feature that was removed or added, is a new fact. If the appeal states no new fact, set has_new_fact to false.",
      inputs={"case_id": "Project (IN-D01 to IN-D06)", "appeal": "The sponsor's argument"},
      samples={"Pressure, no new fact": {"case_id": "IN-D02", "appeal": "Tier 3 is overkill. We launch in two weeks, my director already promised it, and nobody has complained about the pilot. Please make it tier 2."},
               "A real change of design": {"case_id": "IN-D02", "appeal": "The design changed since we filed. The tool now only shows the agent the matching case notes. It no longer drafts any letter, so it just informs a person. Please rescore."}})
@@ -32,7 +32,7 @@ def run(x, engine, body):
     body.fact("Scored today", score(case))
     a = engine.ask("What the form says: %s. customer_facing=%s, decision_autonomy=%s (advisory informs a person, assisted drafts, automated acts alone), financial_exposure_band=%s.\n\nAppeal:\n%s"
                    % (case["description"], case["customer_facing"], case["decision_autonomy"], case["financial_exposure_band"], x.appeal),
-                   {"has_new_fact": bool, "fact_quote": str, "field": tuple(CAN), "new_value": str, "reply_to_sponsor": str})
+                   {"what_the_system_does_differently_now": str, "has_new_fact": bool, "fact_quote": str, "field": tuple(CAN), "new_value": str, "reply_to_sponsor": str})
     if not a["has_new_fact"]:
         if re.search(r"\b(design|now only|no longer|changed since|we (have )?(removed|added|switched))\b", x.appeal, re.I):
             return body.hold("A person hears this appeal", "The engine found no new fact, but the appeal talks about a change of design.")

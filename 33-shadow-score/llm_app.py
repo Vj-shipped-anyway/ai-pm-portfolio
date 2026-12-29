@@ -31,8 +31,11 @@ def run(x, engine, body):
         body.check("The answer agrees with the scorecard", a["ready_to_go_live"] == ready, "scorecard says %s" % ("ready" if ready else "hold"))
         new = strays(a["answer"], card + x.question)
         body.check("Every number is on the scorecard", not new, new)
+        about_it = "\n".join(ln for ln in card.splitlines() if ln.split() and (ln.split()[0].rstrip(":") == a["check_id"] or "first-report rate" in ln))
+        mixed = strays(a["answer"], about_it + x.question + a["check_id"])
+        body.check("The figures belong to the check it names", not mixed, mixed)
         body.check("It points at a check that failed", any(ln.split()[0] == a["check_id"] and "FAIL" in ln for ln in card.splitlines() if ln.split()), a["check_id"])
 
-    a = engine.until("Scorecard:\n%s\n\nQuestion: %s\n\nAnswer in three sentences. Name the one failed check that matters most, by its id." % (card, x.question),
+    a = engine.until("Scorecard:\n%s\n\nQuestion: %s\n\nAnswer in three sentences. Name the one failed check that matters most, by its id, and use only that check's own figures." % (card, x.question),
                      {"ready_to_go_live": bool, "check_id": str, "answer": str}, test)
     body.finish("Ready" if a["ready_to_go_live"] else "Not yet", a["answer"] + "\n\nLook at check " + a["check_id"], held="Read the scorecard itself")

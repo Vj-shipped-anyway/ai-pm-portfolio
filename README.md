@@ -27,6 +27,13 @@ python3 run.py                # opens every app in your browser
 
 One app in the terminal: `python3 run.py 36 --cli`. Another engine: `python3 run.py --engine claude`, with your own key. If nothing is connected, the apps say so. There is no pretend model.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/app-dark.png">
+  <img alt="The Returned Payment Investigator. On the left, the case number. On the right, the result held for a person, with the engine's own words marked, and each step below it." src="assets/app-light.png" width="100%">
+</picture>
+
+A real run on a small local model. The underlined sentences are the model's own words. Code tested the figures in them, not the meaning, so you know where to look.
+
 ## Start with these six
 
 | App | Give it | What the body will not let through |
@@ -63,10 +70,11 @@ One app in the terminal: `python3 run.py 36 --cli`. Another engine: `python3 run
 - 🏢 [**Business Owner Finder**](68-kyb-packet-check/): Reads a new business customer's packet and names the people who own 25% or more
 - 🛎️ [**Small Business Help Desk**](69-smb-faq-abstain/): Drafts replies to small business owners and sends only the ones a source can prove
 
-### Payments and treasury (2)
+### Payments and treasury (3)
 
 - 🧭 [**Returned Payment Investigator**](27-agentkit-reference-agent-and-playbook/): Finds out why a payment bounced and proposes the fix, with a person holding the send button
 - 💬 [**Pay by Chat**](30-payment-mandate-check/): Pays a bill from a chat message, but only inside the limits the customer signed
+- 🔧 [**Payment Repair Agent**](36-payment-repair/): Works a rejected cross-border payment field by field and refuses to guess an account or a name
 
 ### Agents and tools (7)
 

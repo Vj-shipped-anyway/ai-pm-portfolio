@@ -22,80 +22,62 @@
        {
         "minute": 0,
         "who": "Shift Lead",
-        "what_happens": "The Shift Lead initiates the drill by informing all team members that a full switch-off scenario will be simulated. They explain that this is to test the team's ability to handle rule version staleness and ensure no current product codes are rejected."
+        "what_happens": "Announce the drill and confirm that all agents have the latest rulebook."
        },
        {
         "minute": 5,
-        "who": "Shift Lead",
-        "what_happens": "The Shift Lead provides a set of hypothetical card dispute scenarios involving various product codes. These scenarios include both valid and invalid product codes that should not be rejected according to the latest rules."
+        "who": "Agent",
+        "what_happens": "Receive a card dispute with a product code not listed in the current rules."
        },
        {
         "minute": 10,
-        "who": "Agents",
-        "what_happens": "Agents begin processing the disputes as per their usual procedures but are instructed to pay special attention to the product codes in each scenario. They must ensure no current product codes are rejected and that all valid disputes are handled correctly."
+        "who": "Shift Lead",
+        "what_happens": "Verify that the agent has correctly identified the issue and is about to reject the case due to an outdated rule."
        },
        {
         "minute": 15,
-        "who": "Shift Lead",
-        "what_happens": "The Shift Lead monitors the agents' progress and provides real-time feedback on any issues encountered. They also ensure that the AI system is functioning as expected during this scenario."
+        "who": "Agent",
+        "what_happens": "Check for any updates or new rules in the system, then resolve the dispute according to the latest guidelines."
        },
        {
         "minute": 20,
         "who": "Shift Lead",
-        "what_happens": "The Shift Lead introduces a simulated rule version staleness issue by informing the team that the rules database has not been updated for the latest product codes. They ask agents to identify and handle disputes involving these new product codes."
-       },
-       {
-        "minute": 25,
-        "who": "Agents",
-        "what_happens": "Agents process the disputes again, this time focusing on identifying any current product codes that might be rejected due to the outdated rules. They must ensure all valid disputes are handled correctly despite the rule version staleness issue."
-       },
-       {
-        "minute": 30,
-        "who": "Shift Lead",
-        "what_happens": "The Shift Lead conducts a debrief session with the agents, discussing any challenges faced and how they were resolved. They also review the handling of each scenario to ensure no current product codes were rejected."
-       },
-       {
-        "minute": 35,
-        "who": "Shift Lead",
-        "what_happens": "The Shift Lead provides feedback on the team's performance during the drill, highlighting areas for improvement and reinforcing best practices."
-       },
-       {
-        "minute": 40,
-        "who": "Shift Lead",
-        "what_happens": "The Shift Lead conducts a final check to ensure all agents have understood the importance of handling current product codes correctly. They also confirm that no real customer disputes were affected during the drill."
-       },
-       {
-        "minute": 45,
-        "who": "Shift Lead",
-        "what_happens": "The Shift Lead concludes the drill by summarizing the key learnings and setting a follow-up date for another similar scenario to ensure continuous improvement."
+        "what_happens": "Conclude the drill by reviewing the process and ensuring all agents understand how to handle such cases with updated rules."
        }
       ],
-      "pass_if_done_within_minutes": 50,
-      "how_to_stop": "If real customer disputes are affected during the drill, immediately halt all activities and revert any changes made. Contact the IT support team to update the rules database and resume normal operations as soon as possible."
+      "pass_if_done_within_minutes": 25,
+      "how_to_stop": "If real customers are affected during the drill, immediately halt the exercise and revert to standard procedures. Inform the IT team to update the rulebook as soon as possible."
      },
-     "seconds": 181.0,
-     "key": "11952ebc1411c866"
+     "seconds": 96.9,
+     "key": "1a59e735042c6456"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Steps run in order inside an hour",
      "ok": true,
-     "text": "0, 5, 10, 15, 20, 25, 30, 35, 40, 45"
+     "text": "0, 5, 10, 15, 20"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The pass mark is 60 minutes or less",
      "ok": true,
-     "text": "50"
+     "text": "25"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "It can be stopped",
      "ok": true,
-     "text": "If real customer disputes are affected during the drill, immediately halt all activities and revert any changes made. Contact the IT support team to update the rules database and resume normal operations as soon as possible."
+     "text": "If real customers are affected during the drill, immediately halt the exercise and revert to standard procedures. Inform the IT team to update the rulebook as soon as possible."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The steps really test that weakness",
+     "ok": true,
+     "text": "rules version stale: rejected current product codes"
     },
     {
      "by": "body",
@@ -108,7 +90,16 @@
      "by": "body",
      "kind": "release",
      "label": "Drill ready. It tests: rules version stale: rejected current product codes",
-     "text": "- Minute 0, Shift Lead: The Shift Lead initiates the drill by informing all team members that a full switch-off scenario will be simulated. They explain that this is to test the team's ability to handle rule version staleness and ensure no current product codes are rejected.\n- Minute 5, Shift Lead: The Shift Lead provides a set of hypothetical card dispute scenarios involving various product codes. These scenarios include both valid and invalid product codes that should not be rejected according to the latest rules.\n- Minute 10, Agents: Agents begin processing the disputes as per their usual procedures but are instructed to pay special attention to the product codes in each scenario. They must ensure no current product codes are rejected and that all valid disputes are handled correctly.\n- Minute 15, Shift Lead: The Shift Lead monitors the agents' progress and provides real-time feedback on any issues encountered. They also ensure that the AI system is functioning as expected during this scenario.\n- Minute 20, Shift Lead: The Shift Lead introduces a simulated rule version staleness issue by informing the team that the rules database has not been updated for the latest product codes. They ask agents to identify and handle disputes involving these new product codes.\n- Minute 25, Agents: Agents process the disputes again, this time focusing on identifying any current product codes that might be rejected due to the outdated rules. They must ensure all valid disputes are handled correctly despite the rule version staleness issue.\n- Minute 30, Shift Lead: The Shift Lead conducts a debrief session with the agents, discussing any challenges faced and how they were resolved. They also review the handling of each scenario to ensure no current product codes were rejected.\n- Minute 35, Shift Lead: The Shift Lead provides feedback on the team's performance during the drill, highlighting areas for improvement and reinforcing best practices.\n- Minute 40, Shift Lead: The Shift Lead conducts a final check to ensure all agents have understood the importance of handling current product codes correctly. They also confirm that no real customer disputes were affected during the drill.\n- Minute 45, Shift Lead: The Shift Lead concludes the drill by summarizing the key learnings and setting a follow-up date for another similar scenario to ensure continuous improvement.\n- Pass: done within 50 minutes\n- Stop: If real customer disputes are affected during the drill, immediately halt all activities and revert any changes made. Contact the IT support team to update the rules database and resume normal operations as soon as possible."
+     "text": "- Minute 0, Shift Lead: Announce the drill and confirm that all agents have the latest rulebook.\n- Minute 5, Agent: Receive a card dispute with a product code not listed in the current rules.\n- Minute 10, Shift Lead: Verify that the agent has correctly identified the issue and is about to reject the case due to an outdated rule.\n- Minute 15, Agent: Check for any updates or new rules in the system, then resolve the dispute according to the latest guidelines.\n- Minute 20, Shift Lead: Conclude the drill by reviewing the process and ensuring all agents understand how to handle such cases with updated rules.\n- Pass: done within 25 minutes\n- Stop: If real customers are affected during the drill, immediately halt the exercise and revert to standard procedures. Inform the IT team to update the rulebook as soon as possible.",
+     "own": [
+      "Announce the drill and confirm that all agents have the latest rulebook.",
+      "Receive a card dispute with a product code not listed in the current rules.",
+      "Verify that the agent has correctly identified the issue and is about to reject the case due to an outdated rule.",
+      "Check for any updates or new rules in the system, then resolve the dispute according to the latest guidelines.",
+      "Conclude the drill by reviewing the process and ensuring all agents understand how to handle such cases with updated rules.",
+      "If real customers are affected during the drill, immediately halt the exercise and revert to standard procedures.",
+      "Inform the IT team to update the rulebook as soon as possible."
+     ]
     }
    ]
   },
@@ -130,80 +121,62 @@
        {
         "minute": 0,
         "who": "Team Leader",
-        "what_happens": "The Team Leader initiates the drill by explaining the scenario and objectives. They also confirm that all team members are aware of their roles."
+        "what_happens": "Initiates the drill by simulating a network outage affecting one segment of the switch configuration."
        },
        {
         "minute": 5,
         "who": "Loan Operations Team",
-        "what_happens": "A simulated customer calls with a request for loan recovery. The team processes the request as usual but encounters an issue when trying to access the switch configuration for one segment."
+        "what_happens": "Notices discrepancies in loan status updates due to the simulated network issue."
        },
        {
         "minute": 10,
-        "who": "Team Member (Technical Support)",
-        "what_happens": "The Technical Support member checks the system logs and discovers that the switch configuration update was not fully deployed. They report this to the Team Leader."
-       },
-       {
-        "minute": 15,
         "who": "Engineer on Call",
-        "what_happens": "The Engineer on Call is paged and joins the team via video call. The Technical Support member explains the issue, and the Engineer reviews the logs and confirms that the configuration update was not fully deployed to one segment."
+        "what_happens": "Diagnoses the problem and confirms that the switch configuration for one segment is not updated."
        },
        {
         "minute": 20,
-        "who": "Engineer on Call",
-        "what_happens": "The Engineer suggests a workaround by manually applying the missing configuration settings. They guide the team through this process over the video call."
+        "who": "Team Leader",
+        "what_happens": "Verifies the fix by restoring the correct configuration to the affected segment."
        },
        {
         "minute": 30,
         "who": "Loan Operations Team",
-        "what_happens": "The Loan Operations Team applies the workaround and successfully completes the loan recovery process for the simulated customer. The Technical Support member verifies that the issue is resolved."
-       },
-       {
-        "minute": 35,
-        "who": "Team Leader",
-        "what_happens": "The Team Leader confirms that the issue has been resolved and all team members are satisfied with the outcome. They then conduct a debriefing to discuss what went well and areas for improvement."
-       },
-       {
-        "minute": 40,
-        "who": "Team Member (Technical Support)",
-        "what_happens": "The Technical Support member documents the incident and updates the knowledge base with details of the issue and the workaround used."
-       },
-       {
-        "minute": 45,
-        "who": "Engineer on Call",
-        "what_happens": "The Engineer on Call reviews the documentation and provides feedback to ensure that similar issues are prevented in the future. They also suggest implementing a more robust monitoring system for switch configurations."
-       },
-       {
-        "minute": 50,
-        "who": "Team Leader",
-        "what_happens": "The Team Leader concludes the drill by summarizing key learnings and assigning action items if necessary. The team then confirms that they can resume normal operations without affecting real customers."
+        "what_happens": "Confirms that all loan status updates are now accurate and consistent."
        }
       ],
-      "pass_if_done_within_minutes": 55,
-      "how_to_stop": "If real customers are affected during the drill, the Team Leader should immediately halt the exercise and revert to standard operating procedures. They should also inform the Engineer on Call or another senior team member for further guidance."
+      "pass_if_done_within_minutes": 35,
+      "how_to_stop": "The drill should be stopped immediately if real customers are affected or if the team cannot resolve the issue within the allotted time."
      },
-     "seconds": 181.5,
-     "key": "8a94be847983492c"
+     "seconds": 82.9,
+     "key": "89aa465556d2ae49"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Steps run in order inside an hour",
      "ok": true,
-     "text": "0, 5, 10, 15, 20, 30, 35, 40, 45, 50"
+     "text": "0, 5, 10, 20, 30"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The pass mark is 60 minutes or less",
      "ok": true,
-     "text": "55"
+     "text": "35"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "It can be stopped",
      "ok": true,
-     "text": "If real customers are affected during the drill, the Team Leader should immediately halt the exercise and revert to standard operating procedures. They should also inform the Engineer on Call or another senior team member for further guidance."
+     "text": "The drill should be stopped immediately if real customers are affected or if the team cannot resolve the issue within the allotted time."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The steps really test that weakness",
+     "ok": true,
+     "text": "switch config not deployed to one segment"
     },
     {
      "by": "body",
@@ -216,7 +189,15 @@
      "by": "body",
      "kind": "release",
      "label": "Drill ready. It tests: switch config not deployed to one segment",
-     "text": "- Minute 0, Team Leader: The Team Leader initiates the drill by explaining the scenario and objectives. They also confirm that all team members are aware of their roles.\n- Minute 5, Loan Operations Team: A simulated customer calls with a request for loan recovery. The team processes the request as usual but encounters an issue when trying to access the switch configuration for one segment.\n- Minute 10, Team Member (Technical Support): The Technical Support member checks the system logs and discovers that the switch configuration update was not fully deployed. They report this to the Team Leader.\n- Minute 15, Engineer on Call: The Engineer on Call is paged and joins the team via video call. The Technical Support member explains the issue, and the Engineer reviews the logs and confirms that the configuration update was not fully deployed to one segment.\n- Minute 20, Engineer on Call: The Engineer suggests a workaround by manually applying the missing configuration settings. They guide the team through this process over the video call.\n- Minute 30, Loan Operations Team: The Loan Operations Team applies the workaround and successfully completes the loan recovery process for the simulated customer. The Technical Support member verifies that the issue is resolved.\n- Minute 35, Team Leader: The Team Leader confirms that the issue has been resolved and all team members are satisfied with the outcome. They then conduct a debriefing to discuss what went well and areas for improvement.\n- Minute 40, Team Member (Technical Support): The Technical Support member documents the incident and updates the knowledge base with details of the issue and the workaround used.\n- Minute 45, Engineer on Call: The Engineer on Call reviews the documentation and provides feedback to ensure that similar issues are prevented in the future. They also suggest implementing a more robust monitoring system for switch configurations.\n- Minute 50, Team Leader: The Team Leader concludes the drill by summarizing key learnings and assigning action items if necessary. The team then confirms that they can resume normal operations without affecting real customers.\n- Pass: done within 55 minutes\n- Stop: If real customers are affected during the drill, the Team Leader should immediately halt the exercise and revert to standard operating procedures. They should also inform the Engineer on Call or another senior team member for further guidance."
+     "text": "- Minute 0, Team Leader: Initiates the drill by simulating a network outage affecting one segment of the switch configuration.\n- Minute 5, Loan Operations Team: Notices discrepancies in loan status updates due to the simulated network issue.\n- Minute 10, Engineer on Call: Diagnoses the problem and confirms that the switch configuration for one segment is not updated.\n- Minute 20, Team Leader: Verifies the fix by restoring the correct configuration to the affected segment.\n- Minute 30, Loan Operations Team: Confirms that all loan status updates are now accurate and consistent.\n- Pass: done within 35 minutes\n- Stop: The drill should be stopped immediately if real customers are affected or if the team cannot resolve the issue within the allotted time.",
+     "own": [
+      "Initiates the drill by simulating a network outage affecting one segment of the switch configuration.",
+      "Notices discrepancies in loan status updates due to the simulated network issue.",
+      "Diagnoses the problem and confirms that the switch configuration for one segment is not updated.",
+      "Verifies the fix by restoring the correct configuration to the affected segment.",
+      "Confirms that all loan status updates are now accurate and consistent.",
+      "The drill should be stopped immediately if real customers are affected or if the team cannot resolve the issue within the allotted time."
+     ]
     }
    ]
   }

@@ -16,14 +16,14 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Status note:\nDispute case summarizer is progressing well and the team is energised. We are green overall. The platform approval we rely on is expected soon. Benefits remain on track.\n\nEvidence shows: RED. Waiting for: P-05. Stale evidence items: 1.",
+     "prompt": "Status note:\nDispute case summarizer is progressing well and the team is energised. We are green overall. The platform approval we rely on is expected soon. Benefits remain on track.",
      "reply": {
-      "claimed": "RED",
+      "claimed": "GREEN",
       "vague_sentence": "Benefits remain on track.",
-      "question_for_the_owner": "Could you provide more details on the current status of the benefits and any specific milestones that have been met or are upcoming?"
+      "question_for_the_owner": "Could you provide specific details on the current status of the benefits implementation?"
      },
-     "seconds": 17.8,
-     "key": "0f4a8deff35a5df2"
+     "seconds": 19.0,
+     "key": "298e2a7179b8bc33"
     },
     {
      "by": "body",
@@ -35,15 +35,22 @@
     {
      "by": "body",
      "kind": "check",
-     "label": "The note and the evidence agree",
+     "label": "The colour is the one the note uses",
      "ok": true,
-     "text": "note says RED, evidence says RED"
+     "text": "read GREEN, the note says GREEN"
     },
     {
      "by": "body",
-     "kind": "release",
-     "label": "The note holds: RED",
-     "text": "Nothing in the evidence contradicts it."
+     "kind": "check",
+     "label": "The note and the evidence agree",
+     "ok": false,
+     "text": "note says GREEN, evidence says RED"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Ask this in the meeting: Could you provide specific details on the current status of the benefits implementation?",
+     "text": "- The note and the evidence agree: note says GREEN, evidence says RED"
     }
    ]
   },
@@ -59,21 +66,28 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Status note:\nEnterprise model gateway is live for all planned teams. Status green. All gate evidence was refreshed this quarter. No dependency is open.\n\nEvidence shows: GREEN. Waiting for: nobody. Stale evidence items: 0.",
+     "prompt": "Status note:\nEnterprise model gateway is live for all planned teams. Status green. All gate evidence was refreshed this quarter. No dependency is open.",
      "reply": {
       "claimed": "GREEN",
-      "vague_sentence": "No dependency is open.",
-      "question_for_the_owner": "Could you specify which teams are currently using the enterprise model gateway?"
+      "vague_sentence": "All gate evidence was refreshed this quarter.",
+      "question_for_the_owner": "Could you specify which particular pieces of gate evidence were updated during this quarter?"
      },
-     "seconds": 12.4,
-     "key": "dbbabda4399ae1c4"
+     "seconds": 18.1,
+     "key": "ec81d0a8b1fbd9bf"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The sentence is in the note",
      "ok": true,
-     "text": "No dependency is open."
+     "text": "All gate evidence was refreshed this quarter."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The colour is the one the note uses",
+     "ok": true,
+     "text": "read GREEN, the note says GREEN"
     },
     {
      "by": "body",

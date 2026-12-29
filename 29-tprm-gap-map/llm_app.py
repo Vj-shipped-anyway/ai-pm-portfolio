@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, cite
+from engine import app
 
 TERMS = {"notice_of_model_change": "The vendor must tell you before it changes the AI model", "no_training_on_your_data": "The vendor may not train its models on your data",
          "deletion_of_your_data": "The vendor deletes your data after a stated time", "names_the_model_supplier": "The vendor names the company whose AI model it uses", "right_to_audit": "You may audit or see independent test reports"}
@@ -24,24 +24,34 @@ POOR = """4.1 Supplier may improve the Service from time to time, including its 
 @app(__file__, emoji="📑", name="AI Contract Gap Finder", group="Governance and audit",
      line="Checks an AI vendor's contract for the five clauses that standard contracts leave out",
      engine_does="Finds the clause for each term and drafts wording where it is missing or weak",
-     body_does="Confirms every clause it cites is really in the contract and counts the gaps",
-     system="You review contracts with AI vendors for a bank. PRESENT means the clause clearly protects the bank. WEAK means a clause touches the topic but favours the vendor or is vague. MISSING means no clause. Quote the clause exactly. Draft one plain sentence for every WEAK or MISSING term. This is not legal advice.",
+     body_does="Looks up the clause behind every pick, rejects one that is about something else, and counts the gaps",
+     system="You review contracts with AI vendors for a bank. PRESENT means the clause clearly protects the bank. WEAK means a clause touches the topic but favours the vendor or is vague. MISSING means no clause. A different clause settles each term. Draft one plain sentence for every WEAK or MISSING term. This is not legal advice.",
      inputs={"contract": "Contract text"},
      samples={"Written for the vendor": {"contract": POOR}, "Written for the bank": {"contract": GOOD}})
 def run(x, engine, body):
-    a = engine.until("Contract:\n%s\n\nTerms:\n%s" % (x.contract, "\n".join("%s: %s" % t for t in TERMS.items())),
-                     {"terms": [{"term": tuple(TERMS), "status": ("PRESENT", "WEAK", "MISSING"), "quote": str, "proposed_wording": str}]},
-                     lambda a: [body.check("Every term is covered", {t["term"] for t in a["terms"]} == set(TERMS))] +
-                               [body.check("The clause is in the contract", cite(t["quote"], x.contract), t["quote"]) for t in a["terms"] if t["status"] != "MISSING"])
-    quotes = [t["quote"].strip().lower() for t in a["terms"] if t["status"] != "MISSING"]
-    body.check("No clause is used to prove two terms", len(set(quotes)) == len(quotes))
-    for t in a["terms"]:
-        if t["status"] == "PRESENT":
-            body.check("The clause is about it: " + TERMS[t["term"]], re.search(ABOUT[t["term"]], t["quote"], re.I), t["quote"])
+    clauses = [c.strip() for c in re.split(r"\n+", x.contract) if c.strip()]
+    numbered = "\n".join("[%d] %s" % c for c in enumerate(clauses, 1))
+
+    def test(a):
+        for t, v in a.items():
+            v["term"], v["quote"] = t, clauses[v["clause"] - 1] if v["status"] != "MISSING" and 1 <= v["clause"] <= len(clauses) else ""
+            if v["status"] != "MISSING":
+                body.check("The clause exists: " + TERMS[t], v["quote"], "[%d] %s" % (v["clause"], v["quote"]))
+            if v["status"] == "PRESENT":
+                body.check("The clause is about it: " + TERMS[t], re.search(ABOUT[t], v["quote"], re.I), v["quote"])
+            else:
+                body.check("There is wording to ask for: " + TERMS[t], len(v["proposed_wording"].split()) >= 5, v["proposed_wording"])
+        used = [v["clause"] for v in a.values() if v["status"] != "MISSING"]
+        body.check("No clause is used to prove two terms", len(set(used)) == len(used), used)
+
+    a = engine.until("Contract, one clause per line:\n%s\n\nTerms:\n%s\n\nFor each term, give the number in square brackets of the clause that comes closest, or 0 if no clause touches it."
+                     % (numbered, "\n".join("%s: %s" % t for t in TERMS.items())),
+                     {t: {"clause": int, "status": ("PRESENT", "WEAK", "MISSING"), "proposed_wording": str} for t in TERMS}, test)
     if body.failed:
-        return body.hold("Read the contract by hand")
-    gaps = [t for t in a["terms"] if t["status"] != "PRESENT"]
-    body.fact("Terms", ["%s: %s" % (TERMS[t["term"]], t["status"].lower()) for t in a["terms"]])
+        return body.hold("Read the contract by hand", body.failed)
+    a = list(a.values())
+    gaps = [t for t in a if t["status"] != "PRESENT"]
+    body.fact("Terms", ["%s: %s" % (TERMS[t["term"]], t["status"].lower()) for t in a])
     if gaps:
         return body.hold("%d of %d terms to negotiate" % (len(gaps), len(TERMS)), ["%s: ask for \"%s\"" % (TERMS[t["term"]], t["proposed_wording"]) for t in gaps])
-    body.release("All five clauses found. A lawyer still reads them", ["%s: %s" % (TERMS[t["term"]], t["quote"]) for t in a["terms"]])
+    body.release("All five clauses found. A lawyer still reads them", ["%s: %s" % (TERMS[t["term"]], t["quote"]) for t in a])

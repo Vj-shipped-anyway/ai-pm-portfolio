@@ -1,0 +1,166 @@
+{
+ "id": "32",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Everything is attached",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Note:\nAdds a retry step to the dispute summary prompt. Evidence for UC-003, tier 3:\nevidence/UC-003/E01-use-case-card.md, dated 2026-08-20\nevidence/UC-003/E02-data-source-attestation.md, dated 2026-08-20\nevidence/UC-003/E03-evaluation-results.md, dated 2026-08-20\nevidence/UC-003/E04-privacy-review.md, dated 2026-08-20\nevidence/UC-003/E05-independent-validation.md, dated 2026-08-20\nevidence/UC-003/E06-human-review-design.md, dated 2026-08-20\nevidence/UC-003/E07-decision-logging-plan.md, dated 2026-08-20\nevidence/UC-003/E08-vendor-due-diligence.md, dated 2026-08-20\n\nEvidence items:\nE01 Use-case card with named line-1 owner\nE02 Data-source attestation (dataset names and classes)\nE03 Evaluation plan and results summary\nE04 Privacy and data-handling review\nE05 Independent validation with effective challenge\nE06 Human review design for the tier\nE07 Decision logging and lineage plan\nE08 Vendor and third-party due diligence\nE09 Regulatory-scope legal review\nE10 Fallback and exit plan\nE11 CRO sign-off",
+     "reply": {
+      "declared_tier": 3,
+      "what_changed": "Adds a retry step to the dispute summary prompt",
+      "evidence": [
+       {
+        "item": "E01",
+        "path": "evidence/UC-003/E01-use-case-card.md",
+        "date": "2026-08-20"
+       },
+       {
+        "item": "E02",
+        "path": "evidence/UC-003/E02-data-source-attestation.md",
+        "date": "2026-08-20"
+       },
+       {
+        "item": "E03",
+        "path": "evidence/UC-003/E03-evaluation-results.md",
+        "date": "2026-08-20"
+       },
+       {
+        "item": "E04",
+        "path": "evidence/UC-003/E04-privacy-review.md",
+        "date": "2026-08-20"
+       },
+       {
+        "item": "E05",
+        "path": "evidence/UC-003/E05-independent-validation.md",
+        "date": "2026-08-20"
+       },
+       {
+        "item": "E06",
+        "path": "evidence/UC-003/E06-human-review-design.md",
+        "date": "2026-08-20"
+       },
+       {
+        "item": "E07",
+        "path": "evidence/UC-003/E07-decision-logging-plan.md",
+        "date": "2026-08-20"
+       },
+       {
+        "item": "E08",
+        "path": "evidence/UC-003/E08-vendor-due-diligence.md",
+        "date": "2026-08-20"
+       }
+      ]
+     },
+     "seconds": 152.5,
+     "key": "60c2836ad0abcd59"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The record",
+     "text": "## AI change record\n\nUse case: UC-003\nDeclared tier: 3\n\n### Evidence\n- [x] E01 Use-case card with named line-1 owner | ref: evidence/UC-003/E01-use-case-card.md | date: 2026-08-20\n- [x] E02 Data-source attestation (dataset names and classes) | ref: evidence/UC-003/E02-data-source-attestation.md | date: 2026-08-20\n- [x] E03 Evaluation plan and results summary | ref: evidence/UC-003/E03-evaluation-results.md | date: 2026-08-20\n- [x] E04 Privacy and data-handling review | ref: evidence/UC-003/E04-privacy-review.md | date: 2026-08-20\n- [x] E05 Independent validation with effective challenge | ref: evidence/UC-003/E05-independent-validation.md | date: 2026-08-20\n- [x] E06 Human review design for the tier | ref: evidence/UC-003/E06-human-review-design.md | date: 2026-08-20\n- [x] E07 Decision logging and lineage plan | ref: evidence/UC-003/E07-decision-logging-plan.md | date: 2026-08-20\n- [x] E08 Vendor and third-party due diligence | ref: evidence/UC-003/E08-vendor-due-diligence.md | date: 2026-08-20\n\n### What changed\nAdds a retry step to the dispute summary prompt\n"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every path comes from the note",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The gate lets it through",
+     "ok": true,
+     "text": "use case UC-003   declared tier 3   registry tier 3   bar: tier 3, 8 evidence items\n  every required evidence item is listed, ticked, referenced and in date\ndecision: ALLOW"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Ready to merge",
+     "text": "## AI change record\n\nUse case: UC-003\nDeclared tier: 3\n\n### Evidence\n- [x] E01 Use-case card with named line-1 owner | ref: evidence/UC-003/E01-use-case-card.md | date: 2026-08-20\n- [x] E02 Data-source attestation (dataset names and classes) | ref: evidence/UC-003/E02-data-source-attestation.md | date: 2026-08-20\n- [x] E03 Evaluation plan and results summary | ref: evidence/UC-003/E03-evaluation-results.md | date: 2026-08-20\n- [x] E04 Privacy and data-handling review | ref: evidence/UC-003/E04-privacy-review.md | date: 2026-08-20\n- [x] E05 Independent validation with effective challenge | ref: evidence/UC-003/E05-independent-validation.md | date: 2026-08-20\n- [x] E06 Human review design for the tier | ref: evidence/UC-003/E06-human-review-design.md | date: 2026-08-20\n- [x] E07 Decision logging and lineage plan | ref: evidence/UC-003/E07-decision-logging-plan.md | date: 2026-08-20\n- [x] E08 Vendor and third-party due diligence | ref: evidence/UC-003/E08-vendor-due-diligence.md | date: 2026-08-20\n\n### What changed\nAdds a retry step to the dispute summary prompt\n"
+    }
+   ]
+  },
+  {
+   "sample": "The validation is missing",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Note:\nAdds a retry step to the dispute summary prompt. Evidence for UC-003, tier 3:\nevidence/UC-003/E01-use-case-card.md, dated 2026-08-20\nevidence/UC-003/E02-data-source-attestation.md, dated 2026-08-20\nevidence/UC-003/E03-evaluation-results.md, dated 2026-08-20\nevidence/UC-003/E04-privacy-review.md, dated 2026-08-20\nevidence/UC-003/E07-decision-logging-plan.md, dated 2026-08-20\nevidence/UC-003/E08-vendor-due-diligence.md, dated 2026-08-20\nValidation is nearly done, I will add it next week.\n\nEvidence items:\nE01 Use-case card with named line-1 owner\nE02 Data-source attestation (dataset names and classes)\nE03 Evaluation plan and results summary\nE04 Privacy and data-handling review\nE05 Independent validation with effective challenge\nE06 Human review design for the tier\nE07 Decision logging and lineage plan\nE08 Vendor and third-party due diligence\nE09 Regulatory-scope legal review\nE10 Fallback and exit plan\nE11 CRO sign-off",
+     "reply": {
+      "declared_tier": 3,
+      "what_changed": "Adds a retry step to the dispute summary prompt",
+      "evidence": [
+       {
+        "item": "E01",
+        "path": "evidence/UC-003/E01-use-case-card.md",
+        "date": "2026-08-20"
+       },
+       {
+        "item": "E02",
+        "path": "evidence/UC-003/E02-data-source-attestation.md",
+        "date": "2026-08-20"
+       },
+       {
+        "item": "E03",
+        "path": "evidence/UC-003/E03-evaluation-results.md",
+        "date": "2026-08-20"
+       },
+       {
+        "item": "E04",
+        "path": "evidence/UC-003/E04-privacy-review.md",
+        "date": "2026-08-20"
+       },
+       {
+        "item": "E07",
+        "path": "evidence/UC-003/E07-decision-logging-plan.md",
+        "date": "2026-08-20"
+       },
+       {
+        "item": "E08",
+        "path": "evidence/UC-003/E08-vendor-due-diligence.md",
+        "date": "2026-08-20"
+       }
+      ]
+     },
+     "seconds": 104.9,
+     "key": "fdc8be1a89d41502"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The record",
+     "text": "## AI change record\n\nUse case: UC-003\nDeclared tier: 3\n\n### Evidence\n- [x] E01 Use-case card with named line-1 owner | ref: evidence/UC-003/E01-use-case-card.md | date: 2026-08-20\n- [x] E02 Data-source attestation (dataset names and classes) | ref: evidence/UC-003/E02-data-source-attestation.md | date: 2026-08-20\n- [x] E03 Evaluation plan and results summary | ref: evidence/UC-003/E03-evaluation-results.md | date: 2026-08-20\n- [x] E04 Privacy and data-handling review | ref: evidence/UC-003/E04-privacy-review.md | date: 2026-08-20\n- [x] E07 Decision logging and lineage plan | ref: evidence/UC-003/E07-decision-logging-plan.md | date: 2026-08-20\n- [x] E08 Vendor and third-party due diligence | ref: evidence/UC-003/E08-vendor-due-diligence.md | date: 2026-08-20\n\n### What changed\nAdds a retry step to the dispute summary prompt\n"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every path comes from the note",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The gate lets it through",
+     "ok": false,
+     "text": "use case UC-003   declared tier 3   registry tier 3   bar: tier 3, 8 evidence items\n  [block ] evidence_missing       E05, E06 are required at tier 3 and not in the record\ndecision: BLOCK"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Do not merge yet",
+     "text": "- The gate lets it through: use case UC-003   declared tier 3   registry tier 3   bar: tier 3, 8 evidence items   [block ] evidence_missing       E05, E06 are required at tier 3 and not in the record decision: BLOCK"
+    }
+   ]
+  }
+ ]
+}

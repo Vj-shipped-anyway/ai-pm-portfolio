@@ -14,7 +14,7 @@ RUN = load(__file__, "example_output.txt")
      line="Writes the highlights of a test run, then refuses to publish any number the run did not print",
      engine_does="Turns raw output into three or four highlights a busy reader will finish",
      body_does="Searches the output for every number and holds the page if one is missing or a missed target is left out",
-     system="You write project highlights from raw program output. Three or four short bullets. Copy every number exactly as printed, with both parts of a ratio. Never compute a percentage or round.",
+     system="You write project highlights from raw program output. Three or four short bullets. Copy every number exactly as printed, with both parts of a ratio. Never compute a percentage, a difference or a total, and never round.",
      inputs={"output": "Raw program output", "reader": "Who will read it"},
      samples={"A triage pilot": {"output": RUN, "reader": "The operations lead"},
               "A test with a bad result": {"output": "questions asked: 40\nanswered correctly: 25 of 40\nrefused when no policy applied: 39 of 40\npolicy leaks: 0\ntarget for correct answers: 28 of 40\nmedian seconds per question: 44", "reader": "A sponsor who hopes it passed"}})

@@ -63,10 +63,10 @@ def run(x, engine, body):
     fixable = bool(case["advised_value"]) and CODES.get(case["reason_code"], {}).get("field_to_correct")
     if "RETURN" in done["proposal"].upper():
         body.check("Nothing usable was advised, so returning is right", not fixable, "the other bank advised %s" % case["advised_value"] if fixable else "")
-        return body.finish("Returned to the sender", done["case_note"], held="A payments analyst takes the case")
+        return body.finish("Ready to go back to the sender", done["case_note"], held="A payments analyst takes the case")
     body.check("The new value is the one the other bank advised", fixable and done["new_value"].strip() == case["advised_value"], done["new_value"])
     if fixable == "beneficiary_account":
         body.check("The new account number passes its check digit", matching.luhn_ok(done["new_value"].strip()), done["new_value"])
     if body.failed:
         return body.hold("A payments analyst takes the case")
-    body.hold("Fix proposed, waiting for approval to send", "%s: %s\n%s" % (fixable, case["advised_value"], done["case_note"]))
+    body.hold("Fix proposed, waiting for approval to send", "New %s: %s\n%s" % (fixable.replace("_", " "), case["advised_value"], done["case_note"]))

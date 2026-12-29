@@ -16,62 +16,48 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Call date: 2026-10-14, a Wednesday.\n1. Spoke with Ms. Okafor for 12 minutes about her term deposit.\n2. I will send Ms. Okafor the rate sheet by Friday.\n3. She will return the KYC form by 21 October.\n4. If the term deposit rate moves by more than 25 basis points, she wants me to call her.\n\nList the follow-up tasks promised in these notes. For each: the sentence number, the kind, who owns it (rm = the relationship manager, client = the customer), the due date as YYYY-MM-DD or empty, and the item in the words of the sentence, or empty.",
+     "prompt": "Call date: 2026-10-14, a Wednesday.\n1. Spoke with Ms. Okafor for 12 minutes about her term deposit.\n2. I will send Ms. Okafor the rate sheet by Friday.\n3. She will return the KYC form by 21 October.\n4. If the term deposit rate moves by more than 25 basis points, she wants me to call her.\n\nList the follow-up tasks promised in these notes. For each: the sentence number, the kind, who owns it (rm = the relationship manager, client = the customer), the due date in the words of the sentence (such as Friday or 3 May) or empty, and the item in the words of the sentence, or empty. Skip a sentence that only says what already happened.\n\nKinds:\nsend_document: the relationship manager will send the customer something\nawait_document: the customer will send, sign or return something\ncallback: the relationship manager will phone the customer\nschedule_review: a meeting is to be booked\nlimit_request: a limit is to be raised\nlog_complaint: the customer complained\nupdate_preference: the customer said how they want to be contacted",
      "reply": {
       "tasks": [
-       {
-        "sentence": 1,
-        "kind": "callback",
-        "owner": "rm",
-        "due": "",
-        "item": "Spoke with Ms. Okafor for 12 minutes about her term deposit."
-       },
        {
         "sentence": 2,
         "kind": "send_document",
         "owner": "rm",
-        "due": "2026-10-14",
-        "item": "will send Ms. Okafor the rate sheet by Friday."
+        "due": "by Friday",
+        "item": "the rate sheet"
        },
        {
         "sentence": 3,
-        "kind": "send_document",
+        "kind": "await_document",
         "owner": "client",
-        "due": "2026-10-21",
-        "item": "She will return the KYC form by 21 October."
+        "due": "by 21 October",
+        "item": "the KYC form"
        },
        {
         "sentence": 4,
         "kind": "callback",
         "owner": "rm",
         "due": "",
-        "item": "If the term deposit rate moves by more than 25 basis points, she wants me to call her."
+        "item": "if the term deposit rate moves by more than 25 basis points"
        }
       ]
      },
-     "seconds": 67.2,
-     "key": "d35099bf1fcc04e1"
+     "seconds": 51.3,
+     "key": "635093614cfdea66"
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "callback, banker",
-     "ok": false,
-     "text": "\"Spoke with Ms. Okafor for 12 minutes about her term deposit.\"  Needs a look: no_support:trigger"
+     "label": "send document, banker, due 2026-10-16",
+     "ok": true,
+     "text": "\"I will send Ms. Okafor the rate sheet by Friday.\""
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "send document, banker, due 2026-10-14",
-     "ok": false,
-     "text": "\"I will send Ms. Okafor the rate sheet by Friday.\"  Needs a look: due_not_in_sentence"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "send document, customer, due 2026-10-21",
-     "ok": false,
-     "text": "\"She will return the KYC form by 21 October.\"  Needs a look: no_support:trigger"
+     "label": "await document, customer, due 2026-10-21",
+     "ok": true,
+     "text": "\"She will return the KYC form by 21 October.\""
     },
     {
      "by": "body",
@@ -82,9 +68,9 @@
     },
     {
      "by": "body",
-     "kind": "hold",
-     "label": "No task is certain enough to add",
-     "text": "- callback, banker: Spoke with Ms. Okafor for 12 minutes about her term deposit.\n- send document, banker, due 2026-10-14: I will send Ms. Okafor the rate sheet by Friday.\n- send document, customer, due 2026-10-21: She will return the KYC form by 21 October.\n- callback, banker: If the term deposit rate moves by more than 25 basis points, she wants me to call her."
+     "kind": "release",
+     "label": "2 tasks ready for the CRM, 1 set aside for the banker",
+     "text": "- send document, banker, due 2026-10-16: I will send Ms. Okafor the rate sheet by Friday.\n- await document, customer, due 2026-10-21: She will return the KYC form by 21 October."
     }
    ]
   },
@@ -100,41 +86,27 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Call date: 2026-10-14, a Wednesday.\n1. Met Mr. Hale at the plant.\n2. He may send the lease agreement at some point.\n3. I already sent the fee schedule last week.\n4. I will call him on 20 October.\n\nList the follow-up tasks promised in these notes. For each: the sentence number, the kind, who owns it (rm = the relationship manager, client = the customer), the due date as YYYY-MM-DD or empty, and the item in the words of the sentence, or empty.",
+     "prompt": "Call date: 2026-10-14, a Wednesday.\n1. Met Mr. Hale at the plant.\n2. He may send the lease agreement at some point.\n3. I already sent the fee schedule last week.\n4. I will call him on 20 October.\n\nList the follow-up tasks promised in these notes. For each: the sentence number, the kind, who owns it (rm = the relationship manager, client = the customer), the due date in the words of the sentence (such as Friday or 3 May) or empty, and the item in the words of the sentence, or empty. Skip a sentence that only says what already happened.\n\nKinds:\nsend_document: the relationship manager will send the customer something\nawait_document: the customer will send, sign or return something\ncallback: the relationship manager will phone the customer\nschedule_review: a meeting is to be booked\nlimit_request: a limit is to be raised\nlog_complaint: the customer complained\nupdate_preference: the customer said how they want to be contacted",
      "reply": {
       "tasks": [
-       {
-        "sentence": 1,
-        "kind": "callback",
-        "owner": "rm",
-        "due": "",
-        "item": "Met Mr. Hale at the plant."
-       },
        {
         "sentence": 2,
         "kind": "await_document",
         "owner": "client",
         "due": "",
-        "item": "Send the lease agreement"
+        "item": "lease agreement"
        },
        {
-        "sentence": 3,
+        "sentence": 4,
         "kind": "callback",
         "owner": "rm",
-        "due": "",
-        "item": "Call him on 20 October"
+        "due": "20 October",
+        "item": ""
        }
       ]
      },
-     "seconds": 39.7,
-     "key": "34e44581bfd3fbf9"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "callback, banker",
-     "ok": false,
-     "text": "\"Met Mr. Hale at the plant.\"  Needs a look: no_support:trigger"
+     "seconds": 29.4,
+     "key": "5ede50a85ab82676"
     },
     {
      "by": "body",
@@ -146,15 +118,15 @@
     {
      "by": "body",
      "kind": "check",
-     "label": "callback, banker",
-     "ok": false,
-     "text": "\"I already sent the fee schedule last week.\"  Needs a look: no_support:trigger"
+     "label": "callback, banker, due 2026-10-20",
+     "ok": true,
+     "text": "\"I will call him on 20 October.\""
     },
     {
      "by": "body",
-     "kind": "hold",
-     "label": "No task is certain enough to add",
-     "text": "- callback, banker: Met Mr. Hale at the plant.\n- await document, customer: He may send the lease agreement at some point.\n- callback, banker: I already sent the fee schedule last week."
+     "kind": "release",
+     "label": "1 task ready for the CRM, 1 set aside for the banker",
+     "text": "- callback, banker, due 2026-10-20: I will call him on 20 October."
     }
    ]
   }

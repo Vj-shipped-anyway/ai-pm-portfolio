@@ -42,7 +42,7 @@ def run(x, engine, body):
     body.fact("Severity %s" % sev, why)
     flags = ledger.policy_flags(inc, sev)
     clocks = ["%s within %s hours (assumed for a modelled bank, confirm with counsel)" % (c["clock_name"], c["hours"]) for c in CLOCKS if flags.get(c["applies_to"])]
-    text = ["First: " + a["first_action"], "Failure type: %s%s" % (a["failure"].replace("_", " "), "" if sure else " (the engine's reading, the report does not use those words)")] + clocks
+    text = ["First: " + a["first_action"], "Failure type: " + (a["failure"].replace("_", " ") if sure else "for a person to set. The engine guessed %s, and nothing in the report says so" % a["failure"].replace("_", " "))] + clocks
     if body.failed:
         return body.hold("Read the report again")
     if clocks:

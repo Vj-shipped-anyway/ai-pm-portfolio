@@ -25,10 +25,17 @@
      "prompt": "Team: Branch Network. Their work: Serving customers at the counter, opening accounts, fixing card problems\nlicensed: 70 people\nactivated: 45 people\nhabitual: 13 people\nproficient: 7 people\nBiggest drop: activated to habitual. Users start and stop: 32 activated users are not habitual and the unit has no champion. Assign one (a hypothesis: the champion effect in this data is planted, not observed).\n\nWrite the message in under 100 words.",
      "reply": {
       "message": "This week, ask the activated users (32 in total) to share their experiences with an AI assistant. Encourage them to note any challenges or successes. This could help identify common issues and foster a champion among them.",
-      "one_action": "Engage 32 activated users to share their AI experiences this week."
+      "one_action_as_a_full_sentence": "Ask 32 activated users to share their experiences with the AI assistant this week."
      },
-     "seconds": 25.3,
+     "seconds": 35.9,
      "key": "0c618467c2da8f37"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The message fits this team",
+     "ok": true,
+     "text": "This week, ask the activated users (32 in total) to share their experiences with an AI assistant. Encourage them to note any challenges or successes. This could help identify common issues and foster a champion among them."
     },
     {
      "by": "body",
@@ -49,13 +56,19 @@
      "kind": "check",
      "label": "It asks for one thing",
      "ok": true,
-     "text": ""
+     "text": "Ask 32 activated users to share their experiences with the AI assistant this week."
     },
     {
      "by": "body",
      "kind": "release",
      "label": "Send this to the manager",
-     "text": "- This week, ask the activated users (32 in total) to share their experiences with an AI assistant. Encourage them to note any challenges or successes. This could help identify common issues and foster a champion among them.\n- This week: Engage 32 activated users to share their AI experiences this week."
+     "text": "- This week, ask the activated users (32 in total) to share their experiences with an AI assistant. Encourage them to note any challenges or successes. This could help identify common issues and foster a champion among them.\n- This week: Ask 32 activated users to share their experiences with the AI assistant this week.",
+     "own": [
+      "This week, ask the activated users (32 in total) to share their experiences with an AI assistant.",
+      "Encourage them to note any challenges or successes.",
+      "This could help identify common issues and foster a champion among them.",
+      "Ask 32 activated users to share their experiences with the AI assistant this week."
+     ]
     }
    ]
   },
@@ -80,10 +93,17 @@
      "prompt": "Team: Collections. Their work: Calling customers who are behind and agreeing payment plans\nlicensed: 35 people\nactivated: 28 people\nhabitual: 16 people\nproficient: 0 people\nBiggest drop: habitual to proficient. Weekly users without depth: coach advanced features for 16 habitual users.\n\nWrite the message in under 100 words.",
      "reply": {
       "message": "This week, ask each of the 16 habitual users to try using the AI assistant to draft a sample payment plan. Encourage them to focus on capturing the key details accurately.",
-      "one_action": "16"
+      "one_action_as_a_full_sentence": "Have each of the 16 habitual users practice drafting a sample payment plan with the AI assistant this week."
      },
-     "seconds": 16.3,
+     "seconds": 32.1,
      "key": "bc1caa235f2ab5c1"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The message fits this team",
+     "ok": true,
+     "text": "This week, ask each of the 16 habitual users to try using the AI assistant to draft a sample payment plan. Encourage them to focus on capturing the key details accurately."
     },
     {
      "by": "body",
@@ -104,13 +124,18 @@
      "kind": "check",
      "label": "It asks for one thing",
      "ok": true,
-     "text": ""
+     "text": "Have each of the 16 habitual users practice drafting a sample payment plan with the AI assistant this week."
     },
     {
      "by": "body",
      "kind": "release",
      "label": "Send this to the manager",
-     "text": "- This week, ask each of the 16 habitual users to try using the AI assistant to draft a sample payment plan. Encourage them to focus on capturing the key details accurately.\n- This week: 16"
+     "text": "- This week, ask each of the 16 habitual users to try using the AI assistant to draft a sample payment plan. Encourage them to focus on capturing the key details accurately.\n- This week: Have each of the 16 habitual users practice drafting a sample payment plan with the AI assistant this week.",
+     "own": [
+      "This week, ask each of the 16 habitual users to try using the AI assistant to draft a sample payment plan.",
+      "Encourage them to focus on capturing the key details accurately.",
+      "Have each of the 16 habitual users practice drafting a sample payment plan with the AI assistant this week."
+     ]
     }
    ]
   }

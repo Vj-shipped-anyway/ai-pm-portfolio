@@ -26,7 +26,7 @@ def run(x, engine, body):
     docs = ["%s %s" % (r["doc_id"], r["doc_version"]) for r in FILES["retrieval_sets"] if r["decision_id"] == d["decision_id"]]
     later = next((o for o in FILES["outcomes"] if o["decision_id"] == d["decision_id"]), {})
     record = {"decision": "%s, %s on %s" % (d["decision_type"], d["outcome"], d["timestamp"]), "model": "%s, version %s, risk tier %s" % (model.get("name"), model.get("snapshot_id"), model.get("tier")),
-              "documents read": docs or "none logged", "what happened later": "%s on %s" % (later.get("outcome_type"), later.get("outcome_date")) if later else "nothing recorded"}
+              "documents read": ", ".join(docs) or "none logged", "what happened later": "%s on %s" % (later.get("outcome_type"), later.get("outcome_date")) if later else "nothing recorded"}
     body.fact("The record", record)
     body.fact("Never recorded", NOT_ON_FILE)
     known = "%s\nNever recorded: %s" % ("\n".join("%s: %s" % kv for kv in record.items()), "; ".join(NOT_ON_FILE))

@@ -17,7 +17,7 @@ KINDS = {"runaway_loop": "the same call over and over", "hallucinated_args": "ma
      line="Finds what an agent did wrong from its call log and writes the handover to its owner",
      engine_does="Reads the calls and names the failure pattern",
      body_does="Counts calls, errors and cost, and rejects a pattern the evidence does not show",
-     system="You investigate AI agents that misbehaved. Reason from the call log only.",
+     system="You investigate AI agents that misbehaved. Reason from the call log only. A NOT_FOUND result means the agent used an id that does not exist.",
      inputs={"incident_id": "Incident (INC_0001 to INC_%04d)" % len(INCIDENTS)},
      samples={"Same call, thousands of times": {"incident_id": "INC_0001"}, "Customer ids that do not exist": {"incident_id": "INC_0009"}})
 def run(x, engine, body):

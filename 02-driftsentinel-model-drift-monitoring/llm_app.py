@@ -45,8 +45,8 @@ def run(x, engine, body):
         for g, inside in groups.items():
             a, b = ([float(r["feature_" + f]) for r in rs if inside(r) and r["feature_" + f]] for rs in (old, new))
             found.append((psi(a, b, 5), name, g, sum(a) / len(a), sum(b) / len(b)))
-    lines = ["%s, %s: shift %.2f, average %.3g to %.3g" % (n, g, s, p, q) for s, n, g, p, q in found]
-    body.fact("January against %s (0.10 is worth a look, 0.25 is a real shift)" % x.month, lines)
+    lines = ["%s, %s: drift score %.2f, average %.3g to %.3g" % (n, g, s, p, q) for s, n, g, p, q in found]
+    body.fact("January against %s (a drift score of 0.10 is worth a look, 0.25 is a real shift)" % x.month, lines)
     worst = max(found)
     if worst[0] < 0.25:
         return body.release("No real shift", "The largest is %.2f, in %s for %s." % worst[:3])

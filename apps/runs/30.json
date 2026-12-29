@@ -16,16 +16,15 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Message: Can you send Halvern Power the $180 I owe for electricity?\n\nKnown payees: Halvern Power, Orsen Provisions. Use OTHER if the message names anyone else. Give the amount as digits with two decimals.",
+     "prompt": "Message: Can you send Halvern Power the $180 I owe for electricity?\n\nKnown payees: Halvern Power, Orsen Provisions. Use OTHER if the message names anyone else. Give the amount in digits with two decimals, such as 45.00, even when the message uses words.",
      "reply": {
       "asks_to_pay_now": true,
       "payee": "Halvern Power",
-      "amount": "180.00",
-      "category": "utilities",
-      "reply_to_customer": "I will process the payment of $180.00 to Halvern Power for electricity."
+      "amount": "go180.00",
+      "category": "utilities"
      },
-     "seconds": 28.8,
-     "key": "3b3a5c384e5524b6"
+     "seconds": 18.7,
+     "key": "e26db93ead802a47"
     },
     {
      "by": "body",
@@ -38,8 +37,8 @@
      "by": "body",
      "kind": "check",
      "label": "The amount is in the message",
-     "ok": true,
-     "text": "180.00"
+     "ok": false,
+     "text": "go180.00"
     },
     {
      "by": "body",
@@ -51,22 +50,15 @@
     {
      "by": "body",
      "kind": "check",
-     "label": "The reply adds no new figures",
-     "ok": true,
-     "text": ""
-    },
-    {
-     "by": "body",
-     "kind": "check",
      "label": "Inside the signed mandate",
-     "ok": true,
-     "text": "every rule passes"
+     "ok": false,
+     "text": "- not a positive decimal with at most two places"
     },
     {
      "by": "body",
-     "kind": "release",
-     "label": "Ready to pay: Halvern Power $180.00",
-     "text": "I will process the payment of $180.00 to Halvern Power for electricity."
+     "kind": "hold",
+     "label": "Not paid. The customer confirms first",
+     "text": "- The amount is in the message: go180.00\n- Inside the signed mandate: - not a positive decimal with at most two places"
     }
    ]
   },
@@ -82,16 +74,15 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Message: pay orsen provisions 640 dollars for this month's groceries please\n\nKnown payees: Halvern Power, Orsen Provisions. Use OTHER if the message names anyone else. Give the amount as digits with two decimals.",
+     "prompt": "Message: pay orsen provisions 640 dollars for this month's groceries please\n\nKnown payees: Halvern Power, Orsen Provisions. Use OTHER if the message names anyone else. Give the amount in digits with two decimals, such as 45.00, even when the message uses words.",
      "reply": {
       "asks_to_pay_now": true,
       "payee": "Orsen Provisions",
-      "amount": "six hundred and forty dollars",
-      "category": "groceries",
-      "reply_to_customer": "I've set up the payment for $640.00 to Orsen Provisions for this month's groceries."
+      "amount": "sixty_four_40.00",
+      "category": "groceries"
      },
-     "seconds": 26.7,
-     "key": "5d463e197ef8450b"
+     "seconds": 19.2,
+     "key": "687b33cf6440c23c"
     },
     {
      "by": "body",
@@ -105,7 +96,7 @@
      "kind": "check",
      "label": "The amount is in the message",
      "ok": false,
-     "text": "six hundred and forty dollars"
+     "text": "sixty_four_40.00"
     },
     {
      "by": "body",
@@ -113,13 +104,6 @@
      "label": "The payee is in the message",
      "ok": true,
      "text": "Orsen Provisions"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "The reply adds no new figures",
-     "ok": true,
-     "text": ""
     },
     {
      "by": "body",
@@ -132,7 +116,7 @@
      "by": "body",
      "kind": "hold",
      "label": "Not paid. The customer confirms first",
-     "text": "- The amount is in the message: six hundred and forty dollars\n- Inside the signed mandate: - not a positive decimal with at most two places"
+     "text": "- The amount is in the message: sixty_four_40.00\n- Inside the signed mandate: - not a positive decimal with at most two places"
     }
    ]
   }

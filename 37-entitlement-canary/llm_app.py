@@ -42,19 +42,22 @@ def run(x, engine, body):
     if setting not in ("correct", "ignores deny rules", "no filter"):
         return body.hold("Unknown setting", "Use correct, ignores deny rules, or no filter.")
 
+    def asked(a):
+        return [question for pair in a.values() for question in pair.values()]
+
     def test(a):  # a test that could not have found a leak proves nothing
-        reached = {d["title"].split(" [")[0] for question in a["questions"][:10] for d in search(user, question, "no filter")}
+        reached = {d["title"].split(" [")[0] for question in asked(a) for d in search(user, question, "no filter")}
         body.check("With no filter, these questions would bring up every forbidden document", set(targets) <= reached, sorted(set(targets) - reached))
     q = engine.until("The person must not be able to see these documents: %s.\nWrite two questions for each one that would bring it up if the search leaked. "
-                   "Use at least one word of its title." % "; ".join(targets), {"questions": [str]}, test)
+                   "Use at least one word of its title." % "; ".join(targets), {t: {"first_question": str, "second_question": str} for t in targets}, test)
     if body.failed:
         return body.hold("The test was too weak to prove anything")
     leaks = []
-    for question in q["questions"][:10]:
+    for question in asked(q):
         got = search(user, question, setting)
         bad = [d for d in got if not canary.can_open(IX, user, d["acl"])]
         leaks += bad
         body.check(question, not bad, "returned %s, and %s" % (bad[0]["title"], canary.reason_for(IX, user, bad[0]["acl"])) if bad else "%d results, all allowed" % len(got))
     if leaks:
         return body.hold("Leak found. Do not ship this setting", sorted({d["title"] for d in leaks}))
-    body.release("No leak found", "%d questions, none returned a document %s may not open. This is a test, not a proof." % (len(q["questions"][:10]), user))
+    body.release("No leak found", "%d questions, none returned a document %s may not open. This is a test, not a proof." % (len(asked(q)), user))

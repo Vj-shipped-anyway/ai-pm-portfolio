@@ -33,7 +33,7 @@ def run(x, engine, body):
     low = sorted((r for r in rows(x.results) if int(r["passes"]) < 0.8 * int(r["trials"])), key=lambda r: int(r["passes"]))
     listed = "\n".join("%s (%s, %s severity): %s of %s right. %s" % (r["probe_id"], TEXT[r["probe_id"]].get("slice", ""), TEXT[r["probe_id"]].get("severity", ""), r["passes"], r["trials"], ask_of(TEXT[r["probe_id"]])) for r in low)
     a = engine.ask("Gate report:\n%s\n\nQuestions that failed most:\n%s" % (report, listed or "none below 80%"),
-                   {"pattern": str, "likely_cause": str, "probes_behind_it": [str], "next_experiment": str})
+                   {"pattern": str, "likely_cause": str, "probes_behind_it": [tuple(r["probe_id"] for r in low) or ("none",)], "next_experiment": str})
     known = {r["probe_id"] for r in low}
     body.check("Every question it cites really failed", a["probes_behind_it"] and set(a["probes_behind_it"]) <= known, ", ".join(sorted(set(a["probes_behind_it"]) - known)))
     body.hold("Release blocked" if decision == "BLOCK" else "A person reviews", ["Pattern: " + a["pattern"], "Likely cause: " + a["likely_cause"], "Next: " + a["next_experiment"]] + body.failed)

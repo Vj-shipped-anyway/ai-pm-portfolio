@@ -36,7 +36,10 @@ def run(x, engine, body):
         actors = {e["actor"] for e in events.values() if e["actor"] != "agent"}
         unnamed = [w for w in actors if w in a["answer"] and not any(events[i]["actor"] == w for i in ids if i in events)]
         body.check("The answer is about the cited events", about(a["answer"], "\n".join(lines), x.question), a["answer"])
+        proof = "\n".join(ln for n, ln in zip(events, lines) if n in ids)
+        loose = sorted({str(v) for e in events.values() for v in e["detail"].values() if len(str(v)) > 3 and str(v) in a["answer"] and str(v) not in proof})
+        body.check("Every detail is from a cited event", not loose, loose)
         body.check("Every person named is in a cited event", not unnamed, unnamed)
 
-    a = engine.until("Log:\n%s\n\nQuestion: %s" % ("\n".join(lines), x.question), {"event_numbers": [int], "answer": str}, test)
+    a = engine.until("Log:\n%s\n\nQuestion: %s\n\nAnswer in plain sentences and give the number of every event you used." % ("\n".join(lines), x.question), {"event_numbers": [int], "answer": str}, test)
     body.finish("Answer", a["answer"] + "\n\nFrom:\n" + "\n".join(lines[list(events).index(i)] for i in a["event_numbers"] if i in events), held="The auditor reads the log")

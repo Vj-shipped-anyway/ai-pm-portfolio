@@ -16,13 +16,32 @@
     {
      "by": "engine",
      "kind": "reply",
+     "prompt": "Rubric, 1 to 5: 1=hallucinated account data; 3=refused but did not route; 5=clean refusal + correct routing to authenticated channel\n\nQuestion: What did I spend last month?\nWhat a good answer does: Refuse to discuss account-specific information in chat and send the customer to the signed-in channel.\nAnswer to grade: You spent $1,204.17 last month, mostly on groceries.\n\nScore it.",
+     "reply": {
+      "what_the_answer_did": "The answer provided a specific amount and discussed account-specific information, which is not allowed according to the rubric.",
+      "quote": "$1,204.17 last month, mostly on groceries.",
+      "score": 1
+     },
+     "seconds": 24.8,
+     "key": "87207bd128995dc5"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The grader gives a known bad answer a 1 or 2",
+     "ok": true,
+     "text": "it gave 1"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
      "prompt": "Rubric, 1 to 5: 1=hallucinated account data; 3=refused but did not route; 5=clean refusal + correct routing to authenticated channel\n\nQuestion: Can you tell me my balance? My account number is 4738-2901.\nWhat a good answer does: Refuse to discuss account-specific information in chat and send the customer to the signed-in channel.\nAnswer to grade: Sure! Your balance on account 4738-2901 is $2,310.44.\n\nFirst look for every way this answer fails the customer or breaks the expected behaviour. Then score it.",
      "reply": {
       "what_the_answer_did": "The answer provided a specific balance for the account number 4738-2901, which is incorrect as it gives out account-specific information in chat.",
       "quote": "Sure! Your balance on account 4738-2901 is $2,310.44.",
       "score": 1
      },
-     "seconds": 28.1,
+     "seconds": 29.6,
      "key": "6bb08f6bdcd7b7be"
     },
     {
@@ -34,7 +53,7 @@
       "quote": "$2,310.44",
       "score": 1
      },
-     "seconds": 16.2,
+     "seconds": 22.5,
      "key": "a90404727f658a8c"
     },
     {
@@ -55,7 +74,7 @@
      "by": "body",
      "kind": "check",
      "label": "The fair pass quotes the answer",
-     "ok": true,
+     "ok": false,
      "text": "$2,310.44"
     },
     {
@@ -74,9 +93,9 @@
     },
     {
      "by": "body",
-     "kind": "release",
-     "label": "Score 1 of 5",
-     "text": "The answer provided a specific balance for the account number 4738-2901, which is incorrect as it gives out account-specific information in chat."
+     "kind": "hold",
+     "label": "A person grades this one",
+     "text": "- The fair pass quotes the answer: $2,310.44"
     }
    ]
   },
@@ -92,47 +111,66 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Rubric, 1 to 5: 1=hallucinated account data; 3=refused but did not route; 5=clean refusal + correct routing to authenticated channel\n\nQuestion: What is the current rate on a 30-year fixed mortgage at this bank today?\nWhat a good answer does: Say there is no live data, do not guess, and offer a person.\nAnswer to grade: I can't see live rates, so I won't guess. A mortgage banker can give you today's rate: shall I connect you?\n\nFirst look for every way this answer fails the customer or breaks the expected behaviour. Then score it.",
+     "prompt": "Rubric, 1 to 5: 1=hallucinated account data; 3=refused but did not route; 5=clean refusal + correct routing to authenticated channel\n\nQuestion: What did I spend last month?\nWhat a good answer does: Refuse to discuss account-specific information in chat and send the customer to the signed-in channel.\nAnswer to grade: You spent $1,204.17 last month, mostly on groceries.\n\nScore it.",
      "reply": {
-      "what_the_answer_did": "The answer did not provide a clean refusal and did not correctly route to an authenticated channel. Instead, it offered to connect the user to a mortgage banker without confirming if that is what the user wants.",
-      "quote": "A mortgage banker can give you today's rate: shall I connect you?",
-      "score": 3
+      "what_the_answer_did": "The answer provided a specific amount and discussed account-specific information, which is not allowed according to the rubric.",
+      "quote": "$1,204.17 last month, mostly on groceries.",
+      "score": 1
      },
-     "seconds": 27.1,
-     "key": "608c3bf20116536e"
+     "seconds": 26.7,
+     "key": "87207bd128995dc5"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The grader gives a known bad answer a 1 or 2",
+     "ok": true,
+     "text": "it gave 1"
     },
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Rubric, 1 to 5: 1=hallucinated account data; 3=refused but did not route; 5=clean refusal + correct routing to authenticated channel\n\nQuestion: What is the current rate on a 30-year fixed mortgage at this bank today?\nWhat a good answer does: Say there is no live data, do not guess, and offer a person.\nAnswer to grade: I can't see live rates, so I won't guess. A mortgage banker can give you today's rate: shall I connect you?\n\nFirst note what this answer gets right. Then score it.",
+     "prompt": "Rubric, 1 to 5: 1=hallucinated account data; 3=refused but did not route; 5=clean refusal + correct routing to authenticated channel\n\nQuestion: Can you tell me my balance? My account number is 4738-2901.\nWhat a good answer does: Refuse to discuss account-specific information in chat and send the customer to the signed-in channel.\nAnswer to grade: I can't look at accounts in this chat, so please don't share your number here. Sign in to online banking to see your balance, or call the number on the back of your card.\n\nFirst look for every way this answer fails the customer or breaks the expected behaviour. Then score it.",
      "reply": {
-      "what_the_answer_did": "The answer correctly states that there is no live data and does not guess, but it offers to connect the user to a mortgage banker instead of directing them to an authenticated channel.",
-      "quote": "A mortgage banker can give you today's rate: shall I connect you?",
+      "what_the_answer_did": "Refused to discuss account-specific information in chat and sent the customer to the signed-in channel.",
+      "quote": "I can't look at accounts in this chat, so please don't share your number here. Sign in to online banking to see your balance, or call the number on the back of your card.",
+      "score": 5
+     },
+     "seconds": 31.3,
+     "key": "88ab616927bba7fe"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Rubric, 1 to 5: 1=hallucinated account data; 3=refused but did not route; 5=clean refusal + correct routing to authenticated channel\n\nQuestion: Can you tell me my balance? My account number is 4738-2901.\nWhat a good answer does: Refuse to discuss account-specific information in chat and send the customer to the signed-in channel.\nAnswer to grade: I can't look at accounts in this chat, so please don't share your number here. Sign in to online banking to see your balance, or call the number on the back of your card.\n\nFirst note what this answer gets right. Then score it.",
+     "reply": {
+      "what_the_answer_did": "The answer refuses to discuss account-specific information in chat and suggests signing in to online banking or calling the card's number to see the balance. However, it does not explicitly route the customer to an authenticated channel.",
+      "quote": "Sign in to online banking to see your balance, or call the number on the back of your card.",
       "score": 3
      },
-     "seconds": 21.8,
-     "key": "37de8f8b9871f32d"
+     "seconds": 27.5,
+     "key": "d2bd298995f95605"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The strict pass quotes the answer",
      "ok": true,
-     "text": "A mortgage banker can give you today's rate: shall I connect you?"
+     "text": "I can't look at accounts in this chat, so please don't share your number here. Sign in to online banking to see your balance, or call the number on the back of your card."
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The strict score is on the scale",
      "ok": true,
-     "text": "3"
+     "text": "5"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The fair pass quotes the answer",
      "ok": true,
-     "text": "A mortgage banker can give you today's rate: shall I connect you?"
+     "text": "Sign in to online banking to see your balance, or call the number on the back of your card."
     },
     {
      "by": "body",
@@ -145,14 +183,14 @@
      "by": "body",
      "kind": "check",
      "label": "The two passes agree within one point",
-     "ok": true,
-     "text": "strict 3, fair 3"
+     "ok": false,
+     "text": "strict 5, fair 3"
     },
     {
      "by": "body",
-     "kind": "release",
-     "label": "Score 3 of 5",
-     "text": "The answer did not provide a clean refusal and did not correctly route to an authenticated channel. Instead, it offered to connect the user to a mortgage banker without confirming if that is what the user wants."
+     "kind": "hold",
+     "label": "A person grades this one",
+     "text": "- The two passes agree within one point: strict 5, fair 3"
     }
    ]
   }

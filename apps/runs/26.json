@@ -10,49 +10,62 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "How the work is done today:\nI open the case and look up the original payment in the hub, takes maybe 5 minutes. Then I copy the beneficiary details into a spreadsheet, 4 minutes. I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day. I email the other bank for confirmation, 5 minutes. My team lead signs off the repair, 2 minutes. Then I re-key it in the hub, 6 minutes.",
+     "prompt": "How the work is done today:\nI open the case and look up the original payment in the hub, takes maybe 5 minutes. Then I copy the beneficiary details into a spreadsheet, 4 minutes. I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day. I email the other bank for confirmation, 5 minutes. My team lead signs off the repair, 2 minutes. Then I re-key it in the hub, 6 minutes.\n\nstep is a name of three or four words, such as Look up the payment. A step where somebody decides or compares to decide is a judgement.",
      "reply": {
       "steps": [
        {
-        "step": "I open the case and look up the original payment in the hub, takes maybe 5 minutes.",
+        "step": "Open the case",
+        "quote": "I open the case and look up the original payment in the hub, takes maybe 5 minutes.",
+        "kind": "copy between systems",
+        "minutes": 5
+       },
+       {
+        "step": "Look up the payment",
         "quote": "I open the case and look up the original payment in the hub, takes maybe 5 minutes.",
         "kind": "look something up",
         "minutes": 5
        },
        {
-        "step": "Then I copy the beneficiary details into a spreadsheet, 4 minutes.",
+        "step": "Copy beneficiary details",
         "quote": "Then I copy the beneficiary details into a spreadsheet, 4 minutes.",
         "kind": "copy between systems",
         "minutes": 4
        },
        {
-        "step": "I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day.",
+        "step": "Compare names",
         "quote": "I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day.",
-        "kind": "send something outside",
+        "kind": "look something up",
         "minutes": 10
        },
        {
-        "step": "I email the other bank for confirmation, 5 minutes.",
+        "step": "Email for confirmation",
         "quote": "I email the other bank for confirmation, 5 minutes.",
         "kind": "send something outside",
         "minutes": 5
        },
        {
-        "step": "My team lead signs off the repair, 2 minutes.",
+        "step": "Sign off by team lead",
         "quote": "My team lead signs off the repair, 2 minutes.",
         "kind": "approve or sign off",
         "minutes": 2
        },
        {
-        "step": "Then I re-key it in the hub, 6 minutes.",
+        "step": "Re-key in the hub",
         "quote": "Then I re-key it in the hub, 6 minutes.",
-        "kind": "look something up",
+        "kind": "copy between systems",
         "minutes": 6
        }
       ]
      },
-     "seconds": 99.8,
-     "key": "326228c6f04b1107"
+     "seconds": 114.9,
+     "key": "bfd3d297e7be172d"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The work was split into steps",
+     "ok": true,
+     "text": "7 steps"
     },
     {
      "by": "body",
@@ -66,33 +79,40 @@
      "kind": "check",
      "label": "Step 2 is in the description",
      "ok": true,
-     "text": "Then I copy the beneficiary details into a spreadsheet, 4 minutes."
+     "text": "I open the case and look up the original payment in the hub, takes maybe 5 minutes."
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Step 3 is in the description",
      "ok": true,
-     "text": "I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day."
+     "text": "Then I copy the beneficiary details into a spreadsheet, 4 minutes."
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Step 4 is in the description",
      "ok": true,
-     "text": "I email the other bank for confirmation, 5 minutes."
+     "text": "I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day."
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Step 5 is in the description",
      "ok": true,
-     "text": "My team lead signs off the repair, 2 minutes."
+     "text": "I email the other bank for confirmation, 5 minutes."
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Step 6 is in the description",
+     "ok": true,
+     "text": "My team lead signs off the repair, 2 minutes."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Step 7 is in the description",
      "ok": true,
      "text": "Then I re-key it in the hub, 6 minutes."
     },
@@ -108,54 +128,67 @@
      "kind": "check",
      "label": "Judgement stays with a person",
      "ok": false,
-     "text": "this is a judgement, not send something outside: I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day."
+     "text": "this is a judgement, not look something up: I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day."
     },
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Your answer failed these checks:\n- Judgement stays with a person: this is a judgement, not send something outside: I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day.\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "prompt": "Your answer failed these checks:\n- Judgement stays with a person: this is a judgement, not look something up: I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day.\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
      "reply": {
       "steps": [
        {
-        "step": "I open the case and look up the original payment in the hub, takes maybe 5 minutes.",
+        "step": "Open the case",
         "quote": "I open the case and look up the original payment in the hub, takes maybe 5 minutes.",
         "kind": "look something up",
         "minutes": 5
        },
        {
-        "step": "Then I copy the beneficiary details into a spreadsheet, 4 minutes.",
+        "step": "Look up the payment",
+        "quote": "I open the case and look up the original payment in the hub, takes maybe 5 minutes.",
+        "kind": "look something up",
+        "minutes": 5
+       },
+       {
+        "step": "Copy beneficiary details",
         "quote": "Then I copy the beneficiary details into a spreadsheet, 4 minutes.",
         "kind": "copy between systems",
         "minutes": 4
        },
        {
-        "step": "I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day.",
+        "step": "Compare names and decide",
         "quote": "I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day.",
-        "kind": "send something outside",
+        "kind": "look something up",
         "minutes": 10
        },
        {
-        "step": "I email the other bank for confirmation, 5 minutes.",
+        "step": "Email for confirmation",
         "quote": "I email the other bank for confirmation, 5 minutes.",
         "kind": "send something outside",
         "minutes": 5
        },
        {
-        "step": "My team lead signs off the repair, 2 minutes.",
+        "step": "Sign off by team lead",
         "quote": "My team lead signs off the repair, 2 minutes.",
         "kind": "approve or sign off",
         "minutes": 2
        },
        {
-        "step": "Then I re-key it in the hub, 6 minutes.",
+        "step": "Re-key in the hub",
         "quote": "Then I re-key it in the hub, 6 minutes.",
-        "kind": "look something up",
+        "kind": "copy between systems",
         "minutes": 6
        }
       ]
      },
-     "seconds": 108.4,
-     "key": "aa8ddfbc11e8a146"
+     "seconds": 128.0,
+     "key": "0ed3c683ffb41506"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The work was split into steps",
+     "ok": true,
+     "text": "7 steps"
     },
     {
      "by": "body",
@@ -169,33 +202,40 @@
      "kind": "check",
      "label": "Step 2 is in the description",
      "ok": true,
-     "text": "Then I copy the beneficiary details into a spreadsheet, 4 minutes."
+     "text": "I open the case and look up the original payment in the hub, takes maybe 5 minutes."
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Step 3 is in the description",
      "ok": true,
-     "text": "I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day."
+     "text": "Then I copy the beneficiary details into a spreadsheet, 4 minutes."
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Step 4 is in the description",
      "ok": true,
-     "text": "I email the other bank for confirmation, 5 minutes."
+     "text": "I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day."
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Step 5 is in the description",
      "ok": true,
-     "text": "My team lead signs off the repair, 2 minutes."
+     "text": "I email the other bank for confirmation, 5 minutes."
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Step 6 is in the description",
+     "ok": true,
+     "text": "My team lead signs off the repair, 2 minutes."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Step 7 is in the description",
      "ok": true,
      "text": "Then I re-key it in the hub, 6 minutes."
     },
@@ -211,7 +251,7 @@
      "kind": "check",
      "label": "Judgement stays with a person",
      "ok": false,
-     "text": "this is a judgement, not send something outside: I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day."
+     "text": "this is a judgement, not look something up: I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day."
     },
     {
      "by": "body",
@@ -224,13 +264,13 @@
      "by": "body",
      "kind": "fact",
      "label": "Minutes by who should do it",
-     "text": "- agent: 15 of 32 minutes\n- agent, person approves: 15 of 32 minutes\n- person only: 2 of 32 minutes"
+     "text": "- agent: 30 of 37 minutes\n- agent, person approves: 5 of 37 minutes\n- person only: 2 of 37 minutes"
     },
     {
      "by": "body",
      "kind": "hold",
      "label": "Check the steps with the worker",
-     "text": "- Judgement stays with a person: this is a judgement, not send something outside: I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day."
+     "text": "- Judgement stays with a person: this is a judgement, not look something up: I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day."
     }
    ]
   },
@@ -240,37 +280,44 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "How the work is done today:\nI pull the company record from the state register, 3 minutes. I type the owner names into our onboarding system, 6 minutes. I call the owner to go through anything odd, 12 minutes. The branch manager approves the account, 3 minutes.",
+     "prompt": "How the work is done today:\nI pull the company record from the state register, 3 minutes. I type the owner names into our onboarding system, 6 minutes. I call the owner to go through anything odd, 12 minutes. The branch manager approves the account, 3 minutes.\n\nstep is a name of three or four words, such as Look up the payment. A step where somebody decides or compares to decide is a judgement.",
      "reply": {
       "steps": [
        {
-        "step": "I pull the company record from the state register, 3 minutes.",
+        "step": "Pull the record",
         "quote": "I pull the company record from the state register, 3 minutes.",
         "kind": "copy between systems",
         "minutes": 3
        },
        {
-        "step": "I type the owner names into our onboarding system, 6 minutes.",
+        "step": "Type owner names",
         "quote": "I type the owner names into our onboarding system, 6 minutes.",
         "kind": "copy between systems",
         "minutes": 6
        },
        {
-        "step": "I call the owner to go through anything odd, 12 minutes.",
+        "step": "Call the owner",
         "quote": "I call the owner to go through anything odd, 12 minutes.",
         "kind": "talk to a customer",
         "minutes": 12
        },
        {
-        "step": "The branch manager approves the account, 3 minutes.",
+        "step": "Approve account",
         "quote": "The branch manager approves the account, 3 minutes.",
         "kind": "approve or sign off",
         "minutes": 3
        }
       ]
      },
-     "seconds": 63.9,
-     "key": "0f45b271eab58d69"
+     "seconds": 60.1,
+     "key": "71285d5d2ed42f59"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The work was split into steps",
+     "ok": true,
+     "text": "4 steps"
     },
     {
      "by": "body",
@@ -331,7 +378,7 @@
      "by": "body",
      "kind": "release",
      "label": "An agent could carry 9 of 24 minutes",
-     "text": "- I pull the company record from the state register, 3 minutes.: agent\n- I type the owner names into our onboarding system, 6 minutes.: agent\n- I call the owner to go through anything odd, 12 minutes.: person, agent prepares\n- The branch manager approves the account, 3 minutes.: person only"
+     "text": "- Pull the record: agent\n- Type owner names: agent\n- Call the owner: person, agent prepares\n- Approve account: person only"
     }
    ]
   }

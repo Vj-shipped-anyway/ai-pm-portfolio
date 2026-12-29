@@ -1,0 +1,100 @@
+{
+ "id": "43",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "The agent starts failing",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the breaker did",
+     "text": "agent payment-repair   90 calls: 47 to the agent, 43 held for a person\n  t=68    CLOSED      -> OPEN        5 failures in a row\n  t=98    OPEN        -> HALF_OPEN   hold of 30 min is over, the next calls are probes\n  t=98    HALF_OPEN   -> OPEN        probe failed after 0 good, next hold 60 min\n  t=158   OPEN        -> HALF_OPEN   hold of 60 min is over, the next calls are probes\n  t=162   HALF_OPEN   -> CLOSED      3 probes passed\naudit: 96 events, chain intact, replay agrees; 0 calls reached the agent while the breaker was open; head 99b9289be1c3a889\ndecision: TRIPPED 1 time"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Kinds of failure",
+     "text": "timeout 2, tool_error 26"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Breaker log (t is minutes from the start; OPEN means the agent is cut off and its cases go to people; CLOSED means it works again):\nagent payment-repair   90 calls: 47 to the agent, 43 held for a person\n  t=68    CLOSED      -> OPEN        5 failures in a row\n  t=98    OPEN        -> HALF_OPEN   hold of 30 min is over, the next calls are probes\n  t=98    HALF_OPEN   -> OPEN        probe failed after 0 good, next hold 60 min\n  t=158   OPEN        -> HALF_OPEN   hold of 60 min is over, the next calls are probes\n  t=162   HALF_OPEN   -> CLOSED      3 probes passed\naudit: 96 events, chain intact, replay agrees; 0 calls reached the agent while the breaker was open; head 99b9289be1c3a889\ndecision: TRIPPED 1 time\n\nKinds of failure: timeout 2, tool_error 26\n\nWrite the message in three sentences. Then name the most likely cause as a guess, and the first thing to check.",
+     "reply": {
+      "message": "The payment-repair agent experienced a series of failures where the call was cut off (OPEN) for 5 consecutive times at t=68. The system then transitioned to HALF_OPEN after t=98, but failed again with probes. At t=158, it went back to OPEN and then to HALF_OPEN, only to close again after passing 3 probes.",
+      "likely_cause": "Guess: The issue might be related to the timeout settings or probe logic during the transition from OPEN to HALF_OPEN.",
+      "check_first": "Check the timeout and probe logic configurations in the system during the transition phases from OPEN to HALF_OPEN."
+     },
+     "seconds": 66.4,
+     "key": "d8923747162b1046"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the breaker's log",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It says the work went to people",
+     "ok": false,
+     "text": ""
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- It says the work went to people\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "reply": {
+      "message": "The payment-repair agent experienced a series of failures where the call was cut off (OPEN) for 5 consecutive times at t=68. The system then transitioned to HALF_OPEN after t=98, but failed again with probes. At t=158, it went back to OPEN and then to HALF_OPEN, only to close again after passing 3 probes.",
+      "likely_cause": "Guess: The issue might be related to the timeout settings or probe logic during the transition from OPEN to HALF_OPEN.",
+      "check_first": "Check the timeout and probe logic configurations in the system during the transition phases from OPEN to HALF_OPEN."
+     },
+     "seconds": 60.9,
+     "key": "056e1c0cc02d2506"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the breaker's log",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It says the work went to people",
+     "ok": false,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Send the raw log instead",
+     "text": "- It says the work went to people"
+    }
+   ]
+  },
+  {
+   "sample": "An ordinary half hour",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the breaker did",
+     "text": "agent payment-repair   30 calls: 30 to the agent, 0 held for a person\naudit: 31 events, chain intact, replay agrees; 0 calls reached the agent while the breaker was open; head 02dc429c7189a0bd\ndecision: CLEAR, the breaker never tripped"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Nothing to report",
+     "text": "The breaker stayed closed."
+    }
+   ]
+  }
+ ]
+}

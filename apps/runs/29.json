@@ -15,38 +15,38 @@
       "terms": [
        {
         "term": "notice_of_model_change",
-        "status": "MISSING",
-        "quote": "",
-        "proposed_wording": "The vendor must notify you before it changes the AI model."
+        "status": "WEAK",
+        "quote": "Supplier may improve the Service from time to time, including its underlying technology.",
+        "proposed_wording": "Supplier must provide notice before making any changes to the AI model."
        },
        {
         "term": "no_training_on_your_data",
-        "status": "WEAK",
-        "quote": "4.2 Supplier may use de-identified Customer Data to develop and improve its products.",
-        "proposed_wording": "The vendor may not train its models on your data."
+        "status": "MISSING",
+        "quote": "",
+        "proposed_wording": "Supplier may not train its models on Customer Data without explicit consent."
        },
        {
         "term": "deletion_of_your_data",
-        "status": "MISSING",
-        "quote": "",
-        "proposed_wording": "The vendor will delete your data after a stated time."
+        "status": "WEAK",
+        "quote": "9.3 On termination Supplier will return or destroy Confidential Information within a reasonable period.",
+        "proposed_wording": "Supplier will delete your data after a stated time following termination of the contract."
        },
        {
         "term": "names_the_model_supplier",
         "status": "PRESENT",
-        "quote": "11.1 Supplier will provide its latest independent control report on request.",
+        "quote": "The model supplier counts as named when any clause gives the company the models come from.",
         "proposed_wording": ""
        },
        {
         "term": "right_to_audit",
-        "status": "MISSING",
-        "quote": "",
-        "proposed_wording": "You may audit or see the vendor's independent test reports."
+        "status": "WEAK",
+        "quote": "11.1 Supplier will provide its latest independent control report on request.",
+        "proposed_wording": "You may audit or see independent test reports upon reasonable notice."
        }
       ]
      },
-     "seconds": 89.1,
-     "key": "535b52397cd6cc94"
+     "seconds": 106.0,
+     "key": "accae26e313b84a1"
     },
     {
      "by": "body",
@@ -60,7 +60,97 @@
      "kind": "check",
      "label": "The clause is in the contract",
      "ok": true,
-     "text": "4.2 Supplier may use de-identified Customer Data to develop and improve its products."
+     "text": "Supplier may improve the Service from time to time, including its underlying technology."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause is in the contract",
+     "ok": true,
+     "text": "9.3 On termination Supplier will return or destroy Confidential Information within a reasonable period."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause is in the contract",
+     "ok": false,
+     "text": "The model supplier counts as named when any clause gives the company the models come from."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause is in the contract",
+     "ok": true,
+     "text": "11.1 Supplier will provide its latest independent control report on request."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- The clause is in the contract: The model supplier counts as named when any clause gives the company the models come from.\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "reply": {
+      "terms": [
+       {
+        "term": "notice_of_model_change",
+        "status": "WEAK",
+        "quote": "Supplier may improve the Service from time to time, including its underlying technology.",
+        "proposed_wording": "Supplier must provide notice before making any changes to the AI model."
+       },
+       {
+        "term": "no_training_on_your_data",
+        "status": "MISSING",
+        "quote": "",
+        "proposed_wording": "Supplier may not train its models on Customer Data without explicit consent."
+       },
+       {
+        "term": "deletion_of_your_data",
+        "status": "WEAK",
+        "quote": "9.3 On termination Supplier will return or destroy Confidential Information within a reasonable period.",
+        "proposed_wording": "Supplier will delete your data after a stated time following termination of the contract."
+       },
+       {
+        "term": "names_the_model_supplier",
+        "status": "PRESENT",
+        "quote": "The model supplier counts as named when any clause gives the company the models come from.",
+        "proposed_wording": ""
+       },
+       {
+        "term": "right_to_audit",
+        "status": "WEAK",
+        "quote": "11.1 Supplier will provide its latest independent control report on request.",
+        "proposed_wording": "You may audit or see independent test reports upon reasonable notice."
+       }
+      ]
+     },
+     "seconds": 105.1,
+     "key": "5771e387da8ce349"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every term is covered",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause is in the contract",
+     "ok": true,
+     "text": "Supplier may improve the Service from time to time, including its underlying technology."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause is in the contract",
+     "ok": true,
+     "text": "9.3 On termination Supplier will return or destroy Confidential Information within a reasonable period."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause is in the contract",
+     "ok": false,
+     "text": "The model supplier counts as named when any clause gives the company the models come from."
     },
     {
      "by": "body",
@@ -81,24 +171,15 @@
      "kind": "check",
      "label": "The clause is about it: The vendor names the company whose AI model it uses",
      "ok": true,
-     "text": "11.1 Supplier will provide its latest independent control report on request."
-    },
-    {
-     "by": "body",
-     "kind": "fact",
-     "label": "Terms",
-     "text": "- The vendor must tell you before it changes the AI model: missing\n- The vendor may not train its models on your data: weak\n- The vendor deletes your data after a stated time: missing\n- The vendor names the company whose AI model it uses: present\n- You may audit or see independent test reports: missing"
+     "text": "The model supplier counts as named when any clause gives the company the models come from."
     },
     {
      "by": "body",
      "kind": "hold",
-     "label": "4 of 5 terms to negotiate",
-     "text": "- The vendor must tell you before it changes the AI model: ask for \"The vendor must notify you before it changes the AI model.\"\n- The vendor may not train its models on your data: ask for \"The vendor may not train its models on your data.\"\n- The vendor deletes your data after a stated time: ask for \"The vendor will delete your data after a stated time.\"\n- You may audit or see independent test reports: ask for \"You may audit or see the vendor's independent test reports.\"",
+     "label": "Read the contract by hand",
+     "text": "- The clause is in the contract: The model supplier counts as named when any clause gives the company the models come from.",
      "own": [
-      "The vendor must notify you before it changes the AI model.",
-      "The vendor may not train its models on your data.",
-      "The vendor will delete your data after a stated time.",
-      "You may audit or see the vendor's independent test reports."
+      "The model supplier counts as named when any clause gives the company the models come from."
      ]
     }
    ]
@@ -126,26 +207,26 @@
        },
        {
         "term": "deletion_of_your_data",
-        "status": "PRESENT",
-        "quote": "Customer Data is deleted within 30 days of the end of this Agreement.",
-        "proposed_wording": ""
+        "status": "MISSING",
+        "quote": "",
+        "proposed_wording": "Supplier shall delete Customer Data within 30 days of the end of this Agreement."
        },
        {
         "term": "names_the_model_supplier",
-        "status": "WEAK",
-        "quote": "7.2 The Service uses models supplied by Northlake AI Inc. Supplier shall list any other subprocessor in Schedule C.",
-        "proposed_wording": "Supplier shall name the company that supplies the machine learning model used in the Service."
+        "status": "PRESENT",
+        "quote": "The Service uses models supplied by Northlake AI Inc. Supplier shall list any other subprocessor in Schedule C.",
+        "proposed_wording": ""
        },
        {
         "term": "right_to_audit",
         "status": "PRESENT",
-        "quote": "11.1 Customer may audit Supplier's controls once a year on 20 days notice.",
+        "quote": "Customer may audit Supplier's controls once a year on 20 days notice.",
         "proposed_wording": ""
        }
       ]
      },
-     "seconds": 101.6,
-     "key": "8dd58c38b2576d83"
+     "seconds": 95.6,
+     "key": "9c0780c74ee1f10a"
     },
     {
      "by": "body",
@@ -173,21 +254,14 @@
      "kind": "check",
      "label": "The clause is in the contract",
      "ok": true,
-     "text": "Customer Data is deleted within 30 days of the end of this Agreement."
+     "text": "The Service uses models supplied by Northlake AI Inc. Supplier shall list any other subprocessor in Schedule C."
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The clause is in the contract",
      "ok": true,
-     "text": "7.2 The Service uses models supplied by Northlake AI Inc. Supplier shall list any other subprocessor in Schedule C."
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "The clause is in the contract",
-     "ok": true,
-     "text": "11.1 Customer may audit Supplier's controls once a year on 20 days notice."
+     "text": "Customer may audit Supplier's controls once a year on 20 days notice."
     },
     {
      "by": "body",
@@ -213,30 +287,30 @@
     {
      "by": "body",
      "kind": "check",
-     "label": "The clause is about it: The vendor deletes your data after a stated time",
+     "label": "The clause is about it: The vendor names the company whose AI model it uses",
      "ok": true,
-     "text": "Customer Data is deleted within 30 days of the end of this Agreement."
+     "text": "The Service uses models supplied by Northlake AI Inc. Supplier shall list any other subprocessor in Schedule C."
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The clause is about it: You may audit or see independent test reports",
      "ok": true,
-     "text": "11.1 Customer may audit Supplier's controls once a year on 20 days notice."
+     "text": "Customer may audit Supplier's controls once a year on 20 days notice."
     },
     {
      "by": "body",
      "kind": "fact",
      "label": "Terms",
-     "text": "- The vendor must tell you before it changes the AI model: present\n- The vendor may not train its models on your data: present\n- The vendor deletes your data after a stated time: present\n- The vendor names the company whose AI model it uses: weak\n- You may audit or see independent test reports: present"
+     "text": "- The vendor must tell you before it changes the AI model: present\n- The vendor may not train its models on your data: present\n- The vendor deletes your data after a stated time: missing\n- The vendor names the company whose AI model it uses: present\n- You may audit or see independent test reports: present"
     },
     {
      "by": "body",
      "kind": "hold",
      "label": "1 of 5 terms to negotiate",
-     "text": "- The vendor names the company whose AI model it uses: ask for \"Supplier shall name the company that supplies the machine learning model used in the Service.\"",
+     "text": "- The vendor deletes your data after a stated time: ask for \"Supplier shall delete Customer Data within 30 days of the end of this Agreement.\"",
      "own": [
-      "Supplier shall name the company that supplies the machine learning model used in the Service."
+      "Supplier shall delete Customer Data within 30 days of the end of this Agreement."
      ]
     }
    ]

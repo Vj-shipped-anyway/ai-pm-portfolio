@@ -39,7 +39,7 @@
        }
       ]
      },
-     "seconds": 98.5,
+     "seconds": 100.0,
      "key": "3f2c1fa9e46871fe"
     },
     {
@@ -127,7 +127,7 @@
        }
       ]
      },
-     "seconds": 68.2,
+     "seconds": 64.0,
      "key": "6696a42aac93ec6e"
     },
     {
@@ -162,7 +162,78 @@
      "by": "body",
      "kind": "check",
      "label": "First offer right",
+     "ok": false,
+     "text": "None."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Rent and area are printed in the lease",
      "ok": true,
+     "text": "$40.00 per square foot, 2,400 square feet"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- First offer right: None.\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "reply": {
+      "rent_per_sf": 40.0,
+      "square_feet": 2400,
+      "terms": [
+       {
+        "term": "escalation",
+        "quote": "Base Rent shall increase by three percent (3.0%) per annum on each anniversary of the Commencement Date, compounding annually."
+       },
+       {
+        "term": "expense_cap",
+        "quote": "CAM cap of twelve dollars ($12.00) per rentable square foot per annum on controllable CAM, with a base year of 2025."
+       },
+       {
+        "term": "renewal_option",
+        "quote": "None. No renewal options."
+       },
+       {
+        "term": "first_offer_right",
+        "quote": "None."
+       }
+      ]
+     },
+     "seconds": 54.5,
+     "key": "1af48f0dcc7d6160"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "At least one term was found",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Escalation",
+     "ok": true,
+     "text": "Base Rent shall increase by three percent (3.0%) per annum on each anniversary of the Commencement Date, compounding annually."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Expense cap",
+     "ok": true,
+     "text": "CAM cap of twelve dollars ($12.00) per rentable square foot per annum on controllable CAM, with a base year of 2025."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Renewal option",
+     "ok": true,
+     "text": "None. No renewal options."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "First offer right",
+     "ok": false,
      "text": "None."
     },
     {
@@ -174,9 +245,9 @@
     },
     {
      "by": "body",
-     "kind": "release",
-     "label": "Lease summary",
-     "text": "- First-year rent: $96,000 ($40.00 x 2,400 square feet)\n- escalation: Base Rent shall increase by three percent (3.0%) per annum on each anniversary of the Commencement Date, compounding annually.\n- expense cap: CAM cap of twelve dollars ($12.00) per rentable square foot per annum on controllable CAM, with a base year of 2025.\n- renewal option: None. No renewal options.\n- first offer right: None."
+     "kind": "hold",
+     "label": "A person reads the lease",
+     "text": "- First offer right: None."
     }
    ]
   }

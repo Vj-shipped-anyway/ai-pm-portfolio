@@ -46,7 +46,7 @@ def audit_memo(x):
     asked = re.search(r"Asking price:.*?\$([\d.,]+)/sf", x.memo, re.I)
     if paid and asked:
         usual, wants = sum(paid) / len(paid), float(asked.group(1).replace(",", ""))
-        out["Asking price is near the comps"] = (wants <= 1.15 * usual, "$%.2f a square foot, the verified comps average $%.2f" % (wants, usual))
+        out["Asking price is near the comps"] = (wants <= 1.15 * usual, "$%.2f a square foot is %d%% %s the verified comps average of $%.2f" % (wants, round(abs(100 * wants / usual - 100)), "above" if wants > usual else "below", usual))
     if vacancy and newest:
         out["Vacancy is the latest for this market"] = (float(vacancy.group(1)) in map(float, newest), "memo %s%%, latest %s%%" % (vacancy.group(1), "% or ".join(newest)))
     else:
@@ -79,8 +79,11 @@ def run(x, engine, body):
         body.check("The note is about this property", about(n["note"], x.memo), n["note"])
         new = strays(n["note"] + n["ask_the_broker"], x.memo + found)
         body.check("The note uses only figures from the memo or the checks", not new, new or "all traced")
+        if "Asking price is near the comps" in found:
+            soft = re.search(r"\b(near|in line|close to|below|under|fair|reasonable)\b[^.]*\b(comp|average|market)", n["note"], re.I)
+            body.check("The note does not call a high price normal", not soft, soft.group(0) if soft else "it is above the comps")
 
     n = engine.until("Memo:\n%s\n\nProblems our checks found in it:\n%s\n\nWrite the screening note in three sentences: what the property is, the biggest reason "
-                     "for your call with its figures, and what would change your mind. The note must argue for the same call you give. PURSUE means bid, REPRICE means bid only at a lower price, PASS means do not buy."
+                     "for your call with its figures, and what would change your mind. Describe the change in words: do not calculate or suggest a new price. The note must argue for the same call you give. PURSUE means bid, REPRICE means bid only at a lower price, PASS means do not buy."
                      % (x.memo, found), {"note": str, "call": ("PURSUE", "REPRICE", "PASS"), "ask_the_broker": str}, test)
     body.finish({"PURSUE": "Pursue it", "REPRICE": "Rework the price before bidding", "PASS": "Pass on this deal"}[n["call"]], n["note"] + "\n\nAsk the broker: " + n["ask_the_broker"], held="An analyst reads the memo")

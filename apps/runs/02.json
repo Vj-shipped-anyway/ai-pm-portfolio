@@ -16,14 +16,14 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Largest shift: debt to income for subprime (650 to 680).\nAll shifts:\ndebt to income, all customers: shift 0.03, average 0.325 to 0.341\ndebt to income, prime (720 and up): shift 0.00, average 0.321 to 0.321\ndebt to income, subprime (650 to 680): shift 1.08, average 0.343 to 0.437\ncredit score, all customers: shift 0.01, average 719 to 718\ncredit score, prime (720 and up): shift 0.00, average 731 to 730\ncredit score, subprime (650 to 680): shift 0.02, average 660 to 659\nloan to value, all customers: shift 0.01, average 0.624 to 0.614\nloan to value, prime (720 and up): shift 0.02, average 0.63 to 0.617\nloan to value, subprime (650 to 680): shift 0.10, average 0.6 to 0.599\n\nChange log:\n1. 2026-02-27: feature pipeline dti_v2025_11 deployed, debt to income now uses a new scaling step\n2. 2026-02-10: help text updated on the application form\n3. 2026-03-05: new dashboard for branch managers",
+     "prompt": "Largest shift: debt to income for subprime (650 to 680).\nAll shifts:\ndebt to income, all customers: shift 0.03, average 0.325 to 0.341\ndebt to income, prime (720 and up): shift 0.00, average 0.321 to 0.321\ndebt to income, subprime (650 to 680): shift 1.08, average 0.343 to 0.437\ncredit score, all customers: shift 0.01, average 719 to 718\ncredit score, prime (720 and up): shift 0.00, average 731 to 730\ncredit score, subprime (650 to 680): shift 0.02, average 660 to 659\nloan to value, all customers: shift 0.01, average 0.624 to 0.614\nloan to value, prime (720 and up): shift 0.02, average 0.63 to 0.617\nloan to value, subprime (650 to 680): shift 0.10, average 0.6 to 0.599\n\nChange log:\n2026-02-27: feature pipeline dti_v2025_11 deployed, debt to income now uses a new scaling step\n2026-02-10: help text updated on the application form\n2026-02-20: credit bureau feed moved to a new supplier, fico score format unchanged\n2026-03-02: campaign for first-time buyers started, more applications with a high loan to value\n2026-03-05: new dashboard for branch managers",
      "reply": {
-      "cause": "2",
-      "why": "The change log entry from 2026-02-27 mentions the deployment of a new feature pipeline for debt to income (dti_v2025_11), which likely caused the significant shift in the debt to income ratio for subprime customers. The other changes do not explain the large shift observed.",
-      "check_that_would_prove_it_wrong": "Review the code and implementation details of the feature pipeline dti_v2025_11 deployed on 2026-02-27 to confirm if it indeed caused a change in the debt to income calculation for subprime customers."
+      "cause": "2026-02-27: feature pipeline dti_v2025_11 deployed, debt to income now uses a new scaling step",
+      "why": "The shift in the debt to income for subprime customers from 0.343 to 0.437 (a significant increase of 1.08) aligns with the deployment of a new scaling step for the debt to income field on February 27, 2026. This change likely introduced a different scaling or calculation method that resulted in higher values.",
+      "check_that_would_prove_it_wrong": "Review the code changes and test cases associated with the dti_v2025_11 deployment to ensure there were no other factors contributing to this shift."
      },
-     "seconds": 60.5,
-     "key": "267b0ce927c611ca"
+     "seconds": 70.1,
+     "key": "fd7864323d090832"
     },
     {
      "by": "body",
@@ -43,7 +43,12 @@
      "by": "body",
      "kind": "hold",
      "label": "Debt to income has shifted for subprime (650 to 680). The model owner decides",
-     "text": "- Likely cause: 2026-02-10: help text updated on the application form\n- The change log entry from 2026-02-27 mentions the deployment of a new feature pipeline for debt to income (dti_v2025_11), which likely caused the significant shift in the debt to income ratio for subprime customers. The other changes do not explain the large shift observed.\n- Check: Review the code and implementation details of the feature pipeline dti_v2025_11 deployed on 2026-02-27 to confirm if it indeed caused a change in the debt to income calculation for subprime customers."
+     "text": "- Likely cause: 2026-02-27: feature pipeline dti_v2025_11 deployed, debt to income now uses a new scaling step\n- The shift in the debt to income for subprime customers from 0.343 to 0.437 (a significant increase of 1.08) aligns with the deployment of a new scaling step for the debt to income field on February 27, 2026. This change likely introduced a different scaling or calculation method that resulted in higher values.\n- Check: Review the code changes and test cases associated with the dti_v2025_11 deployment to ensure there were no other factors contributing to this shift.",
+     "own": [
+      "The shift in the debt to income for subprime customers from 0.343 to 0.437 (a significant increase of 1.08) aligns with the deployment of a new scaling step for the debt to income field on February 27, 2026.",
+      "This change likely introduced a different scaling or calculation method that resulted in higher values.",
+      "Review the code changes and test cases associated with the dti_v2025_11 deployment to ensure there were no other factors contributing to this shift."
+     ]
     }
    ]
   },

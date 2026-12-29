@@ -28,7 +28,7 @@ def run(x, engine, body):
                    "$%.2f per square foot, %s square feet" % (a["rent_per_sf"], format(a["square_feet"], ",")))
 
     a = engine.until("%s\n\nGive the first-year rent per square foot and the leased area. Then quote one short passage, under 20 words, copied exactly, for "
-                     "each term that is present: escalation, expense_cap, renewal_option, first_offer_right." % x.lease,
+                     "each term that is present: escalation, expense_cap, renewal_option, first_offer_right. If the lease denies a term, quote the words that deny it, such as No right of first offer." % x.lease,
                      {"rent_per_sf": float, "square_feet": int,
                       "terms": [{"term": ("escalation", "expense_cap", "renewal_option", "first_offer_right"), "quote": str}]}, test)
     body.finish("Lease summary", ["First-year rent: $%s ($%.2f x %s square feet)" % (format(round(a["rent_per_sf"] * a["square_feet"]), ","), a["rent_per_sf"], format(a["square_feet"], ","))]

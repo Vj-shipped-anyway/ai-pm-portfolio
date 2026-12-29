@@ -21,29 +21,25 @@
       "sentences": [
        {
         "source": "dscr_x",
-        "text": "The debt service coverage ratio (DSCR) is 3.0x, indicating strong cash flow to cover debt payments.",
-        "linked": "The debt service coverage ratio (DSCR) is [3.0x](spread:dscr_x/FY2024), indicating strong cash flow to cover debt payments."
+        "text": "The debt service coverage ratio (DSCR) is 3.0x, indicating strong cash flow to cover debt payments."
        },
        {
         "source": "ebitda_margin_pct",
-        "text": "The EBITDA margin is 15.0%, showing a healthy profit before interest, taxes, depreciation, and amortization.",
-        "linked": "The EBITDA margin is [15.0%](spread:ebitda_margin_pct/FY2024), showing a healthy profit before interest, taxes, depreciation, and amortization."
+        "text": "The EBITDA margin is 15.0%, showing a healthy profit before interest, taxes, depreciation, and amortization."
        },
        {
         "source": "revenue_growth_pct",
-        "text": "Revenue growth for the fiscal year FY2024 is projected at 7.9%.",
-        "linked": "Revenue growth for the fiscal year FY2024 is projected at [7.9%](spread:revenue_growth_pct/FY2024)."
+        "text": "Revenue growth for the fiscal year FY2024 is projected at 7.9%."
        },
        {
         "source": "debt_ebitda_x",
-        "text": "The debt to EBITDA ratio is 2.2x, suggesting manageable debt levels relative to earnings.",
-        "linked": "The debt to EBITDA ratio is [2.2x](spread:debt_ebitda_x/FY2024), suggesting manageable debt levels relative to earnings."
+        "text": "The debt to EBITDA ratio is 2.2x, suggesting manageable debt levels relative to earnings."
        }
       ],
       "view": "COMFORTABLE",
       "ask_first": "What specific projects will the additional revenue from FY2024 be allocated towards?"
      },
-     "seconds": 68.1,
+     "seconds": 78.0,
      "key": "1a847071bcf4d04c"
     },
     {
@@ -56,6 +52,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The memo is long enough to use",
+     "ok": true,
+     "text": "4 sentences, four are asked for"
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "The view agrees with debt coverage",
      "ok": true,
      "text": "cash flow covers debt payments 3.0 times and the memo says COMFORTABLE"
@@ -64,7 +67,14 @@
      "by": "body",
      "kind": "release",
      "label": "Draft memo, ready for a credit officer",
-     "text": "The debt service coverage ratio (DSCR) is 3.0x, indicating strong cash flow to cover debt payments.\nThe EBITDA margin is 15.0%, showing a healthy profit before interest, taxes, depreciation, and amortization.\nRevenue growth for the fiscal year FY2024 is projected at 7.9%.\nThe debt to EBITDA ratio is 2.2x, suggesting manageable debt levels relative to earnings.\n\nView: COMFORTABLE\nAsk first: What specific projects will the additional revenue from FY2024 be allocated towards?"
+     "text": "The debt service coverage ratio (DSCR) is 3.0x, indicating strong cash flow to cover debt payments.\nThe EBITDA margin is 15.0%, showing a healthy profit before interest, taxes, depreciation, and amortization.\nRevenue growth for the fiscal year FY2024 is projected at 7.9%.\nThe debt to EBITDA ratio is 2.2x, suggesting manageable debt levels relative to earnings.\n\nView: COMFORTABLE\nAsk first: What specific projects will the additional revenue from FY2024 be allocated towards?",
+     "own": [
+      "The debt service coverage ratio (DSCR) is 3.0x, indicating strong cash flow to cover debt payments.",
+      "The EBITDA margin is 15.0%, showing a healthy profit before interest, taxes, depreciation, and amortization.",
+      "Revenue growth for the fiscal year FY2024 is projected at 7.9%.",
+      "The debt to EBITDA ratio is 2.2x, suggesting manageable debt levels relative to earnings.",
+      "What specific projects will the additional revenue from FY2024 be allocated towards?"
+     ]
     }
    ]
   },
@@ -85,29 +95,25 @@
       "sentences": [
        {
         "source": "dscr_x",
-        "text": "The debt service coverage ratio (DSCR) is -3.7x, indicating that the business's cash flow is insufficient to cover its debt payments.",
-        "linked": "The debt service coverage ratio (DSCR) is [-3.7x](spread:dscr_x/FY2024), indicating that the business's cash flow is insufficient to cover its debt payments."
+        "text": "The debt service coverage ratio (DSCR) is -3.7x, indicating that the business's cash flow is insufficient to cover its debt payments."
        },
        {
         "source": "ebitda_margin_pct",
-        "text": "The EBITDA margin is -27.2%, suggesting that the business is not generating enough profit from its core operations.",
-        "linked": "The EBITDA margin is [-27.2%](spread:ebitda_margin_pct/FY2024), suggesting that the business is not generating enough profit from its core operations."
+        "text": "The EBITDA margin is -27.2%, suggesting that the business is not generating enough profit from its core operations."
        },
        {
         "source": "revenue_growth_pct",
-        "text": "Revenue growth for FY2024 is projected to be -27.9%, indicating a decline in sales compared to the previous year.",
-        "linked": "Revenue growth for FY2024 is projected to be [-27.9%](spread:revenue_growth_pct/FY2024), indicating a decline in sales compared to the previous year."
+        "text": "Revenue growth for FY2024 is projected to be -27.9%, indicating a decline in sales compared to the previous year."
        },
        {
         "source": "debt_ebitda_x",
-        "text": "The debt-to-EBITDA ratio is -1.8x, which suggests that the business has negative EBITDA and may not be generating enough earnings to cover its debt obligations.",
-        "linked": "The debt-to-EBITDA ratio is [-1.8x](spread:debt_ebitda_x/FY2024), which suggests that the business has negative EBITDA and may not be generating enough earnings to cover its debt obligations."
+        "text": "The debt-to-EBITDA ratio is -1.8x, which suggests that the business has negative EBITDA and may not be generating enough earnings to cover its debt obligations."
        }
       ],
       "view": "COMFORTABLE",
       "ask_first": "What steps are being taken to improve revenue and profitability?"
      },
-     "seconds": 78.4,
+     "seconds": 81.9,
      "key": "892200ccfdfa39e8"
     },
     {
@@ -116,6 +122,13 @@
      "label": "Every figure ties to the spread",
      "ok": true,
      "text": "4 figures, all tie"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The memo is long enough to use",
+     "ok": true,
+     "text": "4 sentences, four are asked for"
     },
     {
      "by": "body",
@@ -132,14 +145,13 @@
       "sentences": [
        {
         "source": "dscr_x",
-        "text": "The debt service coverage ratio (DSCR) is -3.7x, indicating that the business's cash flow is insufficient to cover its debt payments.",
-        "linked": "The debt service coverage ratio (DSCR) is [-3.7x](spread:dscr_x/FY2024), indicating that the business's cash flow is insufficient to cover its debt payments."
+        "text": "The debt service coverage ratio (DSCR) is -3.7x, indicating that the business's cash flow is insufficient to cover its debt payments."
        }
       ],
       "view": "CONCERN",
       "ask_first": "What steps are being taken to improve revenue and profitability?"
      },
-     "seconds": 33.1,
+     "seconds": 33.3,
      "key": "b252d5921e31136d"
     },
     {
@@ -152,15 +164,22 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The memo is long enough to use",
+     "ok": false,
+     "text": "1 sentences, four are asked for"
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "The view agrees with debt coverage",
      "ok": true,
      "text": "cash flow covers debt payments -3.7 times and the memo says CONCERN"
     },
     {
      "by": "body",
-     "kind": "release",
-     "label": "Draft memo, ready for a credit officer",
-     "text": "The debt service coverage ratio (DSCR) is -3.7x, indicating that the business's cash flow is insufficient to cover its debt payments.\n\nView: CONCERN\nAsk first: What steps are being taken to improve revenue and profitability?"
+     "kind": "hold",
+     "label": "The memo stays in draft",
+     "text": "- The memo is long enough to use: 1 sentences, four are asked for"
     }
    ]
   }

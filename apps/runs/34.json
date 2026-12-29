@@ -1,0 +1,82 @@
+{
+ "id": "34",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Who approved the first case?",
+   "events": [
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The log is intact",
+     "ok": true,
+     "text": "  anchor at event 30: hash matches\nverdict: OK"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Log:\n#1 C0001  case_start by agent: priority=high, source=queue_b\n#2 C0001 S01 decision by agent: decided=continue, rationale=beneficiary name matches the payment\n#3 C0001 S02 decision by agent: decided=continue, rationale=reason code maps to a known fix\n#4 C0001 S03 decision by agent: decided=continue, rationale=party screen returned no match\n#5 C0001 S04 decision by agent: decided=continue, rationale=amount within the agent limit\n#6 C0001 S04 tool_call by agent: action=get_payment, outcome=ok, tool=payments_db\n#7 C0001 S07 gate by agent: reason=amount above the agent limit\n#8 C0001 S07 approval by reviewer.3: answer=approved, note=ok\n#9 C0001 S05 fallback by agent: reason=tool failed twice\n#10 C0001  route by agent: reason=all checks passed, route=auto\n#11 C0002  case_start by agent: priority=high, source=queue_a\n#12 C0002 S01 decision by agent: decided=continue, rationale=reason code maps to a known fix\n#13 C0002 S02 decision by agent: decided=hold, rationale=amount within the agent limit\n#14 C0002  route by agent: reason=tool failed twice, route=human_queue\n#15 C0003  case_start by agent: priority=normal, source=queue_b\n#16 C0003 S01 decision by agent: decided=continue, rationale=beneficiary name matches the payment\n#17 C0003 S01 tool_call by agent: action=write_note, outcome=ok, tool=case_notes\n#18 C0003 S02 decision by agent: decided=hold, rationale=beneficiary name matches the payment\n#19 C0003 S02 tool_call by agent: action=screen_party, outcome=retried, tool=party_screen\n#20 C0003 S03 decision by agent: decided=continue, rationale=beneficiary name matches the payment\n#21 C0003 S07 gate by agent: reason=amount above the agent limit\n#22 C0003 S07 approval by reviewer.1: answer=approved, note=señal revisada por el equipo\n#23 C0003  route by agent: reason=tool failed twice, route=human_queue\n#24 C0004  case_start by agent: priority=normal, source=queue_a\n#25 C0004 S01 decision by agent: decided=continue, rationale=reason code maps to a known fix\n#26 C0004 S01 tool_call by agent: action=get_payment, outcome=retried, tool=payments_db\n#27 C0004 S02 decision by agent: decided=continue, rationale=party screen returned no match\n#28 C0004 S02 tool_call by agent: action=screen_party, outcome=ok, tool=party_screen\n#29 C0004 S07 gate by agent: reason=amount above the agent limit\n#30 C0004 S07 approval by reviewer.2: answer=approved, note=revisé la referencia\n\nQuestion: Who approved case C0001, and what did the agent do straight after?",
+     "reply": {
+      "event_numbers": [
+       8
+      ],
+      "answer": "Case C0001 was approved by reviewer.3. The agent then routed the case reason=all checks passed, route=auto."
+     },
+     "seconds": 38.6,
+     "key": "c0819069ff0e6c11"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every cited event exists",
+     "ok": true,
+     "text": "#8"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The answer is about the cited events",
+     "ok": true,
+     "text": "Case C0001 was approved by reviewer.3. The agent then routed the case reason=all checks passed, route=auto."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every person named is in a cited event",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Answer",
+     "text": "Case C0001 was approved by reviewer.3. The agent then routed the case reason=all checks passed, route=auto.\n\nFrom:\n#8 C0001 S07 approval by reviewer.3: answer=approved, note=ok",
+     "own": [
+      "Case C0001 was approved by reviewer.3.",
+      "The agent then routed the case reason=all checks passed, route=auto."
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Same question, one event edited",
+   "events": [
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The log is intact",
+     "ok": false,
+     "text": "  line 8 (seq 8): hash does not match the event content\nverdict: ALTERED (1 problem)"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "The engine was not asked",
+     "text": "Somebody changed this log after it was written, so no answer from it can be trusted."
+    }
+   ]
+  }
+ ]
+}

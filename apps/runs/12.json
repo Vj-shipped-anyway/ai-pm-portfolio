@@ -19,12 +19,11 @@
       "licence_per_person_per_month_usd": 32,
       "claimed_yearly_usd": 2500000,
       "has_comparison_group": false,
-      "rework_mentioned": false,
       "weakest_sentence": "Users love it.",
-      "question_to_ask": "How much time is saved per use and how many times do people use the tool in a day?"
+      "question_to_ask": "How many minutes does the tool save in total per day and how does this compare to other similar tools?"
      },
-     "seconds": 45.7,
-     "key": "409f7476265e29b3"
+     "seconds": 48.0,
+     "key": "222973e53981abdc"
     },
     {
      "by": "body",
@@ -65,13 +64,13 @@
      "kind": "check",
      "label": "Time spent fixing its output is counted",
      "ok": false,
-     "text": ""
+     "text": "the claim does not mention rework"
     },
     {
      "by": "body",
      "kind": "hold",
-     "label": "Do not book this as savings. Ask: How much time is saved per use and how many times do people use the tool in a day?",
-     "text": "- People with and without the tool were compared\n- Time spent fixing its output is counted"
+     "label": "Do not book this as savings. Ask: How many minutes does the tool save in total per day and how does this compare to other similar tools?",
+     "text": "- People with and without the tool were compared\n- Time spent fixing its output is counted: the claim does not mention rework"
     }
    ]
   },
@@ -90,19 +89,18 @@
       "licence_per_person_per_month_usd": 24,
       "claimed_yearly_usd": 748800,
       "has_comparison_group": true,
-      "rework_mentioned": false,
-      "weakest_sentence": "At $48 an hour the time is worth $748,800 a year over 260 days, before licences of $24 per person per month.",
-      "question_to_ask": "How was the yearly value calculated?"
+      "weakest_sentence": "It saved 6 minutes per use after rework,",
+      "question_to_ask": "How was the rework defined and measured?"
      },
-     "seconds": 54.9,
-     "key": "16dc149159df0921"
+     "seconds": 45.9,
+     "key": "d38484535c29fb43"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The sentence is in the claim",
      "ok": true,
-     "text": "At $48 an hour the time is worth $748,800 a year over 260 days, before licences of $24 per person per month."
+     "text": "It saved 6 minutes per use after rework,"
     },
     {
      "by": "body",
@@ -135,14 +133,17 @@
      "by": "body",
      "kind": "check",
      "label": "Time spent fixing its output is counted",
-     "ok": false,
-     "text": ""
+     "ok": true,
+     "text": "the claim does not mention rework"
     },
     {
      "by": "body",
-     "kind": "hold",
-     "label": "Do not book this as savings. Ask: How was the yearly value calculated?",
-     "text": "- Time spent fixing its output is counted"
+     "kind": "release",
+     "label": "The time saving holds: $691,200 after licences",
+     "text": "This is time, not cash. How was the rework defined and measured?",
+     "own": [
+      "How was the rework defined and measured?"
+     ]
     }
    ]
   }

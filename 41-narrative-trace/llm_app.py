@@ -1,4 +1,5 @@
 """Suspicious Activity Writer. The engine writes the narrative; the body traces every sentence to a transaction."""
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -37,10 +38,11 @@ def run(x, engine, body):
             body.check("Sentence %d traces to its records" % r["n"], r["status"] == "traced",
                        "; ".join(d for _, d in r["findings"]) or ("states no fact that can be checked" if r["status"] == "unchecked" else ", ".join(r["ids"])))
         body.check("The pattern adds no new figure", not strays(n["pattern_seen"], listed), strays(n["pattern_seen"], listed))
+        body.check("The pattern is about the whole case, not one transaction", len(mine) == 1 or not re.search(r"\d{4}-\d\d|\$\d|T-\w+\d", n["pattern_seen"]), n["pattern_seen"])
         used = {i for s in n["sentences"] for i in s["txn_ids"]}
         body.check("No transaction left out", {r["txn_id"] for r in mine} <= used, sorted({r["txn_id"] for r in mine} - used))
 
     n = engine.until("Transactions:\n%s\n\nWrite one sentence for each transaction, or one for a group on the same pattern. Give the date as written, the amount as written, "
-                     "the channel and the other party. List the transaction ids behind each sentence. Do not add totals." % listed,
-                     {"pattern_seen": str, "sentences": [{"text": str, "txn_ids": [str]}]}, test)
-    body.finish("Draft narrative for the investigator", draft(n) + "\n\nPattern to look at: " + n["pattern_seen"], held="The investigator writes this one")
+                     "the channel and the other party. List the transaction ids behind each sentence. Do not add totals. Then say in one sentence what the transactions look like taken together, without dates or amounts." % listed,
+                     {"sentences": [{"text": str, "txn_ids": [tuple(r["txn_id"] for r in mine)]}], "pattern_seen": str}, test)
+    body.finish("Draft narrative for the investigator", draft(n) + "\n\nPattern to look at: " + (n["pattern_seen"] if len(mine) > 1 else "none, there is only one transaction"), held="The investigator writes this one")
