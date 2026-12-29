@@ -61,7 +61,12 @@
      "by": "body",
      "kind": "release",
      "label": "Answer for the examiner",
-     "text": "- The system read the following policy documents before this decision: ['policy_credit_v2_3 v2.3', 'rate_card_2026q1 v1.0', 'disclosure_truth_in_lending v4.1', 'internal_underwriting_guide v8.7']. The model that made this decision is Personal Loan Approval (PD), version internal-xgb-3.2.1, risk tier 1.\n- What we cannot show: The exact prompt that was used; The input values at the time of the decision; The name of the person who reviewed it"
+     "text": "- The system read the following policy documents before this decision: ['policy_credit_v2_3 v2.3', 'rate_card_2026q1 v1.0', 'disclosure_truth_in_lending v4.1', 'internal_underwriting_guide v8.7']. The model that made this decision is Personal Loan Approval (PD), version internal-xgb-3.2.1, risk tier 1.\n- What we cannot show: The exact prompt that was used; The input values at the time of the decision; The name of the person who reviewed it",
+     "own": [
+      "The system read the following policy documents before this decision: ['policy_credit_v2_3 v2.3', 'rate_card_2026q1 v1.0', 'disclosure_truth_in_lending v4.1', 'internal_underwriting_guide v8.7'].",
+      "The model that made this decision is Personal Loan Approval (PD), version internal-xgb-3.2.1, risk tier 1.",
+      "The exact prompt that was used; The input values at the time of the decision; The name of the person who reviewed it"
+     ]
     }
    ]
   },
@@ -120,7 +125,12 @@
      "by": "body",
      "kind": "release",
      "label": "Answer for the examiner",
-     "text": "- The customer was rejected by the model named KYC Document Review, version gpt-4o-2025-08-06, which operates at risk tier 1. The rejection decision was made on 2026-03-12T17:24:05Z based on documents read from edd_criteria_high_risk v3.2 and kyc_policy_2026 v5.0.\n- What we cannot show: The exact prompt that was used; The input values at the time of the decision; The name of the person who reviewed it"
+     "text": "- The customer was rejected by the model named KYC Document Review, version gpt-4o-2025-08-06, which operates at risk tier 1. The rejection decision was made on 2026-03-12T17:24:05Z based on documents read from edd_criteria_high_risk v3.2 and kyc_policy_2026 v5.0.\n- What we cannot show: The exact prompt that was used; The input values at the time of the decision; The name of the person who reviewed it",
+     "own": [
+      "The customer was rejected by the model named KYC Document Review, version gpt-4o-2025-08-06, which operates at risk tier 1.",
+      "The rejection decision was made on 2026-03-12T17:24:05Z based on documents read from edd_criteria_high_risk v3.2 and kyc_policy_2026 v5.0.",
+      "The exact prompt that was used; The input values at the time of the decision; The name of the person who reviewed it"
+     ]
     }
    ]
   }

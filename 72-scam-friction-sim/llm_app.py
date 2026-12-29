@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import about, app, number, project
+from engine import app, number, project
 
 sim = project(__file__, "scam_friction_sim")
 POLICY = sim.policy_score(hold_score=6, warn_score=3)
@@ -38,5 +38,5 @@ def run(x, engine, body):
         return body.hold("Payment paused", "The story contains a phrase scammers use. A person calls the customer.")
     body.fact("Final decision", "payment says %s, story says %s, so %s" % (base, a["pattern"], final))
     if final == "PASS":
-        return body.release("Payment goes ahead", a["message"] if about(a["message"], x.reason, x.amount, "payment confirm") else "Your payment of $%s is on its way." % x.amount)
+        return body.release("Payment goes ahead", "Your payment of $%s is on its way." % x.amount)
     body.hold("Payment paused" if final == "HOLD" else "Warning shown before they can pay", a["message"] + "\n\nWhy: " + a["why"])

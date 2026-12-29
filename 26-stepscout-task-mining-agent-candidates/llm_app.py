@@ -30,7 +30,7 @@ def run(x, engine, body):
         body.check("Sign-off stays with a person", all(RULE[s["kind"]] == "person only" for s in signed), "; ".join(s["quote"] for s in signed if RULE[s["kind"]] != "person only"))
         judged = [s for s in a["steps"] if re.search(r"\b(decid|judg)", s["quote"], re.I) and not RULE[s["kind"]].startswith("person")]
         body.check("Judgement stays with a person", not judged, "; ".join("this is a judgement, not %s: %s" % (s["kind"], s["quote"]) for s in judged))
-    a = engine.until("How the work is done today:\n%s" % x.job, {"steps": [{"step": str, "quote": str, "kind": tuple(RULE), "minutes": int}]},
+    a = engine.until("How the work is done today:\n%s\n\nstep is a name of three or four words, such as Look up the payment. A step where somebody decides or compares to decide is a judgement." % x.job, {"steps": [{"step": str, "quote": str, "kind": tuple(RULE), "minutes": int}]},
                      test)
     total = sum(s["minutes"] for s in a["steps"]) or 1
     by = {}

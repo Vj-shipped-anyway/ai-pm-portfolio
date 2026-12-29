@@ -1,0 +1,127 @@
+{
+ "id": "31",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "An idea sent on a Friday",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Email:\nHi! Quick one before the weekend. Cards Operations would like the model we host ourselves to draft replies to dispute letters. An agent reads every draft before it goes out. It works off d_card_disputes, which is just internal stuff I think. Maybe 4 million a year in disputes. Probably tier 2? Thanks, Joss",
+     "reply": {
+      "use_case_summary": "Cards Operations wants a model to draft replies to dispute letters, with an agent reading each draft before it is sent out.",
+      "sponsor_unit": "Cards Operations",
+      "dataset_name": "d_card_disputes",
+      "customer_facing": "unsure",
+      "decision_autonomy": "assisted",
+      "data_class": "internal",
+      "vendor_model": "none",
+      "regulatory_scope": "none",
+      "financial_exposure_band": "10m_50m",
+      "declared_tier": 2,
+      "sentence_that_shows_who_decides": "An agent reads every draft before it goes out."
+     },
+     "seconds": 63.2,
+     "key": "ce84f36aa515cb6a"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The dataset is the one in the email",
+     "ok": true,
+     "text": "d_card_disputes"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The autonomy level fits the sender's own words",
+     "ok": true,
+     "text": "assisted, from: An agent reads every draft before it goes out."
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Checked by rule",
+     "text": "issue: 10 of 10 form fields read, 0 problems\ndeclared tier 2 -> recomputed tier 2 (7 points)\n  DATA_CLASS_BELOW_CATALOG   form says internal; the catalog records confidential for `d_card_disputes`; using confidential\n  CUSTOMER_FACING_AMBIGUOUS  customer-facing answer is 'unsure'; treated as customer-facing until the sponsor confirms\nlabels: add ai-tier:2\ndecision: TIERED"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The form is complete",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Ticket ready",
+     "text": "Use case summary\nCards Operations wants a model to draft replies to dispute letters, with an agent reading each draft before it is sent out.\nSponsor unit\nCards Operations\nDataset name\nd_card_disputes\nCustomer-facing\nunsure\nDecision autonomy\nassisted\nData class\ninternal\nVendor model\nnone\nRegulatory scope\nnone\nFinancial exposure band\n10m_50m\nDeclared tier\n2\n",
+     "own": [
+      "Cards Operations wants a model to draft replies to dispute letters, with an agent reading each draft before it is sent out."
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "A bigger ask",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Email:\nRetail Lending wants a vendor's API to approve small personal loans on its own, using d_credit_bureau_pulls. About 20 million a year. Customers get the answer on screen. We would call it tier 2.",
+     "reply": {
+      "use_case_summary": "Retail Lending wants to use a vendor's API to approve small personal loans on its own, using d_credit_bureau_pulls. About 20 million applications per year.",
+      "sponsor_unit": "Retail Lending",
+      "dataset_name": "d_credit_bureau_pulls",
+      "customer_facing": "yes",
+      "decision_autonomy": "automated",
+      "data_class": "public",
+      "vendor_model": "vendor_api",
+      "regulatory_scope": "none",
+      "financial_exposure_band": "10m_50m",
+      "declared_tier": 2,
+      "sentence_that_shows_who_decides": "Customers get the answer on screen."
+     },
+     "seconds": 149.8,
+     "key": "93dc7eaece0b7380"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The dataset is the one in the email",
+     "ok": true,
+     "text": "d_credit_bureau_pulls"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The autonomy level fits the sender's own words",
+     "ok": false,
+     "text": "automated, from: Customers get the answer on screen."
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Checked by rule",
+     "text": "issue: 10 of 10 form fields read, 0 problems\ndeclared tier 2 -> recomputed tier 4 (12 points)\n  DATA_CLASS_BELOW_CATALOG   form says public; the catalog records restricted for `d_credit_bureau_pulls`; using restricted\n  TIER_DECLARED_BELOW        sponsor declared tier 2; the rubric on the checked inputs gives tier 4 (12 points)\nlabels: add ai-tier:4, tier-mismatch\ndecision: TIERED"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The form is complete",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Check the ticket",
+     "text": "- The autonomy level fits the sender's own words: automated, from: Customers get the answer on screen."
+    }
+   ]
+  }
+ ]
+}

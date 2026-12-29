@@ -53,7 +53,7 @@
      "kind": "check",
      "label": "Both reasons are there, once each",
      "ok": true,
-     "text": "R02, R03"
+     "text": "R03, R02"
     },
     {
      "by": "body",
@@ -73,7 +73,13 @@
      "by": "body",
      "kind": "release",
      "label": "Letter ready",
-     "text": "We regret to inform you that we are declining your application for a $6,000 personal loan.\n\n1. Your length of credit history is short.\n2. Your debt payments are high compared with your income.\n\nTo improve your application next time, consider increasing your income or reducing your existing debts."
+     "text": "We regret to inform you that we are declining your application for a $6,000 personal loan.\n\n1. Your length of credit history is short.\n2. Your debt payments are high compared with your income.\n\nTo improve your application next time, consider increasing your income or reducing your existing debts.",
+     "own": [
+      "We regret to inform you that we are declining your application for a $6,000 personal loan.",
+      "Your length of credit history is short.",
+      "Your debt payments are high compared with your income.",
+      "To improve your application next time, consider increasing your income or reducing your existing debts."
+     ]
     }
    ]
   },

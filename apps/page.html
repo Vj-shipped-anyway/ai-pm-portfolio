@@ -127,6 +127,8 @@ textarea[readonly]{color:var(--soft)}
 .end small{display:block;font-size:13px;font-weight:700}
 .end b{font-size:20px;line-height:1.25;letter-spacing:-.01em;color:var(--ink);display:block;margin:2px 0 6px}
 .end div{white-space:pre-wrap;color:var(--ink);font-size:15px}
+.end mark{background:var(--hot-wash);color:inherit;border-bottom:2px solid var(--hot);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.end .key{margin:12px 0 0;font-size:13px;color:var(--soft)}
 @media(max-width:860px){.hero,.bench{grid-template-columns:minmax(0,1fr)}.hero{gap:28px;padding:16px 0 36px}.wrap{padding:0 16px}.rig{padding:18px}.rig .row{grid-template-columns:1fr}.slot{min-height:84px}.port{display:none}.rig p{min-height:0}.duo{grid-template-columns:1fr}.plug span{max-width:32vw}.bar output{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -200,9 +202,15 @@ function value(v){
   if(Array.isArray(v)){const u=$('ul');v.forEach(i=>{const l=$('li');l.append(i&&typeof i==='object'?value(i):plain(i));u.append(l)});return v.length?u:$('span','','(none)')}
   if(v&&typeof v==='object'){const d=$('dl');Object.entries(v).forEach(([k,x])=>{const dd=$('dd');dd.append(x&&typeof x==='object'?value(x):plain(x));d.append($('dt','',nice(k)),dd)});return d}
   return $('span','',plain(v))}
+function told(ev){ // mark each sentence that only the engine vouches for
+  const d=$('div');let rest=ev.text;
+  while(rest){let at=-1,hit='';for(const s of ev.own||[]){const i=rest.indexOf(s);if(i>=0&&(at<0||i<at||(i===at&&s.length>hit.length))){at=i;hit=s}}
+    if(at<0){d.append(rest);break}
+    d.append(rest.slice(0,at),$('mark','',hit));rest=rest.slice(at+hit.length)}
+  return d}
 function show(ev){
   if(ev.by==='engine'){const g=$('div','gen'),h=$('header','','The engine answered');h.append($('span','',ev.seconds+' s'));const d=$('details');d.append($('summary','','What it was asked'),$('pre','',ev.prompt));g.append(h,value(ev.reply),d);return g}
-  if(ev.kind==='release'||ev.kind==='hold'||ev.kind==='error'){const e=$('div','end '+ev.kind);e.append($('small','',{release:'Released',hold:'Held for a person',error:'Stopped'}[ev.kind]),$('b','',ev.label),$('div','',ev.text));return e}
+  if(ev.kind==='release'||ev.kind==='hold'||ev.kind==='error'){const e=$('div','end '+ev.kind);e.append($('small','',{release:'Released',hold:'Held for a person',error:'Stopped'}[ev.kind]),$('b','',ev.label),told(ev));if(ev.own)e.append($('p','key','Marked: the engine\'s own words. Code tested the figures and quotes, not the meaning.'));return e}
   const tool=ev.kind==='tool',test=ev.kind==='check'||tool,s=$('div','step '+(test?'check'+(ev.ok?tool?'':' ok':' bad'):ev.kind==='finding'?'find':'')+(/\n.*\s{3,}|[{}]|^\s*\[/.test(ev.text)?' code':''));
   s.append($('b','',tool?'Tool: '+ev.label:ev.label));if(ev.text)s.append($('div','t',ev.text));return s}
 

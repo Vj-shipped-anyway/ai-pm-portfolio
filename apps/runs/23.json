@@ -44,22 +44,33 @@
     {
      "by": "body",
      "kind": "check",
-     "label": "Nothing asked for beyond the job",
-     "ok": false,
-     "text": "7 not needed: messages:post_portal_notice, messages:send_email, messages:send_sms, payments:cancel_payment, payments:initiate_payment, payments:initiate_wire and more"
+     "label": "Each reason is in the job description",
+     "ok": true,
+     "text": "It looks up the case.; It looks up the payment and needs to read its status.; It writes a draft email that a person sends."
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "No permission that needs a person's approval",
+     "label": "Every action in the job has a permission",
      "ok": true,
-     "text": ""
+     "text": "3 actions, 3 permissions"
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "7 permissions the job does not need",
+     "text": "messages:post_portal_notice, messages:send_email, messages:send_sms, payments:cancel_payment, payments:initiate_payment, payments:initiate_wire, payments:schedule_transfer"
     },
     {
      "by": "body",
      "kind": "release",
      "label": "Granted, but smaller than the request",
-     "text": "Grant:\ncases:read, because It looks up the case.\npayments:read_status, because It looks up the payment and needs to read its status.\nmessages:draft_email, because It writes a draft email that a person sends."
+     "text": "Grant:\ncases:read, because It looks up the case.\npayments:read_status, because It looks up the payment and needs to read its status.\nmessages:draft_email, because It writes a draft email that a person sends.",
+     "own": [
+      "It looks up the case.",
+      "It looks up the payment and needs to read its status.",
+      "It writes a draft email that a person sends."
+     ]
     }
    ]
   },
@@ -98,16 +109,16 @@
     {
      "by": "body",
      "kind": "check",
-     "label": "Nothing asked for beyond the job",
+     "label": "Each reason is in the job description",
      "ok": true,
-     "text": ""
+     "text": "Reads a customer's transactions; Opens a dispute case"
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "No permission that needs a person's approval",
+     "label": "Every action in the job has a permission",
      "ok": true,
-     "text": ""
+     "text": "2 actions, 2 permissions"
     },
     {
      "by": "body",

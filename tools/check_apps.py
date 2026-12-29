@@ -2,8 +2,11 @@
 
     python3 tools/check_apps.py         all apps
     python3 tools/check_apps.py 04 40   some apps
+    python3 tools/check_apps.py --refresh
+        write the body's steps of each recording again from the engine's saved answers, which stay as they are.
+        For a change in the body that does not change what the engine is asked.
 
-Two checks. No reply here is new model output, and nothing is written to disk.
+Two checks. No reply here is new model output.
 
 1. Nonsense: every question gets a reply in the right shape with useless values. The body must reach a decision
    without crashing.
@@ -85,8 +88,25 @@ def check(a):
     return problems
 
 
+def refresh(a):
+    f = ROOT / "apps" / "runs" / (a.id + ".json")
+    rec = json.loads(f.read_text(encoding="utf-8"))
+    for run in rec["runs"]:
+        events = []
+        a.start(a.samples[run["sample"]], Replay(run["events"]), events.append)
+        run["events"] = events
+    f.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main():
     apps = discover()
+    if "--refresh" in sys.argv:
+        for i in sorted(apps):
+            try:
+                refresh(apps[i])
+            except Exception as e:
+                print("%-6s not refreshed: %s" % (i, e))
+        return 0
     ids = [i.upper() for i in sys.argv[1:]] or sorted(apps)
     bad = 0
     for i in ids:

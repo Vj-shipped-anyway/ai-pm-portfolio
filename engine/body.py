@@ -60,7 +60,7 @@ class App:
             raise ValueError("fill in: " + ", ".join(self.inputs[k] for k in missing))
         if sum(len(str(values[k])) for k in self.inputs) > MAX_INPUT:
             raise ValueError("this input is longer than the %d characters the app reads" % MAX_INPUT)
-        body = Body(emit)
+        body = Body(emit, [str(values[k]) for k in self.inputs])
         self.run(SimpleNamespace(**{k: str(values[k]) for k in self.inputs}), Driver(engine, self.system, body), body)
         if body.outcome is None:
             raise RuntimeError("%s finished without a decision" % self.name)
@@ -77,12 +77,15 @@ def app(folder, **about):
 
 
 class Body:
-    def __init__(self, emit):
+    def __init__(self, emit, given=()):
         self._emit, self.outcome, self.failed = emit, None, []
+        self._given, self._engine_said = list(given), []
 
     def fact(self, label, value):
         """Something the code worked out before the engine was asked."""
         self._emit({"by": "body", "kind": "fact", "label": label, "text": as_text(value)})
+        if not self._engine_said:   # looked up before the engine spoke, so no engine wording can be in it
+            self._given.append(as_text(value))
         return value
 
     def check(self, label, ok, detail=""):
@@ -109,7 +112,14 @@ class Body:
             self.release(title, text)
 
     def _end(self, kind, title, text):
-        self.outcome = {"by": "body", "kind": kind, "label": title, "text": as_text(text)}
+        """Every sentence in the result is accounted for: code wrote it, it is copied from the input or a looked-up fact,
+        or it is the engine's own wording. The last kind is listed in "own" and marked on the page, because code can test
+        its figures and quotes but not its meaning. "Pay it, but only after they call back" has no wrong figure in it."""
+        text, given = as_text(text), flat("\n".join(self._given))
+        own = [s for s in dict.fromkeys(self._engine_said) if s in text and flat(s) not in given]
+        self.outcome = {"by": "body", "kind": kind, "label": title, "text": text}
+        if own:
+            self.outcome["own"] = own
         self._emit(self.outcome)
 
     def release(self, title, text=""):
@@ -136,6 +146,7 @@ class Driver:
         self._messages.append({"role": "user", "content": question})
         value, seconds = self._engine.reply(self._system, self._messages, shape)
         self._messages.append({"role": "assistant", "content": json.dumps(value)})
+        self._body._engine_said += list(sentences(value, shape))
         self._body._emit({"by": "engine", "kind": "reply", "prompt": question, "reply": json.loads(self._messages[-1]["content"]), "seconds": seconds,
                           "key": fingerprint(self._system, self._messages[:-1])})
         return value
@@ -179,6 +190,23 @@ class Driver:
                     return args
             question = "Result of %s:\n%s\n\nCall the next tool. Leave arguments the tool does not use empty." % (call["tool"], as_text(result))
         return None
+
+
+def flat(s):
+    """Text without the differences that do not matter: case, spacing, quote marks."""
+    return re.sub(r"[\s\"'\u2018\u2019\u201c\u201d]+", " ", s).strip(" .").lower()
+
+
+def sentences(value, shape):
+    """Each sentence the engine wrote freely. Choices from a list are left out: the body offered those words."""
+    if shape is str:
+        yield from (s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", value) if len(s.split()) >= 4)
+    elif isinstance(shape, dict):
+        for k in shape:
+            yield from sentences(value[k], shape[k])
+    elif isinstance(shape, list):
+        for v in value:
+            yield from sentences(v, shape[0])
 
 
 def fingerprint(system, messages):
@@ -272,8 +300,6 @@ def cite(quote, source):
     """True when the quote is really in the source, ignoring case, spacing and quote marks.
 
     A scrap proves nothing, so it takes whole words and at least three of them, or the whole of a shorter line."""
-    def flat(s):
-        return re.sub(r"[\s\"'\u2018\u2019\u201c\u201d]+", " ", s).strip(" .").lower()
     q = flat(quote)
     if len(q.split()) < 3 and len(q) < 15 and q not in {flat(line) for line in source.splitlines()}:
         return False

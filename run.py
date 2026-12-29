@@ -29,6 +29,8 @@ def show(e):
         print("\n%sENGINE%s  (%.1f s)\n%s" % (c["engine"], c["off"], e["seconds"], as_text(e["reply"])))
     elif e["kind"] in ("release", "hold"):
         print("\n%s%s%s  %s\n%s" % (c["good" if e["kind"] == "release" else "bad"], e["kind"].upper(), c["off"], e["label"], e["text"]))
+        if e.get("own"):
+            print("\n%sIn the engine's own words, so read before use:%s\n%s" % (c["engine"], c["off"], "\n".join("  " + s for s in e["own"])))
     else:
         mark = {True: "pass", False: "STOP", None: "NOTE" if e["kind"] == "finding" else "    "}[e.get("ok")]
         print("%sbody%s  %s  %s%s" % (c["body"], c["off"], mark, e["label"], "\n" + e["text"] if e["text"] else ""))

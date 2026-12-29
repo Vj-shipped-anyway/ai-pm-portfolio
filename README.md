@@ -63,9 +63,10 @@ One app in the terminal: `python3 run.py 36 --cli`. Another engine: `python3 run
 - 🏢 [**Business Owner Finder**](68-kyb-packet-check/): Reads a new business customer's packet and names the people who own 25% or more
 - 🛎️ [**Small Business Help Desk**](69-smb-faq-abstain/): Drafts replies to small business owners and sends only the ones a source can prove
 
-### Payments and treasury (1)
+### Payments and treasury (2)
 
 - 🧭 [**Returned Payment Investigator**](27-agentkit-reference-agent-and-playbook/): Finds out why a payment bounced and proposes the fix, with a person holding the send button
+- 💬 [**Pay by Chat**](30-payment-mandate-check/): Pays a bill from a chat message, but only inside the limits the customer signed
 
 ### Agents and tools (7)
 
@@ -96,13 +97,15 @@ One app in the terminal: `python3 run.py 36 --cli`. Another engine: `python3 run
 - 🔀 [**Model Router**](07-inferencelens-inference-finops/): Sends each request to the cheapest model that can handle it, except where the topic is too serious to save on
 - 💸 [**AI Benefit Claim Checker**](12-valueledger-ai-benefit-tracking/): "Our AI tool saves $2 million a year." Recomputes the claim and asks what the money was
 
-### Governance and audit (6)
+### Governance and audit (8)
 
 - 🏛️ [**Decision Explainer**](09-lineagelog-ai-decision-audit/): An examiner asks why the AI made one decision: rebuilds what it knew and says what was never recorded
 - 🗂️ [**Use-Case Intake Interviewer**](11-tiergate-ai-usecase-intake/): Describe your AI idea in a sentence or two and get its risk tier and the paperwork it will need
 - 🧩 [**Control Matcher**](16-controlmap-ai-obligation-crosswalk/): Finds the control that meets a regulatory duty, even when neither uses the other's words
 - 🔎 [**Vendor Evidence Reader**](18-vendorlens-ai-vendor-due-diligence/): Your AI vendor answered yes to everything: finds which answers its own documents support
 - 🚥 [**Steering Note Checker**](24-portfolioboard-ai-program-portfolio/): Compares what a program's status note says with what its evidence shows, before the steering meeting
+- 📑 [**AI Contract Gap Finder**](29-tprm-gap-map/): Checks an AI vendor's contract for the five clauses that standard contracts leave out
+- 📨 [**Email to Intake Ticket**](31-intake-tier-action/): Turns "quick question about an AI idea" into a complete intake ticket with the right risk label
 - 🌩️ [**Outage What-If**](45-concentration-register/): What goes dark if this cloud provider fails? Proposes one standby and shows how many services it would keep running
 
 <!-- apps:end -->
@@ -123,8 +126,9 @@ If a check fails, most apps tell the engine why and give it one more try. If it 
 
 ## What is real here, and what is not
 
-- **Real:** every run in the [gallery](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/) is an unedited recording of a 7-billion-parameter open model (Qwen2.5-7B-Instruct, 4-bit) on an ordinary 4-core computer with no graphics card. Bad answers are left in.
+- **Real:** every run in the [gallery](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/) is an unedited recording of a 7-billion-parameter open model (Qwen2.5-7B-Instruct, 4-bit) on an ordinary 4-core computer with no graphics card. The author read earlier runs and improved the prompts and checks, so these are the last runs, not the first. Answers that were still poor are left in.
 - **Made up:** the customers, banks, payments and documents in the samples. One project can also fetch a public loan log.
+- **What "released" means:** the decision passed every check that code can make. Sentences in the engine's own words are marked, because code can test a figure or a quote but not a meaning. Read those before you use them.
 - **Not tried yet:** the Claude, GPT and Gemini connections follow the providers' documentation, but the author has not run them.
 - **Not measured:** two samples per app show how it works. They do not show how often the engine is right. The [measured results](PORTFOLIO.md) belong to the project scripts, which use no language model.
 - **Not advice:** nothing here is legal, credit or investment advice, and none of it has run in a bank.

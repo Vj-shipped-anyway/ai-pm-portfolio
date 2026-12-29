@@ -188,7 +188,10 @@
      "by": "body",
      "kind": "hold",
      "label": "0 of 6 answers are proved. Ask the vendor for the rest",
-     "text": "- Q02 Data is encrypted at rest and in transit: the quote is not in the documents: An independent penetration test runs at least yearly\n- Q04 An incident response plan exists and is exercised: nothing in the documents\n- Q07 An independent penetration test runs at least yearly: older than two years: External testers completed the yearly test.\n- Q10 Defenses against prompt injection and data leakage are tested: nothing in the documents\n- Q13 Bias and accuracy testing is performed and recorded: nothing in the documents\n- Q15 Customers are notified before a model version changes: contradicted: Supplier may update the service, including underlying models, at any time without notice."
+     "text": "- Q02 Data is encrypted at rest and in transit: the quote is not in the documents: An independent penetration test runs at least yearly\n- Q04 An incident response plan exists and is exercised: nothing in the documents\n- Q07 An independent penetration test runs at least yearly: older than two years: External testers completed the yearly test.\n- Q10 Defenses against prompt injection and data leakage are tested: nothing in the documents\n- Q13 Bias and accuracy testing is performed and recorded: nothing in the documents\n- Q15 Customers are notified before a model version changes: contradicted: Supplier may update the service, including underlying models, at any time without notice.",
+     "own": [
+      "An independent penetration test runs at least yearly"
+     ]
     }
    ]
   }

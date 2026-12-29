@@ -42,6 +42,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The briefing does not sound better than the tests",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "Every number comes from the tests",
      "ok": true,
      "text": ""
@@ -50,7 +57,11 @@
      "by": "body",
      "kind": "release",
      "label": "Briefing: FAIL",
-     "text": "The fairness tests failed on multiple criteria, with the worst result being in T1. The approval gap between groups was too large.\n\nFix first: T2"
+     "text": "The worst of six tests is FAIL: T1, T2, T3, T4.\n\nThe fairness tests failed on multiple criteria, with the worst result being in T1. The approval gap between groups was too large.\n\nFix first: T2",
+     "own": [
+      "The fairness tests failed on multiple criteria, with the worst result being in T1.",
+      "The approval gap between groups was too large."
+     ]
     }
    ]
   },
@@ -92,6 +103,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The briefing does not sound better than the tests",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "Every number comes from the tests",
      "ok": true,
      "text": ""
@@ -125,6 +143,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The briefing does not sound better than the tests",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "Every number comes from the tests",
      "ok": true,
      "text": ""
@@ -133,7 +158,10 @@
      "by": "body",
      "kind": "release",
      "label": "Briefing: REVIEW",
-     "text": "The fairness tests overall need review, specifically the reason-code consistency test which had the worst result with 83.5% mismatched pairs.\n\nFix first: T1"
+     "text": "The worst of six tests is REVIEW: T1, T5.\n\nThe fairness tests overall need review, specifically the reason-code consistency test which had the worst result with 83.5% mismatched pairs.\n\nFix first: T1",
+     "own": [
+      "The fairness tests overall need review, specifically the reason-code consistency test which had the worst result with 83.5% mismatched pairs."
+     ]
     }
    ]
   }

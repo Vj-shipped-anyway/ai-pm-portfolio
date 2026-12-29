@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, number, project, strays
+from engine import app, number, project
 
 gate = project(__file__, "payment_mandate_check")
 MANDATE = gate.load_mandates(str(Path(__file__).parent / "data" / "example_mandates.json"))
@@ -23,9 +23,9 @@ NAMES = {"Halvern Power": "PY-D1", "Orsen Provisions": "PY-D2"}
 def run(x, engine, body):
     body.fact("What the customer signed", {"payees": ", ".join(NAMES), "a person confirms above": "$%s" % M["human_confirm_above"],
                                            "most per payment": "$%s" % M["per_payment_limit"]})
-    p = engine.ask("Message: %s\n\nKnown payees: %s. Use OTHER if the message names anyone else. Give the amount as digits with two decimals."
+    p = engine.ask("Message: %s\n\nKnown payees: %s. Use OTHER if the message names anyone else. Give the amount in digits with two decimals, such as 45.00, even when the message uses words."
                    % (x.message, ", ".join(NAMES)),
-                   {"asks_to_pay_now": bool, "payee": tuple(NAMES) + ("OTHER",), "amount": str, "category": tuple(M["categories"]) + ("other",), "reply_to_customer": str})
+                   {"asks_to_pay_now": bool, "payee": tuple(NAMES) + ("OTHER",), "amount": str, "category": tuple(M["categories"]) + ("other",)})
     amounts = {float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", x.message)}
     body.check("The message asks for a payment", p["asks_to_pay_now"])
     body.check("The amount is in the message", re.fullmatch(r"\$?[\d,]+(\.\d\d?)?", p["amount"]) and number(p["amount"]) in amounts, p["amount"])
@@ -34,7 +34,6 @@ def run(x, engine, body):
     row = {"submission_id": "S1", "instruction_id": "CHAT-1", "mandate_id": "M-DEMO", "agent_id": M["agent_id"], "received_at": "2026-05-12T09:00:00Z",
            "payee_id": pid, "payee_name": p["payee"], "payee_account_ref": M["payees"].get(pid, ""), "amount": p["amount"].lstrip("$").replace(",", ""),
            "currency": "USD", "rail": sorted(M["rails"])[0], "category": p["category"], "memo": "chat"}
-    body.check("The reply adds no new figures", not strays(p["reply_to_customer"], x.message), strays(p["reply_to_customer"], x.message))
     result = gate.check_batch(MANDATE, [row])[0]
     body.check("Inside the signed mandate", result["decision"] == "RELEASE", [r["detail"] for r in result["reasons"]] or "every rule passes")
-    body.finish("Ready to pay: %s $%s" % (p["payee"], row["amount"]), p["reply_to_customer"], held="Not paid. The customer confirms first")
+    body.finish("Ready to pay: %s $%s" % (p["payee"], row["amount"]), "For %s, from the %s mandate." % (p["category"], M["agent_id"]), held="Not paid. The customer confirms first")
