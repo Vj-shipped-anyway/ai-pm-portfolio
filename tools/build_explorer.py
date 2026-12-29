@@ -1207,7 +1207,13 @@ def project_html(p: dict) -> str:
 
 def main() -> None:
     (OUT / "p").mkdir(parents=True, exist_ok=True)
-    (OUT / "index.html").write_text(front_html(), encoding="utf-8")
+    bank = ROOT / "catalog" / "bank_page.html"
+    if bank.exists():
+        # The AetherBank blueprint is the front page; the earlier front page stays reachable.
+        (OUT / "index.html").write_text(bank.read_text(encoding="utf-8"), encoding="utf-8")
+        (OUT / "earlier-home.html").write_text(front_html(), encoding="utf-8")
+    else:
+        (OUT / "index.html").write_text(front_html(), encoding="utf-8")
     (OUT / "catalog.html").write_text(catalog_html(), encoding="utf-8")
     keep = set()
     for p in PROJECTS:
