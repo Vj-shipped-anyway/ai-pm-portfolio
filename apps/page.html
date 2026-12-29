@@ -209,7 +209,7 @@ function told(ev){ // mark each sentence that only the engine vouches for
     d.append(rest.slice(0,at),$('mark','',hit));rest=rest.slice(at+hit.length)}
   return d}
 function show(ev){
-  if(ev.by==='engine'){const g=$('div','gen'),h=$('header','','The engine answered');h.append($('span','',ev.seconds+' s'));const d=$('details');d.append($('summary','','What it was asked'),$('pre','',ev.prompt));g.append(h,value(ev.reply),d);return g}
+  if(ev.by==='engine'){const g=$('div','gen'),h=$('header','','The engine answered');h.append($('span','',ev.seconds+' s'));const d=$('details');d.append($('summary','','What it was asked'),$('pre','',ev.prompt));const r=ev.reply;let v;if(r&&r.tool&&r.args){v=$('div','','Use the tool '+r.tool);const full=Object.fromEntries(Object.entries(r.args).filter(([,x])=>x!==''));if(Object.keys(full).length)v.append(value(full))}else v=value(r);g.append(h,v,d);return g}
   if(ev.kind==='release'||ev.kind==='hold'||ev.kind==='error'){const e=$('div','end '+ev.kind);e.append($('small','',{release:'Released',hold:'Held for a person',error:'Stopped'}[ev.kind]),$('b','',ev.label),told(ev));if(ev.own)e.append($('p','key','Marked: the engine\'s own words. Code tested the figures and quotes, not the meaning.'));return e}
   const tool=ev.kind==='tool',test=ev.kind==='check'||tool,s=$('div','step '+(test?'check'+(ev.ok?tool?'':' ok':' bad'):ev.kind==='finding'?'find':'')+(/\n.*\s{3,}|[{}]|^\s*\[/.test(ev.text)?' code':''));
   s.append($('b','',tool?'Tool: '+ev.label:ev.label));if(ev.text)s.append($('div','t',ev.text));return s}
