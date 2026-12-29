@@ -2,6 +2,8 @@
 
 **A portfolio prototype for a decision-grain composition layer that turns scattered AI-decision logs into an exam-ready immutable record — modeled against [EU AI Act Article 12](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) record-keeping requirements and the [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm) (the Federal Reserve, OCC and FDIC model risk management guidance that replaced SR 11-7 in April 2026) supervisory expectation that a bank can explain a specific AI decision. These are reference frames; no audit or certification is claimed.**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 09` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#09) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/09-lineagelog-ai-decision-audit/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/09-lineagelog-ai-decision-audit/demo.html)

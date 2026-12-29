@@ -2,6 +2,8 @@
 
 **A portfolio prototype for the front door of AI governance at a regulated bank: recompute the risk tier the sponsor declared, hold approval until the evidence that tier requires is on file, and order the review queue by tier instead of arrival. Written against the vocabulary of SR 11-7, the NIST AI RMF (Govern and Map) and the EU AI Act risk categories.**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 11` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#11) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/11-tiergate-ai-usecase-intake/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/11-tiergate-ai-usecase-intake/demo.html)

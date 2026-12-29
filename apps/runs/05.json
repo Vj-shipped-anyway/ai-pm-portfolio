@@ -1,0 +1,132 @@
+{
+ "id": "05",
+ "engine": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Same call, thousands of times",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Evidence",
+     "text": "agent: Claims Triage Agent\ncalls in the run: 1847\ncalls kept in the log: 6\ntools used: claim_lookup 6\nresults: OK 6\ncost when stopped: $4218.34\ncost limit: $250\nbiggest change from its normal tool mix: 82%"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "First calls",
+     "text": "claim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447000\",\"retry\":0} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447001\",\"retry\":1} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447002\",\"retry\":2} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447003\",\"retry\":3} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447004\",\"retry\":4} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447005\",\"retry\":5} OK"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Evidence:\nagent: Claims Triage Agent\ncalls in the run: 1847\ncalls kept in the log: 6\ntools used: claim_lookup 6\nresults: OK 6\ncost when stopped: $4218.34\ncost limit: $250\nbiggest change from its normal tool mix: 82%\n\nFirst calls:\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447000\",\"retry\":0} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447001\",\"retry\":1} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447002\",\"retry\":2} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447003\",\"retry\":3} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447004\",\"retry\":4} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447005\",\"retry\":5} OK\n\nPatterns:\nrunaway_loop: the same call over and over\nhallucinated_args: made-up ids that do not exist\nsilent_drift: using different tools than it normally does\nblast_unbounded: too many costly actions in one run\nno_reasoning_trace: the reasoning was not saved\ncost_detached: money spent with no outcome recorded\n\nWhich pattern fits best? Then write a three sentence handover to the agent's owner: what it did, what it cost, what to fix.",
+     "reply": {
+      "what_stands_out": "The pattern that fits best is 'runaway_loop' as the agent repeatedly calls the same claim_lookup function with incrementing retries.",
+      "pattern": "runaway_loop",
+      "handover": "This Triage Agent ran a loop, repeatedly calling the same claim_lookup function for different claim IDs. It cost $4218.34 and used 82% more tools than usual. Fix the loop logic to prevent repetitive calls."
+     },
+     "seconds": 39.6,
+     "key": "ee14af18edfef5bf"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The log supports that pattern",
+     "ok": true,
+     "text": "runaway_loop: the same call over and over"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the evidence",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "The same call over and over",
+     "text": "This Triage Agent ran a loop, repeatedly calling the same claim_lookup function for different claim IDs. It cost $4218.34 and used 82% more tools than usual. Fix the loop logic to prevent repetitive calls."
+    }
+   ]
+  },
+  {
+   "sample": "Customer ids that do not exist",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Evidence",
+     "text": "agent: KYC Refresh Agent\ncalls in the run: 10\ncalls kept in the log: 6\ntools used: customer_lookup 6\nresults: ERROR_NOT_FOUND 3, OK 3\ncost when stopped: $75.00\ncost limit: $180\nbiggest change from its normal tool mix: 80%"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "First calls",
+     "text": "customer_lookup {\"customer_id\":\"CUST_419182\"} ERROR_NOT_FOUND\ncustomer_lookup {\"customer_id\":\"CUST_571255\"} OK\ncustomer_lookup {\"customer_id\":\"CUST_164263\"} ERROR_NOT_FOUND\ncustomer_lookup {\"customer_id\":\"CUST_353273\"} OK\ncustomer_lookup {\"customer_id\":\"CUST_560989\"} ERROR_NOT_FOUND\ncustomer_lookup {\"customer_id\":\"CUST_471428\"} OK"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Evidence:\nagent: KYC Refresh Agent\ncalls in the run: 10\ncalls kept in the log: 6\ntools used: customer_lookup 6\nresults: ERROR_NOT_FOUND 3, OK 3\ncost when stopped: $75.00\ncost limit: $180\nbiggest change from its normal tool mix: 80%\n\nFirst calls:\ncustomer_lookup {\"customer_id\":\"CUST_419182\"} ERROR_NOT_FOUND\ncustomer_lookup {\"customer_id\":\"CUST_571255\"} OK\ncustomer_lookup {\"customer_id\":\"CUST_164263\"} ERROR_NOT_FOUND\ncustomer_lookup {\"customer_id\":\"CUST_353273\"} OK\ncustomer_lookup {\"customer_id\":\"CUST_560989\"} ERROR_NOT_FOUND\ncustomer_lookup {\"customer_id\":\"CUST_471428\"} OK\n\nPatterns:\nrunaway_loop: the same call over and over\nhallucinated_args: made-up ids that do not exist\nsilent_drift: using different tools than it normally does\nblast_unbounded: too many costly actions in one run\nno_reasoning_trace: the reasoning was not saved\ncost_detached: money spent with no outcome recorded\n\nWhich pattern fits best? Then write a three sentence handover to the agent's owner: what it did, what it cost, what to fix.",
+     "reply": {
+      "what_stands_out": "silent_drift",
+      "pattern": "silent_drift",
+      "handover": "The KYC Refresh Agent looked up customer IDs but drifted to using a tool more frequently than usual, specifically the 'customer_lookup' command 80% of the time. It cost $75 and used 6 out of 10 calls in the log. To fix, ensure the agent uses its tools within normal parameters."
+     },
+     "seconds": 36.1,
+     "key": "a33119f3cb732aef"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The log supports that pattern",
+     "ok": false,
+     "text": "silent_drift: using different tools than it normally does"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the evidence",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- The log supports that pattern: silent_drift: using different tools than it normally does\n\nCorrect it and send the whole answer again.",
+     "reply": {
+      "what_stands_out": "silent_drift",
+      "pattern": "silent_drift",
+      "handover": "The KYC Refresh Agent drifted to using the 'customer_lookup' tool more frequently than usual, accounting for 80% of its calls. It cost $75 and used 6 out of 10 calls in the log. To fix, ensure the agent uses its tools within normal parameters."
+     },
+     "seconds": 31.9,
+     "key": "ffc92d61ca2c40fb"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The log supports that pattern",
+     "ok": false,
+     "text": "silent_drift: using different tools than it normally does"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the evidence",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "An engineer reads the log",
+     "text": "- The log supports that pattern: silent_drift: using different tools than it normally does"
+    }
+   ]
+  }
+ ]
+}

@@ -2,6 +2,8 @@
 
 **I wanted to know whether a test pack can stop a pull request from quietly making a prompt gateway weaker, and which changes a 160-case pack can see. This is a command-line runner and a staged GitHub Action: it replays a pack of injection cases, the largest group of them hidden in retrieved documents, on the old and the new rules of a five-layer gateway, and fails the check when a case the old rules got right is now wrong.** The five layers and the retrieved-document attack path follow [06 PromptShield](../06-promptshield-prompt-injection-defense/); the cases, the rules and the runner here are new and nothing is imported from it.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 38` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#38) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

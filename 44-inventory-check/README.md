@@ -2,6 +2,8 @@
 
 **I wanted to know whether the inventory of a bank's generative and agentic systems can be tested the way code is tested, because the current federal model risk guidance places those systems outside its scope. This is a command-line tool and a staged agent skill: it reads an inventory file and, if you have one, a model-gateway usage export, and prints PASS, REVIEW or FAIL with the finding behind each.** It takes its risk tiers and evidence-by-tier idea from [11 TierGate](../11-tiergate-ai-usecase-intake/), its stale-evidence idea from [16 ControlMap](../16-controlmap-ai-obligation-crosswalk/) and its command-line shape from [28 Tool Schema Drift](../28-tool-schema-drift/). I read their data and wrote my own code.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 44` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#44) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

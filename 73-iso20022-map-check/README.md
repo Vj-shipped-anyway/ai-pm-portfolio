@@ -2,6 +2,8 @@
 
 **I wanted to know what a legacy-to-ISO 20022 conversion loses without anyone noticing, and how much of that a mapping review can catch before a payment goes out. This is a command-line check: it reads the field mapping, and optionally the pairs of legacy and ISO messages your converter produced, and reports fields with no home, values that cannot fit, and values that arrived cut short, dropped or changed.** Schema validation passes most of those cases, because a name cut to 33 characters is still a valid name.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 73` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#73) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

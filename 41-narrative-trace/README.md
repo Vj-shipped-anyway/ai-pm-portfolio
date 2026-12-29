@@ -2,6 +2,8 @@
 
 **I wanted to know how much of a suspicious-activity narrative a program can check against the ledger before a person reads it. This is a command-line check: it splits a narrative into sentences, looks up the transaction each one cites as `[txn: ID]`, and compares the amount, date, counterparty, direction, channel and count the sentence states with the record.** It prints the sentences it cannot trace, and it prints the sentences that cite a real record but state nothing it can compare. It takes the claims-to-evidence idea from [39 Claims Check](../39-claims-check/) and uses a transactions file as the evidence instead of script output.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 41` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#41) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

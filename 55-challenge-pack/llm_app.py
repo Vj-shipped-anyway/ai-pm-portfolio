@@ -1,0 +1,34 @@
+"""Model Challenger. The engine asks the hard questions a validator would ask; the body lists the proof this risk tier must have."""
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from engine import app, cite, printed, project
+
+pack = project(__file__, "challenge_pack")
+PLAN = [m.groups() for m in re.finditer(r"^\| (CH\d\d) (.+?) \| (\d) \|", printed(pack.main, ["table"]), re.M)]
+
+
+@app(__file__, emoji="🥷", name="Model Challenger", group="Governance and audit",
+     line="Reads a model's write-up like a sceptical validator and asks the questions its owner hopes nobody asks",
+     engine_does="Quotes the weakest claims and asks one hard question about each",
+     body_does="Lists the evidence required at this tier and checks that every challenge points at a real claim",
+     system="You are an independent model validator at a bank. Challenge claims, not people. Quote the exact claim, say what could make it wrong, and ask for one test that would settle it. Go for the claims that matter most to customers.",
+     inputs={"writeup": "What the model's owner wrote", "tier": "Risk tier (1 to 4)"},
+     samples={"A credit model that looks great": {"writeup": "Our small business default model reaches 94% accuracy on last year's approved loans. It uses bank transactions, time in business and the owner's postcode. Reviewers agreed with it 98% of the time, so no fairness testing was needed. We will monitor it once a year.", "tier": "4"},
+              "A cash forecast": {"writeup": "The branch cash forecast uses a seasonal average of the last 24 months. In a test on 6 months it kept out before building, the average error was 7%. Branch staff can override it any day.", "tier": "1"}})
+def run(x, engine, body):
+    tier = int(x.tier) if x.tier.strip() in "1234" else 0
+    if not tier:
+        return body.hold("Unknown tier", "Use 1, 2, 3 or 4.")
+    due = ["%s %s" % (i, name) for i, name, low in PLAN if int(low) <= tier]
+    body.fact("Evidence a tier %d model must have" % tier, due)
+    a = engine.until("Write-up:\n%s" % x.writeup, {"challenges": [{"claim_quote": str, "what_could_be_wrong": str, "test_that_settles_it": str}], "verdict": ("sound", "needs work", "do not use")},
+                     lambda a: [body.check("The claim is in the write-up", cite(c["claim_quote"], x.writeup), c["claim_quote"]) for c in a["challenges"]])
+    if body.failed:
+        return body.hold("Challenge it by hand")
+    text = ["\"%s\" %s Test: %s" % (c["claim_quote"], c["what_could_be_wrong"], c["test_that_settles_it"]) for c in a["challenges"]]
+    if a["verdict"] == "sound" and tier < 3:
+        return body.release("Sound for its tier", text)
+    body.hold("%d challenges for the owner to answer" % len(text), text)

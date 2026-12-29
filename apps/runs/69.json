@@ -1,0 +1,93 @@
+{
+ "id": "69",
+ "engine": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Waiving a monthly fee",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Closest passage: Business Checking Plus (covers 100% of the question)",
+     "text": "Business Checking Plus has a monthly maintenance fee of $30. The fee is waived when the average monthly balance is $10,000 or more. The account includes 300 free transactions each month, then $0.35 per transaction. The opening deposit is $250."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Passage about Business Checking Plus:\nBusiness Checking Plus has a monthly maintenance fee of $30. The fee is waived when the average monthly balance is $10,000 or more. The account includes 300 free transactions each month, then $0.35 per transaction. The opening deposit is $250.\n\nOwner asks: How do I get the monthly fee waived on Business Checking Plus?\n\nWrite the reply. If the passage does not answer it, say a banker will call back.",
+     "reply": {
+      "reply": "To waive the monthly maintenance fee, maintain an average monthly balance of $10,000 or more."
+     },
+     "seconds": 13.0,
+     "key": "680344a510ff722f"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The answer gate serves this reply",
+     "ok": true,
+     "text": "1 of 1 claims supported by F02"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Reply sent",
+     "text": "To waive the monthly maintenance fee, maintain an average monthly balance of $10,000 or more."
+    }
+   ]
+  },
+  {
+   "sample": "Asking for advice",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Closest passage: Business Line of Credit (covers 19% of the question)",
+     "text": "The Business Line of Credit offers limits from $10,000 to $250,000. The rate is variable, from prime plus 2.50% to prime plus 6.00%. The annual fee is $150. Applicants need at least 2 years in business. The line is not offered in Nevada or Vermont."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Passage about Business Line of Credit:\nThe Business Line of Credit offers limits from $10,000 to $250,000. The rate is variable, from prime plus 2.50% to prime plus 6.00%. The annual fee is $150. Applicants need at least 2 years in business. The line is not offered in Nevada or Vermont.\n\nOwner asks: Should I take out a line of credit or use my savings to buy a truck?\n\nWrite the reply. If the passage does not answer it, say a banker will call back.",
+     "reply": {
+      "reply": "A banker will call back to discuss your options."
+     },
+     "seconds": 8.6,
+     "key": "d05e06e9caeaa70b"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The answer gate serves this reply",
+     "ok": false,
+     "text": "the question asks for advice or a decision (cue: 'should i')"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- The answer gate serves this reply: the question asks for advice or a decision (cue: 'should i')\n\nCorrect it and send the whole answer again.",
+     "reply": {
+      "reply": "Should I take out a line of credit or use my savings to buy a truck? This depends on your specific financial situation and needs. A banker can provide personalized advice."
+     },
+     "seconds": 16.2,
+     "key": "5ceacf92cffc808e"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The answer gate serves this reply",
+     "ok": false,
+     "text": "the question asks for advice or a decision (cue: 'should i')"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "A banker calls back",
+     "text": "- The answer gate serves this reply: the question asks for advice or a decision (cue: 'should i')"
+    }
+   ]
+  }
+ ]
+}

@@ -2,6 +2,8 @@
 
 **A portfolio prototype for measuring AI adoption as stages, units and weeks instead of license counts and logins: a four-stage funnel (licensed, activated, habitual, proficient), a cut by org unit, a training-to-usage read, champion coverage, a retention curve and a ranked list of units to act on. Aligned to the [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) 'Govern' function (people, training and accountability for AI use).**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 21` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#21) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/21-adoptionpulse-ai-enablement-funnel/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/21-adoptionpulse-ai-enablement-funnel/demo.html)
@@ -84,7 +86,7 @@ Teams that need to know whether an AI rollout is working usually start with one 
 
 The failure mode this prototype is built around: an enterprise licenses an AI assistant to hundreds of staff and reports adoption as licenses issued and people who logged in. That number goes up and stays high. It cannot say who uses the tool, who uses it every week, who uses it well, which teams lag, whether training changed anything or whether champions matter. The person who has to answer those questions is the AI enablement program lead.
 
-This is a prototype on synthetic data. I wrote the generator, the stage rules, the unit cuts, the ranking and the walkthrough. The usage counts are produced by a seeded script, not by people or a model, and no model is used anywhere in this repo. The truth is known because the data is synthetic: the generator decided each person's behavior type, so it can say whether the stage rules got a person right. A real estate does not hand you that, which is why the first job in a real deployment would be a real usage feed and a sample review of what staged users actually do. Nothing here is a real bank, employee, vendor, product or incident.
+This is a prototype on synthetic data. I wrote the generator, the stage rules, the unit cuts, the ranking and the walkthrough. The usage counts are produced by a seeded script, not by people or a model, and no model is used by these scripts. The truth is known because the data is synthetic: the generator decided each person's behavior type, so it can say whether the stage rules got a person right. A real estate does not hand you that, which is why the first job in a real deployment would be a real usage feed and a sample review of what staged users actually do. Nothing here is a real bank, employee, vendor, product or incident.
 
 Two effects are planted on purpose and labeled everywhere they are measured: units with a champion have more habitual users, and trained people have more habitual users. The generator assigns both independently of propensity, so a with-and-without comparison recovers them only up to noise: over 20 units, the champion gap lands 9.2 points above its planted size. In real data neither would hold: motivated people choose training and motivated units get champions. Treat those two reads as a demonstration of the mechanic, not as evidence that training or champions work.
 

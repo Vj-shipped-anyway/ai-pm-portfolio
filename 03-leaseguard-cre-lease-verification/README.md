@@ -2,6 +2,8 @@
 
 *A walkthrough: why deployed lease-abstraction AI silently breaks on non-standard leases, and what an AI Product Manager would build to catch the misses before they show up in a CAM reconciliation dispute two years later.*
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 03` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#03) · [the code](./llm_app.py)
+
 **▶ Live demo:** [leaseguard-cre.streamlit.app](https://leaseguard-cre.streamlit.app)
 
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/03-leaseguard-cre-lease-verification/demo.html)

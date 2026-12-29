@@ -1,0 +1,106 @@
+{
+ "id": "45",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "The provider behind sign-in fails",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "If CP-2 fails today: direct view, then with dependencies",
+     "text": "P:CP-2       1 of 7 (14.3%)   6 of 7 (85.7%)  OVER"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Services on CP-2 with no standby:\nP-1 identity platform, critical\nP-2 message bus, important\n\nWho depends on whom (service, depends on, kind):\nservice_id,depends_on,kind\nP-2,P-1,hard\nS-01,P-1,hard\nS-02,P-1,hard\nS-02,P-2,soft\nS-03,P-2,hard\nS-04,P-1,hard\nS-05,P-2,hard\nS-06,P-1,hard\nS-07,P-2,soft\n\n\nProviders and regions in use: CP-1/R1, CP-1/R2, CP-2/R1, CP-3/R1, CP-3/R2",
+     "reply": {
+      "service_id": "P-2",
+      "standby": "CP-3/R1",
+      "why": "To ensure resilience by using a different provider than the primary."
+     },
+     "seconds": 21.3,
+     "key": "d176f0ecc871bf44"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The same outage with a standby for P-2 in CP-3/R1",
+     "text": "P:CP-2       1 of 7 (14.3%)   6 of 7 (85.7%)  OVER"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix changes the outcome",
+     "ok": false,
+     "text": "same result as before"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Losses are now under the limit",
+     "ok": false,
+     "text": "P:CP-2       1 of 7 (14.3%)   6 of 7 (85.7%)  OVER"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "One standby is not enough",
+     "text": "- The fix changes the outcome: same result as before\n- Losses are now under the limit: P:CP-2       1 of 7 (14.3%)   6 of 7 (85.7%)  OVER"
+    }
+   ]
+  },
+  {
+   "sample": "The card provider fails",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "If CP-1 fails today: direct view, then with dependencies",
+     "text": "P:CP-1       3 of 7 (42.9%)   2 of 7 (28.6%)"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Services on CP-1 with no standby:\nS-01 card authorization api, critical\nS-07 treasury reporting portal, standard\nS-08 dispute handling portal, critical\n\nWho depends on whom (service, depends on, kind):\nservice_id,depends_on,kind\nP-2,P-1,hard\nS-01,P-1,hard\nS-02,P-1,hard\nS-02,P-2,soft\nS-03,P-2,hard\nS-04,P-1,hard\nS-05,P-2,hard\nS-06,P-1,hard\nS-07,P-2,soft\n\n\nProviders and regions in use: CP-1/R1, CP-1/R2, CP-2/R1, CP-3/R1, CP-3/R2",
+     "reply": {
+      "service_id": "S-01",
+      "standby": "CP-3/R1",
+      "why": "Fixing the shared service S-01 that multiple critical services depend on ensures a broader impact and resilience."
+     },
+     "seconds": 23.4,
+     "key": "5a5ae14456423841"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The same outage with a standby for S-01 in CP-3/R1",
+     "text": "P:CP-1       3 of 7 (42.9%)   1 of 7 (14.3%)"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix changes the outcome",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Losses are now under the limit",
+     "ok": true,
+     "text": "P:CP-1       3 of 7 (42.9%)   1 of 7 (14.3%)"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Add one standby: S-01 in CP-3/R1",
+     "text": "Fixing the shared service S-01 that multiple critical services depend on ensures a broader impact and resilience."
+    }
+   ]
+  }
+ ]
+}

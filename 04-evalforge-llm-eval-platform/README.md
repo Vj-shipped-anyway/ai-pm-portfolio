@@ -2,6 +2,8 @@
 
 **A portfolio prototype for catching GenAI behavioral regressions before they ship — not 8 weeks later via the complaint backlog. Modeled against Hamel Husain's eval-first thesis and the NIST AI RMF 'Measure' function.**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 04` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#04) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/04-evalforge-llm-eval-platform/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/04-evalforge-llm-eval-platform/demo.html)

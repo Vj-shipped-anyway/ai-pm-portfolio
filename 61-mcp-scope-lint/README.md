@@ -2,6 +2,8 @@
 
 **I wanted to know how much of what an MCP server is granted its own tools ever ask for, and how much of the rest a linter can take back without breaking a tool. This is a command-line linter: it reads a tool manifest, scores how broad the grant is, and prints a smaller grant that never adds a scope.** It carries the breadth score and the least-privilege proposal from [23 ScopeKeeper](../23-scopekeeper-agent-permission-review/) over to a static manifest, where there is no call log, and sits beside the tool-definition work in [15 SchemaWatch](../15-schemawatch-tool-schema-drift/) and [28 Tool Schema Drift](../28-tool-schema-drift/).
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 61` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#61) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

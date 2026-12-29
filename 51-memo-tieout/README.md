@@ -2,6 +2,8 @@
 
 **I wanted to know how many of the figures in a credit memo a script can tie back to the spread, and which errors it cannot see. This is a command-line tool: it reads a markdown memo and a spread exported as CSV, and reports each figure as tied, not tied, unresolved or untied.** It extends [39 Claims Check](../39-claims-check/), which ties the numbers in a README to the output of a script. Here the evidence is a spread, so the tool also handles units, rounding to the precision the memo shows, and formulas for margins and ratios.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 51` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#51) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

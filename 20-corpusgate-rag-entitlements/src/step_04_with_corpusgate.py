@@ -13,7 +13,7 @@ Five parts, all plain rules, no model:
   5. Canary pack        a fixed set of user and not-entitled-document pairs, each with a query built to retrieve
                         exactly that document. Reported as leaked / total.
 
-The retriever is a stub (TF-IDF, not a model). No model is used anywhere in this repo.
+The retriever is a stub (TF-IDF, not a model). No model is used by these scripts.
 
 Known limit, left in on purpose and printed: personal data in a format the patterns do not match, and the
 ACL-sync window (changes after the last sync are invisible to the gate).

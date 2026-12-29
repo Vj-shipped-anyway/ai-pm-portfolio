@@ -2,6 +2,8 @@
 
 *A walkthrough: why AI-drafted CRE underwriting memos silently break on fabricated comps and rolling arithmetic errors, and what an AI Product Manager would build to catch the misses before the bid goes wrong by millions.*
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 10` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#10) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/10-dealsentry-cre-underwriting/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/10-dealsentry-cre-underwriting/demo.html)

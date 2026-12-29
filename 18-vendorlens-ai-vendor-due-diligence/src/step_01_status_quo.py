@@ -7,7 +7,7 @@ holds today. It scores nothing yet.
 
 The estate is made up. Vendor ids (V-01 to V-40) and upstream model providers (MP-1 to MP-5)
 are invented codes; nothing here is a real vendor, provider, bank or dataset. No model is used
-anywhere in this repo.
+by these scripts.
 
 ASSUMPTIONS of a modeled bank (not legal advice, not a statistic; edit them below):
   A1. The questionnaire is the assessment. Documents a vendor sends with it are filed, not
@@ -207,7 +207,7 @@ def main() -> None:
     print(f"\n{s['vendors']} AI vendors of a modeled bank (V-01 to V-40), {s['questions']} questions, "
           f"{s['documents']} documents on file.")
     print("Data is synthetic and seeded. Vendor ids and model providers (MP-1 to MP-5) are invented codes.")
-    print("No model is used anywhere in this repo.\n")
+    print("No model is used by these scripts.\n")
     print("ASSUMPTIONS (modeled):")
     print("  A1  the questionnaire is the assessment; documents sent with it are filed, not checked")
     print(f"  A2  one flat reassessment cycle for every vendor: {s['flat_cycle_days']} days (24 months)")

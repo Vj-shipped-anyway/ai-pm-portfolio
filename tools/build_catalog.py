@@ -17,7 +17,7 @@ Sources, per project folder NN-name/:
   src/*.py             step scripts and their docstrings, third-party imports,
                        whether a model is called, mocked or absent
   tests/, data/, ...   which artifacts exist
-  ../README.md         the category or stage each project is listed under,
+  ../PORTFOLIO.md      the category or stage each project is listed under,
                        and the one-line summary in that table
   catalog/evidence/    the latest tools/check_repo.py log, for verification status
 """
@@ -386,7 +386,7 @@ def latest_check() -> tuple[dict[str, dict], dict | None]:
 
 
 def build() -> dict:
-    root_md = (ROOT / "README.md").read_text(encoding="utf-8")
+    root_md = (ROOT / "PORTFOLIO.md").read_text(encoding="utf-8")
     idx = master_index(root_md)
     overrides = json.loads(OVERRIDES.read_text(encoding="utf-8")) if OVERRIDES.exists() else {}
     checks, check_meta = latest_check()

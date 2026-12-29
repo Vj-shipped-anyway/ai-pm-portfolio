@@ -2,6 +2,8 @@
 
 **A portfolio prototype for catching tool-schema changes before an agent's calls fail, or quietly mean something else: a structural diff, a description heuristic, a replay of recorded calls, a blast-radius ranking and a release gate. Aligned to the [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) 'Measure' function; [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm) (which replaced SR 11-7 in April 2026) is the model-risk guidance the work is compared with for ongoing monitoring.**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 15` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#15) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/15-schemawatch-tool-schema-drift/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/15-schemawatch-tool-schema-drift/demo.html)
@@ -86,7 +88,7 @@ Teams that notice tool-schema drift usually start with one of two cheap checks: 
 
 The failure mode this prototype is built around: an agent calls tools, and each tool is an API with a JSON schema owned by another team. The owner renames a parameter, tightens a type, adds a required field, drops an enum value or changes a unit in a description, and the agent team is not told. Calls fail loudly, which is the good case. Or they succeed with the wrong meaning: an amount that was in dollars is now read as cents, a default quietly moves, and nothing errors.
 
-This is a prototype on synthetic data. I wrote the generator, the change ledger, the call set, the diff, the description heuristic, the validator and the gate. The recorded calls are produced by a seeded script, not by an agent or a model, and no model is used anywhere in this repo. The truth is known because the data is synthetic: the generator decides what changed, so it can say which calls break and which only change meaning. A real estate does not hand you that, which is why the first job in a real deployment would be capturing a real tool-call log. Nothing here is a real bank, tool, API, incident or vendor.
+This is a prototype on synthetic data. I wrote the generator, the change ledger, the call set, the diff, the description heuristic, the validator and the gate. The recorded calls are produced by a seeded script, not by an agent or a model, and no model is used by these scripts. The truth is known because the data is synthetic: the generator decides what changed, so it can say which calls break and which only change meaning. A real estate does not hand you that, which is why the first job in a real deployment would be capturing a real tool-call log. Nothing here is a real bank, tool, API, incident or vendor.
 
 The ledger is dense on purpose (26 of 28 tools change inside one quarter) so that every change type appears often enough to count. It is a test set, not an estimate of how often real tools change; that frequency is a separate, named assumption in the utility section.
 

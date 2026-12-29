@@ -2,6 +2,8 @@
 
 **I wanted to know what stands between an AI agent and a payment its customer never delegated, and how much of that a check at the point of release can stop. This is a command-line tool that compares each payment instruction with the customer's mandate (limits, payees, expiry) before anything is released, prints RELEASE, HOLD or REJECT with the reasons, and writes a hash-chained audit record.** It takes two ideas from earlier projects: from [23 ScopeKeeper](../23-scopekeeper-agent-permission-review/), that an agent's permission says which call it may make and not how much or to whom; from [27 AgentKit](../27-agentkit-reference-agent-and-playbook/), a gate where the agent stops and a person answers, and an audit trail chained by hashes. I wrote both ideas again here and import nothing across folders.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 30` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#30) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

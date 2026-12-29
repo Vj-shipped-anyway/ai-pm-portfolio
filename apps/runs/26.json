@@ -1,0 +1,222 @@
+{
+ "id": "26",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Repairing a returned payment",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "How the work is done today:\nI open the case and look up the original payment in the hub, takes maybe 5 minutes. Then I copy the beneficiary details into a spreadsheet, 4 minutes. I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day. I email the other bank for confirmation, 5 minutes. My team lead signs off the repair, 2 minutes. Then I re-key it in the hub, 6 minutes.",
+     "reply": {
+      "steps": [
+       {
+        "step": "I open the case and look up the original payment in the hub, takes maybe 5 minutes.",
+        "quote": "I open the case and look up the original payment in the hub, takes maybe 5 minutes.",
+        "kind": "look something up",
+        "minutes": 5
+       },
+       {
+        "step": "Then I copy the beneficiary details into a spreadsheet, 4 minutes.",
+        "quote": "Then I copy the beneficiary details into a spreadsheet, 4 minutes.",
+        "kind": "copy between systems",
+        "minutes": 4
+       },
+       {
+        "step": "I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day.",
+        "quote": "I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day.",
+        "kind": "send something outside",
+        "minutes": 10
+       },
+       {
+        "step": "I email the other bank for confirmation, 5 minutes.",
+        "quote": "I email the other bank for confirmation, 5 minutes.",
+        "kind": "send something outside",
+        "minutes": 5
+       },
+       {
+        "step": "My team lead signs off the repair, 2 minutes.",
+        "quote": "My team lead signs off the repair, 2 minutes.",
+        "kind": "approve or sign off",
+        "minutes": 2
+       },
+       {
+        "step": "Then I re-key it in the hub, 6 minutes.",
+        "quote": "Then I re-key it in the hub, 6 minutes.",
+        "kind": "look something up",
+        "minutes": 6
+       }
+      ]
+     },
+     "seconds": 129.8,
+     "key": "326228c6f04b1107"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Step 1 is in the description",
+     "ok": true,
+     "text": "I open the case and look up the original payment in the hub, takes maybe 5 minutes."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Step 2 is in the description",
+     "ok": true,
+     "text": "Then I copy the beneficiary details into a spreadsheet, 4 minutes."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Step 3 is in the description",
+     "ok": true,
+     "text": "I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Step 4 is in the description",
+     "ok": true,
+     "text": "I email the other bank for confirmation, 5 minutes."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Step 5 is in the description",
+     "ok": true,
+     "text": "My team lead signs off the repair, 2 minutes."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Step 6 is in the description",
+     "ok": true,
+     "text": "Then I re-key it in the hub, 6 minutes."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every minute was stated by the worker",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Sign-off stays with a person",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Minutes by who should do it",
+     "text": "- agent: 15 of 32 minutes\n- agent, person approves: 15 of 32 minutes\n- person only: 2 of 32 minutes"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "An agent could carry 30 of 32 minutes",
+     "text": "- I open the case and look up the original payment in the hub, takes maybe 5 minutes.: agent\n- Then I copy the beneficiary details into a spreadsheet, 4 minutes.: agent\n- I compare the name with the bank's advice and decide whether it is a typo or a different person, that is 10 minutes on a bad day.: agent, person approves\n- I email the other bank for confirmation, 5 minutes.: agent, person approves\n- My team lead signs off the repair, 2 minutes.: person only\n- Then I re-key it in the hub, 6 minutes.: agent"
+    }
+   ]
+  },
+  {
+   "sample": "Opening a small business account",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "How the work is done today:\nI pull the company record from the state register, 3 minutes. I type the owner names into our onboarding system, 6 minutes. I call the owner to go through anything odd, 12 minutes. The branch manager approves the account, 3 minutes.",
+     "reply": {
+      "steps": [
+       {
+        "step": "I pull the company record from the state register, 3 minutes.",
+        "quote": "I pull the company record from the state register, 3 minutes.",
+        "kind": "copy between systems",
+        "minutes": 3
+       },
+       {
+        "step": "I type the owner names into our onboarding system, 6 minutes.",
+        "quote": "I type the owner names into our onboarding system, 6 minutes.",
+        "kind": "copy between systems",
+        "minutes": 6
+       },
+       {
+        "step": "I call the owner to go through anything odd, 12 minutes.",
+        "quote": "I call the owner to go through anything odd, 12 minutes.",
+        "kind": "talk to a customer",
+        "minutes": 12
+       },
+       {
+        "step": "The branch manager approves the account, 3 minutes.",
+        "quote": "The branch manager approves the account, 3 minutes.",
+        "kind": "approve or sign off",
+        "minutes": 3
+       }
+      ]
+     },
+     "seconds": 66.7,
+     "key": "0f45b271eab58d69"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Step 1 is in the description",
+     "ok": true,
+     "text": "I pull the company record from the state register, 3 minutes."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Step 2 is in the description",
+     "ok": true,
+     "text": "I type the owner names into our onboarding system, 6 minutes."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Step 3 is in the description",
+     "ok": true,
+     "text": "I call the owner to go through anything odd, 12 minutes."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Step 4 is in the description",
+     "ok": true,
+     "text": "The branch manager approves the account, 3 minutes."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every minute was stated by the worker",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Sign-off stays with a person",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Minutes by who should do it",
+     "text": "- person, agent prepares: 12 of 24 minutes\n- agent: 9 of 24 minutes\n- person only: 3 of 24 minutes"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "An agent could carry 9 of 24 minutes",
+     "text": "- I pull the company record from the state register, 3 minutes.: agent\n- I type the owner names into our onboarding system, 6 minutes.: agent\n- I call the owner to go through anything odd, 12 minutes.: person, agent prepares\n- The branch manager approves the account, 3 minutes.: person only"
+    }
+   ]
+  }
+ ]
+}

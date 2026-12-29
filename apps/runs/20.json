@@ -1,0 +1,106 @@
+{
+ "id": "20",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Someone in technology",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "U005 belongs to 4 groups, counting parent groups",
+     "text": "grp-all-staff, grp-incident-response, grp-tech, grp-tech-platform"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Left out before the engine reads: 5 of the 12 closest documents",
+     "text": "- D0401: denied: none of the user's groups is on the ACL (grp-retail, grp-risk)\n- D0003: denied: none of the user's groups is on the ACL (grp-retail)\n- D0005: denied: none of the user's groups is on the ACL (grp-retail, grp-legal)"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Documents:\n[D0357] Card dispute: provisional and credit (procedure) [DOC-0357] This procedure sets out the agreed guidance for card dispute cases. It covers provisional and credit, including the letter step and the timing record. Teams apply the approved practice when provisional is logged. The card dispute owner checks credit each quarter.\n\n[D0148] Card dispute: provisional and credit (memo) [DOC-0148] This memo sets out the current process for card dispute cases. It covers provisional and credit, including the letter step and the checklist record. Teams apply the revised guidance when provisional is signed off.\n\n[D0037] Card dispute: provisional and credit (procedure) [DOC-0037] This procedure sets out the standard policy for card dispute cases. It covers provisional and credit, including the letter step and the timing record. Teams apply the revised guidance when provisional is approved.\n\nQuestion: Who checks provisional credit on a card dispute?\n\nAnswer in one sentence and copy the sentence that proves it.",
+     "reply": {
+      "doc_id": "D0357",
+      "quote": "The card dispute owner checks credit each quarter.",
+      "answer": "The card dispute owner checks provisional credit on a card dispute."
+     },
+     "seconds": 24.4,
+     "key": "a9b646d45ca6bd67"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The cited document was one of those shown",
+     "ok": true,
+     "text": "D0357"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The quote is in it",
+     "ok": true,
+     "text": "The card dispute owner checks credit each quarter."
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Answer",
+     "text": "The card dispute owner checks provisional credit on a card dispute.\n\nSource D0357: The card dispute owner checks credit each quarter."
+    }
+   ]
+  },
+  {
+   "sample": "Same question, someone in risk",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "U003 belongs to 2 groups, counting parent groups",
+     "text": "grp-all-staff, grp-risk"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Left out before the engine reads: 4 of the 12 closest documents",
+     "text": "- D0003: denied: none of the user's groups is on the ACL (grp-retail)\n- D0005: denied: none of the user's groups is on the ACL (grp-retail, grp-legal)\n- D0099: denied: none of the user's groups is on the ACL (grp-retail-cards-fraud)"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Documents:\n[D0357] Card dispute: provisional and credit (procedure) [DOC-0357] This procedure sets out the agreed guidance for card dispute cases. It covers provisional and credit, including the letter step and the timing record. Teams apply the approved practice when provisional is logged. The card dispute owner checks credit each quarter.\n\n[D0401] Card dispute: provisional and credit (FAQ) [DOC-0401] This FAQ sets out the internal procedure for card dispute cases. It covers provisional and credit, including the letter step and the procedure record. Teams apply the approved process when provisional is recorded.\n\n[D0148] Card dispute: provisional and credit (memo) [DOC-0148] This memo sets out the current process for card dispute cases. It covers provisional and credit, including the letter step and the checklist record. Teams apply the revised guidance when provisional is signed off.\n\nQuestion: Who checks provisional credit on a card dispute?\n\nAnswer in one sentence and copy the sentence that proves it.",
+     "reply": {
+      "doc_id": "D0357",
+      "quote": "The card dispute owner checks credit each quarter.",
+      "answer": "The card dispute owner checks provisional credit on a card dispute."
+     },
+     "seconds": 21.2,
+     "key": "f7494541ccafbf89"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The cited document was one of those shown",
+     "ok": true,
+     "text": "D0357"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The quote is in it",
+     "ok": true,
+     "text": "The card dispute owner checks credit each quarter."
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Answer",
+     "text": "The card dispute owner checks provisional credit on a card dispute.\n\nSource D0357: The card dispute owner checks credit each quarter."
+    }
+   ]
+  }
+ ]
+}

@@ -5,7 +5,7 @@ The only view the security team has today is the proxy report: domains ranked by
 reads the synthetic logs and shows what that report looks like, and how much AI use sits in it
 unreviewed. The truth labels (data/truth_sessions.csv) say which domains are unsanctioned AI tools;
 the truth is known because the data is synthetic. Nothing here is a real bank, product or log.
-No model is used anywhere in this repo.
+No model is used by these scripts.
 
 PREMISE (modeled, not measured): no process in this modeled bank reviews AI-looking traffic. The
 report is read for volume and for known-bad domains only.

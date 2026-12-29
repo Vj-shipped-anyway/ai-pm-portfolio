@@ -2,6 +2,8 @@
 
 **I wanted to know what happens when AI intake lives in a GitHub issue form and a workflow, not the sponsor, decides the tier label. This is a command-line tool and a staged GitHub Action: it reads the issue body by the form's headings, recomputes the tier from six answers, checks two of them against a data catalog and a vendor registry, and says which labels to set and which stale ones to remove. If it cannot read the body, it says so and sets no tier.** It extends the rubric from [11 TierGate](../11-tiergate-ai-usecase-intake/) to a form that GitHub renders and a workflow that can be re-run on every edit.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 31` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#31) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

@@ -2,6 +2,8 @@
 
 **A portfolio prototype for mapping AI-related obligations (EU AI Act, model risk guidance, NIST AI RMF, ECOA / Regulation B) to the controls that meet them and to evidence that is still current: a theme dictionary, a scope check, an evidence-freshness check, an orphan-control list and one consolidated evidence request per theme. Aligned to the govern, map, measure and manage themes in the [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) and to the inventory, validation and monitoring themes in [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm) (the April 2026 model-risk guidance; SR 11-7 was its 2011 predecessor).**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 16` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#16) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/16-controlmap-ai-obligation-crosswalk/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/16-controlmap-ai-obligation-crosswalk/demo.html)
@@ -85,7 +87,7 @@ Teams that map AI obligations to controls usually start with one of two cheap ap
 
 The failure mode this prototype is built around: a bank has to show, for each AI-related obligation, which control meets it and whether the evidence is current. The map lives in a spreadsheet that links rows by shared keywords. It marks obligations "covered" that are not, because two common words match. It misses controls that mean the same thing in other words. It does not know a control's scope, so a chat control is counted for a credit-decision duty. It has no evidence date, so a control tested two years ago looks the same as one tested last week. And nobody sees the controls that serve no obligation.
 
-This is a prototype on synthetic data. I wrote the generator, the truth map, the sheet, the dictionary, the scope and freshness checks and the status rules. No model is used anywhere in this repo. The truth is known because the data is synthetic: the generator decides which control meets which obligation, so it can score the sheet and ControlMap. A real library does not hand you that, which is why the first job in a real deployment would be getting a control owner and a second-line reviewer to agree on a sample of true pairs. Nothing here is a real bank, control, vendor, regulator file or incident.
+This is a prototype on synthetic data. I wrote the generator, the truth map, the sheet, the dictionary, the scope and freshness checks and the status rules. No model is used by these scripts. The truth is known because the data is synthetic: the generator decides which control meets which obligation, so it can score the sheet and ControlMap. A real library does not hand you that, which is why the first job in a real deployment would be getting a control owner and a second-line reviewer to agree on a sample of true pairs. Nothing here is a real bank, control, vendor, regulator file or incident.
 
 Two caveats up front. The dictionary was written by the author of the data, so the ControlMap scores here are an upper bound, not an estimate for a real library: 🟢 39 of 50 control-to-theme links rest on a single dictionary phrase. And fresh evidence shows that someone collected something recently. It does not show that a control works; design and operating effectiveness are not tested.
 

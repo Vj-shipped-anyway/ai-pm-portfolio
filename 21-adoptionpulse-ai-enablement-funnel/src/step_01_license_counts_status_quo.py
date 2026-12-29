@@ -9,7 +9,7 @@ can be answered from a license date and a login count.
 This file also holds the shared loaders and the stage rules that later steps and the app import.
 The rules read data/funnel_policy.csv (assumptions of a modeled bank, not advice).
 
-The data is synthetic (data/_generate.py, seeded). No model is used anywhere in this repo.
+The data is synthetic (data/_generate.py, seeded). No model is used by these scripts.
 The user_truth.csv file records what the generator decided for each user; the stage rules
 never read it, and only the scoring in step 4 does.
 

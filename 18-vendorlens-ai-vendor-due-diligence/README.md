@@ -2,6 +2,8 @@
 
 **A portfolio prototype for scoring AI vendors on what can be checked: each questionnaire answer weighed against a document or the contract, the upstream model provider mapped for concentration, exit readiness scored, and a review cadence set by tier. Aligned to the interagency third-party risk guidance in [SR 23-4](https://www.federalreserve.gov/supervisionreg/srletters/SR2304.htm) and the model-risk guidance in [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm) (which replaced SR 11-7 in April 2026), and to the [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework).**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 18` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#18) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/18-vendorlens-ai-vendor-due-diligence/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/18-vendorlens-ai-vendor-due-diligence/demo.html)
@@ -84,7 +86,7 @@ Teams that govern AI vendors usually start with two cheap tools: a register of v
 
 The failure mode this prototype is built around: a bank buys AI from dozens of vendors, and due diligence is a questionnaire the vendor fills in. It rewards over-claiming, because a yes costs the vendor nothing. It never asks which upstream model provider the vendor runs on, so ten vendors that each look fine can all depend on the same provider. And it never asks how the bank would leave, so the first time anyone looks at an exit plan is when the exit is needed.
 
-This is a prototype on synthetic data. I wrote the generator, the questionnaire, the documents, the contracts, the scoring rules and the truth file. The answers are produced by a seeded script, not by a vendor or a model, and no model is used anywhere in this repo. The truth is known because the data is synthetic: the generator decided every vendor's real control quality, how much it over-claims, and which provider it really runs on. A real estate does not hand you that, which is why the first job in a real deployment would be collecting the documents and contract terms that stand behind the answers. Nothing here is a real bank, vendor, model provider, regulator dataset or incident.
+This is a prototype on synthetic data. I wrote the generator, the questionnaire, the documents, the contracts, the scoring rules and the truth file. The answers are produced by a seeded script, not by a vendor or a model, and no model is used by these scripts. The truth is known because the data is synthetic: the generator decided every vendor's real control quality, how much it over-claims, and which provider it really runs on. A real estate does not hand you that, which is why the first job in a real deployment would be collecting the documents and contract terms that stand behind the answers. Nothing here is a real bank, vendor, model provider, regulator dataset or incident.
 
 The estate is dense on purpose (10 of 40 vendors are critical, and most pass the questionnaire) so that every effect appears often enough to count. It is a test set, not an estimate of how real vendors answer or how often real documents are missing. At 40 vendors one vendor moves a rate by 2.5 points, so read the comparisons as direction, not as precision.
 

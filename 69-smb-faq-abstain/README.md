@@ -2,6 +2,8 @@
 
 **I wanted to know whether a small-business FAQ assistant can hold back a drafted answer about deposits or lending when the bank's own text does not support it, and what that costs in questions sent to a banker. This is a rule-based gate: it reads a question, a drafted answer and a short knowledge base, and prints SERVE or ABSTAIN.** It re-skins the idea in [01 HalluGuard](../01-halluguard-bank-chatbot-safety/) on a new set of 30 small-business questions, with checks that read the text instead of fixed verifier scores.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 69` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#69) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

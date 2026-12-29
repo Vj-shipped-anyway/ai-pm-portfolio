@@ -1,0 +1,136 @@
+{
+ "id": "67",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "The exception applies",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "2 clauses that name the product or change it",
+     "text": "- 1.5 Notwithstanding clause 3.2, the limit stated there is 72 months for an applicant with annual business revenue of at least $150,000.\n- 3.2 The maximum loan term for Quill Business Line is 48 months."
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The exception in clause 1.5",
+     "text": "the applicant meets it"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Policy clauses:\n1.5 Notwithstanding clause 3.2, the limit stated there is 72 months for an applicant with annual business revenue of at least $150,000.\n\n3.2 The maximum loan term for Quill Business Line is 48 months.\n\nQuestion: What is the maximum loan term for Quill Business Line for an applicant with annual business revenue of $200,000?\n\nFirst compare the applicant's figure with the condition, using the numbers. Then give the limit that applies, copied exactly, and the clause number it comes from.",
+     "reply": {
+      "comparison": "The applicant's annual business revenue is $200,000, which meets the condition of at least $150,000.",
+      "meets_the_exception": true,
+      "limit": "72 months",
+      "clause": "1.5"
+     },
+     "seconds": 30.0,
+     "key": "9eebaede7dd02322"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause exists",
+     "ok": true,
+     "text": "1.5"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The limit is printed in that clause",
+     "ok": true,
+     "text": "72 months"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The engine compared the figures correctly",
+     "ok": true,
+     "text": "it said met"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause is the one that applies",
+     "ok": true,
+     "text": "1.5"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "72 months applies (clause 1.5)",
+     "text": "The applicant's annual business revenue is $200,000, which meets the condition of at least $150,000."
+    }
+   ]
+  },
+  {
+   "sample": "The exception does not apply",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "2 clauses that name the product or change it",
+     "text": "- 2.2 The minimum credit score for Juniper Personal Loan is 640 points.\n- 2.3 Exception to clause 2.2: the minimum credit score for Juniper Personal Loan is 620 points for an applicant with verified annual income of at least $60,000."
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The exception in clause 2.3",
+     "text": "the applicant does not meet it"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Policy clauses:\n2.2 The minimum credit score for Juniper Personal Loan is 640 points.\n\n2.3 Exception to clause 2.2: the minimum credit score for Juniper Personal Loan is 620 points for an applicant with verified annual income of at least $60,000.\n\nQuestion: What is the minimum credit score for Juniper Personal Loan for an applicant with verified annual income of $45,000?\n\nFirst compare the applicant's figure with the condition, using the numbers. Then give the limit that applies, copied exactly, and the clause number it comes from.",
+     "reply": {
+      "comparison": "The applicant's verified annual income of $45,000 does not meet the condition of at least $60,000.",
+      "meets_the_exception": false,
+      "limit": "2.2 The minimum credit score for Juniper Personal Loan is 640 points.",
+      "clause": "2.2"
+     },
+     "seconds": 29.0,
+     "key": "642bc62721ee9940"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause exists",
+     "ok": true,
+     "text": "2.2"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The limit is printed in that clause",
+     "ok": true,
+     "text": "2.2 The minimum credit score for Juniper Personal Loan is 640 points."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The engine compared the figures correctly",
+     "ok": true,
+     "text": "it said not met"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause is the one that applies",
+     "ok": true,
+     "text": "2.2"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "2.2 The minimum credit score for Juniper Personal Loan is 640 points. applies (clause 2.2)",
+     "text": "The applicant's verified annual income of $45,000 does not meet the condition of at least $60,000."
+    }
+   ]
+  }
+ ]
+}

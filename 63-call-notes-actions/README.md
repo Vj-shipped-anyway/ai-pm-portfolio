@@ -2,6 +2,8 @@
 
 **I wanted to know what reaches the CRM when a model turns a relationship manager's call note into follow-up tasks and nobody checks that each task is something the manager actually said. This is a command-line check: for every proposed action it looks up the sentence the action cites and accepts it, holds it for a person, or rejects it.** On 120 synthetic notes it cut ungrounded actions written to the CRM from 256 to 38, and it left 175 of 440 candidates for a person to read.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 63` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#63) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

@@ -8,7 +8,7 @@ AI sessions the list never sees.
 
 The list is a stand-in written for this exercise: 13 exact entries and 2 keyword entries. Nothing
 here is a real product list. Bytes out in the log are the bytes the client sent, whether or not a block
-page came back; this prototype does not model blocking. No model is used anywhere in this repo.
+page came back; this prototype does not model blocking. No model is used by these scripts.
 
 Run (from src/):
     python3 step_02_blocklist_baseline.py

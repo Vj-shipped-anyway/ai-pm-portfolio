@@ -2,6 +2,8 @@
 
 **I wanted to know what lands in an onboarding file when a model misreads one line of a business filing, and which misreads a cheap check can stop before a person signs off. This is a command-line check: it takes the text of a packet and the model's extraction of it, and prints PASS or REVIEW with the findings.** It never calls a model. The extraction is an input, so any extractor can sit in front of it; I ship 75 synthetic packets and a recorded extraction for each.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 68` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#68) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

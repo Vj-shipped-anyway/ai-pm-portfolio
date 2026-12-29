@@ -2,6 +2,8 @@
 
 **A portfolio prototype for finding the clause a policy-manual assistant misses in a 100-to-300 page manual before launch, not after the answer has reached a customer. Built on the needle-in-a-haystack idea and aligned to the NIST AI RMF 'Measure' function; SR 11-7 ongoing monitoring is the model-risk guidance the work is compared with in a bank.**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 14` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#14) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/14-policyneedle-long-context-fidelity/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/14-policyneedle-long-context-fidelity/demo.html)

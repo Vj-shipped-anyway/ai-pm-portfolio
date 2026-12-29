@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outer body, swappable engine: LLM apps for banking</title>
+<meta name="description" content="Working LLM apps for banking, risk, agents and real estate. Ordinary code is the body, a language model you choose is the engine.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='28' height='24' rx='6' fill='%23222b33'/%3E%3Crect x='9' y='10' width='14' height='12' rx='3' fill='%23ff6a13'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#eef1f2;--panel:#fbfcfc;--ink:#182026;--soft:#54616b;--line:#cfd6da;--shell:#2a343c;--shell-ink:#eef3f5;--shell-soft:#a9b6bf;--shell-line:#46535d;
+--hot:#ff6a13;--hot-ink:#a83c00;--hot-wash:#fff0e6;--ok:#00776a;--ok-wash:#dff3ef;--held:#a3195b;--held-wash:#fbe6ef;--shadow:0 1px 2px rgba(24,32,38,.06),0 8px 24px rgba(24,32,38,.06);
+--sans:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;--mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace}
+[data-theme=dark]{color-scheme:dark;--bg:#11171b;--panel:#1a2228;--ink:#e9eef1;--soft:#a2b0ba;--line:#2f3b44;--shell:#232d35;--shell-ink:#eef3f5;--shell-soft:#a9b6bf;--shell-line:#43515c;
+--hot:#ff7d30;--hot-ink:#ffa36b;--hot-wash:#33231a;--ok:#4fd1be;--ok-wash:#143430;--held:#ff8dbb;--held-wash:#3b1a2a;--shadow:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.top{display:flex;align-items:center;gap:16px;padding:18px 0}
+.top a.home{font-weight:700;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark{width:26px;height:22px;border-radius:6px;background:var(--shell);position:relative;flex:none}
+.mark::after{content:"";position:absolute;inset:5px 7px;border-radius:3px;background:var(--hot)}
+.top .fill{flex:1}
+.plug{font:12.5px var(--mono);color:var(--soft);display:flex;align-items:center;gap:8px;min-width:0}
+.plug span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plug i{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
+.plug.on i{background:var(--hot)}
+.quiet{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.quiet:hover{border-color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:48px;align-items:center;padding:36px 0 52px}
+h1{font-size:clamp(36px,5vw,60px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px;font-weight:750;text-wrap:balance}
+h1 em{font-style:normal;color:var(--hot-ink)}
+.lead{font-size:19px;color:var(--soft);margin:0 0 24px;max-width:33em}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.main{background:var(--hot);color:#1d0b00;border:0;border-radius:999px;padding:12px 22px;font-weight:700}
+.main:hover{filter:brightness(1.07)}
+.main[disabled]{opacity:.55;cursor:default}
+code.cmd{font:14px var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;overflow-wrap:anywhere}
+
+.rig{background:var(--shell);color:var(--shell-ink);border-radius:26px;padding:22px 24px 24px;position:relative}
+.rig .tag{font:12px var(--mono);color:var(--shell-soft)}
+.rig .row{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:12px;align-items:stretch;margin:14px 0 18px}
+.port{border:1px solid var(--shell-line);border-radius:14px;padding:14px;font-size:14px;color:var(--shell-soft)}
+.port b{display:block;color:var(--shell-ink);font-size:16px;margin-bottom:2px}
+.slot{border:2px dashed var(--shell-line);border-radius:18px;padding:7px;min-height:138px;overflow:hidden}
+.cart{height:100%;background:var(--hot);color:#1d0b00;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.cart.in{animation:slot .38s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes slot{from{transform:translateY(-115%)}to{transform:none}}
+.cart b{font-size:20px;line-height:1.1}.cart small{font:12px var(--mono)}
+.swap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.swap button{background:none;border:1px solid var(--shell-line);color:var(--shell-ink);border-radius:999px;padding:6px 14px;font-size:14px}
+.swap button[aria-pressed=true]{background:var(--shell-ink);color:var(--shell);border-color:var(--shell-ink);font-weight:650}
+.rig p{margin:14px 0 0;font-size:14px;color:var(--shell-soft);min-height:42px}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.bar input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 18px}
+.bar select{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 14px;max-width:48%}
+.bar output{font-size:14px;color:var(--soft);white-space:nowrap}
+.grp{margin:38px 0 0}
+.grp h2{font-size:24px;letter-spacing:-.015em;margin:0 0 14px;display:flex;align-items:baseline;gap:10px}
+.grp h2 small{font:13px var(--mono);color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s;box-shadow:var(--shadow)}
+.card:hover{transform:translateY(-3px);border-color:var(--hot)}
+.card .e{font-size:28px;line-height:1}
+.card b{font-size:17px;line-height:1.25}
+.card span.l{color:var(--soft);font-size:14.5px;flex:1}
+.card .o{display:flex;gap:6px;font-size:12.5px;align-items:center}
+.pill{border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:650;white-space:nowrap}
+.release{background:var(--ok-wash);color:var(--ok)}.hold,.error{background:var(--held-wash);color:var(--held)}
+.none{padding:60px 0;text-align:center;color:var(--soft)}
+footer{margin:64px 0 40px;padding-top:20px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:grid;gap:6px;max-width:70em}
+
+.view{padding:14px 0 80px}
+.view .head{display:flex;gap:18px;align-items:flex-start;margin:18px 0 20px}
+.view .head .e{font-size:46px;line-height:1}
+.view h1{font-size:clamp(28px,3.6vw,40px);margin:0 0 6px}
+.view .head p{margin:0;font-size:18px;color:var(--soft);max-width:44em}
+.duo{display:grid;grid-template-columns:1.2fr 1fr;border-radius:20px;overflow:hidden;margin-bottom:26px}
+.duo div{padding:16px 20px;font-size:15px}
+.duo b{display:block;font-size:13px;margin-bottom:2px;font-weight:650}
+.duo .b{background:var(--shell);color:var(--shell-ink)}.duo .b b{color:var(--shell-soft)}
+.duo .g{background:var(--hot);color:#1d0b00}
+.bench{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+.samples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.samples button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;text-align:left}
+.samples button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:block;font-size:14px;font-weight:650;margin:12px 0 4px}
+textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45;resize:vertical;min-height:46px}
+textarea[readonly]{color:var(--soft)}
+.act{display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0}
+.note code{font:13px var(--mono);overflow-wrap:anywhere}
+
+.trace{border:2px solid var(--shell-line);border-radius:22px;padding:18px;min-height:240px;background:var(--panel)}
+.trace .empty{color:var(--soft);display:grid;place-items:center;text-align:center;min-height:200px}
+.step{padding:9px 0 9px 28px;position:relative;animation:up .25s ease-out;overflow-wrap:anywhere}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}
+.step::before{content:"";position:absolute;left:3px;top:15px;width:12px;height:12px;border-radius:4px;background:var(--soft)}
+.step.check::before{border-radius:50%;background:none;content:"✓";color:var(--ok);font-weight:800;top:7px;left:2px;width:auto;height:auto}
+.step.bad::before{content:"✕";color:var(--held)}
+.step b{font-size:15px}
+.step .t{white-space:pre-wrap;color:var(--soft);font-size:14px;margin-top:2px;max-height:260px;overflow:auto}
+.step.code .t{font:12.5px/1.5 var(--mono)}
+.gen{background:var(--hot-wash);border-left:6px solid var(--hot);border-radius:4px 14px 14px 4px;padding:14px 16px;margin:10px 0;animation:up .25s ease-out;overflow-wrap:anywhere}
+.gen header{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;color:var(--hot-ink);margin-bottom:6px}
+.gen header span{font:12px var(--mono);font-weight:400}
+.gen dl{margin:0;display:grid;gap:7px}
+.gen dt{font-size:12.5px;color:var(--soft)}
+.gen dd{margin:0;font-size:15px;white-space:pre-wrap}
+.gen ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.gen details{margin-top:10px;font-size:13px;color:var(--soft)}
+.gen summary{cursor:pointer}
+.gen pre{white-space:pre-wrap;font:12.5px/1.5 var(--mono);max-height:320px;overflow:auto;margin:8px 0 0}
+.wait{display:flex;gap:10px;align-items:center;color:var(--hot-ink);font-size:14px;padding:12px 0 4px}
+.wait i{width:12px;height:12px;border-radius:3px;background:var(--hot);animation:beat 1s infinite alternate ease-in-out}
+@keyframes beat{to{transform:scale(.55);opacity:.5}}
+.end{border-radius:14px;padding:16px 18px;margin-top:14px;animation:up .3s ease-out;overflow-wrap:anywhere}
+.end small{display:block;font-size:13px;font-weight:700}
+.end b{font-size:20px;line-height:1.25;letter-spacing:-.01em;color:var(--ink);display:block;margin:2px 0 6px}
+.end div{white-space:pre-wrap;color:var(--ink);font-size:15px}
+@media(max-width:860px){.hero,.bench{grid-template-columns:minmax(0,1fr)}.hero{gap:28px;padding:16px 0 36px}.wrap{padding:0 16px}.rig{padding:18px}.rig .row{grid-template-columns:1fr}.slot{min-height:104px}.duo{grid-template-columns:1fr}.plug span{max-width:32vw}.bar output{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="top"><a class="home" href="#"><i class="mark"></i><span>LLM apps</span></a><div class="fill"></div><div class="plug" id="plug"><i></i><span></span></div><button class="quiet" id="theme" type="button"></button></div></div>
+<main class="wrap" id="main"></main>
+<script>
+const DATA=/*DATA*/null;
+const REPO='https://github.com/Vj-shipped-anyway/ai-pm-portfolio';
+const $=(tag,cls,text,...kids)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;n.append(...kids);return n};
+const main=document.getElementById('main'),live=!DATA.recorded;
+const order=['Lending','Commercial real estate','Customers and small business','Payments and treasury','Fraud and disputes','Agents and tools','Guardrails and security','Evals and releases','AI cost and cloud','Governance and audit'];
+const ENGINES=[['Local model','Ollama or llama.cpp','Free. Your data stays on your machine. The recorded runs used one of these.','python3 run.py'],
+ ['Claude','--engine claude','Needs your own API key. This connection has not been tried by the author yet.','python3 run.py --engine claude'],
+ ['GPT','--engine openai','Needs your own API key. This connection has not been tried by the author yet.','python3 run.py --engine openai --model NAME'],
+ ['Gemini','--engine gemini','Needs your own API key. This connection has not been tried by the author yet.','python3 run.py --engine gemini']];
+
+// theme
+const root=document.documentElement,tb=document.getElementById('theme');
+let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+const setTheme=t=>{root.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';tb.setAttribute('aria-label','Switch to '+(t==='dark'?'light':'dark')+' mode')};
+setTheme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+tb.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';setTheme(t);try{localStorage.setItem('theme',t)}catch(e){}};
+const plug=document.getElementById('plug');
+plug.lastChild.textContent=live?(DATA.engine||'No engine connected'):'Recorded runs';plug.classList.toggle('on',!live||!!DATA.engine);
+
+let query='',group='';
+function home(){
+  document.title='Outer body, swappable engine: LLM apps for banking';
+  main.replaceChildren();
+  const hero=$('section','hero'),left=$('div'),h=$('h1');
+  h.append(DATA.apps.length+' working apps. ',$('em','','One engine you can swap.'));
+  const go=$('div','go'),cmd=$('code','cmd','python3 run.py'),b=$('button','main','See the apps');b.type='button';b.onclick=()=>document.querySelector('.bar').scrollIntoView();
+  go.append(b,cmd);
+  left.append(h,$('p','lead','Ordinary code is the body: it finds the facts, checks the answer and decides whether you may use it. The language model is the engine inside. Change it and the checks stay.'),go);
+  const rig=$('div','rig'),row=$('div','row'),slot=$('div','slot'),say=$('p');
+  row.append($('div','port',' Looks up the real data first',$('span')),slot,$('div','port',' Tests every answer, then releases it or holds it for a person',$('span')));
+  row.firstChild.prepend($('b','','Facts'));row.lastChild.prepend($('b','','Checks'));
+  const swap=$('div','swap');
+  ENGINES.forEach((e,i)=>{const s=$('button','',e[0]);s.type='button';s.onclick=()=>pick(i,true);swap.append(s)});
+  const pick=(i,move)=>{const e=ENGINES[i],c=$('div','cart'+(move?' in':''));c.append($('b','',e[0]),$('small','',e[1]));slot.replaceChildren(c);say.textContent=e[2];cmd.textContent=e[3];[...swap.children].forEach((x,j)=>x.setAttribute('aria-pressed',i===j))};
+  rig.append($('div','tag','The body: about 40 lines of Python per app'),row,swap,say);pick(0);
+  hero.append(left,rig);
+  const bar=$('div','bar'),q=$('input'),sel=$('select'),n=$('output');
+  q.type='search';q.placeholder='Search: loan, vendor, agent, fraud';q.setAttribute('aria-label','Search apps');q.value=query;
+  sel.setAttribute('aria-label','Group');sel.append(new Option('All groups',''));
+  const names=[...new Set(DATA.apps.map(a=>a.group))].sort((a,b)=>(order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99);
+  names.forEach(g=>sel.append(new Option(g,g)));sel.value=group;
+  bar.append(q,sel,n);
+  const list=$('div');
+  const draw=()=>{query=q.value;group=sel.value;const words=query.toLowerCase().split(/\s+/).filter(Boolean);let count=0;list.replaceChildren();
+    names.filter(g=>!group||g===group).forEach(g=>{
+      const hits=DATA.apps.filter(a=>a.group===g&&words.every(w=>(a.name+' '+a.line+' '+a.group+' '+a.id).toLowerCase().includes(w)));if(!hits.length)return;count+=hits.length;
+      const s=$('section','grp'),t=$('h2','',g+' ');t.append($('small','',hits.length));const c=$('div','cards');
+      hits.forEach(a=>{const k=$('a','card');k.href='#'+a.id;k.append($('span','e',a.emoji),$('b','',a.name),$('span','l',a.line));
+        const r=DATA.recorded&&DATA.recorded[a.id];if(r){const o=$('div','o');o.append(...r.outcomes.map(x=>$('span','pill '+x,x==='release'?'Released':x==='hold'?'Held':'Stopped')));k.append(o)}c.append(k)});
+      s.append(t,c);list.append(s)});
+    n.textContent=count+(count===1?' app':' apps');if(!count)list.append($('p','none','No app matches. Try one word, such as loan.'))};
+  q.oninput=draw;sel.onchange=draw;draw();
+  const f=$('footer');
+  f.append($('span','',live?'This page runs on your machine. Your text goes only to the engine you connected.':'Held means the body did not trust the answer and gave it to a person. That is the design working, not a crash.'),
+    $('span','','Banks, customers and documents in the samples are made up. Nothing here is legal, credit or investment advice.'));
+  const src=$('a','','Source code on GitHub');src.href=REPO;f.append(src);
+  main.append(hero,bar,list,f);
+}
+
+const nice=k=>{const s=String(k).replace(/_/g,' ');return s[0].toUpperCase()+s.slice(1)};
+const plain=v=>typeof v==='boolean'?(v?'yes':'no'):v===''||v==null?'(empty)':String(v);
+function value(v){
+  if(Array.isArray(v)){const u=$('ul');v.forEach(i=>{const l=$('li');l.append(i&&typeof i==='object'?value(i):plain(i));u.append(l)});return v.length?u:$('span','','(none)')}
+  if(v&&typeof v==='object'){const d=$('dl');Object.entries(v).forEach(([k,x])=>{const dd=$('dd');dd.append(x&&typeof x==='object'?value(x):plain(x));d.append($('dt','',nice(k)),dd)});return d}
+  return $('span','',plain(v))}
+function show(ev){
+  if(ev.by==='engine'){const g=$('div','gen'),h=$('header','','The engine answered');h.append($('span','',ev.seconds+' s'));const d=$('details');d.append($('summary','','What it was asked'),$('pre','',ev.prompt));g.append(h,value(ev.reply),d);return g}
+  if(ev.kind==='release'||ev.kind==='hold'||ev.kind==='error'){const e=$('div','end '+ev.kind);e.append($('small','',{release:'Released',hold:'Held for a person',error:'Stopped'}[ev.kind]),$('b','',ev.label),$('div','',ev.text));return e}
+  const tool=ev.kind==='tool',test=ev.kind==='check'||tool,s=$('div','step '+(test?'check'+(ev.ok?'':' bad'):'')+(/\n.*\s{3,}|[{}]|^\s*\[/.test(ev.text)?' code':''));
+  s.append($('b','',tool?'Tool: '+ev.label:ev.label));if(ev.text)s.append($('div','t',ev.text));return s}
+
+let turn=0;
+function view(a){
+  document.title=a.name;main.replaceChildren();const me=++turn;
+  const v=$('section','view'),back=$('a','quiet','All apps');back.href='#';back.style.textDecoration='none';
+  const head=$('div','head'),ht=$('div');ht.append($('h1','',a.name),$('p','',a.line));head.append($('div','e',a.emoji),ht);
+  const duo=$('div','duo'),db=$('div','b'),dg=$('div','g');db.append($('b','','The body'),a.body_does+'.');dg.append($('b','','The engine'),a.engine_does+'.');duo.append(db,dg);
+  const bench=$('div','bench'),form=$('form'),picks=$('div','samples'),boxes={},trace=$('div','trace'),run=$('button','main',live?'Run it':'Play the recorded run');
+  trace.setAttribute('aria-live','polite');
+  let at=0,go=0;
+  a.samples.forEach((s,i)=>{const b=$('button','',s.label);b.type='button';b.onclick=()=>choose(i);picks.append(b)});
+  form.append(picks);
+  a.inputs.forEach(i=>{const l=$('label','',i.label),t=$('textarea');t.id='in-'+i.key;l.htmlFor=t.id;t.readOnly=!live;boxes[i.key]=t;form.append(l,t)});
+  const blank=()=>trace.replaceChildren($('div','empty',live?'Press Run it. Each step appears here as it happens.':'Press play to watch each step.'));
+  const choose=i=>{at=i;go++;run.disabled=false;[...picks.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));a.inputs.forEach(k=>{const t=boxes[k.key];t.value=a.samples[i].values[k.key];t.rows=1;if(t.isConnected)t.style.height=Math.min(320,t.scrollHeight+3)+'px'});blank()};
+  const act=$('div','act');run.type='submit';act.append(run);const src=$('a','','Read the code');src.href=REPO+'/blob/main/'+a.folder+'/llm_app.py';act.append(src);form.append(act);
+  const note=$('p','note');form.append(note);
+  if(live){note.textContent=DATA.engine?'':'No engine is connected. Install Ollama, run "ollama pull qwen2.5:7b", then reload this page.'}
+  else{note.append('To use your own text and your own engine: ',$('code','','git clone '+REPO+' && cd ai-pm-portfolio && python3 run.py '+a.id))}
+  const waiting=()=>{const w=$('div','wait');w.append($('i'),live?'Working. A local model can take a minute.':'The engine is answering');return w};
+  form.onsubmit=async e=>{e.preventDefault();const mine=++go;run.disabled=true;let w=waiting();trace.replaceChildren(w);
+    const ok=()=>mine===go&&me===turn;
+    const put=ev=>{if(!ok())return;w.before(show(ev));if(['release','hold','error'].includes(ev.kind)){w.remove()}};
+    try{
+      if(live){
+        const r=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:a.id,values:Object.fromEntries(Object.entries(boxes).map(([k,t])=>[k,t.value]))})});
+        if(!r.ok)throw Error(r.status===400?'This input is too long. The apps read up to 20,000 characters.':'The app did not answer ('+r.status+').');const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+        for(;;){const{done,value:x}=await rd.read();if(done)break;buf+=dec.decode(x,{stream:true});const p=buf.split('\n');buf=p.pop();p.filter(Boolean).forEach(l=>put(JSON.parse(l)))}
+      }else{
+        const rec=await(await fetch('runs/'+a.id+'.json')).json();const one=rec.runs.find(x=>x.sample===a.samples[at].label);
+        if(ok())note.replaceChildren('Real run on '+rec.engine.replace(/-0+1-of-\d+\.gguf$|\.gguf$/,'')+', a local model, on '+rec.date+'. The pauses are shortened. ','To try your own text: ',$('code','','python3 run.py '+a.id));
+        const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+        for(const ev of one.events){if(!ok())return;if(!still)await new Promise(d=>setTimeout(d,ev.by==='engine'?1100:220));put(ev)}
+      }
+    }catch(err){put({by:'body',kind:'error',label:'The run could not be shown',text:live?err.message:'Open this page from the web site, or run the app on your machine.'})}
+    if(ok()){run.disabled=false;w.remove()}};
+  bench.append(form,trace);v.append(back,head,duo,bench);main.append(v);choose(0);scrollTo(0,0);
+}
+function route(){const id=decodeURIComponent(location.hash.slice(1)).toUpperCase(),a=DATA.apps.find(x=>x.id===id);turn++;a?view(a):home()}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>

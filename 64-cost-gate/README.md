@@ -2,6 +2,8 @@
 
 **I wanted to know whether a pull request that changes a prompt or a model can be stopped when it pushes the cost of a right answer over a budget, and what a spend check on cost per call misses. This is a command-line gate and a staged GitHub Action: it reads an eval results CSV and a budget file, works out the cost per correct answer for the whole run and for each slice with a confidence interval, and prints PASS, WARN or FAIL.** It takes the cost-per-correct-answer measure from [13 SwapBrief](../13-swapbrief-model-migration/) and the tokens-times-price accounting from [07 InferenceLens](../07-inferencelens-inference-finops/), and moves the check from a migration brief and a dashboard into the pull request. I copied no code from either; from 13 I reused the two synthetic price points.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 64` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#64) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

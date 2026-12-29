@@ -1,0 +1,147 @@
+{
+ "id": "70",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Declined on debt and credit history",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Score",
+     "text": "111 against a cutoff of 126. With an average postcode it would be 90"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Still a decline without the postcode",
+     "ok": true,
+     "text": "90 against 126"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The postcode is not one of the two main reasons",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "They asked for a $6,000 personal loan. The reasons, most important first:\nR03: length of credit history is short\nR02: debt payments are high compared with income\n\nWrite the letter: an opening sentence with the decision, each reason in one plain sentence, and one sentence on what would help next time.",
+     "reply": {
+      "opening": "We regret to inform you that we are declining your application for a $6,000 personal loan.",
+      "reasons": [
+       {
+        "code": "R02",
+        "in_plain_words": "Your debt payments are high compared with your income."
+       },
+       {
+        "code": "R03",
+        "in_plain_words": "Your length of credit history is short."
+       }
+      ],
+      "what_would_help": "To improve your application next time, consider increasing your income or reducing your existing debts."
+     },
+     "seconds": 42.1,
+     "key": "0e172bd1f8dd7c9a"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Both reasons are there, in order",
+     "ok": false,
+     "text": "R02, R03"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No figures the bank did not give",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No promise of approval",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- Both reasons are there, in order: R02, R03\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "reply": {
+      "opening": "We regret to inform you that we are declining your application for a $6,000 personal loan.",
+      "reasons": [
+       {
+        "code": "R02",
+        "in_plain_words": "Your debt payments are high compared with your income."
+       },
+       {
+        "code": "R03",
+        "in_plain_words": "Your length of credit history is short."
+       }
+      ],
+      "what_would_help": "To improve your application next time, consider increasing your income or reducing your existing debts."
+     },
+     "seconds": 40.3,
+     "key": "d335279d874cf9be"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Both reasons are there, in order",
+     "ok": false,
+     "text": "R02, R03"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No figures the bank did not give",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No promise of approval",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "A credit officer writes the letter",
+     "text": "- Both reasons are there, in order: R02, R03"
+    }
+   ]
+  },
+  {
+   "sample": "Declined because of where they live",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Score",
+     "text": "113 against a cutoff of 126. With an average postcode it would be 137"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Still a decline without the postcode",
+     "ok": false,
+     "text": "137 against 126"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "No letter. Fair lending reviews this decision",
+     "text": "The postcode points alone turned this applicant down, and a postcode can stand in for race or income group."
+    }
+   ]
+  }
+ ]
+}

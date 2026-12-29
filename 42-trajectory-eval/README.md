@@ -2,6 +2,8 @@
 
 **I wanted to know how many agent runs a final-answer eval waves through that a reviewer reading the steps would stop. This is a suite of 20 bank-operations tasks with graded step sequences, 240 recorded runs, and a scorer: it reads the calls in a run, checks the required steps, their order, their arguments, the forbidden tools, the stop signals and a call budget, and prints PASS or FAIL with the reason.** It extends the final-answer evals of [04 EvalForge](../04-evalforge-llm-eval-platform/) by adding the process, and it borrows the shape of the payment-exception work in [27 AgentKit](../27-agentkit-reference-agent-and-playbook/) (read the return reason, screen the party, get a second approval, then resubmit) for its first task. I read both folders and copied no code.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 42` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#42) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

@@ -6,7 +6,7 @@ asking. It then counts, against the ground truth, how many of those results the 
 read.
 
 The retriever is a plain TF-IDF scorer written with the standard library. It is a stub, not a
-vector model, and no model is used anywhere in this repo. Everything is synthetic: the generator
+vector model, and no model is used by these scripts. Everything is synthetic: the generator
 (data/_generate.py) decided every ACL, so the truth is known.
 
 Shared building blocks that later steps and the app import:
@@ -244,7 +244,7 @@ def main() -> None:
     docs = data["docs"]
 
     print("STEP 1 - BEFORE CORPUSGATE: RETRIEVAL WITH NO ACCESS CONTROL")
-    print("The retriever is a stub, not a model: plain TF-IDF in the standard library. No model is used anywhere in this repo.")
+    print("The retriever is a stub, not a model: plain TF-IDF in the standard library. No model is used by these scripts.")
     print("All data is synthetic; the truth is known because the generator decided every ACL.")
     print()
     print("DATA SHAPE")

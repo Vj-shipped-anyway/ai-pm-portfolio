@@ -1,0 +1,129 @@
+{
+ "id": "11",
+ "engine": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Draft dispute replies",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "The idea:\nWe want a vendor's model to read card dispute letters and draft the reply. An agent reviews and sends it. About 3 million dollars of disputes a year.",
+     "reply": {
+      "customer_facing": "no",
+      "decision_autonomy": "assisted",
+      "data_class": "public",
+      "vendor_model": "vendor_api",
+      "regulatory_scope": "udaap",
+      "financial_exposure_band": "10m_50m",
+      "why_this_autonomy_quote": "We want a vendor's model to read card dispute letters and draft the reply. An agent reviews and sends it.",
+      "questions_to_ask": [
+       "How will the system ensure compliance with UDAAP regulations during the review process?",
+       "What measures are in place to prevent bias in credit decisions related to fair lending laws?"
+      ]
+     },
+     "seconds": 59.4,
+     "key": "2a14158d532fc449"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Autonomy rests on the person's own words",
+     "ok": true,
+     "text": "We want a vendor's model to read card dispute letters and draft the reply. An agent reviews and sends it."
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Corrected",
+     "text": "form says public; the catalog records restricted for d_card_authorisations; using restricted"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Risk score",
+     "text": "10 points, tier 3 of 4"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Tier 3",
+     "text": "- Bring: Use-case card with named line-1 owner\n- Bring: Data-source attestation (dataset names and classes)\n- Bring: Evaluation plan and results summary\n- Bring: Privacy and data-handling review\n- Bring: Independent validation with effective challenge\n- Bring: Human review design for the tier\n- Bring: Decision logging and lineage plan\n- Bring: Vendor and third-party due diligence\n- Answer: How will the system ensure compliance with UDAAP regulations during the review process?\n- Answer: What measures are in place to prevent bias in credit decisions related to fair lending laws?"
+    }
+   ]
+  },
+  {
+   "sample": "Branch hours assistant",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "The idea:\nA small assistant for our own staff that answers what time each branch opens. It runs on our servers and only gives information.",
+     "reply": {
+      "customer_facing": "no",
+      "decision_autonomy": "advisory",
+      "data_class": "public",
+      "vendor_model": "none",
+      "regulatory_scope": "udaap",
+      "financial_exposure_band": "10m_50m",
+      "why_this_autonomy_quote": "It is a small assistant for our own staff that answers what time each branch opens. It runs on our servers and only gives information.",
+      "questions_to_ask": [
+       "Is there any personal data involved in this process?",
+       "Are there any specific branches with unique opening times that need to be considered?"
+      ]
+     },
+     "seconds": 89.0,
+     "key": "0d4eca5f1499eec3"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Autonomy rests on the person's own words",
+     "ok": false,
+     "text": "It is a small assistant for our own staff that answers what time each branch opens. It runs on our servers and only gives information."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- Autonomy rests on the person's own words: It is a small assistant for our own staff that answers what time each branch opens. It runs on our servers and only gives information.\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "reply": {
+      "customer_facing": "no",
+      "decision_autonomy": "advisory",
+      "data_class": "public",
+      "vendor_model": "none",
+      "regulatory_scope": "udaap",
+      "financial_exposure_band": "10m_50m",
+      "why_this_autonomy_quote": "A small assistant for our own staff that answers what time each branch opens. It runs on our servers and only gives information.",
+      "questions_to_ask": [
+       "Is there any personal data involved in this process?",
+       "Are there any specific branches with unique opening times that need to be considered?"
+      ]
+     },
+     "seconds": 54.7,
+     "key": "9046e21334db6539"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Autonomy rests on the person's own words",
+     "ok": true,
+     "text": "A small assistant for our own staff that answers what time each branch opens. It runs on our servers and only gives information."
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Risk score",
+     "text": "4 points, tier 2 of 4"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Tier 2",
+     "text": "- Bring: Use-case card with named line-1 owner\n- Bring: Data-source attestation (dataset names and classes)\n- Bring: Evaluation plan and results summary\n- Bring: Privacy and data-handling review\n- Answer: Is there any personal data involved in this process?\n- Answer: Are there any specific branches with unique opening times that need to be considered?"
+    }
+   ]
+  }
+ ]
+}

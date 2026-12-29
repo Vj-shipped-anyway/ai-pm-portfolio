@@ -2,6 +2,8 @@
 
 **I wanted to know whether an agent that reconciles two ledgers can be made to show its work, and what that costs. This is a command-line tool that matches a bank statement to a cash book with five plain rules, cites the lines and the facts behind every match, re-runs the rule on those lines before anything posts, and holds the riskier matches for a person's approval.** On 383 bank lines and 438 book lines of synthetic data it posted 218 matches on its own with none wrong, held 101 for a person, and listed every one of the 169 lines still open with a reason. The part that does not hold is the person: the stand-in approver passed 6 look-alike invoices that were not matches.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 57` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#57) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

@@ -2,6 +2,8 @@
 
 **I wanted to know how many dispute response packets go out with a fault that a person could have caught while the window was still open, and what it takes to catch them. This is a command-line tool that takes a dispute case and its packet, looks up the evidence list for the reason code, runs the response clock, checks that the documents agree with the case, and prints READY, FIX or LATE.** It is built for the person who assembles the packet, and it is a different party from the bank-side clocks in [49 dispute-clock](../49-dispute-clock/).
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 75` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#75) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

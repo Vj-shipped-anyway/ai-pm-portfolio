@@ -2,6 +2,8 @@
 
 **I wanted to know how many dispute deadlines a bank misses when its case system holds one flat target date, and what it takes to count the right days from the right start. This is a command-line tool that puts each step of a dispute (acknowledge, decide on provisional credit, investigate, send the final notice) on its own clock, counts business days against a holiday file, and prints which clocks were missed and which are about to be.** It carries over the clock idea from [19 IncidentLedger](../19-incidentledger-ai-incident-response/) and adds business-day arithmetic, clocks that start at an event, and a window class per case.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 49` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#49) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

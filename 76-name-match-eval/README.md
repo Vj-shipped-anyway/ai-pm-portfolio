@@ -2,6 +2,8 @@
 
 **I wanted to know what a name-screening threshold actually trades, so I planted the answer and measured it. This is a command-line evaluator and a synthetic set of 400 customer names planted against a 90-name watchlist: it runs three matchers (exact, character edit similarity, and a word-based matcher), sweeps the alert threshold, and prints how many planted matches each one catches and how many clear names it alerts on.** It is a prototype for thinking about the threshold, not a screening product.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 76` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#76) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

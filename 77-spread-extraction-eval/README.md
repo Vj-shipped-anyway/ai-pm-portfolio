@@ -2,6 +2,8 @@
 
 **I wanted to know what happens when the financial statements a credit analyst spreads arrive in a layout the extractor was not written for, and whether the usual single accuracy number would tell me. This is a seeded generator of 120 statements in six layouts, a field-level scorer and a drift gate that names the layout that slipped.** It scores two rule-based stand-ins, not a model. The point is the harness: the same documents, the same scoring, one gate. Swap in a model's output file and keep the rest.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 77` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#77) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

@@ -2,6 +2,8 @@
 
 **I wanted to know how far a bank-operations AI program has really got when its owner says "we are in rollout", and to find out in an afternoon rather than after an incident. This is a staged Agent Skill and the command it wraps. The skill walks the eight stages of [OPERATING_MODEL.md](../OPERATING_MODEL.md), asks for an artifact reference, a producer and a date for every item the program's tier owes, and the command prints the stage the evidence reaches and CONFIRMED, OVERCLAIM or UNDERCLAIM against the stage the owner claims.** It turns the first 30, 60 and 90 days of that model into a checklist you can run.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 60` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#60) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

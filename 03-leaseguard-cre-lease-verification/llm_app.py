@@ -1,0 +1,35 @@
+"""Lease Reader. The engine finds the money terms in a lease; the body wants the sentence behind each one."""
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from engine import app, cite, load
+
+LEASES = {n: load(__file__, "leases/" + f) for n, f in (("retail", "lease_01_standard_retail.txt"), ("office", "lease_05_with_side_letter.txt"))}
+
+
+@app(__file__, emoji="🏬", name="Lease Reader", group="Commercial real estate",
+     line="Pulls the terms that move value out of a commercial lease, each with the sentence that proves it",
+     engine_does="Reads long clauses and side letters and picks out rent, escalation, caps and special rights",
+     body_does="Checks each quote is really in the lease, works out yearly rent, and warns when a side letter changes the deal",
+     system="You read commercial leases for a real estate investor. You quote the lease word for word.",
+     inputs={"lease": "Lease text, with any side letter"},
+     samples={"Office lease with a side letter": {"lease": LEASES["office"]}, "Standard retail lease": {"lease": LEASES["retail"]}})
+def run(x, engine, body):
+    body.fact("What the code sees first", "%d characters%s" % (len(x.lease), ". There is a side letter or amendment attached" if re.search(r"side letter|amendment", x.lease, re.I) else ""))
+
+    def test(a):
+        body.check("At least one term was found", bool(a["terms"]))
+        for t in a["terms"]:
+            body.check(t["term"].replace("_", " ").capitalize(), cite(t["quote"], x.lease), t["quote"])
+        nums = set(re.findall(r"\d[\d,]*(?:\.\d+)?", x.lease))
+        body.check("Rent and area are printed in the lease", ("%.2f" % a["rent_per_sf"]) in nums and format(a["square_feet"], ",") in nums,
+                   "$%.2f per square foot, %s square feet" % (a["rent_per_sf"], format(a["square_feet"], ",")))
+
+    a = engine.until("%s\n\nGive the first-year rent per square foot and the leased area. Then quote one short passage, under 20 words, copied exactly, for "
+                     "each term that is present: escalation, expense_cap, renewal_option, first_offer_right." % x.lease,
+                     {"rent_per_sf": float, "square_feet": int,
+                      "terms": [{"term": ("escalation", "expense_cap", "renewal_option", "first_offer_right"), "quote": str}]}, test)
+    body.finish("Lease summary", ["First-year rent: $%s ($%.2f x %s square feet)" % (format(round(a["rent_per_sf"] * a["square_feet"]), ","), a["rent_per_sf"], format(a["square_feet"], ","))]
+                + ["%s: %s" % (t["term"].replace("_", " "), t["quote"]) for t in a["terms"]], held="A person reads the lease")

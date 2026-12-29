@@ -4,7 +4,7 @@
 **Stage:** Portfolio prototype — designed for a platform-engineering and operational-risk read in a real engagement
 **Date:** 2026-Q4
 
-> **Framing:** This PRD is the product I'd bring to a platform-engineering review in the seat. It is not a record of a PRD landed at a named bank. The kit, the brief handling, the gate-by-gate playbook, the architecture and the rollout plan are mine; the numbers are measured on synthetic data I generated or modeled with the assumption named; the production validation is what the next role does. RICE scores and rollout durations below are planning estimates (🔴), not measurements. The reasoning step is a stub, a deterministic template that stands in for a language model, and no model is used anywhere in this repo. The playbook is a design: nobody has run it on a live program here.
+> **Framing:** This PRD is the product I'd bring to a platform-engineering review in the seat. It is not a record of a PRD landed at a named bank. The kit, the brief handling, the gate-by-gate playbook, the architecture and the rollout plan are mine; the numbers are measured on synthetic data I generated or modeled with the assumption named; the production validation is what the next role does. RICE scores and rollout durations below are planning estimates (🔴), not measurements. The reasoning step is a stub, a deterministic template that stands in for a language model, and no model is used by these scripts. The playbook is a design: nobody has run it on a live program here.
 
 ---
 

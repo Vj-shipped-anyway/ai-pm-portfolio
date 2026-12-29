@@ -2,6 +2,8 @@
 
 **I wanted to know how much of an incident runbook can be checked before anyone is paged, and what a dry run has to hold to be worth reading. This is a command-line tool. It reads a runbook written in a small YAML subset, walks it against a snapshot of system state without running anything, and holds at every approval gate until a record is on file that was given by a different person, in the right role, for the exact command that is about to run, inside its time limit. It prints READY, WAITING or BLOCKED.** It builds on the approval-digest idea from [27 AgentKit](../27-agentkit-reference-agent-and-playbook/) and on the incident framing of [19 IncidentLedger](../19-incidentledger-ai-incident-response/): 19 starts the clock, this is about what the person does next.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 54` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#54) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

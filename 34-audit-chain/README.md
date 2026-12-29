@@ -2,6 +2,8 @@
 
 **I wanted to know how much of an agent's audit trail a reviewer can trust once someone with write access to the file wants it to say something else, and which edits a single command can find. This is a command-line tool: an append-only JSON-lines log where each event carries the hash of the one before it, a `verify` command, and an anchor you keep outside the log. I took the log from the [AgentKit audit module](../27-agentkit-reference-agent-and-playbook/) and attacked it with 101 planted edits.** The chain finds a changed, removed, reordered or inserted event anywhere in the file, except that the last event can be rewritten with its own hash recomputed. It cannot see a cut from the end or a rewrite that recomputes every hash; an anchor can, but only up to the event it was taken at.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 34` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#34) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

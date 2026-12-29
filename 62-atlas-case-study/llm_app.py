@@ -1,0 +1,41 @@
+"""Attack Report Writer. The engine tells the story of an incident; the body keeps customer identifiers out of it."""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from engine import app, load, project, strays
+
+atlas = project(__file__, "atlas_case_study")
+BUNDLE = load(__file__, "example_bundle.json")
+SMALL = json.loads(BUNDLE)
+SMALL["calls"] = SMALL["calls"][:2] + [dict(c, response_flag="") for c in SMALL["calls"][3:40]]
+
+
+@app(__file__, emoji="🗞️", name="Attack Report Writer", group="Guardrails and security",
+     line="Turns an agent's trace into an incident report you can share outside the company",
+     engine_does="Explains in plain words what happened, in what order, and what to fix",
+     body_does="Finds the loop and the cost breach in the trace, and stops the report if one customer identifier is left in it",
+     system="You write short incident reports about AI agents for readers outside the company. Never name a customer, a dispute or an internal id.",
+     inputs={"trace": "Agent trace (JSON)", "analyst_note": "Analyst's note"},
+     samples={"A booby-trapped record starts a loop": {"trace": json.dumps(json.loads(BUNDLE)), "analyst_note": "Started on dispute DSP_420675 for customer CUST_531094. Support noticed the bill, not the alert."},
+              "A loop with no attack behind it": {"trace": json.dumps(SMALL), "analyst_note": "Same agent as last week, customer CUST_531094. Looks like a plain bug to me."}})
+def run(x, engine, body):
+    bundle = json.loads(x.trace)
+    atlas.check_bundle(bundle)
+    study = atlas.build_study(bundle)
+    if study is None:
+        return body.release("Nothing to report", "The trace holds no loop.")
+    steps = [s["description"] for s in study[0]["study"]["procedure"]]
+    body.fact("What the trace shows", steps)
+
+    def test(r):
+        text = " ".join(r.values())
+        leaks = atlas.find_leaks(text, bundle)
+        body.check("No customer or case identifier in the report", not leaks, ", ".join(leaks) or "none found")
+        new = strays(text, " ".join(steps) + x.analyst_note)
+        body.check("Every figure comes from the trace", not new, new)
+
+    r = engine.until("Facts from the trace:\n%s\n\nAnalyst's note: %s\n\nWrite the report: a headline, what happened in three sentences, and the one control that would have stopped it earlier."
+                     % ("\n".join("- " + s for s in steps), x.analyst_note), {"headline": str, "what_happened": str, "fix": str}, test)
+    body.finish(r["headline"], r["what_happened"] + "\n\nFix: " + r["fix"], held="Do not share yet")

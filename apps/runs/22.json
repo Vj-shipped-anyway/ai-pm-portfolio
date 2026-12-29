@@ -1,0 +1,85 @@
+{
+ "id": "22",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "A chat tool nobody approved",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "From the logs",
+     "text": "sessions: 210\npeople: 51\nsent out: 0.5 MB\nmost used by: Finance and Treasury\nhow it was flagged: feed\nlisted as: chat\napproved tool for that job: S-01 Enterprise chat assistant"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Most used pages",
+     "text": "/new: 28\n-: 27\n/history: 25\n/chat: 19\n/app: 10\n/api/generate: 3"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Address: quickai-u03.example\nsessions: 210\npeople: 51\nsent out: 0.5 MB\nmost used by: Finance and Treasury\nhow it was flagged: feed\nlisted as: chat\napproved tool for that job: S-01 Enterprise chat assistant\nMost used pages: /new (28), - (27), /history (25), /chat (19), /app (10), /api/generate (3)\n\nIs this an AI tool, or ordinary software such as file storage or reports? Then write a three sentence note to Finance and Treasury: what we saw, why it matters for client data, and what to use instead (only the approved tool above, or ask security if there is none).",
+     "reply": {
+      "what_it_is": "AI tool",
+      "why": "The tool is flagged in the feed and most used by Finance and Treasury, indicating it handles sensitive data. This suggests it could be an AI chat assistant designed to interact with users and provide information or services.",
+      "note": "We observed that the quickai-u03.example tool is frequently used by Finance and Treasury. Given its nature as a chat-based interface, there is potential risk to client data if not properly managed. We recommend using the S-01 Enterprise chat assistant instead, which has been approved for this job."
+     },
+     "seconds": 54.6,
+     "key": "04352a5e5cb24c05"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The note recommends only the approved tool",
+     "ok": true,
+     "text": "- S-01 Enterprise chat assistant"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Note ready to send",
+     "text": "We observed that the quickai-u03.example tool is frequently used by Finance and Treasury. Given its nature as a chat-based interface, there is potential risk to client data if not properly managed. We recommend using the S-01 Enterprise chat assistant instead, which has been approved for this job."
+    }
+   ]
+  },
+  {
+   "sample": "Looks like AI, may be file storage",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "From the logs",
+     "text": "sessions: 263\npeople: 119\nsent out: 42.4 MB\nmost used by: Credit Underwriting\nhow it was flagged: ratio\nlisted as: no category in the feed\napproved tool for that job: none"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Most used pages",
+     "text": "/upload: 66\n/sync/status: 24\n/files: 23\n-: 17\n/share/2411: 1\n/share/2256: 1"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Address: filevault-f01.example\nsessions: 263\npeople: 119\nsent out: 42.4 MB\nmost used by: Credit Underwriting\nhow it was flagged: ratio\nlisted as: no category in the feed\napproved tool for that job: none\nMost used pages: /upload (66), /sync/status (24), /files (23), - (17), /share/2411 (1), /share/2256 (1)\n\nIs this an AI tool, or ordinary software such as file storage or reports? Then write a three sentence note to Credit Underwriting: what we saw, why it matters for client data, and what to use instead (only the approved tool above, or ask security if there is none).",
+     "reply": {
+      "what_it_is": "ordinary software",
+      "why": "The tool is primarily used for file storage and synchronization, with no indication of advanced AI functionality. The high usage of the /upload page suggests frequent data uploads, which could impact client data security.",
+      "note": "We observed that Credit Underwriting frequently uses the /upload page (66 sessions), indicating a need to ensure proper handling of client data. This is crucial for maintaining data integrity and security. Please use the approved tool for your tasks or contact the security team if no suitable alternative exists."
+     },
+     "seconds": 51.0,
+     "key": "fba244dad666fb8c"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "The rules say AI, the engine disagrees. A person decides",
+     "text": "The tool is primarily used for file storage and synchronization, with no indication of advanced AI functionality. The high usage of the /upload page suggests frequent data uploads, which could impact client data security."
+    }
+   ]
+  }
+ ]
+}

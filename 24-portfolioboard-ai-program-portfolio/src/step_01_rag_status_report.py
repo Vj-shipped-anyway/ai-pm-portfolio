@@ -11,7 +11,7 @@ is in flight per stage, or how much of the promised benefit is at risk. Step 03 
 each of those.
 
 Nothing here is a real bank, program, team or model. The data is written by data/_generate.py.
-No model is used anywhere in this repo.
+No model is used by these scripts.
 
 Run (from src/):
     python3 step_01_rag_status_report.py
@@ -160,7 +160,7 @@ def main() -> None:
     print("=" * 78)
     print(f"\n{s['programs']} programs, {s['stages']} stages, {s['criteria']} gate criteria, "
           f"as of week {s['as_of_week']} ({s['as_of_quarter']}).")
-    print("Data is synthetic and seeded. No model is used anywhere in this repo.\n")
+    print("Data is synthetic and seeded. No model is used by these scripts.\n")
     print("THE REPORT AS SENT TO THE HEAD OF THE AI PROGRAM OFFICE")
     print("  Each owner picks the status of their own program. Nothing else is attached but an estimate.\n")
     print(f"{'stage':<11}{'programs':>9}{'green':>7}{'amber':>7}{'red':>5}   {'owner-estimated benefit':>24}")

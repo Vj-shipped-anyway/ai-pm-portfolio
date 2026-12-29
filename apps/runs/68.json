@@ -1,0 +1,177 @@
+{
+ "id": "68",
+ "engine": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Three individual owners",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Harbor Lane Supply LLC\nEntity type: Limited liability company, formed in Ohio. Application dated 2026-03-02.\n\nOwnership of the customer (membership interests):\nImani Weller (individual) holds 50% of the membership interests.\nMateo L. Petrov (individual) holds 30% of the membership interests.\nJonas R. Okafor (individual) holds 20% of the membership interests.\n\nIndividuals named in this packet:\nPerson: Imani Weller | DOB 1979-06-25 | 854 Ridge Avenue, Brookfield GA 98585 | ID ending 3043\nPerson: Mateo L. Petrov | DOB 1974-08-06 | 967 Juniper Avenue, Ashford DE 94670 | ID ending 7669\nPerson: Jonas R. Okafor | DOB 1955-07-28 | 729 Juniper Road, Brookfield GA 58827 | ID ending 1361\n\nControl person: Imani Weller, Chief Executive Officer.\nCertification: I certify that the information above is accurate. Signed by Imani Weller, Chief Executive Officer, on 2026-03-02.\n\n\nCopy out the legal name, who holds the customer directly (with percent), who holds any parent company listed as a holder (empty list if none), the control person and who signed the certification on what date (YYYY-MM-DD).",
+     "reply": {
+      "legal_name": "Harbor Lane Supply LLC",
+      "holders": [
+       {
+        "name": "Imani Weller",
+        "kind": "individual",
+        "pct": 50
+       },
+       {
+        "name": "Mateo L. Petrov",
+        "kind": "individual",
+        "pct": 30
+       },
+       {
+        "name": "Jonas R. Okafor",
+        "kind": "individual",
+        "pct": 20
+       }
+      ],
+      "lookthrough": [],
+      "control_person": {
+       "name": "Imani Weller",
+       "title": "Chief Executive Officer"
+      },
+      "certification": {
+       "signed_by": "Imani Weller, Chief Executive Officer",
+       "date": "2026-03-02"
+      }
+     },
+     "seconds": 66.8,
+     "key": "6231484dbb6e78df"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The reading matches the packet",
+     "ok": true,
+     "text": "holdings, control person and signature agree"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Ownership, computed from the holdings",
+     "text": "- Imani Weller: 50.0%\n- Mateo L. Petrov: 30.0%"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "2 owners to verify for Harbor Lane Supply LLC",
+     "text": "- Imani Weller, 50.0%\n- Mateo L. Petrov, 30.0%\n- Control person: Imani Weller, Chief Executive Officer"
+    }
+   ]
+  },
+  {
+   "sample": "One owner is a company",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Harbor Lane Supply LLC\nEntity type: Limited liability company, formed in Ohio. Application dated 2026-03-02.\n\nOwnership of the customer (membership interests):\nImani Weller (individual) holds 50% of the membership interests.\nKestrel Holdings LLC (entity) holds 30% of the membership interests.\nJonas R. Okafor (individual) holds 20% of the membership interests.\nOwnership of Kestrel Holdings LLC:\nMateo L. Petrov (individual) holds 90% of Kestrel Holdings LLC.\n\nIndividuals named in this packet:\nPerson: Imani Weller | DOB 1979-06-25 | 854 Ridge Avenue, Brookfield GA 98585 | ID ending 3043\nPerson: Mateo L. Petrov | DOB 1974-08-06 | 967 Juniper Avenue, Ashford DE 94670 | ID ending 7669\nPerson: Jonas R. Okafor | DOB 1955-07-28 | 729 Juniper Road, Brookfield GA 58827 | ID ending 1361\n\nControl person: Imani Weller, Chief Executive Officer.\nCertification: I certify that the information above is accurate. Signed by Imani Weller, Chief Executive Officer, on 2026-03-02.\n\n\nCopy out the legal name, who holds the customer directly (with percent), who holds any parent company listed as a holder (empty list if none), the control person and who signed the certification on what date (YYYY-MM-DD).",
+     "reply": {
+      "legal_name": "Harbor Lane Supply LLC",
+      "holders": [
+       {
+        "name": "Imani Weller",
+        "kind": "individual",
+        "pct": 50
+       },
+       {
+        "name": "Kestrel Holdings LLC",
+        "kind": "entity",
+        "pct": 30
+       },
+       {
+        "name": "Jonas R. Okafor",
+        "kind": "individual",
+        "pct": 20
+       }
+      ],
+      "lookthrough": [],
+      "control_person": {
+       "name": "Imani Weller",
+       "title": "Chief Executive Officer"
+      },
+      "certification": {
+       "signed_by": "Imani Weller, Chief Executive Officer",
+       "date": "2026-03-02"
+      }
+     },
+     "seconds": 64.0,
+     "key": "c86e2467715b5c15"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The reading matches the packet",
+     "ok": false,
+     "text": "- Kestrel Holdings LLC: holds 30% and no owners behind it were read"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- The reading matches the packet: - Kestrel Holdings LLC: holds 30% and no owners behind it were read\n\nCorrect it and send the whole answer again.",
+     "reply": {
+      "legal_name": "Harbor Lane Supply LLC",
+      "holders": [
+       {
+        "name": "Imani Weller",
+        "kind": "individual",
+        "pct": 50
+       },
+       {
+        "name": "Kestrel Holdings LLC",
+        "kind": "entity",
+        "pct": 30
+       },
+       {
+        "name": "Jonas R. Okafor",
+        "kind": "individual",
+        "pct": 20
+       }
+      ],
+      "lookthrough": [
+       {
+        "entity": "Kestrel Holdings LLC",
+        "name": "Mateo L. Petrov",
+        "pct": 90
+       }
+      ],
+      "control_person": {
+       "name": "Imani Weller",
+       "title": "Chief Executive Officer"
+      },
+      "certification": {
+       "signed_by": "Imani Weller, Chief Executive Officer",
+       "date": "2026-03-02"
+      }
+     },
+     "seconds": 66.6,
+     "key": "de3984d37e3676e7"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The reading matches the packet",
+     "ok": false,
+     "text": "- Kestrel Holdings LLC: its owners add up to 90, expected 100 (tolerance 0.1)\n- Mateo L. Petrov (look-through): read 90%, no percent figure on a source line that names this holder"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Ownership, computed from the holdings",
+     "text": "- Imani Weller: 50.0%\n- Mateo L. Petrov: 27.0%"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "An analyst opens the packet",
+     "text": "- The reading matches the packet: - Kestrel Holdings LLC: its owners add up to 90, expected 100 (tolerance 0.1) - Mateo L. Petrov (look-through): read 90%, no percent figure on a source line that names this holder"
+    }
+   ]
+  }
+ ]
+}

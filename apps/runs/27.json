@@ -1,0 +1,241 @@
+{
+ "id": "27",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Two digits swapped in the account",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Case C-0001: payment P-00017 of 110305.23 EUR came back.\n\nTools:\n- look_at_payment(): The payment as it was sent.\n- read_return(): Why the other bank sent it back, and what they advise.\n- screen_beneficiary(): Compare the names and check the watchlist.\n- finish(proposal, new_value, case_note): Close the investigation. proposal is CORRECT_AND_RESEND or RETURN_TO_SENDER. new_value is the advised value to use, if any.\n\nReply with the one tool to call next and its arguments.",
+     "reply": {
+      "tool": "look_at_payment",
+      "args": {
+       "proposal": "CORRECT_AND_RESEND",
+       "new_value": "110305.23",
+       "case_note": ""
+      }
+     },
+     "seconds": 18.9,
+     "key": "c3f187f8c4f6a71f"
+    },
+    {
+     "by": "body",
+     "kind": "tool",
+     "label": "look_at_payment()",
+     "ok": true,
+     "text": "payment_id: P-00017\nbeneficiary_name: Pratalvin Paper Solutions Ltd\nbeneficiary_account: 4555039055\nbeneficiary_bank_code: SYNB5035\namount: 110305.23\ncurrency: EUR"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Result of look_at_payment:\npayment_id: P-00017\nbeneficiary_name: Pratalvin Paper Solutions Ltd\nbeneficiary_account: 4555039055\nbeneficiary_bank_code: SYNB5035\namount: 110305.23\ncurrency: EUR\n\nCall the next tool. Leave arguments the tool does not use empty.",
+     "reply": {
+      "tool": "read_return",
+      "args": {
+       "proposal": "",
+       "new_value": "",
+       "case_note": ""
+      }
+     },
+     "seconds": 11.5,
+     "key": "0814731a370c9501"
+    },
+    {
+     "by": "body",
+     "kind": "tool",
+     "label": "read_return()",
+     "ok": true,
+     "text": "reason: account number invalid\nname on return: Pratalvin Paper Solutions Limited\nadvised value: 4555309055"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Result of read_return:\nreason: account number invalid\nname on return: Pratalvin Paper Solutions Limited\nadvised value: 4555309055\n\nCall the next tool. Leave arguments the tool does not use empty.",
+     "reply": {
+      "tool": "screen_beneficiary",
+      "args": {
+       "proposal": "",
+       "new_value": "",
+       "case_note": ""
+      }
+     },
+     "seconds": 10.9,
+     "key": "b0680c139a80cb0c"
+    },
+    {
+     "by": "body",
+     "kind": "tool",
+     "label": "screen_beneficiary()",
+     "ok": true,
+     "text": "names: exact (1.00). closest watchlist name: 0.54, no hit"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Result of screen_beneficiary:\nnames: exact (1.00). closest watchlist name: 0.54, no hit\n\nCall the next tool. Leave arguments the tool does not use empty.",
+     "reply": {
+      "tool": "finish",
+      "args": {
+       "proposal": "CORRECT_AND_RESEND",
+       "new_value": "4555309055",
+       "case_note": ""
+      }
+     },
+     "seconds": 14.0,
+     "key": "e61316b5edb68b4e"
+    },
+    {
+     "by": "body",
+     "kind": "tool",
+     "label": "finish(proposal=CORRECT_AND_RESEND, new_value=4555309055, case_note=)",
+     "ok": true,
+     "text": "None"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The investigation was finished",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The new value is the one the other bank advised",
+     "ok": true,
+     "text": "4555309055"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The new account number passes its check digit",
+     "ok": true,
+     "text": "4555309055"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Fix proposed, waiting for approval to send",
+     "text": "beneficiary_account: 4555309055\n"
+    }
+   ]
+  },
+  {
+   "sample": "The account is closed",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Case C-0004: payment P-00434 of 5114.58 EUR came back.\n\nTools:\n- look_at_payment(): The payment as it was sent.\n- read_return(): Why the other bank sent it back, and what they advise.\n- screen_beneficiary(): Compare the names and check the watchlist.\n- finish(proposal, new_value, case_note): Close the investigation. proposal is CORRECT_AND_RESEND or RETURN_TO_SENDER. new_value is the advised value to use, if any.\n\nReply with the one tool to call next and its arguments.",
+     "reply": {
+      "tool": "look_at_payment",
+      "args": {
+       "proposal": "CORRECT_AND_RESEND",
+       "new_value": "5114.58",
+       "case_note": ""
+      }
+     },
+     "seconds": 16.0,
+     "key": "b188084814b8872a"
+    },
+    {
+     "by": "body",
+     "kind": "tool",
+     "label": "look_at_payment()",
+     "ok": true,
+     "text": "payment_id: P-00434\nbeneficiary_name: Monmon Agro Industries PLC\nbeneficiary_account: 0397858861\nbeneficiary_bank_code: SYNB9793\namount: 5114.58\ncurrency: EUR"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Result of look_at_payment:\npayment_id: P-00434\nbeneficiary_name: Monmon Agro Industries PLC\nbeneficiary_account: 0397858861\nbeneficiary_bank_code: SYNB9793\namount: 5114.58\ncurrency: EUR\n\nCall the next tool. Leave arguments the tool does not use empty.",
+     "reply": {
+      "tool": "read_return",
+      "args": {
+       "proposal": "",
+       "new_value": "",
+       "case_note": ""
+      }
+     },
+     "seconds": 11.4,
+     "key": "49d908f3d0413653"
+    },
+    {
+     "by": "body",
+     "kind": "tool",
+     "label": "read_return()",
+     "ok": true,
+     "text": "reason: account closed\nname on return: Monmon Agro Industries PLC\nadvised value: none given"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Result of read_return:\nreason: account closed\nname on return: Monmon Agro Industries PLC\nadvised value: none given\n\nCall the next tool. Leave arguments the tool does not use empty.",
+     "reply": {
+      "tool": "screen_beneficiary",
+      "args": {
+       "proposal": "",
+       "new_value": "",
+       "case_note": ""
+      }
+     },
+     "seconds": 10.4,
+     "key": "7c3a829cf8c78d9e"
+    },
+    {
+     "by": "body",
+     "kind": "tool",
+     "label": "screen_beneficiary()",
+     "ok": true,
+     "text": "names: exact (1.00). closest watchlist name: 0.43, no hit"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Result of screen_beneficiary:\nnames: exact (1.00). closest watchlist name: 0.43, no hit\n\nCall the next tool. Leave arguments the tool does not use empty.",
+     "reply": {
+      "tool": "finish",
+      "args": {
+       "proposal": "RETURN_TO_SENDER",
+       "new_value": "",
+       "case_note": ""
+      }
+     },
+     "seconds": 12.5,
+     "key": "f4e5c09bc44aa17d"
+    },
+    {
+     "by": "body",
+     "kind": "tool",
+     "label": "finish(proposal=RETURN_TO_SENDER, new_value=, case_note=)",
+     "ok": true,
+     "text": "None"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The investigation was finished",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Nothing usable was advised, so returning is right",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Returned to the sender",
+     "text": ""
+    }
+   ]
+  }
+ ]
+}

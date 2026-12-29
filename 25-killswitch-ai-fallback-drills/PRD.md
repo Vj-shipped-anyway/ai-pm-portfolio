@@ -4,7 +4,7 @@
 **Stage:** Portfolio prototype — designed for an operational-resilience and model-risk read in a real engagement
 **Date:** 2026-Q4
 
-> **Framing:** This PRD is the product I'd bring to an operational-resilience review in the seat. It is not a record of a PRD landed at a named bank. The tier-and-recovery design, the drill scorecard, the architecture and the rollout plan are mine; the numbers are measured on synthetic data I generated or modeled with the assumption named; the production validation is what the next role does. RICE scores and rollout durations below are planning estimates (🔴), not measurements. The fallback rules path is a stub with generator-set quality numbers, and no model is used anywhere in this repo. Thresholds are set on days 1-60 and scored on days 61-90; both are reported.
+> **Framing:** This PRD is the product I'd bring to an operational-resilience review in the seat. It is not a record of a PRD landed at a named bank. The tier-and-recovery design, the drill scorecard, the architecture and the rollout plan are mine; the numbers are measured on synthetic data I generated or modeled with the assumption named; the production validation is what the next role does. RICE scores and rollout durations below are planning estimates (🔴), not measurements. The fallback rules path is a stub with generator-set quality numbers, and no model is used by these scripts. Thresholds are set on days 1-60 and scored on days 61-90; both are reported.
 
 ---
 

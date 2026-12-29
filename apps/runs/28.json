@@ -1,0 +1,94 @@
+{
+ "id": "28",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "An option that was removed",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Why the old call now fails",
+     "text": "- enum_violation:reason:'customer_request' is not an allowed value"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Old call: {\"card_id\": \"CAR-566350\", \"notify_customer\": false, \"reason\": \"customer_request\"}\n\nWhat broke: enum_violation:reason:'customer_request' is not an allowed value\n\nNew schema:\n{\"description\": \"Block a card.\", \"name\": \"block_card\", \"parameters\": {\"properties\": {\"card_id\": {\"description\": \"Card identifier.\", \"type\": \"string\"}, \"notify_customer\": {\"description\": \"Send a notification to the customer.\", \"type\": \"boolean\"}, \"reason\": {\"description\": \"Why the card is blocked.\", \"enum\": [\"lost\", \"stolen\", \"fraud_suspected\"], \"type\": \"string\"}}, \"required\": [\"card_id\", \"reason\"], \"type\": \"object\"}, \"version\": \"1.0.1\"}",
+     "reply": {
+      "new_arguments_json": "{\"card_id\": \"CAR-566350\", \"notify_customer\": false, \"reason\": \"fraud_suspected\"}",
+      "same_meaning": false,
+      "what_changed": "The reason 'customer_request' is not valid in the new schema. The closest equivalent is 'fraud_suspected', but this change alters the meaning."
+     },
+     "seconds": 32.6,
+     "key": "3b20f2e0f5822913"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The new call is valid",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It still means the same thing",
+     "ok": false,
+     "text": "The reason 'customer_request' is not valid in the new schema. The closest equivalent is 'fraud_suspected', but this change alters the meaning."
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Ask the tool's owner",
+     "text": "- It still means the same thing: The reason 'customer_request' is not valid in the new schema. The closest equivalent is 'fraud_suspected', but this change alters the meaning."
+    }
+   ]
+  },
+  {
+   "sample": "A renamed argument",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Why the old call now fails",
+     "text": "- unknown_parameter:limit:not in the schema"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Old call: {\"account_id\": \"ACC-963646\", \"limit\": 130}\n\nWhat broke: unknown_parameter:limit:not in the schema\n\nNew schema:\n{\"name\": \"get_transaction_history\", \"description\": \"List recent transactions.\", \"parameters\": {\"type\": \"object\", \"required\": [\"account_id\"], \"properties\": {\"account_id\": {\"type\": \"string\", \"description\": \"Account identifier.\"}, \"page_size\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 200, \"description\": \"How many transactions to return.\"}}}}",
+     "reply": {
+      "new_arguments_json": "{\"account_id\": \"ACC-963646\", \"page_size\": 130}",
+      "same_meaning": false,
+      "what_changed": "The `limit` parameter was removed from the new schema and replaced with `page_size`, which has different constraints (minimum of 1 and maximum of 200). The original `limit` value of 130 is not valid in the new schema."
+     },
+     "seconds": 38.9,
+     "key": "d8c64823a1e9ec0a"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The new call is valid",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It still means the same thing",
+     "ok": false,
+     "text": "The `limit` parameter was removed from the new schema and replaced with `page_size`, which has different constraints (minimum of 1 and maximum of 200). The original `limit` value of 130 is not valid in the new schema."
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Ask the tool's owner",
+     "text": "- It still means the same thing: The `limit` parameter was removed from the new schema and replaced with `page_size`, which has different constraints (minimum of 1 and maximum of 200). The original `limit` value of 130 is not valid in the new schema."
+    }
+   ]
+  }
+ ]
+}

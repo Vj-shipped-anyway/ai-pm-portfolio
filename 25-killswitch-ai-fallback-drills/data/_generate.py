@@ -15,7 +15,7 @@ What it builds
 
 The truth is known because the data is synthetic: this script decides when the service is
 degraded, so it can say exactly how many decisions each event spoiled. Nothing here comes from a
-real bank, service, model, vendor or incident. No model is used anywhere in this repo.
+real bank, service, model, vendor or incident. No model is used by these scripts.
 
 Time. Hour 0 is EPOCH (a constant, never the clock). Days 1 to 60 are hours 0 to 1439 (where
 thresholds are set); days 61 to 90 are hours 1440 to 2159 (held out, scored only). An event is

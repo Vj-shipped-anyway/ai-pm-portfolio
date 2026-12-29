@@ -2,6 +2,8 @@
 
 **I wanted to know what a challenger asks for when the only input is a risk tier, and how much of what comes back they can check without opening it. This is a command-line tool and a staged Agent Skill: it turns a tier into a test plan, adds overlays for vendor products and for use cases outside the model definition, reconciles the evidence on file (missing, stale, wrong version, prepared inside the developer's own unit) and writes a challenge memo per use case.** It lifts the rubric from [11 TierGate](../11-tiergate-ai-usecase-intake/) and the habit of dating evidence from [16 ControlMap](../16-controlmap-ai-obligation-crosswalk/), and adds the plan, the overlays, the reconciliation and the memo.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 55` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#55) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)
