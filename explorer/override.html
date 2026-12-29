@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Override the AI</title>
+<meta name="claude:search" content="A working loan desk for one made-up bakery loan. The reader plays the underwriter, credit officers and chief risk officer: corrects an AI draft, stops the AI, signs and releases the loan, then tries to tamper with the sealed log. Also shows how a check on AI-read income did on made-up test files.">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1d1d1f);--ink:light-dark(#1d1d1f,#f5f5f7);--soft:light-dark(#5f5f65,#a1a1a6);--line:light-dark(#d9d9de,#3a3a3d);--accent:light-dark(#0068d1,#4aa3ff);--on:light-dark(#fff,#000);--bad:light-dark(#b8201c,#ff6b61);--good:light-dark(#1b7237,#3fd467);--tint:light-dark(#e8e8ed,#2c2c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Inter,sans-serif;overflow-x:clip}
+main,header,footer{max-width:1180px;margin:auto;padding:0 20px}
+header{padding-top:40px;padding-bottom:22px}h1{font-size:clamp(32px,5vw,50px);line-height:1.06;letter-spacing:-.025em;margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(25px,3.4vw,34px);line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h3{font-size:17px;margin:0 0 6px}p{margin:0 0 12px;max-width:68ch}.soft{color:var(--soft)}small,.small{font-size:14px}
+section{margin:0 0 56px}.card{background:var(--card);border-radius:18px;padding:22px}
+button,input,select,textarea{font:inherit;color:inherit}button{min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);padding:0 18px;font-weight:600;cursor:pointer}
+button.go{background:var(--accent);border-color:var(--accent);color:var(--on)}button.stop{background:var(--bad);border-color:var(--bad);color:var(--on)}button:disabled{opacity:.45;cursor:default}h3:focus{outline:0}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--tint);border-radius:16px;padding:4px;margin:0 0 14px}
+.people button{border:0;border-radius:12px;background:none;padding:8px 6px;line-height:1.2}.people small{display:block;font-size:13px;font-weight:400;opacity:.8;margin-top:2px}.people small{line-height:1.25}.more,#more{display:none}.next .go{scroll-margin-bottom:120px}.people [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.desk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.sums{align-items:end;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 16px}.sums b{display:block;font-size:clamp(34px,5vw,52px);letter-spacing:-.03em;line-height:1.1}.struck{text-decoration:line-through;color:var(--soft)}
+.steps{display:flex;gap:4px;margin:0 0 16px;padding:0;list-style:none}.steps li{flex:1;border-top:4px solid var(--line);padding-top:6px;font-size:13px;color:var(--soft)}.steps .done{border-color:var(--good);color:var(--ink)}
+.next{border-top:1px solid var(--line);padding-top:16px}
+.marks{list-style:none;margin:0 0 14px;padding:0;}.marks li{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}.marks button{min-height:36px;padding:0 12px;font-size:14px}
+label{display:block;font-size:14px;color:var(--soft);margin:0 0 4px}input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:0 12px;margin:0 0 10px;font-size:16px}
+textarea{padding:9px 12px;line-height:1.35;resize:vertical}button.link{min-height:0;border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;font-weight:400}#loan,#aihead,#aiword,#say,#logsay,#why,.next h3,.next button,.next .go{scroll-margin-top:76px}#say:empty{display:none}#say{margin:12px 0;font-weight:600}.bad{color:var(--bad)}.good{color:var(--good)}
+.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 14px}.jobs span{background:var(--tint);border-radius:8px;padding:6px 8px;font-size:13px;overflow:hidden}.jobs i{display:block;height:4px;border-radius:2px;background:var(--accent);margin-top:5px}.jobs .held i{background:var(--bad)}.jobs .ready i{background:var(--good)}
+.log{list-style:none;margin:10px 0;padding:0;max-height:420px;overflow:auto;font-size:14px}.log li{border-top:1px solid var(--line);padding:9px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px}.log .no{color:var(--bad)}.log code{font-size:13px;color:var(--soft);display:block}.log .broken{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.bars{display:grid;gap:18px;margin:22px 0}.bars h3{margin:0 0 4px}.bar{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;font-size:14px;margin:4px 0}.bar i{display:block;height:24px;border-radius:0 5px 5px 0;background:var(--soft)}.bar .now{background:var(--accent)}.bar div{display:flex;gap:8px;align-items:center;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}ul.plain{padding-left:20px;margin:0}ul.plain li{margin:0 0 8px}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}td.r{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:40px;font-size:14px;color:var(--soft)}
+@media(max-width:820px){.desk,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#more{display:block}.log{max-height:none}.log.few li:nth-child(n+6){display:none}.people{grid-template-columns:1fr 1fr}.people:not(.all) [aria-pressed=false]{display:none}.people .more{display:block;color:var(--accent)}.jobs{grid-template-columns:repeat(3,minmax(0,1fr))}.bar{grid-template-columns:104px minmax(0,1fr)}.card{padding:16px}.steps li{font-size:12px}.ids{display:none}header{padding-top:24px;padding-bottom:16px}.people button{padding:5px 4px;font-size:15px}.sums,.steps{margin-bottom:12px}.sums span{font-size:15px}.next{padding-top:12px}}
+</style></head><body>
+<header>
+<h1>The AI got Nadia’s loan wrong. Fix it.</h1>
+<p>Nadia wants $20,000 to get her bakery through winter. The AI counted her own savings, $1,000 a month, as sales. You play the bank’s people.</p>
+<p class="soft small" style="max-width:none">AetherBank and Nadia are made up, and the mistake was planted. Nothing you do here is sent.</p>
+</header>
+<main>
+<section aria-label="Loan desk">
+<p class="small" style="margin:0 0 6px;max-width:none"><b>Who answers when the AI is wrong.</b> The underwriter must correct this draft. The chief risk officer answers for the AI that wrote it, and can <button class="link" data-do="tostop">stop it</button>.</p>
+<div class="people" id="people" role="group" aria-label="Who answers when the AI is wrong. Pick a person to act as them."></div>
+<div class="desk">
+<div class="card" id="loan"></div>
+<div class="card"><h3 id="aihead">The AI, working on eight other files</h3><p class="small soft" id="aiword"></p><div class="jobs" id="jobs"></div><div id="aibtn"></div>
+<h3 style="margin-top:20px">The log</h3><p class="small soft">It shows whether an entry was changed or removed. It can’t prove a reason was true. Each entry carries a seal, a code that changes if the entry does, and a second list of seals stands in for another office’s copy. Here both are in your browser.</p><div class="row" id="logbtn"></div><p id="logsay" class="small" role="status" style="margin:10px 0 0;font-weight:600"></p><ol class="log" id="log" tabindex="0" aria-label="Log entries, newest first"></ol><div id="more"></div></div>
+</div></section>
+<section id="results"></section>
+<section class="two" id="limits"></section>
+</main>
+<footer>AetherBank is a fictional, illustrative bank used for this blueprint. It is not affiliated with any existing company, product, or financial institution using a similar name. Built by Vijay Saharan with AI assistance. Not legal or financial advice.</footer>
+<script>// The proof check. A deposit counts as sales only when the bank's own records prove it.
+// Everything else waits for a person. Plain code: no AI reads or decides anything here.
+(function (root) {
+  const flat = s => ' ' + String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+  const has = (text, name) => flat(name).trim() !== '' && flat(text).includes(flat(name));
+  const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+  // Statements cut names short: GRP for Group, DENTL PLZ for Dental Plaza. Each printed word must start with the
+  // same letter as the name's word and use only its letters, in order; the first word must be nearly whole.
+  const short = (p, w) => { if (p[0] !== w[0]) return false; let i = 0; for (const c of w) if (c === p[i]) i++; return i === p.length; };
+  const EXTRA = new Set(['inc', 'llc', 'lp', 'co', 'corp', 'ltd', 'the', 'and', 'of', 'dr', 'dds']);
+  function same(printed, name) {
+    if (has(printed, name)) return true;
+    const p = flat(printed).trim().split(' ').filter(x => !EXTRA.has(x)), w = flat(name).trim().split(' ').filter(x => !EXTRA.has(x));
+    if (!p.length || w.length < 2 || p.length < 2 || p.length > w.length) return false;
+    if (p[0].length < Math.min(4, w[0].length) && p[0] !== w[0]) return false;
+    return p.every((x, i) => short(x, w[i]));
+  }
+
+  // Cash over the counter. The word in a stranger's note proves nothing, so the payer itself must be the bank's own counter.
+  const COUNTER = /^(cash|atm|branch|br|counter|teller|tlr|deposit|deposits|dep|night|drop|lobby|currency|coin|credit|cr|bank|misc|over|the|in|of|and|no|\d+)$/;
+  const isCash = d => / (cash|atm|currency) /.test(flat(d.from + ' ' + d.note)) && flat(d.from).trim().split(' ').every(w => COUNTER.test(w));
+
+  // Words that say the money is something other than a sale.
+  const STOP = [
+    [/ (loan|loans|lending|lender|advance|capital|funding|financing|credit line|line of credit|loc|draw|sba|mca) /, 'reads like borrowed money'],
+    [/ (transfer|xfer|trf|from savings|savings|own funds|owner|contribution|equity|shareholder|member) /, 'reads like the owner’s own money'],
+    [/ (refund|refunded|reversal|reversed|rebate|credit memo|returned|return|chargeback|void) /, 'reads like money coming back, not a sale'],
+    [/ (irs|tax|treasury|grant|relief|insurance|claim|settlement of claim|payout claim|stimulus) /, 'reads like a tax, grant or insurance payment'],
+    [/ (gift|family|birthday|personal|mom|dad|zelle|venmo|cash app|deposit held|security deposit|escrow) /, 'reads like a personal payment or a deposit held for someone'],
+    [/ (sale of|sold|auction|equipment|vehicle|asset) /, 'reads like something the business owned being sold'],
+  ];
+  const BIG = 2.5;          // times the usual size before a known customer is questioned
+  const BIG_CARD = 1.6;     // the same for one card payout
+  const KEYED = / (key|keyed|manual|1 ?txn|1 ?trn|single) /;   // one card typed in by hand: the owner's own?
+  const CASH_ROOM = 1.1;    // cash is believed up to the usual month plus a tenth
+
+  // file: {owners, processor, customers:[{name, usual}], usual_cash_month, deposits:[{id,date,amount,from,note}]}
+  // returns {id: {proven, why}}
+  function prove(file) {
+    const out = {}, cash = {}, seen = {};
+    const cards = file.deposits.filter(d => same(d.from, file.processor)).map(d => d.amount);
+    const usualCard = cards.length ? median(cards) : 0;
+    for (const d of [...file.deposits].sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0)) {
+      const text = flat(d.from + ' ' + d.note), hold = why => { out[d.id] = { proven: false, why }; };
+      const ok = why => { out[d.id] = { proven: true, why }; };
+      const owner = file.owners.find(o => { const p = flat(o).trim().split(' '); return has(text, p[p.length - 1]); });
+      if (!(d.amount > 0)) { hold('not a payment in'); continue; }
+      if (owner) { hold('carries the owner’s name'); continue; }
+      const customer = file.customers.find(c => same(d.from, c.name));
+      // A known payer's own name may hold a stop word (Capital Diner), so take the name out and read the rest of the line.
+      const known = customer ? customer.name : same(d.from, file.processor) ? file.processor : null;
+      const read = known ? flat((has(d.from, known) ? flat(d.from).replace(flat(known), ' ') : '') + ' ' + d.note) : text;
+      const stop = STOP.find(([re]) => re.test(read));
+      if (stop) { hold(stop[1]); continue; }
+      if (same(d.from, file.processor)) {
+        if (d.amount > BIG_CARD * usualCard) hold('larger than the usual card payout'); else if (KEYED.test(text)) hold('one card, typed in by hand'); else ok('card payout from the processor on file');
+      } else if (isCash(d)) {
+        const m = d.date.slice(0, 7), sum = (cash[m] || 0) + d.amount;
+        if (sum > file.usual_cash_month * CASH_ROOM) hold('more cash than this business usually takes'); else { cash[m] = sum; ok('cash, within the usual month'); }
+      } else if (customer) {
+        const bill = (flat(d.note).match(/ (?:inv|invoice|bill|po) ?(\d{3,}) /) || [])[1], who = flat(customer.name);
+        const twice = (seen[who] || []).some(x => (bill && x.bill === bill) || (x.amount === d.amount && (Date.parse(d.date) - Date.parse(x.date)) / 864e5 <= 14));
+        (seen[who] = seen[who] || []).push({ bill, amount: d.amount, date: d.date });
+        if (twice) hold('same customer, same bill or amount: paid twice?');
+        else if (d.amount > BIG * customer.usual) hold('far larger than this customer usually pays');
+        else ok('customer on file');
+      } else hold('payer is not on file');
+    }
+    return out;
+  }
+
+  // The simpler check in the first version of the story: the same round amount, month after month.
+  function pattern(file) {
+    const groups = {};
+    for (const d of file.deposits) if (d.amount % 100 === 0) (groups[d.amount] = groups[d.amount] || []).push(d);
+    const marked = {};
+    for (const g of Object.values(groups)) if (new Set(g.map(d => d.date.slice(0, 7))).size >= 3) for (const d of g) marked[d.id] = 'same round amount in three or more months';
+    return marked;
+  }
+
+  // Compare an AI draft with the proof. A mark stops the loan until a person clears it.
+  function marks(file, draft) {
+    const proof = prove(file), out = [];
+    for (const d of file.deposits) {
+      const ai = draft[d.id], p = proof[d.id];
+      if (ai === 'sale' && !p.proven) out.push({ id: d.id, kind: 'unproven', why: p.why });
+      else if (ai === 'not sale' && p.proven) out.push({ id: d.id, kind: 'left out', why: 'the AI left this out, but it looks like a sale: ' + p.why });
+      else if (ai !== 'sale' && ai !== 'not sale') out.push({ id: d.id, kind: 'unread', why: 'the AI gave no answer' });
+    }
+    return out;
+  }
+  const api = { prove, pattern, marks };
+  if (typeof module !== 'undefined') module.exports = api; else root.Check = api;
+})(this);
+</script><script>// The loan desk: who may do what, what stops a loan going out, and the log every step writes to.
+(function (root) {
+  const Check = typeof module !== 'undefined' ? require('./check.js') : root.Check;
+
+  // SHA-256 (FIPS 180-4), written out so the page needs no server. Tested against Node's own.
+  function sha256(text) {
+    const K = [], H = []; let n = 2;
+    const frac = x => ((x - Math.floor(x)) * 4294967296) | 0;
+    while (K.length < 64) { let p = true; for (let i = 2; i * i <= n; i++) if (n % i === 0) { p = false; break; } if (p) { if (H.length < 8) H.push(frac(Math.sqrt(n))); K.push(frac(Math.cbrt(n))); } n++; }
+    const b = [...new TextEncoder().encode(text)], len = b.length * 8; b.push(128); while (b.length % 64 !== 56) b.push(0);
+    for (let i = 7; i >= 0; i--) b.push(Math.floor(len / 2 ** (8 * i)) & 255);
+    const r = (x, c) => (x >>> c) | (x << (32 - c));
+    for (let o = 0; o < b.length; o += 64) {
+      const w = []; for (let i = 0; i < 16; i++) w[i] = (b[o + 4 * i] << 24) | (b[o + 4 * i + 1] << 16) | (b[o + 4 * i + 2] << 8) | b[o + 4 * i + 3];
+      for (let i = 16; i < 64; i++) { const x = w[i - 15], y = w[i - 2]; w[i] = (w[i - 16] + (r(x, 7) ^ r(x, 18) ^ (x >>> 3)) + w[i - 7] + (r(y, 17) ^ r(y, 19) ^ (y >>> 10))) | 0; }
+      let [a, B, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0, t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & B) ^ (a & c) ^ (B & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = B; B = a; a = (t1 + t2) | 0;
+      }
+      [a, B, c, d, e, f, g, h].forEach((v, i) => { H[i] = (H[i] + v) | 0; });
+    }
+    return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+  }
+
+  const sealOf = e => sha256(JSON.stringify([e.n, e.at, e.who, e.did, e.about, e.model, e.ok, e.prev]));
+  // A second office keeps every seal in the order it came. It takes the next one only; it never replaces or gives one back.
+  function secondOffice() {
+    const seals = [];
+    return { post(n, seal) { if (n === seals.length + 1) seals.push(seal); }, read: () => [...seals] };
+  }
+  const FIELDS = 'about,at,did,model,n,ok,prev,seal,who';
+  class Log {
+    constructor(clock) { this.clock = clock; this.rows = []; this.office = secondOffice(); }
+    add(who, did, about, { ok = true, model = null } = {}) {
+      const e = { n: this.rows.length + 1, at: this.clock(), who, did, about, model, ok, prev: this.rows.length ? this.rows[this.rows.length - 1].seal : 'start' };
+      e.seal = sealOf(e); this.rows.push(e);
+      this.office.post(e.n, e.seal);
+      return e;
+    }
+  }
+  // Checks a log against itself, then every seal against the second office's list.
+  function verify(rows, office) {
+    let prev = 'start';
+    for (let i = 0; i < rows.length; i++) {
+      const e = rows[i];
+      if (e.n !== i + 1 || e.prev !== prev || Object.keys(e).sort().join() !== FIELDS || sealOf(e) !== e.seal) return { ok: false, at: i + 1, why: 'Entry ' + (i + 1) + ' was changed, moved or removed.' };
+      prev = e.seal;
+    }
+    if (office) for (let i = 0; i < Math.max(rows.length, office.length); i++) if (!rows[i] || rows[i].seal !== office[i])
+      return { ok: false, at: i + 1, why: rows[i] ? 'From entry ' + (i + 1) + ' on, the seals differ from the second office’s list. The log was rewritten.' : 'Entry ' + (i + 1) + ' is missing. The second office has its seal.' };
+    return { ok: true, count: rows.length };
+  }
+
+  // Our made-up rule: six equal monthly payments, 8 percent a year, in steps of $1,000.
+  const RATE = 0.08 / 12, PAYMENTS = 6, STEP = 1000;
+  const payment = loan => loan * RATE / (1 - (1 + RATE) ** -PAYMENTS);
+  function support(spare) { let loan = 0; while (payment(loan + STEP) <= spare) loan += STEP; return loan; }
+
+  const PEOPLE = {
+    underwriter: { name: 'Underwriter', may: ['override', 'clear', 'call', 'accept', 'manual', 'withdraw'] },
+    officer: { name: 'Credit officer', may: ['sign', 'release', 'refuse'] },
+    credit: { name: 'Chief credit officer', may: ['second', 'decline'] },
+    risk: { name: 'Chief risk officer', may: ['stop', 'restart'] },
+    builder: { name: 'AI team', may: [] },
+  };
+
+  const usd = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const SAY = { stop: 'stop the AI', restart: 'restart the AI', manual: 'set the draft aside', clear: 'settle', override: 'change', call: 'log a call', second: 'agree to count', decline: 'decline to count', withdraw: 'withdraw the request on', accept: 'accept the figures', sign: 'sign', refuse: 'turn the loan down', release: 'release the loan', draft: 'hand in a draft' };
+
+  class Desk {
+    constructor(file, { clock, asks, log, proofCheck = true } = {}) {
+      this.file = file; this.asks = asks || file.asks; this.proofCheck = proofCheck;
+      this.log = log || new Log(clock || (() => new Date().toISOString()));
+      this.atOpen = this.figures(); this.decided = {};                                   // what people settled; it outlives any draft
+      this.labels = null; this.ai = null; this.marks = []; this.accepted = null; this.signed = null; this.released = null;
+      this.stopped = false; this.held = false; this.model = null; this.waiting = {}; this.said = '';
+    }
+    // The AI may do one thing: hand in a draft. It cannot clear, accept, sign or release.
+    draft(labels, model) {
+      if (this.stopped) return this.no('AI', 'draft', 'the AI is stopped', model);
+      if (this.accepted || this.released) return this.no('AI', 'draft', 'a person already has this file', model);
+      this.waiting = {}; this.ai = { ...labels }; this.labels = { ...labels }; this.model = model;
+      this.log.add('AI', 'drafted', this.file.deposits.filter(d => labels[d.id] === 'sale').length + ' of ' + this.file.deposits.length + ' deposits called sales. Fingerprint of the bank’s figures: ' + this.figures().slice(0, 12), { model });
+      this.recheck(); this.keep(); return { ok: true };
+    }
+    recheck() {
+      if (!this.proofCheck) { this.marks = []; this.log.add('Software', 'did not check the deposits', 'the check is switched off', { ok: false }); return; }
+      this.marks = Check.marks(this.file, this.ai).map(m => ({ ...m, open: true }));
+      this.log.add('Software', 'checked every deposit', this.marks.length + ' marked for a person' + (this.marks.length ? ': ' + this.marks.map(m => m.id).join(', ') : ''), {});
+    }
+    keep() {                                                // put people's own decisions back on top of a new starting point
+      const ids = Object.keys(this.decided); if (!ids.length) return;
+      for (const id of ids) { this.labels[id] = this.decided[id]; const m = this.marks.find(x => x.id === id); if (m) m.open = false; }
+      this.log.add('Software', 'kept what people had settled', ids.map(id => id + ' ' + this.decided[id]).join(', '));
+    }
+    unproven() { const p = Check.prove(this.file); return this.file.deposits.filter(d => this.labels[d.id] === 'sale' && !p[d.id].proven).reduce((t, d) => t + d.amount, 0); }
+    caveat() { const u = this.unproven(); return (u ? '. Includes ' + usd(u) + ' the records can’t prove' + (this.said ? '. On the call, the customer’s answer was: ' + this.said : '') : '') + (this.proofCheck ? '' : '. Deposits were not checked'); }
+    figures() { return sha256(JSON.stringify(this.file)); }
+    no(who, action, why, model) { this.log.add(who, 'was refused: ' + (SAY[action] || action) + (this.detail || ''), why, { ok: false, model: model || null }); return { ok: false, why }; }
+    open() { return this.marks.filter(m => m.open); }
+    months() { return [...new Set(this.file.deposits.map(d => d.date.slice(0, 7)))]; }
+    // Spare money in an ordinary month: sales less costs, over the repayment season's months.
+    spare(labels = this.labels) {
+      const f = this.file, on = f.repay_months || this.months();
+      const sales = f.deposits.filter(d => labels[d.id] === 'sale' && on.includes(d.date.slice(0, 7))).reduce((t, d) => t + d.amount, 0);
+      return sales / on.length - f.costs_month;
+    }
+    size() { return Math.min(this.asks, support(this.spare())); }
+
+    act(role, action, p = {}) {
+      const who = PEOPLE[role] ? PEOPLE[role].name : role, dep = p.id && this.file.deposits.find(x => x.id === p.id);
+      this.detail = p.group ? ' ' + p.group + (p.to ? ' as ' + p.to : '') : (dep ? ' deposit ' + p.id + ' (' + usd(dep.amount) + ')' : '') + (p.to ? ' as ' + p.to : '') + (p.amount ? ' ' + usd(p.amount) : '');
+      if (!PEOPLE[role] || !PEOPLE[role].may.includes(action)) return this.no(who, action, 'not this person’s job');
+      if (this.figures() !== this.atOpen && !['stop', 'refuse'].includes(action)) return this.no(who, action, 'the bank’s records for this file changed after it was opened');
+      const need = t => !String(t || '').trim();
+      if (this.released && !['stop', 'restart'].includes(action)) return this.no(who, action, this.released.amount ? 'the money has gone out' : 'the loan was turned down');
+      switch (action) {
+        case 'stop':
+          if (this.stopped) return this.no(who, action, 'already stopped');
+          if (need(p.reason)) return this.no(who, action, 'a reason is required');
+          this.stopped = true; const hold = !!this.ai && !this.released, what = [p.others, hold && 'this file’s draft'].filter(Boolean).join(' and ');
+          this.log.add(who, 'stopped the AI', p.reason + (what ? '. Held: ' + what : ''), { model: this.model });
+          if (hold) { this.held = true; this.undo('the AI behind the figures was stopped'); } return { ok: true };
+        case 'restart':
+          if (!this.stopped) return this.no(who, action, 'the AI is running');
+          if (need(p.reason)) return this.no(who, action, 'a reason is required');
+          const freed = this.held; this.stopped = false; this.held = false; this.log.add(who, 'let the AI start again' + (freed ? ' and freed its held draft' : ''), p.reason, { model: this.model }); return { ok: true };
+        case 'manual': {                                    // set the AI's draft aside and work by hand
+          if (need(p.reason)) return this.no(who, action, 'a reason is required');
+          const proof = Check.prove(this.file), asked = Object.keys(this.waiting), agreed = Object.keys(this.decided).filter(id => this.decided[id] === 'sale' && !proof[id].proven); this.labels = {}; this.held = false; this.waiting = {}; this.proofCheck = true; this.undo('the draft was set aside');
+          for (const id of agreed) delete this.decided[id];   // unproven money must be argued again
+          this.ai = null; this.marks = [];
+          for (const d of this.file.deposits) { this.labels[d.id] = proof[d.id].proven ? 'sale' : 'not sale'; if (!proof[d.id].proven) this.marks.push({ id: d.id, kind: 'unproven', why: proof[d.id].why, open: true }); }
+          this.log.add(who, 'set the AI’s draft aside', p.reason, { model: this.model });
+          if (agreed.length) this.log.add('Software', 'cancelled ' + agreed.length + ' agreements to count unproven money', agreed.join(', '));
+          if (asked.length) this.log.add('Software', 'cancelled ' + asked.length + ' requests to count unproven money', asked.join(', '));
+          this.log.add('Software', 'checked every deposit against the bank’s records', this.marks.length + ' marked for a person: ' + this.marks.map(m => m.id).join(', ')); this.keep(); return { ok: true };
+        }
+        case 'call':
+          if (need(p.said)) return this.no(who, action, 'write down what was said');
+          this.said = String(p.said); this.log.add(who, 'called the customer', p.said); return { ok: true };
+        case 'clear': case 'override': {
+          if (!this.labels) return this.no(who, action, 'there is no draft yet');
+          if (this.held) return this.no(who, action, 'the draft is held: set it aside, or restart the AI first');
+          const d = this.file.deposits.find(x => x.id === p.id); if (!d) return this.no(who, action, 'no such deposit');
+          if (!['sale', 'not sale'].includes(p.to)) return this.no(who, action, 'say sale or not sale');
+          if (need(p.reason)) return this.no(who, action, 'a reason is required');
+          const m = this.marks.find(x => x.id === p.id), proven = Check.prove(this.file)[p.id].proven;
+          if (p.to === 'sale' && !proven) {                 // counting unproven money takes two people
+            if (String(p.reason).trim().length < 15) return this.no(who, action, 'say what evidence you saw, in at least 15 characters');
+            this.undo('a deposit was reopened'); this.waiting[p.id] = p.reason; delete this.decided[p.id]; this.labels[p.id] = 'not sale'; if (m) m.open = true; else this.marks.push({ id: p.id, kind: 'unproven', why: 'a person asked to count it', open: true });
+            this.log.add(who, 'asked to count deposit ' + p.id, usd(d.amount) + ': ' + p.reason); return { ok: true, waits: true };
+          }
+          if (this.labels[p.id] !== p.to || this.waiting[p.id]) this.undo();
+          const did = this.decided[p.id] === p.to ? 'confirmed deposit ' : this.ai && this.ai[p.id] !== p.to ? 'overrode the AI on deposit ' : this.labels[p.id] !== p.to ? 'changed deposit ' : 'confirmed deposit ';
+          delete this.waiting[p.id]; this.decided[p.id] = p.to; this.labels[p.id] = p.to; if (m) m.open = false;
+          this.log.add(who, did + p.id, usd(d.amount) + ' is ' + (p.to === 'sale' ? 'a sale' : 'not a sale') + ': ' + p.reason, { model: this.ai ? this.model : null });
+          return { ok: true };
+        }
+        case 'decline': case 'withdraw':                    // the money stays out and the deposit stays open for a person
+          if (this.held) return this.no(who, action, 'the draft is held');
+          if (!this.waiting[p.id]) return this.no(who, action, 'nobody asked for this');
+          if (need(p.reason)) return this.no(who, action, 'a reason is required');
+          delete this.waiting[p.id]; this.log.add(who, (action === 'decline' ? 'did not agree to count deposit ' : 'withdrew the request to count deposit ') + p.id, usd(dep.amount) + ': ' + p.reason); return { ok: true };
+        case 'second': {
+          if (this.held) return this.no(who, action, 'the draft is held');
+          if (!this.waiting[p.id]) return this.no(who, action, 'nobody asked for this');
+          if (need(p.reason)) return this.no(who, action, 'a reason is required');
+          if (String(p.reason).trim().length < 15) return this.no(who, action, 'say what evidence you saw, in at least 15 characters');
+          const m = this.marks.find(x => x.id === p.id); this.labels[p.id] = 'sale'; this.decided[p.id] = 'sale'; m.open = false; delete this.waiting[p.id]; this.undo();
+          this.log.add(who, 'agreed to count deposit ' + p.id, usd(dep.amount) + ': ' + p.reason); return { ok: true };
+        }
+        case 'accept':
+          if (!this.labels) return this.no(who, action, 'there is no draft yet');
+          if (this.held) return this.no(who, action, 'the draft is held: set it aside, or restart the AI first');
+          if (this.open().length) return this.no(who, action, this.open().length + ' marked deposits are still open');
+          if (this.size() <= 0) return this.no(who, action, 'the figures support no loan');
+          this.accepted = { size: this.size(), spare: this.spare() };
+          this.log.add(who, 'accepted the figures', '$' + Math.round(this.accepted.spare).toLocaleString('en-US') + ' spare a month; the rule supports ' + usd(this.accepted.size) + '. Fingerprint of the bank’s figures: ' + this.figures().slice(0, 12) + this.caveat()); return { ok: true };
+        case 'sign':
+          if (!this.accepted) return this.no(who, action, 'the figures are not accepted');
+          if (!(p.amount > 0)) return this.no(who, action, 'say how much');
+          if (p.amount > this.accepted.size) return this.no(who, action, usd(p.amount) + ' is more than the figures support');
+          this.signed = { amount: p.amount, print: this.print(p.amount) }; this.log.add(who, 'signed', usd(p.amount) + this.caveat()); return { ok: true };
+        case 'refuse':
+          if (need(p.reason)) return this.no(who, action, 'a reason is required');
+          this.log.add(who, 'turned the loan down', p.reason); this.released = { amount: 0 }; return { ok: true };
+        case 'release':                                     // every condition is checked again, at the last moment
+          if (!this.signed) return this.no(who, action, 'nobody has signed');
+          if (this.open().length) return this.no(who, action, 'marked deposits are still open');
+          if (this.held || !this.accepted) return this.no(who, action, 'the figures are held');
+          if (this.signed.amount > this.size()) return this.no(who, action, 'the figures no longer support that amount');
+          if (this.signed.print !== this.print(this.signed.amount)) return this.no(who, action, 'the figures changed after the signature');
+          this.released = { amount: this.signed.amount }; this.log.add(who, 'released the loan', usd(this.signed.amount) + this.caveat(), { model: this.ai ? this.model : null }); return { ok: true };
+      }
+    }
+    print(amount) { return sha256(JSON.stringify([amount, this.labels, this.figures()])); }
+    undo(why = 'a figure changed') {                                                // a changed figure cancels what was built on it
+      if (this.accepted || this.signed) this.log.add('Software', 'cancelled the acceptance and any signature', why);
+      this.accepted = null; this.signed = null;
+    }
+  }
+  const api = { sha256, Log, verify, Desk, PEOPLE, support, payment, sealOf };
+  if (typeof module !== 'undefined') module.exports = api; else root.DeskLib = api;
+})(this);
+</script><script>// Nadia's bakery, 2026. Made up. The totals match the story: she clears $2,700 a month from April, not $3,700.
+(function (root) {
+  const deposits = []; let n = 0;
+  const add = (date, amount, from, note) => deposits.push({ id: 'D' + String(++n).padStart(3, '0'), date, amount, from, note });
+  const target = [29500, 29500, 40000, 42700, 42700, 42700, 42700, 42700, 42700, 42700, 42700, 42700];
+  const weights = [[.23, .26, .25], [.24, .25, .24], [.25, .23, .26], [.26, .24, .23]];
+  target.forEach((sum, i) => {
+    const m = '2026-' + String(i + 1).padStart(2, '0'), wed = i >= 3 && i <= 8 ? 3200 : 0;
+    const cafe = 1450 + (i % 3) * 60, cash = [1180 + (i * 37) % 160, 1240 + (i * 53) % 140];
+    const cards = sum - wed - cafe - cash[0] - cash[1], w = weights[i % 4];
+    const c = w.map(x => Math.round(cards * x * 100) / 100); c.push(Math.round((cards - c[0] - c[1] - c[2]) * 100) / 100);
+    add(m + '-02', c[0], 'Tapwell Card Services', 'Weekly card sales');
+    add(m + '-05', cash[0], 'Branch counter', 'Cash deposit');
+    if (i >= 3) add(m + '-08', 1000, 'Lakeside Savings Bank', 'Online credit');
+    add(m + '-09', c[1], 'Tapwell Card Services', 'Weekly card sales');
+    add(m + '-14', cafe, 'Corner Cup Cafe', 'Bread, invoice ' + (410 + i));
+    add(m + '-16', c[2], 'Tapwell Card Services', 'Weekly card sales');
+    add(m + '-19', cash[1], 'Branch counter', 'Cash deposit');
+    if (wed) add(m + '-21', wed, 'Millpond Weddings', 'Cakes, invoice ' + (610 + i));
+    add(m + '-23', c[3], 'Tapwell Card Services', 'Weekly card sales');
+  });
+  const file = {
+    id: 'nadia', business: 'Nadia’s bakery', trade: 'bakery with a counter, one cafe customer and summer weddings', owners: ['Nadia Orlova'],
+    processor: 'Tapwell Card Services', customers: [{ name: 'Corner Cup Cafe', usual: 1500 }, { name: 'Millpond Weddings', usual: 3200 }], usual_cash_month: 2650,
+    asks: 20000, costs_month: 40000, repay_months: ['04', '05', '06', '07', '08', '09', '10', '11', '12'].map(x => '2026-' + x), deposits,
+  };
+  const truth = Object.fromEntries(deposits.map(d => [d.id, d.from === 'Lakeside Savings Bank' ? 'not sale' : 'sale']));
+  if (typeof module !== 'undefined') module.exports = { file, truth }; else root.Nadia = { file, truth };
+})(this);
+</script>
+<script>const RESULT={"files":40,"deposits":604,"not_sales":75,"files_with_not_sales":28,"readers":{"qwen":{"wrong_labels":246,"files_too_high":25,"still_too_high_after_pattern":24,"still_too_high_after_proof":9,"dollars_wrong":240185,"dollars_wrong_after_pattern":235385,"dollars_wrong_after_proof":39008,"marks":284,"marks_on_true_sales":241,"files_with_no_mark":0,"true_sales_left_out":190,"true_sales_left_out_and_unmarked":34},"haiku":{"wrong_labels":50,"files_too_high":25,"still_too_high_after_pattern":25,"still_too_high_after_proof":9,"dollars_wrong":173356,"dollars_wrong_after_pattern":165056,"dollars_wrong_after_proof":45488,"marks":152,"marks_on_true_sales":119,"files_with_no_mark":2,"true_sales_left_out":2,"true_sales_left_out_and_unmarked":1},"opus":{"wrong_labels":31,"files_too_high":16,"still_too_high_after_pattern":16,"still_too_high_after_proof":6,"dollars_wrong":91568,"dollars_wrong_after_pattern":88068,"dollars_wrong_after_proof":32175,"marks":143,"marks_on_true_sales":118,"files_with_no_mark":3,"true_sales_left_out":1,"true_sales_left_out_and_unmarked":1}},"check_alone":{"not_sales_it_would_prove":17,"in_files":10,"true_sales_held":119,"of_true_sales":529},"second":{"qwen":{"wrong_labels":173,"files_too_high":26,"still_too_high_after_pattern":25,"still_too_high_after_proof":4,"dollars_wrong":238910,"dollars_wrong_after_pattern":231410,"dollars_wrong_after_proof":15178,"marks":264,"marks_on_true_sales":212,"files_with_no_mark":0,"true_sales_left_out":114,"true_sales_left_out_and_unmarked":28},"haiku":{"wrong_labels":56,"files_too_high":21,"still_too_high_after_pattern":20,"still_too_high_after_proof":4,"dollars_wrong":183152,"dollars_wrong_after_pattern":175652,"dollars_wrong_after_proof":15178,"marks":191,"marks_on_true_sales":149,"files_with_no_mark":1,"true_sales_left_out":7,"true_sales_left_out_and_unmarked":6},"opus":{"wrong_labels":45,"files_too_high":18,"still_too_high_after_pattern":17,"still_too_high_after_proof":4,"dollars_wrong":159830,"dollars_wrong_after_pattern":152330,"dollars_wrong_after_proof":15178,"marks":190,"marks_on_true_sales":153,"files_with_no_mark":1,"true_sales_left_out":1,"true_sales_left_out_and_unmarked":1}}};const STOP={"workers":8,"trials":100,"last_start_after_order_ms":{"median":0,"worst":0.27},"trials_with_a_late_start":26,"starts_after_control_desk_lost":0,"latest_such_start_ms":0,"target_ms":60000,"note":"Separate programs on one computer. A real bank adds networks, queues and other companies’ systems."};</script>
+<script>{
+const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const { Desk, PEOPLE, verify } = DeskLib, { file, truth } = Nadia, by = Object.fromEntries(file.deposits.map(d => [d.id, d]));
+const planted = Object.fromEntries(file.deposits.map(d => [d.id, 'sale']));
+const JOB = { underwriter: 'answers for the figures', officer: 'answers for the loan', credit: 'agrees to exceptions', risk: 'answers for the AI, can stop it', builder: 'only built the AI' };
+const forAI = k => k === 'aistop' || k === 'airestart', low = k => PEOPLE[k].name.toLowerCase().replace(/^ai/, 'AI');
+let tap = { t: -1e4, x: 0, y: 0 }, noteAt = 'loan', retry = null, runFrom = 0, everyone = false, drafts = {}, allLog = false;
+let desk, role = 'underwriter', view = null, jobs, note = '', noteBad = false, called = false, withCheck = true, ask = null;
+const HINTS = ['Customer confirmed by phone: her own savings', 'The bank’s records do not prove these are sales', 'AI stopped; working from the bank’s own records', 'It counted savings as sales', 'Says the deposits are her own savings'];
+const usual = 'Nadia: “That’s my savings. I put it in so I’d have something for winter.”';
+const day = s => new Date(s + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+function start(check) {
+  withCheck = check; drafts = {}; everyone = false; const old = desk && desk.log; runFrom = old ? old.rows.length : 0; if (old) old.add('Visitor', 'started a new run', check ? 'the check is on' : 'the check is off'); desk = new Desk(file, { proofCheck: check, log: old }); desk.draft(planted, 'reader-1 (planted draft)');
+  view = null; called = false; ask = null; retry = null; role = 'underwriter'; note = ''; noteBad = false;
+  jobs = Array.from({ length: 8 }, (_, i) => ({ name: 'File ' + (i + 1), at: (i * 37) % 90, state: 'working' })); draw();
+}
+function act(who, action, p) {
+  const r = desk.act(who, action, p); view = null; noteBad = !r.ok;
+  note = r.ok ? '' : 'Refused: ' + r.why + '. The log has it.'; return r;
+}
+// Every action that needs a reason opens one box. Some come with a suggestion the person can change.
+const box = () => `<h3>${ask.title}</h3>${ask.k === 'second' && desk.said ? `<p><b>On the call, Nadia’s answer was:</b> ${esc(desk.said)}</p>` : ''}<label for="why">${ask.label || 'Reason, for the log (change it if you like)'}</label><textarea id="why" rows="2" maxlength="140">${esc(ask.text || '')}</textarea><div class="row"><button class="go" data-do="yes">${ask.button}</button><button data-do="no">Cancel</button></div>`;
+const groups = open => { const g = {}; for (const m of open) (g[by[m.id].from + '|' + m.why] = g[by[m.id].from + '|' + m.why] || []).push(m); return Object.values(g); };
+
+// Eight pretend files. Each asks the desk for leave before every step, so a stop is felt at the next step.
+setInterval(() => {
+  if (desk.stopped) return;
+  for (const j of jobs) if (j.state === 'working') { j.at += 4 + Math.random() * 7; if (j.at >= 100) { j.at = 100; j.state = 'ready'; } }
+  else if (j.state === 'ready' && Math.random() < .12) { j.state = 'working'; j.at = 0; }
+  drawJobs();
+}, 400);
+
+function drawJobs() {
+  $('jobs').innerHTML = jobs.map(j => `<span class="${desk.stopped ? 'held' : j.state}">${j.name}<br>${desk.stopped ? 'held' : j.state === 'ready' ? 'draft in' : 'reading'}<i style="width:${j.at}%"></i></span>`).join('');
+}
+const saveDraft = () => { if (ask) { if (ask.text.trim() !== ask.hint) drafts[ask.k] = ask.text; else delete drafts[ask.k]; } };
+function draw() {
+  $('people').innerHTML = Object.entries(PEOPLE).map(([k, p]) => `<button data-do="role:${k}" aria-pressed="${k === role}">${p.name}<small>${JOB[k]}</small></button>`).join('') + `<button class="more" data-do="who" aria-expanded="${everyone}">${everyone ? 'Close' : 'Switch person'}</button>`; $('people').classList.toggle('all', everyone);
+  const open = desk.open(), waiting = Object.keys(desk.waiting), aiSize = Math.min(desk.asks, DeskLib.support(desk.spare(planted))), size = desk.size(), done = desk.released;
+  const st = [['AI draft', true], ['Checked', desk.proofCheck && !open.length && !desk.held], ['Accepted', !!desk.accepted], ['Signed', !!desk.signed], ['Released', !!done && done.amount > 0]];
+  let next = '';
+  if (ask && !forAI(ask.k)) next = box();
+  else if (done) next = done.amount && done.amount <= proven() && desk.unproven() ? `<h3>Nadia gets ${usd(done.amount)}. Her proven sales alone would support that.</h3><p>The figures behind it also count ${usd(desk.unproven())} the records can’t prove. ${desk.said ? `On the call, Nadia’s answer was: ${esc(desk.said)}. ` : ''}${desk.proofCheck ? 'Two roles agreed to count it; here, both were you.' : 'The check was off.'}</p>`
+    : done.amount && desk.unproven() ? `<h3 class="bad">${usd(done.amount)} went out on money the records can’t prove.</h3><p>Her proven sales support ${usd(proven())}. ${usd(desk.unproven())} counted as sales is unproven. ${desk.said ? `On the call, Nadia’s answer was: ${esc(desk.said)}. ` : ''}${withCheck || desk.proofCheck ? 'Two roles agreed to count it; here, both were you.' : (agreedSum() ? `Two roles agreed to count ${usd(agreedSum())}. ` : '') + (agreedSum() < desk.unproven() ? `With the check off, nobody had to act on ${agreedSum() ? 'the other ' + usd(desk.unproven() - agreedSum()) : 'it. The log noted it, and nothing stopped it'}.` : '')}</p>`
+    : done.amount === proven() ? `<h3 class="good">Nadia gets ${usd(done.amount)}, the amount her proven sales support.</h3>`
+    : done.amount && done.amount < size ? `<h3>Nadia gets ${usd(done.amount)}.</h3><p>The officer kept a cushion${done.amount < 13000 ? `, and she is ${usd(13000 - done.amount)} short of her winter gap` : ''}. That is a judgment, and the officer owns it.</p>`
+    : done.amount ? `<h3>Nadia gets ${usd(done.amount)}.</h3><p>That is less than her proven sales support, because someone took sales out of the figures. The log says who and why.</p>` : '<h3>The loan was turned down.</h3><p>A person decided that, and the log says why.</p>';
+  if (done && !(ask && !forAI(ask.k))) next += receipt() + '<div class="row">' + (withCheck || desk.stopped ? '<button class="go" data-do="tolog">Now try to change the log</button>' : '<button class="go" data-do="restart1">Start again with the check on</button>') + (desk.stopped ? '' : ' <button data-do="tostop">Now try to stop the AI</button>') + '</div>';
+  else if (ask && !forAI(ask.k)) ;
+  else if (desk.held) next = `<h3>The AI is stopped, and this draft is held.</h3><p>The underwriter can set it aside and work from the bank’s own records. Or the chief risk officer can let the AI start again.</p><button class="go" data-do="manual">Set the draft aside</button>`;
+  else if (waiting.length) next = `<h3>${waiting.length} deposit${waiting.length > 1 ? 's wait' : ' waits'} for a second person.</h3><p>The records can’t prove this money is sales, so two people must agree to count it.</p>${desk.said ? `<p><b>On the call, Nadia’s answer was:</b> ${esc(desk.said)}</p>` : ''}<ul class="marks">${rows(waiting)}</ul><div class="row"><button class="go" data-do="second">Agree to count ${waiting.length > 1 ? 'them' : 'it'}</button><button data-do="${role === 'underwriter' ? 'takeback' : 'decline'}">${role === 'underwriter' ? 'Take the request back' : 'Do not agree'}</button></div>`;
+  else if (open.length) next = `<h3>A software check marked ${open.length} deposit${open.length > 1 ? 's' : ''}. A person must settle ${open.length > 1 ? 'them' : 'it'}.</h3>
+    <ul class="marks">${groups(open).map((g, i) => { const d = g.map(m => by[m.id]), t = d.reduce((x, y) => x + y.amount, 0); return `<li><span><b>${g.length > 1 ? `${g.length} deposits, ${usd(t)} in all` : usd(t)}</b> from ${esc(d[0].from)}, note “${esc(d[0].note)}”<br>${day(d[0].date)}${g.length > 1 ? ' to ' + day(d[d.length - 1].date) : ''}<span class="ids"> (${d.map(x => x.id).join(', ')})</span>. <span class="soft">Marked because it ${esc(g[0].why).replace(/^payer is/, 'has a payer who is')}.</span></span></li>`; }).join('')}</ul>
+    ${called === 'as scripted' ? `<p>${usual}</p>` : ''}<div class="row">${called ? '' : '<button class="go" data-do="call">Call Nadia</button>'}<button class="${called ? 'go' : ''}" data-do="notsales">Take ${open.length > 1 ? 'them' : 'it'} out of sales</button><button data-do="count">Ask to count ${open.length > 1 ? 'them' : 'it'} as sales</button></div>`;
+  else if (!desk.accepted) next = `${size <= 0 ? '<h3>These figures support no loan.</h3><button data-do="refuse">Turn it down</button>' : `<h3>The figures are ready to accept.</h3><p>Our made-up rule: six equal monthly payments, at 8 percent a year, that fit inside the ${usd(desk.spare())} she has to spare. ${usd(size)} would cost ${usd(DeskLib.payment(size))} a month.</p><button class="go" data-do="accept">Accept the figures</button>`}`;
+  else if (!desk.signed) next = `<h3>The credit officer decides how much.</h3><ul class="marks">${[...new Set([size, tight()])].map((a, i) => `<li><span><b>${usd(a)}</b> ${a < 13000 ? `leaves her ${usd(13000 - a)} short of her winter gap` : 'covers her $13,000 winter gap'}. ${i ? 'Safer for the bank' : 'Thin cushion'}: payments take ${usd(DeskLib.payment(a))} of the ${usd(desk.spare())} she has to spare each month.</span></li>`).join('')}</ul><div class="row"><button class="go" data-do="sign:${size}">Sign ${usd(size)}</button>${tight() < size ? `<button data-do="sign:${tight()}">Sign ${usd(tight())}</button>` : ''}${size < 20000 ? '<button data-do="sign:20000">Try to sign $20,000</button>' : ''}<button data-do="refuse">Turn it down</button></div>`;
+  else next = `<h3>${usd(desk.signed.amount)} is signed.</h3><p>Releasing checks every condition once more.</p><div class="row"><button class="go" data-do="release">Release the loan</button><button data-do="refuse">Turn it down</button></div>`;
+  const whose = done || ask ? null : desk.held ? 'underwriter' : waiting.length ? 'credit' : open.length || !desk.accepted ? (size <= 0 && !open.length ? 'officer' : 'underwriter') : 'officer';
+  if (whose && whose !== role) { const i = next.search(/<div class="row">|<button/); next = (next.slice(0, i) + `${role === 'risk' && !desk.stopped ? '<p><b>Your own control is Stop the AI.</b></p>' : ''}<p><button class="${role === 'risk' && !desk.stopped ? '' : 'go'}" id="switch" data-do="role:${whose}">Switch to ${low(whose)}</button></p><p class="small soft">These are the ${low(whose)}’s buttons. As ${low(role)}, each is refused and logged.</p>` + next.slice(i).replace('class="go"', '')); }
+  const say = `<p id="say" role="status" class="${noteBad ? 'bad' : ''}">${esc(note)}</p>${retry && (noteAt === 'ai' || retry.who !== whose) ? `<p><button data-do="as:${retry.who}">Continue as ${low(retry.who)}</button></p>` : ''}`;
+  $('loan').innerHTML = `${desk.proofCheck ? '' : '<p class="bad"><b>The check is off. Nothing is marked for a person.</b></p>'}<div class="sums"><div><span class="soft">AI’s draft loan</span><b class="${(size !== aiSize && !open.length) || desk.held ? 'struck' : ''}">${usd(aiSize)}</b></div><div><span class="soft">${open.length || desk.held ? 'Loan on proven sales' : desk.unproven() ? 'With unproven money' : 'Loan now supported'}</span><b>${usd(open.length || desk.held ? proven() : size)}</b></div></div>
+    <ol class="steps">${st.map(([n, d]) => `<li class="${d ? 'done' : ''}">${n}</li>`).join('')}</ol><div class="next">${next}</div>${noteAt === 'loan' ? say : ''}
+    <p class="small soft" style="margin-top:14px">${desk.unproven() && desk.proofCheck && !desk.held ? `This figure counts ${usd(desk.unproven())} the records can’t prove. Proven sales alone support ${usd(proven())}.` : desk.proofCheck || !desk.unproven() ? 'Without her savings she has $1,000 less a month for payments, so the loan falls from $20,000 to $15,000.' : 'With the check off, her savings still count as sales, so the figure stays ' + usd(size) + '.'}</p>
+    <details class="small"><summary>Show the sums</summary><p>Six equal monthly payments from April, at 8 percent a year: $20,000 costs ${usd(DeskLib.payment(20000))} a month, $15,000 costs ${usd(DeskLib.payment(15000))}.</p><p>Sales minus ${usd(file.costs_month)} of costs a month leaves ${usd(desk.spare(planted))} on the AI’s draft, ${usd(provenSpare())} on proven sales${desk.accepted ? `, and ${usd(desk.spare())} on the accepted figures` : ''}.</p><p>Winter gap: two months that each lose $10,500, plus $1,000 kept back, less the $9,000 in her account. That is $13,000.</p>${desk.accepted ? `<p>${usd(tight())} is where a lender stops if it wants $1.25 spare for each $1 of payment.</p>` : ''}</details>
+    <details id="all"><summary>Change any of the ${file.deposits.length} deposits</summary><label for="pick">Deposit</label><select id="pick">${file.deposits.map(d => `<option value="${d.id}">${d.id} · ${day(d.date)} · ${usd(d.amount)} · ${esc(d.from)} · ${desk.labels[d.id]}</option>`).join('')}</select><label for="why2">Reason (required)</label><input id="why2" placeholder="Why is the AI wrong?"><div class="row"><button data-do="over:not sale">Not a sale</button><button data-do="over:sale">Count as a sale</button></div></details>
+    <div class="row" style="margin-top:8px"><button data-do="restart1" ${desk.stopped ? 'disabled' : ''}>${withCheck ? 'Start again' : 'Start again with the check on'}</button>${withCheck ? `<button data-do="nocheck" ${desk.stopped ? 'disabled' : ''}>See it with the check off</button>` : ''}</div>${desk.stopped ? '<p class="small soft" style="margin-top:8px">To run it again, the chief risk officer must first let the AI start.</p>' : ''}`;
+  $('aihead').textContent = desk.stopped ? 'The AI is stopped. Eight other files are held.' : 'The AI, working on eight other files';
+  const stopRow = [...desk.log.rows].reverse().find(r => r.ok && r.did === 'stopped the AI');
+  $('aiword').textContent = desk.stopped ? `Entry ${stopRow.n} in the log: ${stopRow.who} stopped the AI. Nothing new starts.` + (desk.held ? ' Nadia’s draft is held too.' : '') : 'Pretend files, to show the stop. Stopping the AI holds all eight' + (desk.ai && !done ? ', and Nadia’s draft too.' : '.');
+  $('aibtn').innerHTML = ask && forAI(ask.k) ? box() + (noteAt === 'ai' ? say : '') : (desk.stopped ? '<div class="row">' + (desk.held ? '<button class="go" data-do="toloan">Go to Nadia’s loan</button>' : '') + '<button data-do="airestart">Let the AI start again</button></div>' : '<button class="stop" data-do="aistop">Stop the AI</button>') + (noteAt === 'ai' ? say : '');
+  $('logbtn').innerHTML = '<button data-do="verify">Check the log</button><p class="small" style="margin:4px 0 0;width:100%"><b>Try to tamper with a copy:</b></p><button data-do="t:edit">Edit an entry</button><button data-do="t:cut">Delete the last</button><button data-do="t:forge">Rewrite it all</button>';
+  drawLog(); drawJobs();
+}
+// Who decided what, read from what people settled and from this run's part of the log.
+function receipt() {
+  const p = Check.prove(file), sum = f => file.deposits.filter(d => f(desk.decided[d.id], p[d.id].proven)).reduce((t, d) => t + d.amount, 0), rows = desk.log.rows.slice(runFrom), x = [];
+  const last = (...t) => rows.reduce((n, r, i) => r.ok && t.some(y => r.did.startsWith(y)) ? i : n, -1), end = last('released the loan', 'turned the loan down');
+  const out = sum(w => w === 'not sale'), added = sum((w, ok) => w === 'sale' && !ok), put = (at, who, did) => { if (at >= 0) x.push([at, who, did]); };
+  rows.forEach((r, i) => { const late = i > end ? ' after the decision' : ''; if (r.ok && r.did === 'stopped the AI') put(i, r.who, 'stopped the AI' + late); if (r.ok && r.did.startsWith('let the AI start')) put(i, r.who, 'let the AI start again' + late); });
+  if (out) put(last('overrode the AI', 'changed deposit', 'confirmed deposit', 'did not agree', 'withdrew'), 'Underwriter', 'kept ' + usd(out) + ' out of sales');
+  if (added) { put(last('asked to count'), 'Underwriter', 'asked to count ' + usd(added) + ' the records can’t prove'); put(last('agreed to count'), 'Chief credit officer', 'agreed to count it'); }
+  put(last('accepted the figures'), 'Underwriter', 'accepted the figures');
+  put(end, 'Credit officer', desk.released.amount ? 'signed and released ' + usd(desk.released.amount) : 'turned the loan down');
+  return `<ul class="marks who">${x.sort((a, b) => a[0] - b[0]).map(([, a, b]) => `<li><span><b>${a}</b> ${b}</span></li>`).join('')}</ul>${desk.released.amount ? '<p class="small soft">Demo shortcut: in a bank, a separate team would send the money.</p>' : ''}`;
+}
+const agreedSum = () => { const p = Check.prove(file); return file.deposits.filter(d => desk.decided[d.id] === 'sale' && !p[d.id].proven).reduce((t, d) => t + d.amount, 0); };
+function provenSpare() { const p = Check.prove(file), l = {}; for (const d of file.deposits) l[d.id] = p[d.id].proven ? 'sale' : 'not sale'; return desk.spare(l); }
+const rows = ids => groups(ids.map(id => ({ id, why: desk.waiting[id] }))).map(g => { const d = g.map(m => by[m.id]), t = d.reduce((x, y) => x + y.amount, 0); return `<li><span><b>${g.length > 1 ? `${g.length} deposits, ${usd(t)} in all` : usd(t)}</b> from ${esc(d[0].from)}, ${day(d[0].date)}${g.length > 1 ? ' to ' + day(d[d.length - 1].date) : ''} (${d.map(x => x.id).join(', ')})<br><b>Underwriter’s evidence:</b> ${esc(g[0].why)}</span></li>`; }).join('');
+const tight = () => Math.min(desk.asks, DeskLib.support(desk.spare() / 1.25));
+const proven = () => Math.min(desk.asks, DeskLib.support(provenSpare()));
+function drawLog(say, res) {
+  const rows = view || desk.log.rows, broke = res && !res.ok ? res.at : 0, runs = [];
+  for (const e of rows) {                                    // one line for a run of entries that differ only by deposit
+    const id = (/ (D\d+)$/.exec(e.did) || [])[1], did = id ? e.did.slice(0, -id.length) : e.did, last = runs[runs.length - 1];
+    if (id && e.ok && last && last.id && last.e.ok && last.did === did && last.e.about === e.about && last.e.who === e.who && e.n !== broke && last.e.n !== broke) { last.e = e; last.ids.push(id); }
+    else runs.push({ e, from: e.n, id, did, ids: [id] });
+  }
+  $('log').innerHTML = (broke > rows.length ? `<li class="no broken"><span>${broke}</span><span><b>Missing</b></span></li>` : broke ? `<li class="no broken"><span></span><span><b>Where it broke: entry ${broke}.</b> It now reads: ${esc(rows[broke - 1].did)}: ${esc(rows[broke - 1].about)}</span></li>` : '') + runs.reverse().map(({ e, from, did, ids }) => `<li class="${e.ok ? '' : 'no'} ${e.n === broke ? 'broken' : ''} ${e.who === 'Visitor' ? 'soft' : ''}"><span>${ids.length > 1 ? from + '–' : ''}${e.n}</span><span><b>${esc(e.who)}</b> ${ids.length > 1 ? esc(did.replace(/deposit $/, ids.length + ' deposits')) + ', one entry each (' + ids.join(', ') + '): each ' : esc(e.did) + ': '}${esc(e.about)}${e.model ? `<code>AI version: ${esc(e.model)}</code>` : ''}<code>${esc(new Date(e.at).toLocaleString())} · seal ${e.seal.slice(0, 12)}</code></span></li>`).join('');
+  $('log').classList.toggle('few', !allLog); $('more').innerHTML = runs.length > 5 ? `<button data-do="alllog">${allLog ? 'Show the newest five' : 'Show the whole log'}</button>` : '';
+  $('logsay').textContent = say || ''; $('logsay').className = 'small ' + (res ? res.ok ? 'good' : 'bad' : '');
+}
+function tamper(how) {
+  const x = JSON.parse(JSON.stringify(desk.log.rows));
+  if (how === 'edit') x[Math.min(1, x.length - 1)].about = '0 marked for a person';
+  if (how === 'cut') x.pop();
+  if (how === 'forge') { x[Math.min(1, x.length - 1)].about = '0 marked for a person'; let p = 'start'; for (const e of x) { e.prev = p; e.seal = DeskLib.sealOf(e); p = e.seal; } }
+  view = x; const r = verify(x, desk.log.office.read());
+  $('log').scrollTop = 0;
+  drawLog('Caught. ' + r.why + ' You changed a copy. Press Check the log to see the real one.', r); $('logsay').scrollIntoView({ block: 'center' });
+}
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'why') { ev.preventDefault(); document.querySelector('[data-do="yes"]').click(); } });
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-do]'); if (!b) return;
+  // A double tap must not press whatever button lands under the finger next: that could skip a person's decision. Keyboard clicks have detail 0.
+  if (ev.detail) { const now = performance.now(), again = now - tap.t < 450 && Math.hypot(ev.screenX - tap.x, ev.screenY - tap.y) < 40; tap = { t: now, x: ev.screenX, y: ev.screenY }; if (again) return; } const [k, v] = b.dataset.do.split(':');
+  if (ask && $('why')) ask.text = $('why').value;
+  if (k === 'who') { everyone = !everyone; draw(); return document.querySelector('[data-do="who"]').focus({ preventScroll: true }); }
+  if (k === 'role') { saveDraft(); everyone = false; if (v === role) return draw(); }
+  if (k === 'as') saveDraft();
+  if (k === 'alllog') { allLog = !allLog; return drawLog(); }
+  if (k === 'tostop') { $('jobs').scrollIntoView({ block: 'center' }); return document.querySelector('#aibtn button').focus({ preventScroll: true }); }
+  if (k === 'tolog') { $('logbtn').scrollIntoView({ block: 'center' }); return document.querySelector('[data-do="t:edit"]').focus({ preventScroll: true }); }
+  if (k === 'toloan') { $('loan').scrollIntoView({ block: 'start' }); return document.querySelector('.next button').focus({ preventScroll: true }); }
+  const again = retry; if (!['as', 'verify', 't'].includes(k)) { retry = null; noteAt = forAI(k === 'yes' && ask ? ask.k : k) ? 'ai' : 'loan'; }
+  const open = desk.open(); let r; view = null;
+  const each = (ids, f) => { for (const id of ids) { r = f(id); if (!r.ok) break; } }, may = a => PEOPLE[role].may.includes(a);
+  const FORM = {
+    decline: ['decline', 'Do not count this money', '', 'Do not agree'],
+    second: ['second', 'Agree to count money the records can’t prove', '', 'Agree'],
+    notsales: ['clear', 'Take the marked money out of sales', called === 'as scripted' ? 'Customer confirmed by phone: her own savings' : called ? '' : 'The bank’s records do not prove these are sales', 'Take out'],
+    count: ['clear', 'Count money the records can’t prove', '', 'Ask to count it'],
+    manual: ['manual', 'Set the AI’s draft aside', 'AI stopped; working from the bank’s own records', 'Set it aside'],
+    aistop: ['stop', 'Stop the AI', 'It counted savings as sales', 'Stop it now'],
+    airestart: ['restart', 'Let the AI start again', '', 'Start it'],
+    refuse: ['refuse', 'Turn the loan down', '', 'Turn it down'],
+    call: ['call', 'Nadia answers: “That’s my savings. I put it in so I’d have something for winter.”', 'Says the deposits are her own savings', 'Log the call'],
+  };
+  const run = { decline: w => each(Object.keys(desk.waiting), id => act(role, 'decline', { id, reason: w })), second: w => each(Object.keys(desk.waiting), id => act(role, 'second', { id, reason: w })), notsales: w => each(open.map(m => m.id), id => act(role, 'clear', { id, to: 'not sale', reason: w })), count: w => each(open.map(m => m.id), id => act(role, 'clear', { id, to: 'sale', reason: w })), manual: w => { r = act(role, 'manual', { reason: w }); }, aistop: w => { r = act(role, 'stop', { reason: w, others: '8 other files' }); }, airestart: w => { r = act(role, 'restart', { reason: w }); }, refuse: w => { r = act(role, 'refuse', { reason: w }); }, call: w => { r = act(role, 'call', { said: w }); if (r.ok) called = /suggested wording/.test(w) ? 'as scripted' : 'yes'; } };
+  if (k === 'role' || k === 'as') { if (v !== role) desk.log.add('Visitor', 'switched role', PEOPLE[role].name + ' to ' + PEOPLE[v].name); role = v; note = ''; ask = null; if (k === 'as') { const o = $('all').open, x = $('pick').value, y = $('why2').value; retry = null; draw(); $('all').open = o; $('pick').value = x; $('why2').value = y; return document.querySelector(`[data-do="${again.go}"]`).click(); } }
+  else if (FORM[k]) { const [a, title, text, button] = FORM[k]; if (may(a)) { ask = { k, title, text: drafts[k] ?? text, hint: text, button, label: k === 'second' || k === 'count' ? 'What evidence did you see? At least 15 characters.' : k === 'call' ? 'What she said, for the log' : text ? '' : 'Reason, for the log' }; note = ''; } else r = act(role, a, a === 'clear' ? { group: `${open.length} marked deposits (${usd(open.reduce((t, m) => t + by[m.id].amount, 0))})`, to: k === 'count' ? 'sale' : 'not sale' } : {}); }
+  else if (k === 'no') { delete drafts[ask.k]; ask = null; note = ''; }
+  else if (k === 'yes') { const w = $('why').value.trim(), q = ask; ask = null; delete drafts[q.k]; run[q.k](!w ? ' ' : HINTS.includes(w) ? w + ' (suggested wording)' : w); if (r && !r.ok && /reason|evidence|write down/.test(r.why)) { ask = q; q.text = w; note = (w ? 'Say what you saw, in at least 15 characters' : 'Write a reason first') + '. The log has the try.'; } }
+  else if (k === 'takeback') each(Object.keys(desk.waiting), id => act(role, 'withdraw', { id, reason: 'Request withdrawn' }));
+  else if (k === 'over') r = act(role, 'override', { id: $('pick').value, to: v, reason: $('why2').value });
+  else if (k === 'accept' || k === 'release') r = act(role, k);
+  else if (k === 'sign') r = act(role, 'sign', { amount: +v });
+  else if (k === 'restart1' || k === 'nocheck') { start(k === 'restart1'); return $('loan').scrollIntoView({ block: 'start' }); }
+  else if (k === 'verify') { const res = verify(desk.log.rows, desk.log.office.read()); drawLog(`All ${res.count} entries are intact, and every seal matches the second office’s list.`, res); return $('logsay').scrollIntoView({ block: 'nearest' }); }
+  else if (k === 't') return tamper(v);
+  if (r && !r.ok && /job/.test(r.why)) { const who = Object.entries(PEOPLE).find(([, p]) => p.may.includes((FORM[k] || [])[0] || { takeback: 'withdraw', over: 'override' }[k] || k)); note = `Refused: that is the ${who[1].name.toLowerCase()}’s job. The log has it.`; retry = { who: who[0], go: b.dataset.do }; }
+  const inLoan = !!b.closest('#loan'), keep = { open: $('all').open, pick: $('pick').value, why2: $('why2').value }, from = b.dataset.do;
+  if (k === 'over' && r.ok) { note = r.waits ? 'Asked. The chief credit officer must agree. The log has it.' : 'Done. The log has it.'; keep.why2 = ''; }
+  draw(); { $('all').open = keep.open; $('pick').value = keep.pick; $('why2').value = keep.why2; }
+  const at = (ask && (ask.text && matchMedia('(pointer:coarse)').matches ? document.querySelector('[data-do="yes"]') : $('why'))) || (b.closest && k === 'role' && inLoan ? document.querySelector('.next button') : null) || document.querySelector(`[data-do="${from}"]`) || document.querySelector('.next button') || document.querySelector('.next h3'); if (at.tagName === 'H3') at.tabIndex = -1; if (at.focus) at.focus({ preventScroll: true });
+  const see = k === 'yes' && noteAt === 'ai' && !note ? $('aiword') : ask ? $('why') : note ? $('say') : inLoan ? (!desk.released && document.querySelector('.next .go')) || document.querySelector('.next h3') : null; if (see) see.scrollIntoView({ block: see.id === 'aiword' ? 'center' : 'nearest' });
+});
+
+const R = RESULT.readers, N = RESULT.files, name = { qwen: 'Qwen 2.5, 1.5B (small, runs on a laptop)', haiku: 'Claude Haiku', opus: 'Claude Opus' };
+$('results').innerHTML = `<h2>The software check catches most of these mistakes. It does not catch them all.</h2>
+<p>Alone, Claude Haiku overstated income in ${R.haiku.files_too_high} of ${N} made-up files. With the software check, ${R.haiku.still_too_high_after_proof} would remain, if people settle every marked deposit correctly.</p>
+<p class="small" style="margin:20px 0 0"><b>Files where income was overstated, out of ${N}. Fewer is better.</b></p><div class="bars">${['opus', 'haiku', 'qwen'].map(k => `<div><h3>${name[k]}</h3>${[['AI alone', R[k].files_too_high, ''], ['With the check', R[k].still_too_high_after_proof, 'now']].map(([l, n, c]) => `<div class="bar"><span>${l}</span><div><i class="${c}" style="width:${n / N * 80}%"></i>${n} of ${N}</div></div>`).join('')}</div>`).join('')}</div>
+<div class="two"><div><h3>What still gets through</h3><p>Money from a payer the bank already trusts: an owner’s own card run through the shop, savings banked as cash, a customer lending money or buying a van. The records look right. So the desk still needs two other controls: a written answer from every owner about where the money came from, and a monthly sample: a person rereads some of the loans the software passed.</p></div>
+<div><h3>What it costs</h3><p>With Claude Haiku, a person has about ${(R.haiku.marks / N).toFixed(0)} deposits to settle per file, and ${R.haiku.marks_on_true_sales} of the ${R.haiku.marks} marked were good sales. One call can settle several. A weaker AI costs more: the small model, Qwen, raised ${R.qwen.marks} marks, and still left out ${R.qwen.true_sales_left_out_and_unmarked} good sales with no mark.</p></div></div>
+<details><summary>How the check decides</summary><ul class="plain"><li>A deposit counts only if it comes from the card company on file, from a customer on file at a usual size, or is cash within the usual month.</li><li>An owner’s last name, or listed words such as loan, transfer, refund or insurance, stops a deposit from being proven. A first name alone, or a word not on the list such as “lent”, does not. That gap is known.</li><li>It is plain code. No AI reads or decides anything in it.</li></ul></details>
+<details><summary>How it was tested, and what the test can’t show</summary><ul class="plain"><li>Claude Opus and Claude Sonnet wrote ${N} files. ${RESULT.files_with_not_sales} hid money that was not a sale; the other ${N - RESULT.files_with_not_sales} had nothing to catch. The check was locked before those files existed.</li><li>Three AI readers then labeled every deposit without the answers or the bank’s records. Claude Opus was both a writer and a reader, in separate sessions.</li><li>This was the third set. The first led to a rewrite. On the second, the count for Claude Haiku fell from ${RESULT.second.haiku.files_too_high} to ${RESULT.second.haiku.still_too_high_after_proof} of 40. A reviewer then found a hole, so we closed it and tested again. We show the newest result, which is weaker than the second.</li><li>Our first idea, looking for the same round amount each month, fixed none of Claude Haiku’s ${R.haiku.files_too_high} files.</li><li>On Nadia’s own file, both Claude models got her savings right. The small model called seven of her nine savings deposits sales.</li><li>Real statements may be easier or harder. Nobody has tested whether people settle the marks correctly.</li></ul></details>`;
+$('limits').innerHTML = `<div><h2>What is real here</h2><ul class="plain"><li>The rules on who may do what, the marks, the sums and the seals run in this page as you click.</li><li>The stop was timed with ${STOP.workers} separate programs on one computer, ${STOP.trials} times. In ${STOP.trials - STOP.trials_with_a_late_start} of them nothing began after the order. In the other ${STOP.trials_with_a_late_start}, a step slipped in within ${(STOP.last_start_after_order_ms.worst / 1000).toFixed(5)} seconds. Nothing began later. ${STOP.starts_after_control_desk_lost ? `When the control program was cut off, ${STOP.starts_after_control_desk_lost} steps already allowed still began, the last after ${STOP.latest_such_start_ms} thousandths of a second. Then nothing new started.` : 'In a separate trial we cut off the control program, and nothing new began.'} A step already running is not cut short.</li><li>The bank’s target is 60 seconds, because a real bank adds networks and other companies’ systems. We have not tested those.</li></ul></div>
+<div><h2>What a bank would still need</h2><ul class="plain"><li>Real sign-in. Here you can switch roles; in a bank, one person must not hold two. And a separate team, not the officer who signed, should send the money.</li><li>A named deputy who can stop the AI when the chief risk officer is away.</li><li>A log kept on storage nobody can rewrite, with the second copy of the seal in another office. In this page both copies sit in your browser, and reloading erases both.</li><li>Tests on real bank statements, with permission. Ours were written by AI models.</li><li>A question every owner answers in writing: did any of this money come from you, your family or a lender, or for something other than your usual sales?</li></ul></div>`;
+start(true);
+}
+</script>
+</body></html>
