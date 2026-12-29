@@ -1216,6 +1216,11 @@ def main() -> None:
         if prev.exists():
             # The first AetherBank page (28 Dec) stays reachable at its own address.
             (OUT / "aetherbank-1228.html").write_text(prev.read_text(encoding="utf-8"), encoding="utf-8")
+        for src, name in (("bank_page_1229.html", "aetherbank-1229.html"), ("override_page.html", "override.html")):
+            f = ROOT / "catalog" / src
+            if f.exists():
+                # 29 Dec front page kept at its own address; the loan desk the front page embeds.
+                (OUT / name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
     else:
         (OUT / "index.html").write_text(front_html(), encoding="utf-8")
     (OUT / "catalog.html").write_text(catalog_html(), encoding="utf-8")
