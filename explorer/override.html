@@ -30,7 +30,7 @@ textarea{padding:9px 12px;line-height:1.35;resize:vertical}button.link{min-heigh
 details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}td.r{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}
 footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:40px;font-size:14px;color:var(--soft)}
 @media(max-width:820px){.desk,.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){#more{display:block}.log{max-height:none}.log.few li:nth-child(n+6){display:none}.people{grid-template-columns:1fr 1fr}.people:not(.all) [aria-pressed=false]{display:none}.people .more{display:block;color:var(--accent)}.jobs{grid-template-columns:repeat(3,minmax(0,1fr))}.bar{grid-template-columns:104px minmax(0,1fr)}.card{padding:16px}.steps li{font-size:12px}.ids{display:none}header{padding-top:24px;padding-bottom:16px}.people button{padding:5px 4px;font-size:15px}.sums,.steps{margin-bottom:12px}.sums span{font-size:15px}.next{padding-top:12px}}
+@media(max-width:560px){#more{display:block}.log{max-height:none}.log.few li:nth-child(n+6){display:none}.people{grid-template-columns:1fr 1fr}.people:not(.all) [aria-pressed=false]{display:none}.people .more{display:block;color:var(--accent)}.jobs{grid-template-columns:repeat(3,minmax(0,1fr))}.bar{grid-template-columns:104px minmax(0,1fr)}.card{padding:16px}.steps li{font-size:12px}.ids{display:none}header{padding-top:20px;padding-bottom:6px}.people button{padding:5px 4px;font-size:15px}.sums,.steps{margin-bottom:12px}.sums span{font-size:14px;letter-spacing:-.01em}.next{padding-top:12px}}
 </style></head><body>
 <header>
 <h1>The AI got Nadia’s loan wrong. Fix it.</h1>
@@ -39,7 +39,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:40px;fon
 </header>
 <main>
 <section aria-label="Loan desk">
-<p class="small" style="margin:0 0 6px;max-width:none"><b>Who answers when the AI is wrong.</b> The underwriter must correct this draft. The chief risk officer answers for the AI that wrote it, and can <button class="link" data-do="tostop">stop it</button>.</p>
+<p class="small" style="margin:0 0 6px;max-width:none"><b>Who answers when the AI is wrong.</b> The chief credit officer answers for AI in lending. The chief risk officer can <button class="link" data-do="tostop">stop it</button>.</p>
 <div class="people" id="people" role="group" aria-label="Who answers when the AI is wrong. Pick a person to act as them."></div>
 <div class="desk">
 <div class="card" id="loan"></div>
@@ -386,7 +386,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:40px;fon
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), usd = n => '$' + Math.round(n).toLocaleString('en-US');
 const { Desk, PEOPLE, verify } = DeskLib, { file, truth } = Nadia, by = Object.fromEntries(file.deposits.map(d => [d.id, d]));
 const planted = Object.fromEntries(file.deposits.map(d => [d.id, 'sale']));
-const JOB = { underwriter: 'answers for the figures', officer: 'answers for the loan', credit: 'agrees to exceptions', risk: 'answers for the AI, can stop it', builder: 'only built the AI' };
+const JOB = { underwriter: 'answers for the figures', officer: 'answers for the loan', credit: 'answers for AI in lending', risk: 'can stop the AI', builder: 'only built the AI' };
 const forAI = k => k === 'aistop' || k === 'airestart', low = k => PEOPLE[k].name.toLowerCase().replace(/^ai/, 'AI');
 let tap = { t: -1e4, x: 0, y: 0 }, noteAt = 'loan', retry = null, runFrom = 0, everyone = false, drafts = {}, allLog = false;
 let desk, role = 'underwriter', view = null, jobs, note = '', noteBad = false, called = false, withCheck = true, ask = null;
@@ -429,7 +429,7 @@ function draw() {
     : done.amount && desk.unproven() ? `<h3 class="bad">${usd(done.amount)} went out on money the records can’t prove.</h3><p>Her proven sales support ${usd(proven())}. ${usd(desk.unproven())} counted as sales is unproven. ${desk.said ? `On the call, Nadia’s answer was: ${esc(desk.said)}. ` : ''}${withCheck || desk.proofCheck ? 'Two roles agreed to count it; here, both were you.' : (agreedSum() ? `Two roles agreed to count ${usd(agreedSum())}. ` : '') + (agreedSum() < desk.unproven() ? `With the check off, nobody had to act on ${agreedSum() ? 'the other ' + usd(desk.unproven() - agreedSum()) : 'it. The log noted it, and nothing stopped it'}.` : '')}</p>`
     : done.amount === proven() ? `<h3 class="good">Nadia gets ${usd(done.amount)}, the amount her proven sales support.</h3>`
     : done.amount && done.amount < size ? `<h3>Nadia gets ${usd(done.amount)}.</h3><p>The officer kept a cushion${done.amount < 13000 ? `, and she is ${usd(13000 - done.amount)} short of her winter gap` : ''}. That is a judgment, and the officer owns it.</p>`
-    : done.amount ? `<h3>Nadia gets ${usd(done.amount)}.</h3><p>That is less than her proven sales support, because someone took sales out of the figures. The log says who and why.</p>` : '<h3>The loan was turned down.</h3><p>A person decided that, and the log says why.</p>';
+    : done.amount ? `<h3>Nadia gets ${usd(done.amount)}.</h3><p>That is less than her proven sales support, because someone took sales out of the figures. The log says who and why.</p>` : '<h3>The loan was turned down.</h3><p>A person decided that, and the log says why. A real bank must also tell Nadia, within 30 days of her complete application, and give its reasons or say how to get them (12 CFR 1002.9).</p>';
   if (done && !(ask && !forAI(ask.k))) next += receipt() + '<div class="row">' + (withCheck || desk.stopped ? '<button class="go" data-do="tolog">Now try to change the log</button>' : '<button class="go" data-do="restart1">Start again with the check on</button>') + (desk.stopped ? '' : ' <button data-do="tostop">Now try to stop the AI</button>') + '</div>';
   else if (ask && !forAI(ask.k)) ;
   else if (desk.held) next = `<h3>The AI is stopped, and this draft is held.</h3><p>The underwriter can set it aside and work from the bank’s own records. Or the chief risk officer can let the AI start again.</p><button class="go" data-do="manual">Set the draft aside</button>`;
@@ -466,7 +466,7 @@ function receipt() {
   if (added) { put(last('asked to count'), 'Underwriter', 'asked to count ' + usd(added) + ' the records can’t prove'); put(last('agreed to count'), 'Chief credit officer', 'agreed to count it'); }
   put(last('accepted the figures'), 'Underwriter', 'accepted the figures');
   put(end, 'Credit officer', desk.released.amount ? 'signed and released ' + usd(desk.released.amount) : 'turned the loan down');
-  return `<ul class="marks who">${x.sort((a, b) => a[0] - b[0]).map(([, a, b]) => `<li><span><b>${a}</b> ${b}</span></li>`).join('')}</ul>${desk.released.amount ? '<p class="small soft">Demo shortcut: in a bank, a separate team would send the money.</p>' : ''}`;
+  return `<ul class="marks who">${x.sort((a, b) => a[0] - b[0]).map(([, a, b]) => `<li><span><b>${a}</b> ${b}</span></li>`).join('')}</ul>${desk.released.amount ? '<p class="small soft">Demo shortcut: in a bank, ' + (desk.released.amount < desk.asks ? 'Nadia would first have to accept the smaller loan, and ' : '') + 'a separate team would send the money.</p>' : ''}`;
 }
 const agreedSum = () => { const p = Check.prove(file); return file.deposits.filter(d => desk.decided[d.id] === 'sale' && !p[d.id].proven).reduce((t, d) => t + d.amount, 0); };
 function provenSpare() { const p = Check.prove(file), l = {}; for (const d of file.deposits) l[d.id] = p[d.id].proven ? 'sale' : 'not sale'; return desk.spare(l); }
