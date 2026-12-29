@@ -1212,6 +1212,10 @@ def main() -> None:
         # The AetherBank blueprint is the front page; the earlier front page stays reachable.
         (OUT / "index.html").write_text(bank.read_text(encoding="utf-8"), encoding="utf-8")
         (OUT / "earlier-home.html").write_text(front_html(), encoding="utf-8")
+        prev = ROOT / "catalog" / "bank_page_1228.html"
+        if prev.exists():
+            # The first AetherBank page (28 Dec) stays reachable at its own address.
+            (OUT / "aetherbank-1228.html").write_text(prev.read_text(encoding="utf-8"), encoding="utf-8")
     else:
         (OUT / "index.html").write_text(front_html(), encoding="utf-8")
     (OUT / "catalog.html").write_text(catalog_html(), encoding="utf-8")
