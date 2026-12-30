@@ -7,7 +7,7 @@ It has one status, covered or not covered. It has no scope, no evidence date and
 that serve nothing.
 
 This script runs that rule on the synthetic data and scores it against data/truth_map.csv, the ground
-truth the generator wrote. No model is used anywhere in this repo.
+truth the generator wrote. No model is used by these scripts.
 
 RULE (as the spreadsheet would do it):
   K1. Words are lowercase letters and digits, 3 or more characters, minus a short stopword list. No

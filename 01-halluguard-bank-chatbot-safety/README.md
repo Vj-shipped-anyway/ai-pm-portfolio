@@ -2,6 +2,8 @@
 
 *A walkthrough: why retail-banking chatbots hallucinate, and what an AI Product Manager would build to stop them.*
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 01` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#01) · [the code](./llm_app.py)
+
 **▶ Live demo:** [halluguard-bfsi.streamlit.app](https://halluguard-bfsi.streamlit.app)
 
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/01-halluguard-bank-chatbot-safety/demo.html)

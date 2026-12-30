@@ -2,6 +2,8 @@
 
 **I wanted to know how many of the numbers I tag as measured in my own READMEs are printed by a script, and how many were typed once and never checked again. This is a command-line check and a staged GitHub Action: it reads the numbers after each green circle in a README and fails when one is not printed, as a whole number, in the output of your scripts.** It is the number check from [`tools/check_repo.py`](../tools/check_repo.py) pulled out into a tool of its own, with three changes: whole-number matching, "a of b" matched as a pair, and wrapped bullets read as one item.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 39` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#39) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

@@ -2,6 +2,8 @@
 
 **A portfolio prototype for running a bank's AI programs on gate evidence instead of owner-picked colors: an evidence status per program, a capacity grid for scarce reviewers, dependency propagation, a pull rule that suggests what to pause, and a benefit-at-risk rollup. Aligned to the [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) 'Govern' function and compared with [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm), the model risk guidance that replaced its 2011 predecessor (SR 11-7) in April 2026.**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 24` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#24) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/24-portfolioboard-ai-program-portfolio/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/24-portfolioboard-ai-program-portfolio/demo.html)
@@ -84,7 +86,7 @@ Program offices that outgrow the monthly color usually reach for one of two chea
 
 The failure mode this prototype is built around: an AI program office receives one color per program each month, and each owner picks their own. Green is cheap to report and expensive to check. The report cannot show that a green program is missing its risk review, that several programs need the same reviewers in the same quarter, that a program depends on a platform that slipped, or that a stage holds more programs than it can move.
 
-This is a prototype on synthetic data. I wrote the generator, the gate criteria, the evidence files, the status rules, the capacity grid, the dependency propagation, the pull rule and the benefit rollup. The programs, owners and teams are invented, and no model is used anywhere in this repo. The truth is known because the data is synthetic: the generator decided which criteria are unmet, which evidence is stale, which programs are slipped and which attestations are false, and it wrote the answer to a separate truth file that no decision reads. A real estate does not hand you that, which is why the first job in a real deployment is wiring a real gate-evidence feed and checking a sample of the "met" flags against the documents.
+This is a prototype on synthetic data. I wrote the generator, the gate criteria, the evidence files, the status rules, the capacity grid, the dependency propagation, the pull rule and the benefit rollup. The programs, owners and teams are invented, and no model is used by these scripts. The truth is known because the data is synthetic: the generator decided which criteria are unmet, which evidence is stale, which programs are slipped and which attestations are false, and it wrote the answer to a separate truth file that no decision reads. A real estate does not hand you that, which is why the first job in a real deployment is wiring a real gate-evidence feed and checking a sample of the "met" flags against the documents.
 
 The portfolio is dense on purpose, so that every effect appears often enough to count. Owners in the generator report optimistically (green evidence is reported green 85% of the time, amber evidence 65%, red evidence 55%; these are design choices, not observations). It is a test set, not an estimate of how many real programs are mis-reported; that frequency is a separate, named assumption.
 

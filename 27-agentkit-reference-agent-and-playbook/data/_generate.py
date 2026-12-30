@@ -5,7 +5,7 @@ Run:  python3 _generate.py        (writes the CSVs next to this file)
 The world is a modeled bank operations queue: payment exception handling (wire repair). A returned
 or exception payment lands in a work queue; a worker reads the reason, looks up the original payment,
 fixes a field, gets a second person to approve and resubmits. Nothing here comes from a real bank,
-process, system, vendor or person. No model is used anywhere in this repo.
+process, system, vendor or person. No model is used by these scripts.
 
 What it builds
   cases.csv            600 exception deliveries, the input an agent would see.

@@ -1,6 +1,6 @@
 # Sample Data — KillSwitch walkthrough
 
-Five CSVs drive Steps 1 through 4 of the walkthrough. Everything is synthetic, seeded (`SEED = 20261018` in `_generate.py`) and reproducible by running `python3 _generate.py`; running it twice produces identical files. The generator uses only the Python standard library and runs on Python 3.9. **No customer data. No real bank, service, model, vendor or incident. The hourly metrics and the drill log are written by the generator, not by a service or a model, and no model is used anywhere in this repo.**
+Five CSVs drive Steps 1 through 4 of the walkthrough. Everything is synthetic, seeded (`SEED = 20261018` in `_generate.py`) and reproducible by running `python3 _generate.py`; running it twice produces identical files. The generator uses only the Python standard library and runs on Python 3.9. **No customer data. No real bank, service, model, vendor or incident. The hourly metrics and the drill log are written by the generator, not by a service or a model, and no model is used by these scripts.**
 
 **The truth is known because the data is synthetic.** The generator decides when the service is degraded, which segments an event hits and what share of their decisions it spoils, so it can say exactly how many bad decisions each event caused. A real estate does not hand you that; the first job in a real deployment is a history of real degradations, labeled after the fact.
 

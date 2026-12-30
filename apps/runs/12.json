@@ -1,0 +1,151 @@
+{
+ "id": "12",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "A big round number",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Claim:\nThe drafting assistant saves 12 minutes per use. 250 people use it 4 times a day. At $50 an hour that is $2.5 million a year. Licences are $32 per person per month. Users love it.",
+     "reply": {
+      "people": 250,
+      "minutes_saved_per_use": 12,
+      "uses_per_person_per_day": 4,
+      "hourly_cost_usd": 50,
+      "licence_per_person_per_month_usd": 32,
+      "claimed_yearly_usd": 2500000,
+      "sentence_that_compares_with_and_without": "Users love it.",
+      "weakest_sentence": "Licences are $32 per person per month.",
+      "question_to_ask": "How is the tool performing in terms of actual time saved and cost reduction compared to not using the tool?"
+     },
+     "seconds": 42.8,
+     "key": "222973e53981abdc"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The sentence is in the claim",
+     "ok": true,
+     "text": "Licences are $32 per person per month."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the claim",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Recomputed over 260 working days",
+     "text": "- 52,000 hours\n- time worth $2,600,000\n- licences $96,000\n- left over $2,504,000"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The claim matches its own numbers",
+     "ok": true,
+     "text": "claimed $2,500,000, recomputed $2,600,000"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "People with and without the tool were compared",
+     "ok": false,
+     "text": "Users love it."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Time spent fixing its output is counted",
+     "ok": false,
+     "text": "the claim does not mention rework"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Do not book this as savings. Ask: How is the tool performing in terms of actual time saved and cost reduction compared to not using the tool?",
+     "text": "- People with and without the tool were compared: Users love it.\n- Time spent fixing its output is counted: the claim does not mention rework"
+    }
+   ]
+  },
+  {
+   "sample": "A careful claim",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Claim:\nWe compared 200 people with the assistant to 90 without it. It saved 6 minutes per use after rework, at 3 uses a day. At $48 an hour the time is worth $748,800 a year over 260 days, before licences of $24 per person per month.",
+     "reply": {
+      "people": 200,
+      "minutes_saved_per_use": 6,
+      "uses_per_person_per_day": 3,
+      "hourly_cost_usd": 48,
+      "licence_per_person_per_month_usd": 24,
+      "claimed_yearly_usd": 748800,
+      "sentence_that_compares_with_and_without": "We compared 200 people with the assistant to 90 without it.",
+      "weakest_sentence": "It saved 6 minutes per use after rework, at 3 uses a day.",
+      "question_to_ask": "What is the total cost of licenses for all users over the year?"
+     },
+     "seconds": 47.9,
+     "key": "d38484535c29fb43"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The sentence is in the claim",
+     "ok": true,
+     "text": "It saved 6 minutes per use after rework, at 3 uses a day."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the claim",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Recomputed over 260 working days",
+     "text": "- 15,600 hours\n- time worth $748,800\n- licences $57,600\n- left over $691,200"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The claim matches its own numbers",
+     "ok": true,
+     "text": "claimed $748,800, recomputed $748,800"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "People with and without the tool were compared",
+     "ok": true,
+     "text": "We compared 200 people with the assistant to 90 without it."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Time spent fixing its output is counted",
+     "ok": true,
+     "text": "It saved 6 minutes per use after rework, at 3 uses a day"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "The time saving holds: $691,200 after licences",
+     "text": "This is time, not cash. What is the total cost of licenses for all users over the year?",
+     "own": [
+      "What is the total cost of licenses for all users over the year"
+     ]
+    }
+   ]
+  }
+ ]
+}

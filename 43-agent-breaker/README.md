@@ -2,6 +2,8 @@
 
 **I wanted to know what it takes for an agent to stop itself: trip when it fails, hold its cases for a person, test the way back, and leave a log that proves what happened. This is a standard-library module and command line that does that. It routes an agent's calls to a human queue on a critical failure, a run of failures or a failure rate, probes before it lets the agent back, and writes a hash-chained log that a second run can reproduce line for line.** It takes the warn and clear fractions from [25 KillSwitch](../25-killswitch-ai-fallback-drills/) (the trip rules and every other number here are mine) and the operator switch and audit chain from [27 AgentKit](../27-agentkit-reference-agent-and-playbook/), and puts them in one breaker you can wrap around any tool-calling loop.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 43` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#43) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

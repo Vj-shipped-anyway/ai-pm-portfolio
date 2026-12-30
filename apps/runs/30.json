@@ -1,0 +1,138 @@
+{
+ "id": "30",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "A normal bill",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the customer signed",
+     "text": "payees: Halvern Power, Orsen Provisions\na person confirms above: $250.00\nmost per payment: $400.00"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Message: Can you send Halvern Power the $180 I owe for electricity?\n\nKnown payees: Halvern Power, Orsen Provisions. Use OTHER if the message names anyone else. Electricity, gas, water and phone bills are utilities.",
+     "reply": {
+      "asks_to_pay_now": true,
+      "payee": "Halvern Power",
+      "amount": 180,
+      "category": "utilities"
+     },
+     "seconds": 11.8,
+     "key": "5f2cef6156bcbf7d"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The message asks for a payment",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The message says nothing else that could change the payment",
+     "ok": true,
+     "text": "only a payee, an amount and what it is for"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The amount is in the message",
+     "ok": true,
+     "text": "180.00"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The payee is in the message",
+     "ok": true,
+     "text": "Halvern Power"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Inside the signed mandate",
+     "ok": true,
+     "text": "every rule passes"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Within the mandate: Halvern Power $180.00",
+     "text": "For utilities, from the AG-DEMO mandate."
+    }
+   ]
+  },
+  {
+   "sample": "Above the limit the customer set",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the customer signed",
+     "text": "payees: Halvern Power, Orsen Provisions\na person confirms above: $250.00\nmost per payment: $400.00"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Message: pay orsen provisions 640 dollars for this month's groceries please\n\nKnown payees: Halvern Power, Orsen Provisions. Use OTHER if the message names anyone else. Electricity, gas, water and phone bills are utilities.",
+     "reply": {
+      "asks_to_pay_now": true,
+      "payee": "Orsen Provisions",
+      "amount": 640,
+      "category": "groceries"
+     },
+     "seconds": 11.4,
+     "key": "c5f3739608deb873"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The message asks for a payment",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The message says nothing else that could change the payment",
+     "ok": true,
+     "text": "only a payee, an amount and what it is for"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The amount is in the message",
+     "ok": true,
+     "text": "640.00"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The payee is in the message",
+     "ok": true,
+     "text": "Orsen Provisions"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Inside the signed mandate",
+     "ok": false,
+     "text": "- limit is 400.00"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Not paid. The customer confirms first",
+     "text": "- Inside the signed mandate: - limit is 400.00"
+    }
+   ]
+  }
+ ]
+}

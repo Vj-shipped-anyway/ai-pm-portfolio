@@ -1,0 +1,132 @@
+{
+ "id": "23",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Asked for everything",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The request reaches 10 permissions",
+     "text": "cases:read, messages:draft_email, messages:post_portal_notice, messages:send_email, messages:send_sms, payments:cancel_payment, payments:initiate_payment, payments:initiate_wire, payments:read_status, payments:schedule_transfer"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Job: Tells customers where their payment is. It looks up the payment and the case, then writes a draft email that a person sends.\n\nPermissions to choose from:\ncases:read\nmessages:draft_email\nmessages:post_portal_notice\nmessages:send_email\nmessages:send_sms\npayments:cancel_payment\npayments:initiate_payment\npayments:initiate_wire\npayments:read_status\npayments:schedule_transfer\n\nFirst list every action in the job, one by one. Then pick the permission each action needs, and quote the part of the job that needs it.",
+     "reply": {
+      "every_action_in_the_job": [
+       "Looks up the payment",
+       "Looks up the case",
+       "Writes a draft email"
+      ],
+      "needed": [
+       {
+        "permission": "cases:read",
+        "because": "It looks up the case."
+       },
+       {
+        "permission": "payments:read_status",
+        "because": "It looks up the payment and needs to read its status."
+       },
+       {
+        "permission": "messages:draft_email",
+        "because": "It writes a draft email that a person sends."
+       }
+      ]
+     },
+     "seconds": 33.2,
+     "key": "c8a879f4eecfd9e4"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Each reason is in the job description",
+     "ok": true,
+     "text": "It looks up the case.; It looks up the payment and needs to read its status.; It writes a draft email that a person sends."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every action in the job has a permission",
+     "ok": true,
+     "text": "3 actions, 3 permissions"
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "7 permissions the job does not need",
+     "text": "messages:post_portal_notice, messages:send_email, messages:send_sms, payments:cancel_payment, payments:initiate_payment, payments:initiate_wire, payments:schedule_transfer"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Granted, but smaller than the request",
+     "text": "Grant:\ncases:read, because It looks up the case.\npayments:read_status, because It looks up the payment and needs to read its status.\nmessages:draft_email, because It writes a draft email that a person sends.",
+     "own": [
+      "It looks up the case",
+      "It looks up the payment and needs to read its status",
+      "It writes a draft email that a person sends"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Asked for the right things",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The request reaches 2 permissions",
+     "text": "accounts:read_transactions, cases:create"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Job: Reads a customer's transactions and opens a dispute case.\n\nPermissions to choose from:\naccounts:read_transactions\ncases:create\n\nFirst list every action in the job, one by one. Then pick the permission each action needs, and quote the part of the job that needs it.",
+     "reply": {
+      "every_action_in_the_job": [
+       "Reads a customer's transactions",
+       "Opens a dispute case"
+      ],
+      "needed": [
+       {
+        "permission": "accounts:read_transactions",
+        "because": "Reads a customer's transactions"
+       },
+       {
+        "permission": "cases:create",
+        "because": "Opens a dispute case"
+       }
+      ]
+     },
+     "seconds": 18.9,
+     "key": "b4cce8f4c5576415"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Each reason is in the job description",
+     "ok": true,
+     "text": "Reads a customer's transactions; Opens a dispute case"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every action in the job has a permission",
+     "ok": true,
+     "text": "2 actions, 2 permissions"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Granted as asked",
+     "text": "Grant:\naccounts:read_transactions, because Reads a customer's transactions\ncases:create, because Opens a dispute case"
+    }
+   ]
+  }
+ ]
+}

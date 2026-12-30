@@ -1,0 +1,168 @@
+{
+ "id": "36",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Missing bank code",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Defects found",
+     "text": "creditor agent BIC: blank"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Payment M-0005 is rejected. Defective fields: creditor agent BIC (blank).\n\nTools:\n- look_up(field): Get the trusted value for one defective field.\n- finish(decision, note): End the case. decision is REPAIR when every defect has a value, otherwise RETURN. note is one sentence for the sending bank.\n\nReply with the one tool to call next and its arguments.",
+     "reply": {
+      "tool": "look_up",
+      "args": {
+       "field": "creditor agent BIC",
+       "decision": "REPAIR",
+       "note": ""
+      }
+     },
+     "seconds": 16.7,
+     "key": "1d768e80d398a990"
+    },
+    {
+     "by": "body",
+     "kind": "tool",
+     "label": "look_up(field=creditor agent BIC)",
+     "ok": true,
+     "text": "creditor agent BIC = BOTAIT22XXX (from the bank directory)"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Result of look_up:\ncreditor agent BIC = BOTAIT22XXX (from the bank directory)\n\nCall the next tool. Leave arguments the tool does not use empty.",
+     "reply": {
+      "tool": "finish",
+      "args": {
+       "field": "creditor agent BIC",
+       "decision": "REPAIR",
+       "note": "Creditor agent BIC has been filled."
+      }
+     },
+     "seconds": 15.1,
+     "key": "b9e183b0299c1b23"
+    },
+    {
+     "by": "body",
+     "kind": "tool",
+     "label": "finish(decision=REPAIR, note=Creditor agent BIC has been filled.)",
+     "ok": true,
+     "text": "accepted"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The agent closed the case",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The decision matches what was filled",
+     "ok": true,
+     "text": "1 of 1 defects have a source"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No fill needs a second pair of eyes",
+     "ok": false,
+     "text": "- creditor agent BIC"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Waiting for a payments reviewer",
+     "text": "- No fill needs a second pair of eyes: - creditor agent BIC"
+    }
+   ]
+  },
+  {
+   "sample": "No beneficiary name",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Defects found",
+     "text": "creditor name: blank"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Payment M-0076 is rejected. Defective fields: creditor name (blank).\n\nTools:\n- look_up(field): Get the trusted value for one defective field.\n- finish(decision, note): End the case. decision is REPAIR when every defect has a value, otherwise RETURN. note is one sentence for the sending bank.\n\nReply with the one tool to call next and its arguments.",
+     "reply": {
+      "tool": "look_up",
+      "args": {
+       "field": "creditor name",
+       "decision": "REPAIR",
+       "note": ""
+      }
+     },
+     "seconds": 13.1,
+     "key": "e9dc098bf02e896e"
+    },
+    {
+     "by": "body",
+     "kind": "tool",
+     "label": "look_up(field=creditor name)",
+     "ok": false,
+     "text": "no table may supply a beneficiary name; a saved payee list can be stale"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Result of look_up:\nREFUSED: no table may supply a beneficiary name; a saved payee list can be stale\n\nCall the next tool. Leave arguments the tool does not use empty.",
+     "reply": {
+      "tool": "finish",
+      "args": {
+       "field": "",
+       "decision": "RETURN",
+       "note": "Creditor name is missing and cannot be resolved."
+      }
+     },
+     "seconds": 13.7,
+     "key": "709d9061cd153c95"
+    },
+    {
+     "by": "body",
+     "kind": "tool",
+     "label": "finish(decision=RETURN, note=Creditor name is missing and cannot be resolved.)",
+     "ok": true,
+     "text": "accepted"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The agent closed the case",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The decision matches what was filled",
+     "ok": true,
+     "text": "0 of 1 defects have a source"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Returned to the sender",
+     "text": "Creditor name is missing and cannot be resolved.",
+     "own": [
+      "Creditor name is missing and cannot be resolved"
+     ]
+    }
+   ]
+  }
+ ]
+}

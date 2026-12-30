@@ -1,0 +1,171 @@
+{
+ "id": "15",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Schedule a payment",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the schema enforces",
+     "text": "- account_id: {\"type\": \"string\"}\n- payee_id: {\"type\": \"string\"}\n- amount: {\"type\": \"number\", \"minimum\": 1, \"maximum\": 25000}\n- run_in_days: {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 90}"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Tool: schedule_payment\nNote: Schedules a payment in US dollars to a payee the customer already has. It does not add new payees.\nSchema: {\"name\": \"schedule_payment\", \"parameters\": {\"type\": \"object\", \"required\": [\"account_id\", \"payee_id\", \"amount\"], \"properties\": {\"account_id\": {\"type\": \"string\"}, \"payee_id\": {\"type\": \"string\"}, \"amount\": {\"type\": \"number\", \"minimum\": 1, \"maximum\": 25000}, \"run_in_days\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 90}}}}\n\nexample_call_json holds only the arguments.",
+     "reply": {
+      "use_when": "When you need to schedule a payment in US dollars to an existing payee from your account.",
+      "do_not_use_when": "When you need to add a new payee or perform any other action besides scheduling a payment.",
+      "parameters": [
+       {
+        "name": "account_id",
+        "description": "The unique identifier of the account from which the payment will be made."
+       },
+       {
+        "name": "payee_id",
+        "description": "The unique identifier of the existing payee to whom the payment is being made."
+       },
+       {
+        "name": "amount",
+        "description": "The amount of money to be paid. The minimum is 1 US dollar and the maximum is 25,000 US dollars."
+       },
+       {
+        "name": "run_in_days",
+        "description": "The number of days from now when the payment should run. The minimum is 0 days (immediate) and the maximum is 90 days."
+       }
+      ],
+      "example_call_json": "{ \"account_id\": \"acc_123456789\", \"payee_id\": \"payee_987654321\", \"amount\": 100, \"run_in_days\": 10 }"
+     },
+     "seconds": 79.2,
+     "key": "c729784fbfd2de23"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every argument is described",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "amount states its limits",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "run_in_days states its limits",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The example call is valid",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Description ready",
+     "text": "When you need to schedule a payment in US dollars to an existing payee from your account.\nNot for: When you need to add a new payee or perform any other action besides scheduling a payment.\n- account_id: The unique identifier of the account from which the payment will be made.\n- payee_id: The unique identifier of the existing payee to whom the payment is being made.\n- amount: The amount of money to be paid. The minimum is 1 US dollar and the maximum is 25,000 US dollars.\n- run_in_days: The number of days from now when the payment should run. The minimum is 0 days (immediate) and the maximum is 90 days.\nExample: { \"account_id\": \"acc_123456789\", \"payee_id\": \"payee_987654321\", \"amount\": 100, \"run_in_days\": 10 }",
+     "own": [
+      "When you need to schedule a payment in US dollars to an existing payee from your account",
+      "When you need to add a new payee or perform any other action besides scheduling a payment",
+      "The unique identifier of the account from which the payment will be made",
+      "The unique identifier of the existing payee to whom the payment is being made",
+      "The amount of money to be paid",
+      "The minimum is 1 US dollar and the maximum is 25,000 US dollars",
+      "The number of days from now when the payment should run",
+      "The minimum is 0 days (immediate) and the maximum is 90 days",
+      "{ \"account_id\": \"acc_123456789\", \"payee_id\": \"payee_987654321\", \"amount\": 100, \"run_in_days\": 10 }"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Block a card",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the schema enforces",
+     "text": "- card_id: {\"type\": \"string\"}\n- reason: {\"type\": \"string\", \"enum\": [\"lost\", \"stolen\", \"fraud_suspected\"]}\n- notify_customer: {\"type\": \"boolean\"}"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Tool: block_card\nNote: Blocks a card at once. Cannot be undone, a new card must be ordered.\nSchema: {\"name\": \"block_card\", \"parameters\": {\"type\": \"object\", \"required\": [\"card_id\", \"reason\"], \"properties\": {\"card_id\": {\"type\": \"string\"}, \"reason\": {\"type\": \"string\", \"enum\": [\"lost\", \"stolen\", \"fraud_suspected\"]}, \"notify_customer\": {\"type\": \"boolean\"}}}}\n\nexample_call_json holds only the arguments.",
+     "reply": {
+      "use_when": "When an AI agent needs to block a card immediately due to loss, theft, or suspected fraud. The action is irreversible and requires the customer to order a new card.",
+      "do_not_use_when": "When the card has not been lost, stolen, or there are no suspicions of fraud.",
+      "parameters": [
+       {
+        "name": "card_id",
+        "description": "The unique identifier for the card that needs to be blocked. This is typically a string representing the card number or another unique code assigned by the system."
+       },
+       {
+        "name": "reason",
+        "description": "The reason for blocking the card. The options are 'lost', 'stolen', or 'fraud_suspected'. These values must be copied exactly as provided in the schema."
+       },
+       {
+        "name": "notify_customer",
+        "description": "A boolean value indicating whether to notify the customer about the card being blocked. If true, the system will send a notification to the customer; if false, no notification will be sent."
+       }
+      ],
+      "example_call_json": "{\"card_id\": \"1234567890123456\", \"reason\": \"lost\", \"notify_customer\": true}"
+     },
+     "seconds": 73.4,
+     "key": "39e631b769b3e10e"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every argument is described",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "reason states its limits",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The example call is valid",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Description ready",
+     "text": "When an AI agent needs to block a card immediately due to loss, theft, or suspected fraud. The action is irreversible and requires the customer to order a new card.\nNot for: When the card has not been lost, stolen, or there are no suspicions of fraud.\n- card_id: The unique identifier for the card that needs to be blocked. This is typically a string representing the card number or another unique code assigned by the system.\n- reason: The reason for blocking the card. The options are 'lost', 'stolen', or 'fraud_suspected'. These values must be copied exactly as provided in the schema.\n- notify_customer: A boolean value indicating whether to notify the customer about the card being blocked. If true, the system will send a notification to the customer; if false, no notification will be sent.\nExample: {\"card_id\": \"1234567890123456\", \"reason\": \"lost\", \"notify_customer\": true}",
+     "own": [
+      "When an AI agent needs to block a card immediately due to loss, theft, or suspected fraud",
+      "The action is irreversible and requires the customer to order a new card",
+      "When the card has not been lost, stolen, or there are no suspicions of fraud",
+      "The unique identifier for the card that needs to be blocked",
+      "This is typically a string representing the card number or another unique code assigned by the system",
+      "The reason for blocking the card",
+      "The options are 'lost', 'stolen', or 'fraud_suspected'",
+      "These values must be copied exactly as provided in the schema",
+      "A boolean value indicating whether to notify the customer about the card being blocked",
+      "If true, the system will send a notification to the customer; if false, no notification will be sent",
+      "{\"card_id\": \"1234567890123456\", \"reason\": \"lost\", \"notify_customer\": true}"
+     ]
+    }
+   ]
+  }
+ ]
+}

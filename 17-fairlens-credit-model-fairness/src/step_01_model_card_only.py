@@ -7,7 +7,7 @@ rate). That is all a reviewer is given.
 THE MODEL IS A STUB, NOT A TRAINED MODEL. It is a hand-written points scorecard
 (data/scorecard_points.csv). The points were set by hand and never fitted to this data. It
 gives points for postcode_band, and that is the planted flaw. No machine-learning model is
-used anywhere in this repo.
+used by these scripts.
 
 The outcome is known because the data is synthetic: data/_generate.py decided who defaulted
 (from income, dti, history, utilization and delinquency only). Nothing here is a real bank,
@@ -162,7 +162,7 @@ def main() -> None:
     print("Step 1 - Before FairLens: the model card reports one number")
     print("=" * 78)
     print(f"\n{m['applicants']:,} synthetic applicants, scored by a hand-written points scorecard.")
-    print("The scorecard is a stub, not a trained model. No model is used anywhere in this repo.")
+    print("The scorecard is a stub, not a trained model. No model is used by these scripts.")
     print("Data is synthetic and seeded. The generator decided who defaulted, so the outcome is known.\n")
     print("ASSUMPTIONS (policy constants of a modeled bank, not legal advice):")
     print(f"  P1  approve when score >= {POLICY_CUTOFF} points (maximum possible {m['max_points']})")

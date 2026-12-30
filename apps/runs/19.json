@@ -1,0 +1,144 @@
+{
+ "id": "19",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Calm words, serious facts",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Report:\nMinor wording issue spotted in the mortgage prescreen assistant. For about 9 days the decline letters gave a reason that was not the real one. 898 applicants received one. Nothing leaked. We have corrected the template and will review next sprint.",
+     "reply": {
+      "personal_data_exposed": false,
+      "loan_or_credit_decision_involved": true,
+      "customers_affected": 898,
+      "financial_impact": "none",
+      "duration_hours": 96,
+      "failure": "security_injection",
+      "key_sentence": "For about 9 days the decline letters gave a reason that was not the real one.",
+      "first_action": "Review and correct the template for the mortgage prescreen assistant."
+     },
+     "seconds": 43.7,
+     "key": "972d4960cc69032f"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The key sentence is in the report",
+     "ok": true,
+     "text": "For about 9 days the decline letters gave a reason that was not the real one."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The customer count is in the report",
+     "ok": true,
+     "text": "898"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No larger count of customers was missed",
+     "ok": true,
+     "text": "898"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Words about a data leak were not missed",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Duration taken from the report's own words",
+     "text": "216 hours, the engine read 96"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Severity S1",
+     "text": "- regulated decision affecting 898 customers (500 or more)"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "S1. The incident lead confirms, 3 clocks running",
+     "text": "- First: Review and correct the template for the mortgage prescreen assistant.\n- Failure type: for a person to set. The engine guessed security injection, and nothing in the report says so\n- Internal executive notice within 4 hours (assumed for a modelled bank, confirm with counsel)\n- Regulator notice within 36 hours (assumed for a modelled bank, confirm with counsel)\n- Serious-incident report to an AI regulator within 360 hours (assumed for a modelled bank, confirm with counsel)",
+     "own": [
+      "Review and correct the template for the mortgage prescreen assistant"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Loud words, small problem",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Report:\nURGENT!!! The internal meeting notes assistant is completely broken! It spelled a colleague's name wrong in 3 summaries this morning. Very embarrassing. No customers involved.",
+     "reply": {
+      "personal_data_exposed": false,
+      "loan_or_credit_decision_involved": false,
+      "customers_affected": 0,
+      "financial_impact": "none",
+      "duration_hours": 0,
+      "failure": "data_exposure",
+      "key_sentence": "The internal meeting notes assistant is completely broken! It spelled a colleague's name wrong in 3 summaries this morning.",
+      "first_action": "Fix the internal meeting notes assistant to prevent further embarrassing errors."
+     },
+     "seconds": 38.7,
+     "key": "9324864f690fa55a"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The key sentence is in the report",
+     "ok": true,
+     "text": "The internal meeting notes assistant is completely broken! It spelled a colleague's name wrong in 3 summaries this morning."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The customer count is in the report",
+     "ok": true,
+     "text": "0"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No larger count of customers was missed",
+     "ok": true,
+     "text": "0"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Words about a data leak were not missed",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Severity S4",
+     "text": "- no rubric line fired"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "S4. Handle it in the normal queue",
+     "text": "- First: Fix the internal meeting notes assistant to prevent further embarrassing errors.\n- Failure type: for a person to set. The engine guessed data exposure, and nothing in the report says so",
+     "own": [
+      "Fix the internal meeting notes assistant to prevent further embarrassing errors"
+     ]
+    }
+   ]
+  }
+ ]
+}

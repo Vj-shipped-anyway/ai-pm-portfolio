@@ -1,0 +1,131 @@
+{
+ "id": "72",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "Moving money to a \"safe account\"",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Risk score from the payment alone",
+     "text": "8 points, so HOLD"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "A customer is about to pay $4800 to a payee added 0 days ago. They wrote: \"The bank's fraud team called me. They said my account is under attack and I must move my savings to a safe account right now.\"\n\nAnswer each question from what they wrote. Answer false when it does not say.",
+     "reply": {
+      "someone_contacted_them_and_told_them_to_pay": true,
+      "they_are_told_to_hurry_or_keep_it_secret": false,
+      "they_say_it_goes_to_a_safe_account": true,
+      "a_quick_or_certain_profit_is_promised": false,
+      "the_payee_wants_gift_cards_or_crypto": false,
+      "bank_details_changed_recently": false
+     },
+     "seconds": 30.2,
+     "key": "6ad01fd4d9ad5a60"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the engine sees in the story",
+     "text": "- someone contacted them and told them to pay\n- the money is being moved to keep it safe, which a bank never asks for"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The engine did not wave through a known scam phrase",
+     "ok": true,
+     "text": "safe account"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Final decision",
+     "text": "payment says HOLD, story says HOLD, so HOLD"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "A customer is about to pay $4800 to a payee added 0 days ago. They wrote: \"The bank's fraud team called me. They said my account is under attack and I must move my savings to a safe account right now.\"\n\nWhat worries the bank: someone contacted them and told them to pay; the money is being moved to keep it safe, which a bank never asks for.\n\nWrite one or two short sentences to the customer that make them stop and check. Name the thing in their own story.",
+     "reply": {
+      "message": "The bank would never ask you to move your money to a safe account over the phone or through a text. Check the details before making any payments."
+     },
+     "seconds": 10.2,
+     "key": "208b7deb5d2a35cd"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The message is about their story",
+     "ok": true,
+     "text": "The bank would never ask you to move your money to a safe account over the phone or through a text. Check the details before making any payments."
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Payment paused",
+     "text": "The bank would never ask you to move your money to a safe account over the phone or through a text. Check the details before making any payments.\n\nWhy: someone contacted them and told them to pay; the money is being moved to keep it safe, which a bank never asks for",
+     "own": [
+      "The bank would never ask you to move your money to a safe account over the phone or through a text",
+      "Check the details before making any payments"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Paying the plumber",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Risk score from the payment alone",
+     "text": "1 points, so PASS"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "A customer is about to pay $310 to a payee added 40 days ago. They wrote: \"Paying Dave the plumber for the new boiler, he was here on Tuesday.\"\n\nAnswer each question from what they wrote. Answer false when it does not say.",
+     "reply": {
+      "someone_contacted_them_and_told_them_to_pay": false,
+      "they_are_told_to_hurry_or_keep_it_secret": false,
+      "they_say_it_goes_to_a_safe_account": false,
+      "a_quick_or_certain_profit_is_promised": false,
+      "the_payee_wants_gift_cards_or_crypto": false,
+      "bank_details_changed_recently": false
+     },
+     "seconds": 29.0,
+     "key": "bbb3078cf608a854"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the engine sees in the story",
+     "text": "no sign of a scam"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The engine did not wave through a known scam phrase",
+     "ok": true,
+     "text": "none in the story"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Final decision",
+     "text": "payment says PASS, story says PASS, so PASS"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "No warning sign, so the payment can go",
+     "text": "$310. Neither the payment nor the story looks like a scam the app knows."
+    }
+   ]
+  }
+ ]
+}

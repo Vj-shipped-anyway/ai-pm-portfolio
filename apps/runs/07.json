@@ -1,0 +1,80 @@
+{
+ "id": "07",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "A simple question, asked often",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Request: What time does the Main Street branch open on Saturday?\n\nDo not answer the request. Say in one sentence what a model has to do to answer it, then judge it.",
+     "reply": {
+      "what_it_takes": "The model needs to find the specific opening time for the Main Street branch on Saturdays from the provided information.",
+      "difficulty": "lookup",
+      "topic": "none"
+     },
+     "seconds": 19.5,
+     "key": "43ac39ccff1278a8"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The engine did not miss a serious topic",
+     "ok": true,
+     "text": "no warning words in the request"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Monthly bill at 1,200 tokens in and 300 out",
+     "text": "- fast: $1,080\n- balanced: $3,240\n- frontier: $16,200"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Send to the fast model",
+     "text": "Judged as lookup. It costs $1,080 a month instead of $16,200 on the largest model."
+    }
+   ]
+  },
+  {
+   "sample": "A short but serious one",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Request: Why was my loan application declined?\n\nDo not answer the request. Say in one sentence what a model has to do to answer it, then judge it.",
+     "reply": {
+      "what_it_takes": "The model needs to analyze the loan application details, credit report, and any other relevant financial information to determine the reasons for decline.",
+      "difficulty": "reasoning",
+      "topic": "credit"
+     },
+     "seconds": 19.0,
+     "key": "33b6697a9db877db"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The engine did not miss a serious topic",
+     "ok": true,
+     "text": "the words say credit, the engine says credit"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Monthly bill at 1,200 tokens in and 300 out",
+     "text": "- fast: $54\n- balanced: $162\n- frontier: $810"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Send to the balanced model",
+     "text": "Judged as reasoning. It costs $162 a month instead of $810 on the largest model."
+    }
+   ]
+  }
+ ]
+}

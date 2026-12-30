@@ -2,6 +2,8 @@
 
 **I wanted to know what a validator sees when the decline reasons on a scorecard look consistent across groups, and a feature inside the score still moves approvals by group. This is a command-line tool: give it a CSV of scores with a group column and it prints PASS, REVIEW or FAIL for six tests. On 36 synthetic portfolios, each with a planted mechanism, the reason-code check passed almost every planted proxy, and the proxy ablation caught about half of them.** It extends [17 FairLens](../17-fairlens-credit-model-fairness/): the six-test shape and the planted postcode proxy come from there, and the command line, the interval-based ratio test, the accuracy check on the ablation and the scored set with hard cases are new here.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 70` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#70) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

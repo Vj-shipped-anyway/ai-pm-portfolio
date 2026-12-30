@@ -1,0 +1,244 @@
+{
+ "id": "55",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "A credit model that looks great",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Evidence a tier 4 model must have",
+     "text": "- CH01 Inventory record and named owner\n- CH02 Statement of purpose\n- CH03 Limitations and monitoring conditions\n- CH04 Developmental testing summary\n- CH05 Input data quality and relevance\n- CH06 Documentation a third party could follow\n- CH07 Conceptual soundness review\n- CH08 Outcomes analysis\n- CH09 Ongoing monitoring plan\n- CH10 Use-within-purpose check\n- CH11 Challenger or benchmark comparison\n- CH12 Aggregate risk review\n- CH13 Senior sign-off and conflicts check"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Write-up:\nOur small business default model reaches 94% accuracy on last year's approved loans. It uses bank transactions, time in business and the owner's postcode. Reviewers agreed with it 98% of the time, so no fairness testing was needed. We will monitor it once a year.\n\nEvidence this tier must have:\nCH01 Inventory record and named owner\nCH02 Statement of purpose\nCH03 Limitations and monitoring conditions\nCH04 Developmental testing summary\nCH05 Input data quality and relevance\nCH06 Documentation a third party could follow\nCH07 Conceptual soundness review\nCH08 Outcomes analysis\nCH09 Ongoing monitoring plan\nCH10 Use-within-purpose check\nCH11 Challenger or benchmark comparison\nCH12 Aggregate risk review\nCH13 Senior sign-off and conflicts check\n\nFor each required item copy the sentence of the write-up that shows it was done, or leave it empty. Then challenge the weakest claims, three at most.",
+     "reply": {
+      "evidence": {
+       "CH01 Inventory record and named owner": "N/A",
+       "CH02 Statement of purpose": "N/A",
+       "CH03 Limitations and monitoring conditions": "We will monitor it once a year.",
+       "CH04 Developmental testing summary": "N/A",
+       "CH05 Input data quality and relevance": "N/A",
+       "CH06 Documentation a third party could follow": "N/A",
+       "CH07 Conceptual soundness review": "N/A",
+       "CH08 Outcomes analysis": "N/A",
+       "CH09 Ongoing monitoring plan": "We will monitor it once a year.",
+       "CH10 Use-within-purpose check": "N/A",
+       "CH11 Challenger or benchmark comparison": "N/A",
+       "CH12 Aggregate risk review": "N/A",
+       "CH13 Senior sign-off and conflicts check": "N/A"
+      },
+      "challenges": [
+       {
+        "claim_quote": "Our small business default model reaches 94% accuracy on last year's approved loans.",
+        "what_could_be_wrong": "The accuracy claim is based solely on past data, which may not reflect current or future performance. Additionally, the sample size and methodology used to determine this accuracy are not specified, making it difficult to assess its reliability.",
+        "test_that_settles_it": "Provide a detailed report of the testing methodology, including the sample size, validation techniques, and any adjustments made for external factors that could affect model accuracy."
+       },
+       {
+        "claim_quote": "Reviewers agreed with it 98% of the time, so no fairness testing was needed.",
+        "what_could_be_wrong": "The lack of fairness testing is concerning as it may not ensure that the model does not discriminate against certain groups. The absence of such tests could lead to biased outcomes.",
+        "test_that_settles_it": "Conduct a comprehensive fairness test using demographic data and ensure that the model does not disproportionately affect any particular group."
+       },
+       {
+        "claim_quote": "We will monitor it once a year.",
+        "what_could_be_wrong": "Annual monitoring may be insufficient to catch emerging risks or changes in business practices. Regular, more frequent monitoring could provide better insights into the model's performance and potential issues.",
+        "test_that_settles_it": "Implement a bi-annual or quarterly review process to ensure that the model remains accurate and relevant."
+       }
+      ]
+     },
+     "seconds": 172.7,
+     "key": "4720a4e38dc8b532"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The claim is in the write-up",
+     "ok": true,
+     "text": "Our small business default model reaches 94% accuracy on last year's approved loans."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The claim is in the write-up",
+     "ok": true,
+     "text": "Reviewers agreed with it 98% of the time, so no fairness testing was needed."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The claim is in the write-up",
+     "ok": true,
+     "text": "We will monitor it once a year."
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "Not in the write-up: CH01 Inventory record and named owner",
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "Not in the write-up: CH02 Statement of purpose",
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "Not in the write-up: CH04 Developmental testing summary",
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "Not in the write-up: CH05 Input data quality and relevance",
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "Not in the write-up: CH06 Documentation a third party could follow",
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "Not in the write-up: CH07 Conceptual soundness review",
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "Not in the write-up: CH08 Outcomes analysis",
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "Not in the write-up: CH10 Use-within-purpose check",
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "Not in the write-up: CH11 Challenger or benchmark comparison",
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "Not in the write-up: CH12 Aggregate risk review",
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "Not in the write-up: CH13 Senior sign-off and conflicts check",
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "11 required items missing, 3 challenges to answer",
+     "text": "- \"Our small business default model reaches 94% accuracy on last year's approved loans.\" The accuracy claim is based solely on past data, which may not reflect current or future performance. Additionally, the sample size and methodology used to determine this accuracy are not specified, making it difficult to assess its reliability. Test: Provide a detailed report of the testing methodology, including the sample size, validation techniques, and any adjustments made for external factors that could affect model accuracy.\n- \"Reviewers agreed with it 98% of the time, so no fairness testing was needed.\" The lack of fairness testing is concerning as it may not ensure that the model does not discriminate against certain groups. The absence of such tests could lead to biased outcomes. Test: Conduct a comprehensive fairness test using demographic data and ensure that the model does not disproportionately affect any particular group.\n- \"We will monitor it once a year.\" Annual monitoring may be insufficient to catch emerging risks or changes in business practices. Regular, more frequent monitoring could provide better insights into the model's performance and potential issues. Test: Implement a bi-annual or quarterly review process to ensure that the model remains accurate and relevant.",
+     "own": [
+      "The accuracy claim is based solely on past data, which may not reflect current or future performance",
+      "Additionally, the sample size and methodology used to determine this accuracy are not specified, making it difficult to assess its reliability",
+      "Provide a detailed report of the testing methodology, including the sample size, validation techniques, and any adjustments made for external factors that could affect model accuracy",
+      "The lack of fairness testing is concerning as it may not ensure that the model does not discriminate against certain groups",
+      "The absence of such tests could lead to biased outcomes",
+      "Conduct a comprehensive fairness test using demographic data and ensure that the model does not disproportionately affect any particular group",
+      "Annual monitoring may be insufficient to catch emerging risks or changes in business practices",
+      "Regular, more frequent monitoring could provide better insights into the model's performance and potential issues",
+      "Implement a bi-annual or quarterly review process to ensure that the model remains accurate and relevant"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "A cash forecast",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Evidence a tier 1 model must have",
+     "text": "- CH01 Inventory record and named owner\n- CH02 Statement of purpose\n- CH03 Limitations and monitoring conditions"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Write-up:\nIts purpose is to plan cash deliveries to branches. The named owner is the branch cash team, inventory record M-114. The branch cash forecast uses a seasonal average of the last 24 months. In a test on 6 months it kept out before building, the average error was 7%. A known limitation is public holidays. Branch staff can override it any day.\n\nEvidence this tier must have:\nCH01 Inventory record and named owner\nCH02 Statement of purpose\nCH03 Limitations and monitoring conditions\n\nFor each required item copy the sentence of the write-up that shows it was done, or leave it empty. Then challenge the weakest claims, three at most.",
+     "reply": {
+      "evidence": {
+       "CH01 Inventory record and named owner": "The named owner is the branch cash team, inventory record M-114.",
+       "CH02 Statement of purpose": "Its purpose is to plan cash deliveries to branches.",
+       "CH03 Limitations and monitoring conditions": "A known limitation is public holidays. Branch staff can override it any day."
+      },
+      "challenges": [
+       {
+        "claim_quote": "In a test on 6 months it kept out before building, the average error was 7%.",
+        "what_could_be_wrong": "The sample size of only 6 months may not be sufficient to accurately represent the seasonal patterns over a full year. Additionally, the testing period might not capture all possible variations in cash flow.",
+        "test_that_settles_it": "Conduct a longer-term test (e.g., 12-24 months) and compare the average error rate with the initial 6-month test to determine if the seasonal patterns are consistently captured."
+       },
+       {
+        "claim_quote": "A known limitation is public holidays.",
+        "what_could_be_wrong": "Public holidays may not be the only significant factor affecting cash flow. Other events such as local festivals, sporting events, or unexpected weather conditions could also impact cash delivery needs.",
+        "test_that_settles_it": "Identify and include a broader range of potential influencing factors in the model to see if they significantly affect the accuracy of the predictions."
+       },
+       {
+        "claim_quote": "Branch staff can override it any day.",
+        "what_could_be_wrong": "The ability for branch staff to override the system could lead to inconsistent cash delivery schedules, which might not align with the overall planning and could introduce errors or inefficiencies.",
+        "test_that_settles_it": "Implement a logging mechanism to track all overrides and their reasons. Analyze these logs to determine if they are used excessively and whether they improve or degrade the accuracy of the system."
+       }
+      ]
+     },
+     "seconds": 143.4,
+     "key": "851e9b66bf530700"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The claim is in the write-up",
+     "ok": true,
+     "text": "In a test on 6 months it kept out before building, the average error was 7%."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The claim is in the write-up",
+     "ok": true,
+     "text": "A known limitation is public holidays."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The claim is in the write-up",
+     "ok": true,
+     "text": "Branch staff can override it any day."
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Every required item is mentioned. Questions for the owner",
+     "text": "- \"In a test on 6 months it kept out before building, the average error was 7%.\" The sample size of only 6 months may not be sufficient to accurately represent the seasonal patterns over a full year. Additionally, the testing period might not capture all possible variations in cash flow. Test: Conduct a longer-term test (e.g., 12-24 months) and compare the average error rate with the initial 6-month test to determine if the seasonal patterns are consistently captured.\n- \"A known limitation is public holidays.\" Public holidays may not be the only significant factor affecting cash flow. Other events such as local festivals, sporting events, or unexpected weather conditions could also impact cash delivery needs. Test: Identify and include a broader range of potential influencing factors in the model to see if they significantly affect the accuracy of the predictions.\n- \"Branch staff can override it any day.\" The ability for branch staff to override the system could lead to inconsistent cash delivery schedules, which might not align with the overall planning and could introduce errors or inefficiencies. Test: Implement a logging mechanism to track all overrides and their reasons. Analyze these logs to determine if they are used excessively and whether they improve or degrade the accuracy of the system.",
+     "own": [
+      "The sample size of only 6 months may not be sufficient to accurately represent the seasonal patterns over a full year",
+      "Additionally, the testing period might not capture all possible variations in cash flow",
+      "Conduct a longer-term test (e.g., 12-24 months) and compare the average error rate with the initial 6-month test to determine if the seasonal patterns are consistently captured",
+      "Public holidays may not be the only significant factor affecting cash flow",
+      "Other events such as local festivals, sporting events, or unexpected weather conditions could also impact cash delivery needs",
+      "Identify and include a broader range of potential influencing factors in the model to see if they significantly affect the accuracy of the predictions",
+      "The ability for branch staff to override the system could lead to inconsistent cash delivery schedules, which might not align with the overall planning and could introduce errors or inefficiencies",
+      "Implement a logging mechanism to track all overrides and their reasons",
+      "Analyze these logs to determine if they are used excessively and whether they improve or degrade the accuracy of the system"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "id": "74",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "An amount nobody can explain",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "card / current, as of 2026-06-30",
+     "text": "- filed: $17,469.62\n- loans behind it: 10, adding up to $47,219.62\n- logged adjustments: none\n- unexplained: -$29,750.00\n- changed since filing: nothing"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Product card, loans 0 to 0 days past due.\nfiled: $17,469.62\nloans behind it: 10, adding up to $47,219.62\nlogged adjustments: none\nunexplained: -$29,750.00\nchanged since filing: nothing\n\nWrite the explanation as three full sentences, not as a list.",
+     "reply": {
+      "adds_up": false,
+      "explanation": "The amount filed is $17,469.62 for loans that are 0 to 0 days past due, and there are 10 loans behind this amount totaling $47,219.62. There are no logged adjustments, but there is an unexplained negative amount of -$29,750.00, which does not add up with the filed amount."
+     },
+     "seconds": 31.6,
+     "key": "3849dadbc23c630d"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every figure is traced",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The explanation is about this figure",
+     "ok": true,
+     "text": "The amount filed is $17,469.62 for loans that are 0 to 0 days past due, and there are 10 loans behind this amount totaling $47,219.62. There are no logged adjustments, but there is an unexplained negative amount of -$29,750.00, which does not add up with the filed amount."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Dollars are not counted as loans",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The number of loans is right",
+     "ok": true,
+     "text": "10 loans"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It says whether the number adds up",
+     "ok": true,
+     "text": "it said False"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "-$29,750.00 has no source. Finance must explain it",
+     "text": "The amount filed is $17,469.62 for loans that are 0 to 0 days past due, and there are 10 loans behind this amount totaling $47,219.62. There are no logged adjustments, but there is an unexplained negative amount of -$29,750.00, which does not add up with the filed amount.",
+     "own": [
+      "The amount filed is $17,469.62 for loans that are 0 to 0 days past due, and there are 10 loans behind this amount totaling $47,219.62",
+      "There are no logged adjustments, but there is an unexplained negative amount of -$29,750.00, which does not add up with the filed amount"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "A clean number",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "auto / d01_59, as of 2026-06-30",
+     "text": "- filed: $47,386.72\n- loans behind it: 5, adding up to $47,386.72\n- logged adjustments: none\n- unexplained: $0.00\n- changed since filing: nothing"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Product auto, loans 1 to 59 days past due.\nfiled: $47,386.72\nloans behind it: 5, adding up to $47,386.72\nlogged adjustments: none\nunexplained: $0.00\nchanged since filing: nothing\n\nWrite the explanation as three full sentences, not as a list.",
+     "reply": {
+      "adds_up": true,
+      "explanation": "The amount filed is $47,386.72 for loans that are 1 to 59 days past due on an auto product. Five loans contribute to this total, and there are no adjustments or unexplained amounts. The total matches the sum of the five loans."
+     },
+     "seconds": 23.1,
+     "key": "d0429f446541cbec"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every figure is traced",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The explanation is about this figure",
+     "ok": true,
+     "text": "The amount filed is $47,386.72 for loans that are 1 to 59 days past due on an auto product. Five loans contribute to this total, and there are no adjustments or unexplained amounts. The total matches the sum of the five loans."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Dollars are not counted as loans",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The number of loans is right",
+     "ok": true,
+     "text": "5 loans"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It says whether the number adds up",
+     "ok": true,
+     "text": "it said True"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "The number is traced",
+     "text": "The amount filed is $47,386.72 for loans that are 1 to 59 days past due on an auto product. Five loans contribute to this total, and there are no adjustments or unexplained amounts. The total matches the sum of the five loans.",
+     "own": [
+      "The amount filed is $47,386.72 for loans that are 1 to 59 days past due on an auto product",
+      "Five loans contribute to this total, and there are no adjustments or unexplained amounts",
+      "The total matches the sum of the five loans"
+     ]
+    }
+   ]
+  }
+ ]
+}

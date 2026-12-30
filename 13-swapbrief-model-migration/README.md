@@ -2,6 +2,8 @@
 
 **A portfolio prototype for the week a vendor retires the model behind a production GenAI feature. It turns "the average went up" into a go or no-go decision with slice intervals, cost per correct answer, tail latency, a prompt-fair comparison, and rollback triggers written down before launch. Simulated data; no model is called.**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 13` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#13) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/13-swapbrief-model-migration/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/13-swapbrief-model-migration/demo.html)
@@ -105,7 +107,7 @@ You don't need a cluster, a cloud account, or an API key. You need:
 - **Python 3.** The four step scripts and the data generator use only the standard library (such as `csv`, `json`, `math`, `random`, and `statistics`), so there is nothing to install for them. They ran clean on Python 3.9.6.
 - **Git**, to clone the repo.
 - **`src/requirements.txt` — only for the Streamlit app.** `pip install -r src/requirements.txt` installs `streamlit`, `pandas`, `numpy`, and `plotly`. The step scripts do not import them.
-- **No API key and no network.** Nothing in this repo calls a model or an API. The evaluation results are the CSVs in `data/`, drawn by a seeded generator.
+- **No API key and no network.** None of these scripts calls a model or an API. The evaluation results are the CSVs in `data/`, drawn by a seeded generator.
 - **Not needed:** Postgres, containers, or a cloud account. They appear in [`ARCHITECTURE.md`](./ARCHITECTURE.md) as the production design, not as prototype requirements.
 
 Step 4 takes about 40 seconds because it runs 200 simulated scenarios plus a sensitivity run; the other steps finish in a few seconds. The clickable `demo.html` runs in any browser with zero install.

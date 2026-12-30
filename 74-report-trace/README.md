@@ -2,6 +2,8 @@
 
 **I wanted to know what it takes to answer "where does this number come from?" for one cell of a filed report, and which ways a number drifts away from its source rows after filing. This is a small command-line tool that records, for every cell, the rule and the exact source rows behind it, then checks each cell against the source as it stands today and prints the path back.** It extends the idea in [09 LineageLog](../09-lineagelog-ai-decision-audit/) from one AI decision to one reported number. Nothing is imported from that project.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 74` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#74) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

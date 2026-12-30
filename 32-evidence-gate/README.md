@@ -2,6 +2,8 @@
 
 **I wanted to know what it takes to make "we have the evidence" something a pull request has to show, not just say. This is a command-line gate and a staged GitHub Action: it reads the AI change record in a pull request description, looks up what the use case's tier requires, checks that each piece of evidence is listed, ticked, points at a file in the repository and is in date, and prints ALLOW, REVIEW or BLOCK.** It takes the tier-to-evidence table from [11 TierGate](../11-tiergate-ai-usecase-intake/) and the idea of a freshness limit from [24 PortfolioBoard](../24-portfolioboard-ai-program-portfolio/), and moves the check to the one place work cannot skip: the merge button.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 32` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#32) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

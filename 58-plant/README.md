@@ -2,6 +2,8 @@
 
 **I could not say how good a checker was, because the test data never recorded what was wrong with it. plant is a command-line tool: you give it a seed and a list of behaviors to plant, and it writes the data, a separate answer key and a manifest, then scores whatever a checker flags against the key, behavior by behavior.** It turns the `_generate.py` pattern I used in earlier projects, for example [28 Tool Schema Drift](../28-tool-schema-drift/), into one tool you point at a spec.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 58` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#58) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

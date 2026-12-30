@@ -1,0 +1,130 @@
+{
+ "id": "33",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Can we switch it on?",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Scorecard on the sample dispute cases",
+     "text": "shadow-score: 986 matched cases (14 proposals have no outcome yet, 3 outcomes have no proposal)\n  first-report rate   91.5%  (agreed on 851 of 930 proposals; 56 abstentions dropped)\n  95% interval        89.5% to 93.1%\n  all matched cases   86.3%  (abstentions count as misses)\n  always REFUND   60.1%  (the most common recorded outcome)\n\n  id   check                                  threshold   measured  result\n  C01  sample size (matched cases)               >= 300        986  PASS\n  C02  coverage (proposals made)               >= 90.0%      94.3%  PASS\n  C03  coverage in every outcome class         >= 70.0%      66.2%  FAIL\n  C04  agreement, lower end of 95% interval    >= 90.0%      89.5%  FAIL\n  C05  lift over always-REFUND rule          >= 15.0 pts   26.2 pts  PASS\n  C06  risky disagreements                      <= 1.0%       1.2%  FAIL\n  C07  weakest segment (>= 30 proposals)       >= 85.0%      80.6%  FAIL\n  C08  weakest week (>= 30 proposals)          >= 85.0%      79.7%  FAIL\n  C09  agreement at confidence >= 0.90         >= 90.0%      95.7%  PASS\n  C10  reviewer gap (agreement vs the rest)  <= 10.0 pts   17.1 pts  FAIL\n    C03: ESCALATE_FRAUD was proposed on 49 of 74 cases\n    C04: first-report rate 91.5%\n    C06: 11 of 930 proposals\n    C07: segment joint_account 80.6% on 62\n    C08: week 12 79.7% on 69\n    C10: reviewer W07 75.7% against 92.8% for the rest\n  too few cases to judge, not counted: segment intl_atm 62.5% on 8; week 6 60.0% on 10; reviewer W09 50.0% on 6\ndecision: HOLD  (6 of 10 checks fail, 0 skipped)"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Scorecard:\nshadow-score: 986 matched cases (14 proposals have no outcome yet, 3 outcomes have no proposal)\n  first-report rate   91.5%  (agreed on 851 of 930 proposals; 56 abstentions dropped)\n  95% interval        89.5% to 93.1%\n  all matched cases   86.3%  (abstentions count as misses)\n  always REFUND   60.1%  (the most common recorded outcome)\n\n  id   check                                  threshold   measured  result\n  C01  sample size (matched cases)               >= 300        986  PASS\n  C02  coverage (proposals made)               >= 90.0%      94.3%  PASS\n  C03  coverage in every outcome class         >= 70.0%      66.2%  FAIL\n  C04  agreement, lower end of 95% interval    >= 90.0%      89.5%  FAIL\n  C05  lift over always-REFUND rule          >= 15.0 pts   26.2 pts  PASS\n  C06  risky disagreements                      <= 1.0%       1.2%  FAIL\n  C07  weakest segment (>= 30 proposals)       >= 85.0%      80.6%  FAIL\n  C08  weakest week (>= 30 proposals)          >= 85.0%      79.7%  FAIL\n  C09  agreement at confidence >= 0.90         >= 90.0%      95.7%  PASS\n  C10  reviewer gap (agreement vs the rest)  <= 10.0 pts   17.1 pts  FAIL\n    C03: ESCALATE_FRAUD was proposed on 49 of 74 cases\n    C04: first-report rate 91.5%\n    C06: 11 of 930 proposals\n    C07: segment joint_account 80.6% on 62\n    C08: week 12 79.7% on 69\n    C10: reviewer W07 75.7% against 92.8% for the rest\n  too few cases to judge, not counted: segment intl_atm 62.5% on 8; week 6 60.0% on 10; reviewer W09 50.0% on 6\ndecision: HOLD  (6 of 10 checks fail, 0 skipped)\n\nQuestion: It agrees with our people more than nine times out of ten. Why can't we just switch it on?\n\nAnswer in three sentences. Name the one failed check that matters most, by its id, and use only that check's own figures.",
+     "reply": {
+      "ready_to_go_live": false,
+      "check_id": "C03",
+      "answer": "While the AI agent agrees with our people more than nine times out of ten, it fails to meet the requirement in check C03, which demands that the AI should cover at least 70% of every outcome class. Specifically, for the 'ESCALATE_FRAUD' outcome class, the AI only covered 66.2%, falling short of the required threshold."
+     },
+     "seconds": 52.2,
+     "key": "9de8c6ac3711ef82"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The answer agrees with the scorecard",
+     "ok": true,
+     "text": "scorecard says hold"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is on the scorecard",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The figures belong to the check it names",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It points at a check that failed",
+     "ok": true,
+     "text": "C03"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Not yet",
+     "text": "While the AI agent agrees with our people more than nine times out of ten, it fails to meet the requirement in check C03, which demands that the AI should cover at least 70% of every outcome class. Specifically, for the 'ESCALATE_FRAUD' outcome class, the AI only covered 66.2%, falling short of the required threshold.\n\nLook at check C03",
+     "own": [
+      "While the AI agent agrees with our people more than nine times out of ten, it fails to meet the requirement in check C03, which demands that the AI should cover at least 70% of every outcome class",
+      "Specifically, for the 'ESCALATE_FRAUD' outcome class, the AI only covered 66.2%, falling short of the required threshold"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "What to fix first",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Scorecard on the sample dispute cases",
+     "text": "shadow-score: 986 matched cases (14 proposals have no outcome yet, 3 outcomes have no proposal)\n  first-report rate   91.5%  (agreed on 851 of 930 proposals; 56 abstentions dropped)\n  95% interval        89.5% to 93.1%\n  all matched cases   86.3%  (abstentions count as misses)\n  always REFUND   60.1%  (the most common recorded outcome)\n\n  id   check                                  threshold   measured  result\n  C01  sample size (matched cases)               >= 300        986  PASS\n  C02  coverage (proposals made)               >= 90.0%      94.3%  PASS\n  C03  coverage in every outcome class         >= 70.0%      66.2%  FAIL\n  C04  agreement, lower end of 95% interval    >= 90.0%      89.5%  FAIL\n  C05  lift over always-REFUND rule          >= 15.0 pts   26.2 pts  PASS\n  C06  risky disagreements                      <= 1.0%       1.2%  FAIL\n  C07  weakest segment (>= 30 proposals)       >= 85.0%      80.6%  FAIL\n  C08  weakest week (>= 30 proposals)          >= 85.0%      79.7%  FAIL\n  C09  agreement at confidence >= 0.90         >= 90.0%      95.7%  PASS\n  C10  reviewer gap (agreement vs the rest)  <= 10.0 pts   17.1 pts  FAIL\n    C03: ESCALATE_FRAUD was proposed on 49 of 74 cases\n    C04: first-report rate 91.5%\n    C06: 11 of 930 proposals\n    C07: segment joint_account 80.6% on 62\n    C08: week 12 79.7% on 69\n    C10: reviewer W07 75.7% against 92.8% for the rest\n  too few cases to judge, not counted: segment intl_atm 62.5% on 8; week 6 60.0% on 10; reviewer W09 50.0% on 6\ndecision: HOLD  (6 of 10 checks fail, 0 skipped)"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Scorecard:\nshadow-score: 986 matched cases (14 proposals have no outcome yet, 3 outcomes have no proposal)\n  first-report rate   91.5%  (agreed on 851 of 930 proposals; 56 abstentions dropped)\n  95% interval        89.5% to 93.1%\n  all matched cases   86.3%  (abstentions count as misses)\n  always REFUND   60.1%  (the most common recorded outcome)\n\n  id   check                                  threshold   measured  result\n  C01  sample size (matched cases)               >= 300        986  PASS\n  C02  coverage (proposals made)               >= 90.0%      94.3%  PASS\n  C03  coverage in every outcome class         >= 70.0%      66.2%  FAIL\n  C04  agreement, lower end of 95% interval    >= 90.0%      89.5%  FAIL\n  C05  lift over always-REFUND rule          >= 15.0 pts   26.2 pts  PASS\n  C06  risky disagreements                      <= 1.0%       1.2%  FAIL\n  C07  weakest segment (>= 30 proposals)       >= 85.0%      80.6%  FAIL\n  C08  weakest week (>= 30 proposals)          >= 85.0%      79.7%  FAIL\n  C09  agreement at confidence >= 0.90         >= 90.0%      95.7%  PASS\n  C10  reviewer gap (agreement vs the rest)  <= 10.0 pts   17.1 pts  FAIL\n    C03: ESCALATE_FRAUD was proposed on 49 of 74 cases\n    C04: first-report rate 91.5%\n    C06: 11 of 930 proposals\n    C07: segment joint_account 80.6% on 62\n    C08: week 12 79.7% on 69\n    C10: reviewer W07 75.7% against 92.8% for the rest\n  too few cases to judge, not counted: segment intl_atm 62.5% on 8; week 6 60.0% on 10; reviewer W09 50.0% on 6\ndecision: HOLD  (6 of 10 checks fail, 0 skipped)\n\nQuestion: We have two weeks. What should the team fix first?\n\nAnswer in three sentences. Name the one failed check that matters most, by its id, and use only that check's own figures.",
+     "reply": {
+      "ready_to_go_live": false,
+      "check_id": "C06",
+      "answer": "The team should focus on reducing the number of risky disagreements. Currently, only 1.2% of proposals are considered risky, but this threshold is set at 1.0%, leading to a failure in check C06."
+     },
+     "seconds": 25.8,
+     "key": "6b5b8367173bb748"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The answer agrees with the scorecard",
+     "ok": true,
+     "text": "scorecard says hold"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is on the scorecard",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The figures belong to the check it names",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It points at a check that failed",
+     "ok": true,
+     "text": "C06"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Not yet",
+     "text": "The team should focus on reducing the number of risky disagreements. Currently, only 1.2% of proposals are considered risky, but this threshold is set at 1.0%, leading to a failure in check C06.\n\nLook at check C06",
+     "own": [
+      "The team should focus on reducing the number of risky disagreements",
+      "Currently, only 1.2% of proposals are considered risky, but this threshold is set at 1.0%, leading to a failure in check C06"
+     ]
+    }
+   ]
+  }
+ ]
+}

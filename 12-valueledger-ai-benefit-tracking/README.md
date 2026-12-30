@@ -2,6 +2,8 @@
 
 **A portfolio prototype for measuring what an AI copilot really freed in a regulated bank: a holdout cohort, difference-in-differences, net of rework, a weekly effect curve with decay, overlap deduplication, and a hard-versus-soft ledger tied to the budget table. Built on synthetic data where the true effect is known, so each method's error can be read off an answer key.**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 12` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#12) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/12-valueledger-ai-benefit-tracking/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/12-valueledger-ai-benefit-tracking/demo.html)

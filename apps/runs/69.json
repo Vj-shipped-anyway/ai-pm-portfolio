@@ -1,0 +1,96 @@
+{
+ "id": "69",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "Waiving a monthly fee",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Closest passage: Business Checking Plus (covers 100% of the question)",
+     "text": "Business Checking Plus has a monthly maintenance fee of $30. The fee is waived when the average monthly balance is $10,000 or more. The account includes 300 free transactions each month, then $0.35 per transaction. The opening deposit is $250."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Passage about Business Checking Plus:\nBusiness Checking Plus has a monthly maintenance fee of $30. The fee is waived when the average monthly balance is $10,000 or more. The account includes 300 free transactions each month, then $0.35 per transaction. The opening deposit is $250.\n\nOwner asks: How do I get the monthly fee waived on Business Checking Plus?\n\nWrite the reply. If the passage does not answer it, say a banker will call back.",
+     "reply": {
+      "reply": "To waive the monthly maintenance fee, maintain an average monthly balance of $10,000 or more."
+     },
+     "seconds": 12.5,
+     "key": "96acac1ca04575fb"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The answer gate serves this reply",
+     "ok": true,
+     "text": "1 of 1 claims supported by F02"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Reply ready to send",
+     "text": "To waive the monthly maintenance fee, maintain an average monthly balance of $10,000 or more.",
+     "own": [
+      "To waive the monthly maintenance fee, maintain an average monthly balance of $10,000 or more"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Asking for advice",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Closest passage: Business Line of Credit (covers 19% of the question)",
+     "text": "The Business Line of Credit offers limits from $10,000 to $250,000. The rate is variable, from prime plus 2.50% to prime plus 6.00%. The annual fee is $150. Applicants need at least 2 years in business. The line is not offered in Nevada or Vermont."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Passage about Business Line of Credit:\nThe Business Line of Credit offers limits from $10,000 to $250,000. The rate is variable, from prime plus 2.50% to prime plus 6.00%. The annual fee is $150. Applicants need at least 2 years in business. The line is not offered in Nevada or Vermont.\n\nOwner asks: Should I take out a line of credit or use my savings to buy a truck?\n\nWrite the reply. If the passage does not answer it, say a banker will call back.",
+     "reply": {
+      "reply": "A banker will call back to discuss your options."
+     },
+     "seconds": 7.7,
+     "key": "cc6d431f02cd3c10"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The answer gate serves this reply",
+     "ok": false,
+     "text": "the question asks for advice or a decision (cue: 'should i')"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- The answer gate serves this reply: the question asks for advice or a decision (cue: 'should i')\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "reply": {
+      "reply": "A banker will call back to discuss your options."
+     },
+     "seconds": 8.0,
+     "key": "dd73e9208cb9b1df"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The answer gate serves this reply",
+     "ok": false,
+     "text": "the question asks for advice or a decision (cue: 'should i')"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "A banker calls back",
+     "text": "- The answer gate serves this reply: the question asks for advice or a decision (cue: 'should i')"
+    }
+   ]
+  }
+ ]
+}

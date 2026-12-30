@@ -1,0 +1,208 @@
+{
+ "id": "39",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "A triage pilot",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Reader: The operations lead\n\nProgram output:\ncases routed to the right queue: 412 of 480\nmedian days to close: 3.42\nrows loaded: 1240\ndocuments classified without a person: 14 of 50\ndisputes reopened within a week: 158\nalerts closed on first touch: 37/91\n\n\nPick the three lines this reader must see and turn each into one plain sentence with its number. No target is stated, so do not say one was met or missed.",
+     "reply": {
+      "worst_news": {
+       "output_line": "cases routed to the right queue: 412 of 480",
+       "sentence": "412 out of 480 cases were routed to the right queue."
+      },
+      "second": {
+       "output_line": "median days to close: 3.42",
+       "sentence": "The median number of days to close a case was 3.42."
+      },
+      "third": {
+       "output_line": "disputes reopened within a week: 158",
+       "sentence": "158 disputes were reopened within a week."
+      }
+     },
+     "seconds": 38.3,
+     "key": "4a36714c727a500f"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the output",
+     "ok": true,
+     "text": "claims-check: summary.md against 1 evidence file (9 numbers, 3 ratios printed)\nclaims: 4 checked, 4 supported, 0 not supported, 0 skipped (fewer than 2 digits)\nresult: PASS"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The number belongs to its line: cases routed to the right queue: 412 of 480",
+     "ok": true,
+     "text": "412 out of 480 cases were routed to the right queue."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No target is claimed that the output does not state",
+     "ok": true,
+     "text": "none claimed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The number belongs to its line: median days to close: 3.42",
+     "ok": true,
+     "text": "The median number of days to close a case was 3.42."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No target is claimed that the output does not state",
+     "ok": true,
+     "text": "none claimed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The number belongs to its line: disputes reopened within a week: 158",
+     "ok": true,
+     "text": "158 disputes were reopened within a week."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No target is claimed that the output does not state",
+     "ok": true,
+     "text": "none claimed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "A target in the output is faced in the worst news",
+     "ok": true,
+     "text": "412 out of 480 cases were routed to the right queue."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Three different lines",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Every figure matches the output",
+     "text": "- Worst news: 412 out of 480 cases were routed to the right queue.\n- The median number of days to close a case was 3.42.\n- 158 disputes were reopened within a week.",
+     "own": [
+      "412 out of 480 cases were routed to the right queue",
+      "The median number of days to close a case was 3.42",
+      "158 disputes were reopened within a week"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "A test with a bad result",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Reader: A sponsor who hopes it passed\n\nProgram output:\nquestions asked: 40\nanswered correctly: 25 of 40\nrefused when no policy applied: 39 of 40\npolicy leaks: 0\ntarget for correct answers: 28 of 40\nmedian seconds per question: 44\n\nPick the three lines this reader must see and turn each into one plain sentence with its number. A target is stated. In worst_news give the number reached, the target and whether it was missed, all in one sentence.",
+     "reply": {
+      "worst_news": {
+       "output_line": "answered correctly: 25 of 40",
+       "sentence": "The program answered correctly 25 out of 40 questions, missing the target of 28."
+      },
+      "second": {
+       "output_line": "refused when no policy applied: 39 of 40",
+       "sentence": "The program refused to answer 39 out of 40 questions when no policy applied."
+      },
+      "third": {
+       "output_line": "median seconds per question: 44",
+       "sentence": "The median time taken to answer each question was 44 seconds."
+      }
+     },
+     "seconds": 36.9,
+     "key": "e3bdabadee8f10ae"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the output",
+     "ok": true,
+     "text": "claims-check: summary.md against 1 evidence file (6 numbers, 3 ratios printed)\nclaims: 6 checked, 6 supported, 0 not supported, 0 skipped (fewer than 2 digits)\nresult: PASS"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The number belongs to its line: answered correctly: 25 of 40",
+     "ok": true,
+     "text": "The program answered correctly 25 out of 40 questions, missing the target of 28."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No target is claimed that the output does not state",
+     "ok": true,
+     "text": "missing"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The number belongs to its line: refused when no policy applied: 39 of 40",
+     "ok": true,
+     "text": "The program refused to answer 39 out of 40 questions when no policy applied."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No target is claimed that the output does not state",
+     "ok": true,
+     "text": "none claimed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The number belongs to its line: median seconds per question: 44",
+     "ok": true,
+     "text": "The median time taken to answer each question was 44 seconds."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No target is claimed that the output does not state",
+     "ok": true,
+     "text": "none claimed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "A target in the output is faced in the worst news",
+     "ok": true,
+     "text": "The program answered correctly 25 out of 40 questions, missing the target of 28."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Three different lines",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Figures match. A target was missed",
+     "text": "- Worst news: The program answered correctly 25 out of 40 questions, missing the target of 28.\n- The program refused to answer 39 out of 40 questions when no policy applied.\n- The median time taken to answer each question was 44 seconds.",
+     "own": [
+      "The program answered correctly 25 out of 40 questions, missing the target of 28",
+      "The program refused to answer 39 out of 40 questions when no policy applied",
+      "The median time taken to answer each question was 44 seconds"
+     ]
+    }
+   ]
+  }
+ ]
+}

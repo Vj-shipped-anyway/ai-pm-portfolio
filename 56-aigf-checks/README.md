@@ -2,6 +2,8 @@
 
 **I wanted to know what it takes for one line in a crosswalk, "this check covers this framework risk", to stay true after the check changes. This is a command-line tool: it reads a crosswalk of risks to runnable checks, the registry of those checks and the text each one printed, and reports the rows that no longer hold. It is built to back a contribution to the [FINOS AI Governance Framework](https://air-governance-framework.finos.org/): five risks mapped to checks in this portfolio, drafted as an issue and a pull request that I have not opened.** It moves the crosswalk idea from [16 ControlMap](../16-controlmap-ai-obligation-crosswalk/), obligations to controls, to framework risks to checks that print a number.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 56` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#56) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

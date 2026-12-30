@@ -2,6 +2,8 @@
 
 **A vendor writes that a model version retires on a date. I wanted to know which of my features call it, how long each one has to move, and what the move costs. This is a command-line tool: it reads a model catalog, an alias table and a feature register, and prints a retirement calendar, a hit list with a tier per dependency, and a check queue for the strings it cannot resolve.** It takes the idea of a notice date and a successor from [13 SwapBrief](../13-swapbrief-model-migration/) and the shape of a feature register and a price table from [07 InferenceLens](../07-inferencelens-inference-finops/). I read their data files for the logic and wrote my own code and data; nothing is imported and no number is carried over.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 66` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#66) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

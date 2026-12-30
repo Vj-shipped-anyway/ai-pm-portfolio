@@ -1,0 +1,132 @@
+{
+ "id": "70",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Declined on debt and credit history",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Score",
+     "text": "111 against a cutoff of 126. With an average postcode it would be 90"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Still a decline without the postcode",
+     "ok": true,
+     "text": "90 against 126"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The postcode is not one of the two main reasons",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "They asked for a $6,000 personal loan. The reasons, most important first:\nR03: length of credit history is short\nR02: debt payments are high compared with income\n\nWrite the letter: an opening sentence with the decision, each reason in one plain sentence, and one sentence on what would help next time.",
+     "reply": {
+      "opening": "We regret to inform you that we are declining your application for a $6,000 personal loan.",
+      "reasons": [
+       {
+        "code": "R03",
+        "in_plain_words": "Your length of credit history is short."
+       },
+       {
+        "code": "R02",
+        "in_plain_words": "Your debt payments are high compared with your income."
+       }
+      ],
+      "what_would_help": "To improve your application next time, consider increasing your income or reducing your existing debts."
+     },
+     "seconds": 36.6,
+     "key": "0e172bd1f8dd7c9a"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Both reasons are there, once each",
+     "ok": true,
+     "text": "R03, R02"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No figures the bank did not give",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "R03 says what the bank decided on",
+     "ok": true,
+     "text": "Your length of credit history is short."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "R02 says what the bank decided on",
+     "ok": true,
+     "text": "Your debt payments are high compared with your income."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No reason the bank did not give",
+     "ok": true,
+     "text": "none"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No promise of approval",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Letter ready",
+     "text": "We regret to inform you that we are declining your application for a $6,000 personal loan.\n\n1. Your length of credit history is short.\n2. Your debt payments are high compared with your income.\n\nTo improve your application next time, consider increasing your income or reducing your existing debts.",
+     "own": [
+      "We regret to inform you that we are declining your application for a $6,000 personal loan",
+      "Your length of credit history is short",
+      "Your debt payments are high compared with your income",
+      "To improve your application next time, consider increasing your income or reducing your existing debts"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Declined because of where they live",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Score",
+     "text": "113 against a cutoff of 126. With an average postcode it would be 137"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Still a decline without the postcode",
+     "ok": false,
+     "text": "137 against 126"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "No letter. Fair lending reviews this decision",
+     "text": "The postcode points alone turned this applicant down, and a postcode can stand in for race or income group."
+    }
+   ]
+  }
+ ]
+}

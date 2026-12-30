@@ -2,6 +2,8 @@
 
 **I wanted to know what a shadow-mode agreement rate leaves out. When I ran the agent in [27 AgentKit](../27-agentkit-reference-agent-and-playbook/) the report said it agreed with the recorded human outcome on 522 of 548 proposals. That is one number whose denominator the agent partly chose, with no interval, no baseline and no split by group. This is a command-line scorecard over two CSV files, the agent's proposals and the outcomes people recorded: it joins them, says what did not join, runs ten checks and prints HOLD or CLEAR.**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 33` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#33) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

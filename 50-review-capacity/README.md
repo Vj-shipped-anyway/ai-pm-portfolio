@@ -2,6 +2,8 @@
 
 **I wanted a headcount number for a review queue that I could defend line by line. The spreadsheet answer divides a day's work by the hours in a shift and leaves the queue to absorb every cluster of arrivals. Erlang C does better, until a batch lands at open. This is a small command-line calculator: you give it arrival and handling-time assumptions, a wait target and a utilization cap, and it returns the reviewers needed at the desk and the roster that implies.** It extends [08 OversightOps](../08-oversightops-hitl-workflow/), which models the review queue, and [24 PortfolioBoard](../24-portfolioboard-ai-program-portfolio/), which sets review capacity against demand by team. I took the questions from those two, not their numbers or their code.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 50` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#50) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

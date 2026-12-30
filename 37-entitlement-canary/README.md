@@ -2,6 +2,8 @@
 
 **I wanted to know whether a pull request to a retrieval system can return a document to someone who may not open it, and whether the checks most teams run would notice. A relevance eval does not: a leaked document that matches the question counts as a correct answer. This is a command-line tool and a staged GitHub Action: it builds a pack of canaries from an access export, reads what your test harness got back for each one, and prints ALLOW, REVIEW or BLOCK.** It extends the canary pack in [20 CorpusGate](../20-corpusgate-rag-entitlements/) into a check that runs on a pull request, in the shape of [28 Tool Schema Drift](../28-tool-schema-drift/).
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 37` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#37) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

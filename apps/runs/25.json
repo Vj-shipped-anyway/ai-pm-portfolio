@@ -1,0 +1,207 @@
+{
+ "id": "25",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "The AI is switched off",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Earlier drills",
+     "text": "- D01: failed, rules version stale: rejected current product codes\n- D02: failed, rules version stale: rejected current product codes\n- D06: passed in 53 minutes, rules 9 days old\n- D10: passed in 48 minutes, rules 14 days old"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Scenario: full switch off\nTeam: Card disputes: 12 agents and a shift lead\nEarlier drills:\nD01: failed, rules version stale: rejected current product codes\nD02: failed, rules version stale: rejected current product codes\nD06: passed in 53 minutes, rules 9 days old\nD10: passed in 48 minutes, rules 14 days old\n\nMake the drill test this weakness: rules version stale: rejected current product codes",
+     "reply": {
+      "steps": [
+       {
+        "minute": 0,
+        "who": "Shift Lead",
+        "what_happens": "Announce the drill and confirm that all agents have the latest rulebook."
+       },
+       {
+        "minute": 5,
+        "who": "Agent",
+        "what_happens": "Receive a card dispute with a product code not listed in the current rules."
+       },
+       {
+        "minute": 10,
+        "who": "Shift Lead",
+        "what_happens": "Verify that the agent has correctly identified the issue and is about to reject the case due to an outdated rule."
+       },
+       {
+        "minute": 15,
+        "who": "Agent",
+        "what_happens": "Check for any updates or new rules in the system, then resolve the dispute according to the latest guidelines."
+       },
+       {
+        "minute": 20,
+        "who": "Shift Lead",
+        "what_happens": "Conclude the drill by reviewing the process and ensuring all agents understand how to handle such cases with updated rules."
+       }
+      ],
+      "pass_if_done_within_minutes": 25,
+      "how_to_stop": "If real customers are affected during the drill, immediately halt the exercise and revert to standard procedures. Inform the IT team to update the rulebook as soon as possible."
+     },
+     "seconds": 96.9,
+     "key": "1a59e735042c6456"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Steps run in order inside an hour",
+     "ok": true,
+     "text": "0, 5, 10, 15, 20"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The pass mark is 60 minutes or less",
+     "ok": true,
+     "text": "25"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It can be stopped",
+     "ok": true,
+     "text": "If real customers are affected during the drill, immediately halt the exercise and revert to standard procedures. Inform the IT team to update the rulebook as soon as possible."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The steps really test that weakness",
+     "ok": true,
+     "text": "rules version stale: rejected current product codes"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every step has someone who acts",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Drill ready. It tests: rules version stale: rejected current product codes",
+     "text": "- Minute 0, Shift Lead: Announce the drill and confirm that all agents have the latest rulebook.\n- Minute 5, Agent: Receive a card dispute with a product code not listed in the current rules.\n- Minute 10, Shift Lead: Verify that the agent has correctly identified the issue and is about to reject the case due to an outdated rule.\n- Minute 15, Agent: Check for any updates or new rules in the system, then resolve the dispute according to the latest guidelines.\n- Minute 20, Shift Lead: Conclude the drill by reviewing the process and ensuring all agents understand how to handle such cases with updated rules.\n- Pass: done within 25 minutes\n- Stop: If real customers are affected during the drill, immediately halt the exercise and revert to standard procedures. Inform the IT team to update the rulebook as soon as possible.",
+     "own": [
+      "Announce the drill and confirm that all agents have the latest rulebook",
+      "Receive a card dispute with a product code not listed in the current rules",
+      "Verify that the agent has correctly identified the issue and is about to reject the case due to an outdated rule",
+      "Check for any updates or new rules in the system, then resolve the dispute according to the latest guidelines",
+      "Conclude the drill by reviewing the process and ensuring all agents understand how to handle such cases with updated rules",
+      "If real customers are affected during the drill, immediately halt the exercise and revert to standard procedures",
+      "Inform the IT team to update the rulebook as soon as possible"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Switching back on",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Earlier drills",
+     "text": "- D07: failed, switch config not deployed to one segment"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Scenario: recovery return\nTeam: Loan operations: 6 people and an engineer on call\nEarlier drills:\nD07: failed, switch config not deployed to one segment\n\nMake the drill test this weakness: switch config not deployed to one segment",
+     "reply": {
+      "steps": [
+       {
+        "minute": 0,
+        "who": "Team Leader",
+        "what_happens": "Initiates the drill by simulating a network outage affecting one segment of the switch configuration."
+       },
+       {
+        "minute": 5,
+        "who": "Loan Operations Team",
+        "what_happens": "Notices discrepancies in loan status updates due to the simulated network issue."
+       },
+       {
+        "minute": 10,
+        "who": "Engineer on Call",
+        "what_happens": "Diagnoses the problem and confirms that the switch configuration for one segment is not updated."
+       },
+       {
+        "minute": 20,
+        "who": "Team Leader",
+        "what_happens": "Verifies the fix by restoring the correct configuration to the affected segment."
+       },
+       {
+        "minute": 30,
+        "who": "Loan Operations Team",
+        "what_happens": "Confirms that all loan status updates are now accurate and consistent."
+       }
+      ],
+      "pass_if_done_within_minutes": 35,
+      "how_to_stop": "The drill should be stopped immediately if real customers are affected or if the team cannot resolve the issue within the allotted time."
+     },
+     "seconds": 82.9,
+     "key": "89aa465556d2ae49"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Steps run in order inside an hour",
+     "ok": true,
+     "text": "0, 5, 10, 20, 30"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The pass mark is 60 minutes or less",
+     "ok": true,
+     "text": "35"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It can be stopped",
+     "ok": true,
+     "text": "The drill should be stopped immediately if real customers are affected or if the team cannot resolve the issue within the allotted time."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The steps really test that weakness",
+     "ok": true,
+     "text": "switch config not deployed to one segment"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every step has someone who acts",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Drill ready. It tests: switch config not deployed to one segment",
+     "text": "- Minute 0, Team Leader: Initiates the drill by simulating a network outage affecting one segment of the switch configuration.\n- Minute 5, Loan Operations Team: Notices discrepancies in loan status updates due to the simulated network issue.\n- Minute 10, Engineer on Call: Diagnoses the problem and confirms that the switch configuration for one segment is not updated.\n- Minute 20, Team Leader: Verifies the fix by restoring the correct configuration to the affected segment.\n- Minute 30, Loan Operations Team: Confirms that all loan status updates are now accurate and consistent.\n- Pass: done within 35 minutes\n- Stop: The drill should be stopped immediately if real customers are affected or if the team cannot resolve the issue within the allotted time.",
+     "own": [
+      "Team Leader",
+      "Initiates the drill by simulating a network outage affecting one segment of the switch configuration",
+      "Loan Operations Team",
+      "Notices discrepancies in loan status updates due to the simulated network issue",
+      "Diagnoses the problem and confirms that the switch configuration for one segment is not updated",
+      "Verifies the fix by restoring the correct configuration to the affected segment",
+      "Confirms that all loan status updates are now accurate and consistent",
+      "The drill should be stopped immediately if real customers are affected or if the team cannot resolve the issue within the allotted time"
+     ]
+    }
+   ]
+  }
+ ]
+}

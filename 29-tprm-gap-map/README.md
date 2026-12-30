@@ -2,6 +2,8 @@
 
 **I read the proposed interagency third-party risk management (TPRM) guidance (released 2026-09-11) to see what it asks a bank to hold on an AI-enabled vendor. This prototype maps each stage of the text to that evidence, then tests four AI-specific characteristics against a simulated incident log, because the agencies ask which characteristics should mark a relationship as high risk.** It extends [18 VendorLens](../18-vendorlens-ai-vendor-due-diligence/).
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 29` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#29) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

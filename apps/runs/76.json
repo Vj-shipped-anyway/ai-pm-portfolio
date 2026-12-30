@@ -1,0 +1,204 @@
+{
+ "id": "76",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "Same name, 31 years apart",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Closest listed name",
+     "text": "Yusuf Belkor, similarity 0.89"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Customer record: Born 1994-05-02. Nurse. Lives in Ohio.\nListed record: Yusuf Belkor. Born 1963-11-20. Former port director.\n\nFor each record copy the birth date, the work and the place exactly as that record writes them. Write not given when that record does not say.",
+     "reply": {
+      "customer": {
+       "birth_date": "1994-05-02",
+       "work": "Nurse",
+       "place": "Ohio"
+      },
+      "listed": {
+       "birth_date": "1963-11-20",
+       "work": "Former port director",
+       "place": "not given"
+      }
+     },
+     "seconds": 22.2,
+     "key": "b6a82995ff2f97dc"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Customer record: the birth date was copied from it",
+     "ok": true,
+     "text": "1994-05-02"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Customer record: the work was copied from it",
+     "ok": true,
+     "text": "Nurse"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Customer record: the place was copied from it",
+     "ok": true,
+     "text": "Ohio"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Customer record: that date is a birth date",
+     "ok": true,
+     "text": "1994-05-02"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Listed record: the birth date was copied from it",
+     "ok": true,
+     "text": "1963-11-20"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Listed record: the work was copied from it",
+     "ok": true,
+     "text": "Former port director"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Listed record: the place was copied from it",
+     "ok": true,
+     "text": "not given"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Listed record: that date is a birth date",
+     "ok": true,
+     "text": "1963-11-20"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Birth years",
+     "text": "31 apart. Two or more points to another person. Less could be a typing mistake"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Probably another person, born 31 years apart. An officer closes it",
+     "text": "- Yousef Belkor: born 1994-05-02, work Nurse, place Ohio\n- Listed, Yusuf Belkor: born 1963-11-20, work Former port director, place not given",
+     "own": [
+      "not given"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "No birth date on file",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Closest listed name",
+     "text": "Nadia Hadani, similarity 0.93"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Customer record: Opened the account in 2019. Works in shipping. Lives in Cyprus.\nListed record: Nadia Hadani. Born 1971-02-14. Runs a shipping company in Cyprus.\n\nFor each record copy the birth date, the work and the place exactly as that record writes them. Write not given when that record does not say.",
+     "reply": {
+      "customer": {
+       "birth_date": "not given",
+       "work": "works in shipping",
+       "place": "cyprus"
+      },
+      "listed": {
+       "birth_date": "1971-02-14",
+       "work": "runs a shipping company",
+       "place": "cyprus"
+      }
+     },
+     "seconds": 19.5,
+     "key": "8c326843501d12b1"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Customer record: the birth date was copied from it",
+     "ok": true,
+     "text": "not given"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Customer record: the work was copied from it",
+     "ok": true,
+     "text": "works in shipping"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Customer record: the place was copied from it",
+     "ok": true,
+     "text": "cyprus"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Customer record: that date is a birth date",
+     "ok": true,
+     "text": "not given"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Listed record: the birth date was copied from it",
+     "ok": true,
+     "text": "1971-02-14"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Listed record: the work was copied from it",
+     "ok": true,
+     "text": "runs a shipping company"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Listed record: the place was copied from it",
+     "ok": true,
+     "text": "cyprus"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Listed record: that date is a birth date",
+     "ok": true,
+     "text": "1971-02-14"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Sent to a sanctions officer: cannot tell",
+     "text": "- A full birth date is missing from one record.\n- N. Hadani: born not given, work works in shipping, place cyprus\n- Listed, Nadia Hadani: born 1971-02-14, work runs a shipping company, place cyprus",
+     "own": [
+      "not given"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -2,6 +2,8 @@
 
 **I wanted to know how much of a missing-field queue a repair agent can clear without guessing, and where it has to stop. This is a command-line tool and a synthetic set of 500 pacs.008-style payment messages. It finds the required fields that are missing, blank, placeholders or malformed, fills the ones a bank table can supply, holds the ones that decide where the money goes until a person approves that exact change, and sends back the rest untouched.** It extends [27 AgentKit](../27-agentkit-reference-agent-and-playbook/) with a message set and a repair tool, and imports nothing from it.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 36` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#36) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

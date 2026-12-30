@@ -2,6 +2,8 @@
 
 **I wanted to know what a pull request that edits a system prompt really changes, and how much of the probe set it puts at risk. This is a command-line check and a staged GitHub Action: it compares two revisions of a prompt, sorts each change into constraints, scope, tone or tools, prints ALLOW, REVIEW or BLOCK, and names the probe slices to run before the change merges.** It takes the probe-set shape from [04 EvalForge](../04-evalforge-llm-eval-platform/), the slice table from [13 SwapBrief](../13-swapbrief-model-migration/) and the gate layout from [28 Tool Schema Drift](../28-tool-schema-drift/); the prompts, the rules and the data are new.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 52` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#52) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

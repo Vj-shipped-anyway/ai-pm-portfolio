@@ -2,6 +2,8 @@
 
 **I wanted to know how much of what an AI agent is allowed to do it ever does, and how much a command line tool can safely take away. `scopekeeper diff grants.csv calls.csv` reads who holds which scope and 90 days of calls, proposes removing the grants nobody used and narrowing group grants to the scopes that were called, then replays the proposal against the same calls before anyone applies it.** It rebuilds the diff from [23 ScopeKeeper](../23-scopekeeper-agent-permission-review/) as a command with exit codes, and scores it on a new synthetic estate of its own.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 59` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#59) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

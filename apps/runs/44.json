@@ -1,0 +1,193 @@
+{
+ "id": "44",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "Three helpful emails",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Notes:\nFrom the build team: AI-906 is the new vendor contract summariser, live since August. It uses vendor-a-large-2026-03 through the vendor's API.\nFrom procurement: Priya Nair in Procurement owns it. It reads supplier contracts, which are confidential. Staff only, no customers.\nFrom engineering: Tomas Reyes keeps it running. Last reviewed 2026-08-12, risk tier 2. Test results are EV-3120, last run 2026-08-05.\n\nUse 0 for risk_tier if it is not stated. Dates as YYYY-MM-DD.",
+     "reply": {
+      "system_id": "AI-906",
+      "name": "vendor contract summariser",
+      "kind": "generative",
+      "status": "production",
+      "business_owner": "Priya Nair",
+      "technical_owner": "Tomas Reyes",
+      "risk_tier": 2,
+      "purpose": "reads supplier contracts",
+      "provider_type": "vendor_api",
+      "model_id": "vendor-a-large-2026-03",
+      "data_class": "confidential",
+      "customer_facing": "no",
+      "last_reviewed": "2026-08-12",
+      "evaluation_ref": "EV-3120",
+      "last_evaluated": "2026-08-05"
+     },
+     "seconds": 55.8,
+     "key": "8605a587f3b78119"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "system id is in the notes",
+     "ok": true,
+     "text": "AI-906"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "business owner is in the notes",
+     "ok": true,
+     "text": "Priya Nair"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "technical owner is in the notes",
+     "ok": true,
+     "text": "Tomas Reyes"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "model id is in the notes",
+     "ok": true,
+     "text": "vendor-a-large-2026-03"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "last reviewed is in the notes",
+     "ok": true,
+     "text": "2026-08-12"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "evaluation ref is in the notes",
+     "ok": true,
+     "text": "EV-3120"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "last evaluated is in the notes",
+     "ok": true,
+     "text": "2026-08-05"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The risk tier is in the notes",
+     "ok": true,
+     "text": "2"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The data class is in the notes",
+     "ok": true,
+     "text": "confidential"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Inferred by the engine, not copied. Confirm these",
+     "text": "kind: generative\nstatus: production\nprovider_type: vendor_api\ncustomer_facing: no\npurpose: reads supplier contracts"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Record",
+     "text": "system_id: AI-906\nname: vendor contract summariser\nkind: generative\nstatus: production\nbusiness_owner: Priya Nair\ntechnical_owner: Tomas Reyes\nrisk_tier: 2\npurpose: reads supplier contracts\nprovider_type: vendor_api\nmodel_id: vendor-a-large-2026-03\ndata_class: confidential\ncustomer_facing: no\nlast_reviewed: 2026-08-12\nevaluation_ref: EV-3120\nlast_evaluated: 2026-08-05"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The inventory accepts it",
+     "ok": true,
+     "text": "inventory: 1 systems as of 2026-09-30; no usage file\n  note: no usage file was given, so the model-change, unregistered-system, retired-still-running and no-traffic tests did not run\n  no findings\ndecision: PASS (0 fail, 0 review)"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Record ready to file",
+     "text": "system_id: AI-906\nname: vendor contract summariser\nkind: generative\nstatus: production\nbusiness_owner: Priya Nair\ntechnical_owner: Tomas Reyes\nrisk_tier: 2\npurpose: reads supplier contracts\nprovider_type: vendor_api\nmodel_id: vendor-a-large-2026-03\ndata_class: confidential\ncustomer_facing: no\nlast_reviewed: 2026-08-12\nevaluation_ref: EV-3120\nlast_evaluated: 2026-08-05"
+    }
+   ]
+  },
+  {
+   "sample": "Nobody knows who runs it",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Notes:\nFound in the traffic logs: AI-907, some kind of chat helper the branches use, looks like vendor-b-chat-2026-07 over the vendor API. Marketing says they did not buy it. It seems to be in production. No review on file that I can find.\n\nUse 0 for risk_tier if it is not stated. Dates as YYYY-MM-DD.",
+     "reply": {
+      "system_id": "AI-907",
+      "name": "vendor-b-chat-2026-07",
+      "kind": "generative",
+      "status": "production",
+      "business_owner": "UNKNOWN",
+      "technical_owner": "UNKNOWN",
+      "risk_tier": 0,
+      "purpose": "chat helper used by branches",
+      "provider_type": "vendor_api",
+      "model_id": "vendor-b-chat-2026-07",
+      "data_class": "UNKNOWN",
+      "customer_facing": "UNKNOWN",
+      "last_reviewed": "UNKNOWN",
+      "evaluation_ref": "UNKNOWN",
+      "last_evaluated": "UNKNOWN"
+     },
+     "seconds": 40.6,
+     "key": "43c9b02cefecbbba"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "system id is in the notes",
+     "ok": true,
+     "text": "AI-907"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "model id is in the notes",
+     "ok": true,
+     "text": "vendor-b-chat-2026-07"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Inferred by the engine, not copied. Confirm these",
+     "text": "kind: generative\nstatus: production\nprovider_type: vendor_api\ncustomer_facing: UNKNOWN\npurpose: chat helper used by branches"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Record",
+     "text": "system_id: AI-907\nname: vendor-b-chat-2026-07\nkind: generative\nstatus: production\npurpose: chat helper used by branches\nprovider_type: vendor_api\nmodel_id: vendor-b-chat-2026-07"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The inventory accepts it",
+     "ok": false,
+     "text": "inventory: 1 systems as of 2026-09-30; no usage file\n  note: no usage file was given, so the model-change, unregistered-system, retired-still-running and no-traffic tests did not run\n  [fail  ] AI-907             missing_required       `business_owner` is blank or absent\n  [fail  ] AI-907             missing_required       `customer_facing` is blank or absent\n  [fail  ] AI-907             missing_required       `data_class` is blank or absent\n  [fail  ] AI-907             missing_required       `last_reviewed` is blank or absent\n  [fail  ] AI-907             missing_required       `risk_tier` is blank or absent\n  [fail  ] AI-907             missing_required       `technical_owner` is blank or absent\ndecision: FAIL (6 fail, 0 review)"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Ask these before you file it",
+     "text": "- The inventory accepts it: inventory: 1 systems as of 2026-09-30; no usage file   note: no usage file was given, so the model-change, unregistered-system, retired-still-running and no-traffic tests did not run   [fail  ] AI-907             missing_required       `business_owner` is blank or absent   [fail  ] AI-907             missing_required       `customer_facing` is blank or absent   [fail  ] AI-907             missing_required       `data_class` is blank or absent   [fail  ] AI-907             missing_required       `last_reviewed` is blank or absent   [fail  ] AI-907             missing_required       `risk_tier` is blank or absent   [fail  ] AI-907             missing_required       `technical_owner` is blank or absent decision: FAIL (6 fail, 0 review)"
+    }
+   ]
+  }
+ ]
+}

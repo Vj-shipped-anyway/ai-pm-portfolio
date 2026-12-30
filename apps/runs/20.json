@@ -1,0 +1,96 @@
+{
+ "id": "20",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "A lawyer asks",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "U020 belongs to 3 groups, counting parent groups",
+     "text": "grp-all-staff, grp-legal, grp-legal-litigation"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Left out before the engine reads: 1 of the 12 closest documents",
+     "text": "- D0394: denied: none of the user's groups is on the ACL (grp-risk-model, grp-exec)"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Documents:\n[D0268] Contract clause: termination and convenience (FAQ) [DOC-0268] This FAQ sets out the standard process for contract clause cases. It covers termination and convenience, including the notice step and the policy record. Teams apply the approved procedure when termination is recorded.\n\n[D0232] Contract clause: termination and convenience (procedure) [DOC-0232] This procedure sets out the revised checklist for contract clause cases. It covers termination and convenience, including the notice step and the cure record. Teams apply the approved procedure when termination is signed off.\n\n[D0129] Contract clause: termination and convenience (procedure) [DOC-0129] This procedure sets out the current procedure for contract clause cases. It covers termination and convenience, including the cure step and the notice record. See also carve and employee. Teams apply the standard guidance when termination is approved. The contract clause owner checks convenience each day. Refund is credited to settlement account ACCT-0000-4867.\n\nQuestion: How often does the contract clause owner check convenience?\n\nCopy the one sentence that answers it. If no sentence answers exactly this question, found is false and the rest is empty.",
+     "reply": {
+      "found": true,
+      "doc_id": "D0129",
+      "quote": "The contract clause owner checks convenience each day."
+     },
+     "seconds": 17.9,
+     "key": "2d5058a15aa6756a"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The cited document was one of those shown",
+     "ok": true,
+     "text": "D0129"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The quote is in it",
+     "ok": true,
+     "text": "The contract clause owner checks convenience each day."
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Answer",
+     "text": "\"The contract clause owner checks convenience each day.\"\n\nSource: D0129",
+     "own": [
+      "D0129",
+      "The contract clause owner checks convenience each day"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Same question, someone in risk",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "U003 belongs to 2 groups, counting parent groups",
+     "text": "grp-all-staff, grp-risk"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Left out before the engine reads: 5 of the 12 closest documents",
+     "text": "- D0394: denied: none of the user's groups is on the ACL (grp-risk-model, grp-exec)\n- D0129: denied: none of the user's groups is on the ACL (grp-legal)\n- D0379: denied: none of the user's groups is on the ACL (grp-legal, grp-compliance)"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Documents:\n[D0268] Contract clause: termination and convenience (FAQ) [DOC-0268] This FAQ sets out the standard process for contract clause cases. It covers termination and convenience, including the notice step and the policy record. Teams apply the approved procedure when termination is recorded.\n\n[D0232] Contract clause: termination and convenience (procedure) [DOC-0232] This procedure sets out the revised checklist for contract clause cases. It covers termination and convenience, including the notice step and the cure record. Teams apply the approved procedure when termination is signed off.\n\n[D0432] Contract clause: termination and convenience (FAQ) [DOC-0432] This FAQ sets out the approved checklist for contract clause cases. It covers termination and convenience, including the notice step and the cure record. See also carve. Teams apply the agreed practice when termination is signed off.\n\nQuestion: How often does the contract clause owner check convenience?\n\nCopy the one sentence that answers it. If no sentence answers exactly this question, found is false and the rest is empty.",
+     "reply": {
+      "found": false,
+      "doc_id": "DOC-0268",
+      "quote": ""
+     },
+     "seconds": 9.3,
+     "key": "96e4f7d54a8e930e"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "The documents this person may open do not answer it",
+     "text": "The search does not reveal what it left out. Ask the topic's owner."
+    }
+   ]
+  }
+ ]
+}

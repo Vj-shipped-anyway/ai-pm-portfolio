@@ -2,6 +2,8 @@
 
 **I wanted to know how much of a bank's monthly cloud bill can be charged to the team that caused it when the only evidence is tags that people typed, and what a tag check cannot see. This is a command-line tool: it reads a billing export, a cost-center registry, an account map and a tag policy, allocates each line by rule, reports tag compliance, and lists the spend nobody owns. It exits 1 when too much is unowned.** It extends the idea of per-owner spend attribution from [07 InferenceLens](../07-inferencelens-inference-finops/), which attributes inference cost to features; the code and the data here are new.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 71` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#71) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

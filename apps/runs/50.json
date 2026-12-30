@@ -1,0 +1,182 @@
+{
+ "id": "50",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "Onboarding exceptions",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "The desk:\nWe are open 8 hours. The AI sends us 48 onboarding cases a day and each takes about 30 minutes. Nine in ten should be picked up within 30 minutes. We have 6 people.",
+     "reply": {
+      "hours_open": 8,
+      "cases_per_day": 48,
+      "handling_minutes": 30,
+      "target_wait_min": 30,
+      "target_percent_in_time": 90,
+      "current_headcount": 6
+     },
+     "seconds": 18.7,
+     "key": "21324c4f4849cba9"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Opening hours are in the description",
+     "ok": true,
+     "text": "8"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Minutes per case are in the description",
+     "ok": true,
+     "text": "30"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Target wait is in the description",
+     "ok": true,
+     "text": "30"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "People on the roster are in the description",
+     "ok": true,
+     "text": "6"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Target share is in the description",
+     "ok": true,
+     "text": "90%"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Hours and minutes are sensible",
+     "ok": true,
+     "text": "{'hours_open': 8, 'cases_per_day': 48, 'handling_minutes': 30, 'target_wait_min': 30, 'target_percent_in_time': 90, 'current_headcount': 6}"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Cases per day are in the description",
+     "ok": true,
+     "text": "48 a day"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Assumed",
+     "text": "Work varies as much as its average, seats at most 85% busy, 25% of the roster away"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The calculation",
+     "text": "queue   load  seats  util  mean-only  roster  have  status\ndesk     3.0      5   60%          5       7     6  SHORT by 1\ndecision: SHORT on 1 of 1 queues with a current_headcount"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "The desk is short by 1",
+     "text": "desk     3.0      5   60%          5       7     6  SHORT by 1"
+    }
+   ]
+  },
+  {
+   "sample": "A quiet desk",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "The desk:\nOpen 8 hours, 16 cases a day, 10 minutes each. 90% must be picked up within 60 minutes. Three people on the roster.",
+     "reply": {
+      "hours_open": 8,
+      "cases_per_day": 16,
+      "handling_minutes": 10,
+      "target_wait_min": 60,
+      "target_percent_in_time": 90,
+      "current_headcount": 3
+     },
+     "seconds": 18.0,
+     "key": "beae50456f91ec5c"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Opening hours are in the description",
+     "ok": true,
+     "text": "8"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Minutes per case are in the description",
+     "ok": true,
+     "text": "10"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Target wait is in the description",
+     "ok": true,
+     "text": "60"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "People on the roster are in the description",
+     "ok": true,
+     "text": "3"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Target share is in the description",
+     "ok": true,
+     "text": "90%"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Hours and minutes are sensible",
+     "ok": true,
+     "text": "{'hours_open': 8, 'cases_per_day': 16, 'handling_minutes': 10, 'target_wait_min': 60, 'target_percent_in_time': 90, 'current_headcount': 3}"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Cases per day are in the description",
+     "ok": true,
+     "text": "16 a day"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Assumed",
+     "text": "Work varies as much as its average, seats at most 85% busy, 25% of the roster away"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The calculation",
+     "text": "queue   load  seats  util  mean-only  roster  have  status\ndesk     0.3      1   33%          1       2     3  ok\ndecision: covered on all 1 queues with a current_headcount"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "The desk is staffed",
+     "text": "desk     0.3      1   33%          1       2     3  ok"
+    }
+   ]
+  }
+ ]
+}

@@ -2,6 +2,8 @@
 
 **I wanted to know how much of a changed model input a header and type check lets through, and what a contract with type, range and null checks stops before the model scores the batch. This is a command-line gate and a staged GitHub Action: you write a contract for a feature table, it checks each delivery of data against it and prints PASS, WARN or FAIL.** It follows the strict validator and the exit-code convention of [28 Tool Schema Drift](../28-tool-schema-drift/), moves the schema-gate idea of [15 SchemaWatch](../15-schemawatch-tool-schema-drift/) from tool inputs to model inputs, and leaves distribution monitoring to [02 DriftSentinel](../02-driftsentinel-model-drift-monitoring/).
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 53` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#53) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

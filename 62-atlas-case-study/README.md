@@ -2,6 +2,8 @@
 
 **I wanted to know how much of an agent incident can be turned into a case study by rules, and what only a person can supply. This is a command-line tool that reads the trace of one run and drafts a case study in the shape the MITRE ATLAS contribution schema describes: a short procedure of steps, each with a tactic, a technique and the call numbers that back it. The actor, the reporter and the references stay marked TODO.** The trace shape follows [05 AgentWatch](../05-agentwatch-agent-observability/); the rows here are new and none are copied from it.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 62` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#62) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

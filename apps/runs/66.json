@@ -1,0 +1,128 @@
+{
+ "id": "66",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "Seven places, one already late",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What breaks, and when",
+     "text": "as of 2026-09-01: 7 usages read, 5 hit a retiring model, 1 to check, 1 clear\ncalendar\n  2026-10-05  vb-mini@2025-04       34 days  1 feature  12,000 calls/mo  LATE\n  2026-11-15  va-fast@2025-03       75 days  2 features  490,000 calls/mo  LATE\n  2027-01-20  vb-core@2025-01      141 days  1 feature  60,000 calls/mo  ROOM\n  2027-02-25  vc-reason@2025-02    177 days  1 feature  3,000 calls/mo  ROOM\nhits\n  LATE     dispute-summary fallback on vb-mini@2025-04 retires 2026-10-05 slack -26 days (needs 60)\n  TIGHT    dispute-summary primary on va-fast@2025-03 retires 2026-11-15 slack 15 days (needs 60)\n  LATE     statement-explainer primary on ft-dispute-v2 retires 2026-11-15 slack -30 days (needs 105) [ft-dispute-v2 is built on va-fast@2025-03]\n  ROOM     kyc-doc-reader primary on vb-core@2025-01 retires 2027-01-20 slack 81 days (needs 60) [alias vb-core-stable -> vb-core@2025-01]\n  ROOM     statement-explainer judge on vc-reason@2025-02 retires 2027-02-25 slack 103 days (needs 74)\ncheck (a person has to look)\n  complaint-classifier primary \"va-fast\": no snapshot is pinned and the family has retiring snapshot(s) va-fast@2025-03\ncost per month on the named successors: $1,424.80 -> $1,545.01 (+$120.21); 1 without a priced successor\ndecision: LATE"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "First ticket, chosen by days left",
+     "text": "statement-explainer uses ft-dispute-v2 as its primary model. The vendor switches it off on 2026-11-15. There are 75 days left and the move needs 105, so it is 30 days late. The replacement is va-fast@2025-09. It is our own fine-tuned version of va-fast@2025-03, so it has to be trained again on the new model. The setting is in svc/statement-explainer/config.yaml:primary_model. The owner is team-payments. It handles 90000 calls a month."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Facts:\nstatement-explainer uses ft-dispute-v2 as its primary model. The vendor switches it off on 2026-11-15. There are 75 days left and the move needs 105, so it is 30 days late. The replacement is va-fast@2025-09. It is our own fine-tuned version of va-fast@2025-03, so it has to be trained again on the new model. The setting is in svc/statement-explainer/config.yaml:primary_model. The owner is team-payments. It handles 90000 calls a month.\n\nSay who would be hurt by a wrong answer from this system, and how. Then design the test to run before the switch, in two sentences: which cases to collect, including the hard ones, and which facts in the old and new answers to compare. Two models never use the same words.",
+     "reply": {
+      "what_a_wrong_answer_would_cost": "If the system incorrectly identifies a dispute, it could lead to incorrect resolution of financial transactions, causing significant financial loss and customer dissatisfaction.",
+      "test": "Collect cases where the model has previously made difficult decisions, including borderline disputes. Compare the primary_model's old answer (ft-dispute-v2) with the new va-fast@2025-09 on these cases to ensure consistency in decision-making."
+     },
+     "seconds": 32.9,
+     "key": "04c77675fab9198f"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The test compares old and new answers",
+     "ok": true,
+     "text": "Collect cases where the model has previously made difficult decisions, including borderline disputes. Compare the primary_model's old answer (ft-dispute-v2) with the new va-fast@2025-09 on these cases to ensure consistency in decision-making."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The test does not ask for word for word answers",
+     "ok": true,
+     "text": "Collect cases where the model has previously made difficult decisions, including borderline disputes. Compare the primary_model's old answer (ft-dispute-v2) with the new va-fast@2025-09 on these cases to ensure consistency in decision-making."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The test is about this system",
+     "ok": true,
+     "text": "If the system incorrectly identifies a dispute, it could lead to incorrect resolution of financial transactions, causing significant financial loss and customer dissatisfaction."
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Late: start today. Move statement-explainer off ft-dispute-v2",
+     "text": "- Owner: team-payments\n- ft-dispute-v2 is switched off on 2026-11-15. The move needs 105 days and 75 are left: 30 days short.\n- Change: Train our tuned version again on va-fast@2025-09. Then, in svc/statement-explainer/config.yaml:primary_model, point primary at it.\n- Why it matters: If the system incorrectly identifies a dispute, it could lead to incorrect resolution of financial transactions, causing significant financial loss and customer dissatisfaction.\n- Suggested test: Collect cases where the model has previously made difficult decisions, including borderline disputes. Compare the primary_model's old answer (ft-dispute-v2) with the new va-fast@2025-09 on these cases to ensure consistency in decision-making.",
+     "own": [
+      "If the system incorrectly identifies a dispute, it could lead to incorrect resolution of financial transactions, causing significant financial loss and customer dissatisfaction",
+      "Collect cases where the model has previously made difficult decisions, including borderline disputes",
+      "Compare the primary_model's old answer (ft-dispute-v2) with the new va-fast@2025-09 on these cases to ensure consistency in decision-making"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Only the later ones",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What breaks, and when",
+     "text": "as of 2026-09-01: 3 usages read, 2 hit a retiring model, 2 to check, 1 clear\ncalendar\n  2026-10-05  vb-mini@2025-04       34 days  no registered feature resolves to it\n  2026-11-15  va-fast@2025-03       75 days  no registered feature resolves to it\n  2027-01-20  vb-core@2025-01      141 days  1 feature  60,000 calls/mo  ROOM\n  2027-02-25  vc-reason@2025-02    177 days  1 feature  3,000 calls/mo  ROOM\nhits\n  ROOM     kyc-doc-reader primary on vb-core@2025-01 retires 2027-01-20 slack 81 days (needs 60) [alias vb-core-stable -> vb-core@2025-01]\n  ROOM     statement-explainer judge on vc-reason@2025-02 retires 2027-02-25 slack 103 days (needs 74)\ncheck (a person has to look)\n  dispute-summary unknown no model is recorded for this feature\n  complaint-classifier unknown no model is recorded for this feature\ncost per month on the named successors: $636.84 -> $532.98 (-$103.86)\ndecision: ROOM"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "First ticket, chosen by days left",
+     "text": "kyc-doc-reader uses vb-core@2025-01 as its primary model. The vendor switches it off on 2027-01-20. There are 141 days left and the move needs 60, so it is 81 days early. The replacement is vb-core@2026-03. The setting is in svc/kyc-doc-reader/config.yaml:primary_model. The owner is team-retail. It handles 60000 calls a month."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Facts:\nkyc-doc-reader uses vb-core@2025-01 as its primary model. The vendor switches it off on 2027-01-20. There are 141 days left and the move needs 60, so it is 81 days early. The replacement is vb-core@2026-03. The setting is in svc/kyc-doc-reader/config.yaml:primary_model. The owner is team-retail. It handles 60000 calls a month.\n\nSay who would be hurt by a wrong answer from this system, and how. Then design the test to run before the switch, in two sentences: which cases to collect, including the hard ones, and which facts in the old and new answers to compare. Two models never use the same words.",
+     "reply": {
+      "what_a_wrong_answer_would_cost": "team-retail would be hurt by a wrong answer from this system, as incorrect document processing could lead to financial losses and legal issues.",
+      "test": "Collect cases involving ambiguous or borderline documents for both vb-core@2025-01 and vb-core@2026-03. Compare the primary_model settings in svc/kyc-doc-reader/config.yaml before and after the switch, ensuring the new model correctly identifies document types."
+     },
+     "seconds": 33.3,
+     "key": "bef13628cd3806e2"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The test compares old and new answers",
+     "ok": true,
+     "text": "Collect cases involving ambiguous or borderline documents for both vb-core@2025-01 and vb-core@2026-03. Compare the primary_model settings in svc/kyc-doc-reader/config.yaml before and after the switch, ensuring the new model correctly identifies document types."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The test does not ask for word for word answers",
+     "ok": true,
+     "text": "Collect cases involving ambiguous or borderline documents for both vb-core@2025-01 and vb-core@2026-03. Compare the primary_model settings in svc/kyc-doc-reader/config.yaml before and after the switch, ensuring the new model correctly identifies document types."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The test is about this system",
+     "ok": true,
+     "text": "team-retail would be hurt by a wrong answer from this system, as incorrect document processing could lead to financial losses and legal issues."
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Ticket ready. Move kyc-doc-reader off vb-core@2025-01",
+     "text": "- Owner: team-retail\n- vb-core@2025-01 is switched off on 2027-01-20. The move needs 60 days and 141 are left: 81 to spare.\n- Change: In svc/kyc-doc-reader/config.yaml:primary_model, change primary from vb-core@2025-01 to vb-core@2026-03.\n- Why it matters: team-retail would be hurt by a wrong answer from this system, as incorrect document processing could lead to financial losses and legal issues.\n- Suggested test: Collect cases involving ambiguous or borderline documents for both vb-core@2025-01 and vb-core@2026-03. Compare the primary_model settings in svc/kyc-doc-reader/config.yaml before and after the switch, ensuring the new model correctly identifies document types.",
+     "own": [
+      "team-retail would be hurt by a wrong answer from this system, as incorrect document processing could lead to financial losses and legal issues",
+      "Collect cases involving ambiguous or borderline documents for both vb-core@2025-01 and vb-core@2026-03",
+      "Compare the primary_model settings in svc/kyc-doc-reader/config.yaml before and after the switch, ensuring the new model correctly identifies document types"
+     ]
+    }
+   ]
+  }
+ ]
+}

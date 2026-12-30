@@ -1,6 +1,6 @@
 # Sample Data — ScopeKeeper walkthrough
 
-Six CSVs drive Steps 1 through 4 of the walkthrough. Everything is synthetic, seeded (`SEED = 20261023` in `_generate.py`) and reproducible by running `python3 _generate.py`; running it twice produces identical files. The generator uses only the Python standard library and runs on Python 3.9. **No customer data. No real bank, agent, platform, vendor or incident. The calls are written by the generator, not by an agent or a model, and no model is used anywhere in this repo.**
+Six CSVs drive Steps 1 through 4 of the walkthrough. Everything is synthetic, seeded (`SEED = 20261023` in `_generate.py`) and reproducible by running `python3 _generate.py`; running it twice produces identical files. The generator uses only the Python standard library and runs on Python 3.9. **No customer data. No real bank, agent, platform, vendor or incident. The calls are written by the generator, not by an agent or a model, and no model is used by these scripts.**
 
 **The truth is known because the data is synthetic.** The generator decides which scopes each agent needs and writes the calls from that decision, so it can say exactly which grants are unneeded and which are quarterly. A real estate does not hand you that; the first job in a real deployment is exporting a real grant store and a real tool-call log.
 

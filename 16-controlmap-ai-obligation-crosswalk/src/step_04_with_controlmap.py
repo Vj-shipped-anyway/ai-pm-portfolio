@@ -19,7 +19,7 @@ Each obligation then gets one of four statuses:
 It also lists the orphan controls (no obligation) and consolidates the evidence requests to one per
 theme. It is scored against data/truth_map.csv with the same rule as the sheet in step 2.
 
-No model is used anywhere in this repo. The dictionary is a plain table written by hand (below),
+No model is used by these scripts. The dictionary is a plain table written by hand (below),
 and it was written by the person who also wrote the synthetic controls. That makes the scores here
 an upper bound for the method, not an estimate for a real control library. Two controls are worded
 outside the dictionary on purpose, and the script prints the pairs it misses.

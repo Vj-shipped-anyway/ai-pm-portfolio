@@ -2,6 +2,8 @@
 
 **I wanted to know what stops a deploy when a model vendor changes the snapshot behind an API name and the pass rate on my probes barely moves. In a pipeline that gates only on the pass rate, the answer is nothing. This is a command-line gate and a staged GitHub Action: it reads a probe file and a results file, compares the snapshot id each response reported with the one I pinned, and prints ALLOW, REVIEW or BLOCK.** It takes the CI gate in [04 EvalForge](../04-evalforge-llm-eval-platform/) and turns it into a command that reads two files, so any pipeline can run it. The 3 and 5 point lines are 04's; the rules around them are new.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 40` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#40) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

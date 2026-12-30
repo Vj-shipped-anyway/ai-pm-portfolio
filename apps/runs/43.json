@@ -1,0 +1,89 @@
+{
+ "id": "43",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "The agent starts failing",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the breaker did",
+     "text": "agent payment-repair   90 calls: 47 to the agent, 43 held for a person\n  t=68    CLOSED      -> OPEN        5 failures in a row\n  t=98    OPEN        -> HALF_OPEN   hold of 30 min is over, the next calls are probes\n  t=98    HALF_OPEN   -> OPEN        probe failed after 0 good, next hold 60 min\n  t=158   OPEN        -> HALF_OPEN   hold of 60 min is over, the next calls are probes\n  t=162   HALF_OPEN   -> CLOSED      3 probes passed\naudit: 96 events, chain intact, replay agrees; 0 calls reached the agent while the breaker was open; head 99b9289be1c3a889\ndecision: TRIPPED 1 time"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Kinds of failure",
+     "text": "timeout 2, tool_error 26"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "In short",
+     "text": "cut off at t=68, working again at t=162, 94 minutes later"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Breaker log (t is minutes from the start; OPEN means the agent is cut off and its cases go to people; CLOSED means it works again):\nagent payment-repair   90 calls: 47 to the agent, 43 held for a person\n  t=68    CLOSED      -> OPEN        5 failures in a row\n  t=98    OPEN        -> HALF_OPEN   hold of 30 min is over, the next calls are probes\n  t=98    HALF_OPEN   -> OPEN        probe failed after 0 good, next hold 60 min\n  t=158   OPEN        -> HALF_OPEN   hold of 60 min is over, the next calls are probes\n  t=162   HALF_OPEN   -> CLOSED      3 probes passed\naudit: 96 events, chain intact, replay agrees; 0 calls reached the agent while the breaker was open; head 99b9289be1c3a889\ndecision: TRIPPED 1 time\n\nKinds of failure: timeout 2, tool_error 26\nIn short: cut off at t=68, working again at t=162, 94 minutes later\n\nWrite the message in three sentences, in words a tired person can follow: first what failed and when it was cut off, then how many calls were held for people, then whether it is working now. Then name the most likely cause of the most common kind of failure as a guess, and the first thing to check. Full sentences, no code names.",
+     "reply": {
+      "message": "The agent was cut off at t=68, and it worked again at t=162 after 94 minutes. During this time, 43 calls were held for a person. Currently, the system is working. The most common failure type is tool_error, which happened 26 times; as a guess, this might be due to a misconfiguration in the tool. First thing to check: review the tool settings and logs around t=68.",
+      "likely_cause": "tool_error",
+      "check_first": "review the tool settings and logs around t=68"
+     },
+     "seconds": 56.6,
+     "key": "82f1dbd327702f77"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the breaker's log",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It says the work went to people",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Message ready for the person on call",
+     "text": "The agent was cut off at t=68, and it worked again at t=162 after 94 minutes. During this time, 43 calls were held for a person. Currently, the system is working. The most common failure type is tool_error, which happened 26 times; as a guess, this might be due to a misconfiguration in the tool. First thing to check: review the tool settings and logs around t=68.\n\nGuess: tool_error\nCheck first: review the tool settings and logs around t=68",
+     "own": [
+      "The agent was cut off at t=68, and it worked again at t=162 after 94 minutes",
+      "During this time, 43 calls were held for a person",
+      "Currently, the system is working",
+      "The most common failure type is tool_error, which happened 26 times; as a guess, this might be due to a misconfiguration in the tool",
+      "First thing to check: review the tool settings and logs around t=68",
+      "review the tool settings and logs around t=68"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "An ordinary half hour",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the breaker did",
+     "text": "agent payment-repair   30 calls: 30 to the agent, 0 held for a person\naudit: 31 events, chain intact, replay agrees; 0 calls reached the agent while the breaker was open; head 02dc429c7189a0bd\ndecision: CLEAR, the breaker never tripped"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Nothing to report",
+     "text": "The breaker stayed closed.",
+     "rules_only": true
+    }
+   ]
+  }
+ ]
+}

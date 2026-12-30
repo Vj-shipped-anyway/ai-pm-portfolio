@@ -1,0 +1,126 @@
+{
+ "id": "71",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "A misspelt tag",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Clues",
+     "text": "- Compute, Instance hours, $500.00\n- tags: {\"app\":\"vault-08\",\"costcentre\":\"CC-1007\",\"env\":\"prod\"}\n- account: platform-shared, default cost center none\n- people say: Nothing yet"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Clues:\nCompute, Instance hours, $500.00\ntags: {\"app\":\"vault-08\",\"costcentre\":\"CC-1007\",\"env\":\"prod\"}\naccount: platform-shared, default cost center none\npeople say: Nothing yet\n\nOpen cost centers:\nCC-1001 Retail Deposits, team-deposits\nCC-1002 Card Services, team-cards\nCC-1003 Payments Operations, team-payments\nCC-1004 Fraud Analytics, team-fraud\nCC-1005 Consumer Lending, team-lending\nCC-1006 Wealth Platforms, team-wealth\nCC-1007 Treasury Systems, team-treasury\nCC-1008 Customer Support Tooling, team-support\nCC-1009 Data Platform, team-data\nCC-1010 Security Engineering, team-security\nCC-1011 Regulatory Reporting, team-regreport\nCC-1012 Digital Channels, team-digital\n\nPick the owner. Then write the question you would send that team, naming the app and the amount.",
+     "reply": {
+      "owner": "CC-1007",
+      "question_to_confirm": "The app 'vault-08' in the production environment has incurred $500.00 in compute instance hours. Could you please review and confirm if this cost should be attributed to your team?"
+     },
+     "seconds": 24.4,
+     "key": "c268514626baf89d"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The question can be sent as it is",
+     "ok": true,
+     "text": "The app 'vault-08' in the production environment has incurred $500.00 in compute instance hours. Could you please review and confirm if this cost should be attributed to your team?"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The question is about this charge",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "A clue names that owner",
+     "ok": true,
+     "text": "- tags: {\"app\":\"vault-08\",\"costcentre\":\"CC-1007\",\"env\":\"prod\"}"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The bill before, and with this owner",
+     "text": "- result: unallocated 28.3% of net spend, limit 10.0%: OVER\n- result: unallocated 23.9% of net spend, limit 10.0%: OVER"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Probably Treasury Systems, team-treasury. Confirm before you move the charge",
+     "text": "- Because: tags: {\"app\":\"vault-08\",\"costcentre\":\"CC-1007\",\"env\":\"prod\"}\n- Ask: The app 'vault-08' in the production environment has incurred $500.00 in compute instance hours. Could you please review and confirm if this cost should be attributed to your team?",
+     "own": [
+      "The app 'vault-08' in the production environment has incurred $500.00 in compute instance hours",
+      "Could you please review and confirm if this cost should be attributed to your team"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "The cost center has closed",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Clues",
+     "text": "- Database, Instance hours, $1100.00\n- tags: {\"app\":\"portal-04\",\"cost-center\":\"CC-1013\",\"env\":\"prod\"}\n- account: platform-shared, default cost center none\n- people say: The portal moved to the cards team, team-cards, when its old department closed in January."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Clues:\nDatabase, Instance hours, $1100.00\ntags: {\"app\":\"portal-04\",\"cost-center\":\"CC-1013\",\"env\":\"prod\"}\naccount: platform-shared, default cost center none\npeople say: The portal moved to the cards team, team-cards, when its old department closed in January.\n\nOpen cost centers:\nCC-1001 Retail Deposits, team-deposits\nCC-1002 Card Services, team-cards\nCC-1003 Payments Operations, team-payments\nCC-1004 Fraud Analytics, team-fraud\nCC-1005 Consumer Lending, team-lending\nCC-1006 Wealth Platforms, team-wealth\nCC-1007 Treasury Systems, team-treasury\nCC-1008 Customer Support Tooling, team-support\nCC-1009 Data Platform, team-data\nCC-1010 Security Engineering, team-security\nCC-1011 Regulatory Reporting, team-regreport\nCC-1012 Digital Channels, team-digital\n\nPick the owner. Then write the question you would send that team, naming the app and the amount.",
+     "reply": {
+      "owner": "CC-1002",
+      "question_to_confirm": "The database instance hours for the portal-04 application in production environment cost $1100.00. Could you please confirm if this cost should be attributed to your team, Card Services?"
+     },
+     "seconds": 22.9,
+     "key": "cf53cd3c49929909"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The question can be sent as it is",
+     "ok": true,
+     "text": "The database instance hours for the portal-04 application in production environment cost $1100.00. Could you please confirm if this cost should be attributed to your team, Card Services?"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The question is about this charge",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "A clue names that owner",
+     "ok": true,
+     "text": "- people say: The portal moved to the cards team, team-cards, when its old department closed in January."
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The bill before, and with this owner",
+     "text": "- result: unallocated 28.3% of net spend, limit 10.0%: OVER\n- result: unallocated 18.7% of net spend, limit 10.0%: OVER"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Probably Card Services, team-cards. Confirm before you move the charge",
+     "text": "- Because: people say: The portal moved to the cards team, team-cards, when its old department closed in January.\n- Ask: The database instance hours for the portal-04 application in production environment cost $1100.00. Could you please confirm if this cost should be attributed to your team, Card Services?",
+     "own": [
+      "The database instance hours for the portal-04 application in production environment cost $1100.00",
+      "Could you please confirm if this cost should be attributed to your team, Card Services"
+     ]
+    }
+   ]
+  }
+ ]
+}

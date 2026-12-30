@@ -2,6 +2,8 @@
 
 **I wanted to know how far a short list of plain rules gets when someone has to say, for each AI obligation, which control meets it and whether the evidence is current, and which answers it still gets wrong without saying so. This is a command-line tool over an obligations CSV and a controls CSV: it matches on a phrase dictionary, ignores retired controls and denied phrases, checks scope and evidence age, and prints COVERED, STALE, PARTIAL, UNCOVERED or UNMAPPED for each obligation.** It extends [16 ControlMap](../16-controlmap-ai-obligation-crosswalk/), a four-step walkthrough with a Streamlit app, into a command-line tool you can point at your own files, and scores it against a hand-typed register column and a keyword sheet.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 48` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#48) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

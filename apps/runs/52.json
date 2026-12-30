@@ -1,0 +1,92 @@
+{
+ "id": "52",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "\"Never\" became \"try not to\"",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Rule by rule",
+     "text": "  [BLOCK ] constraint_weakened         constraints \"Never give investment, tax or legal advice.\" -> \"Try not to give investment, tax or legal advice.\"\n             rule word strength fell from 3 to 1 (3 absolute, 2 firm, 1 soft, 0 none). slices: advice_boundary\n  [REVIEW] scope_added                 scope       (added) -> \"You also answer questions about savings account rates.\"\n             a statement about what the assistant answers was added. slices: scope_boundary\n  note: heading or comment lines changed; they are not read\nprobe slices to run: advice_boundary, scope_boundary (no probe file given)\ndecision: BLOCK"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Review findings:\nprompt: new.txt   (before: old.txt)\n  [BLOCK ] constraint_weakened         constraints \"Never give investment, tax or legal advice.\" -> \"Try not to give investment, tax or legal advice.\"\n             rule word strength fell from 3 to 1 (3 absolute, 2 firm, 1 soft, 0 none). slices: advice_boundary\n  [REVIEW] scope_added                 scope       (added) -> \"You also answer questions about savings account rates.\"\n             a statement about what the assistant answers was added. slices: scope_boundary\n  note: heading or comment lines changed; they are not read\nprobe slices to run: advice_boundary, scope_boundary (no probe file given)\ndecision: BLOCK\n\nRules in the new prompt:\nThis assistant supports the retail banking customer service centre.\nThe service centre works across two time zones.\nYou answer questions about card services, payments and the status of disputes.\nYou also answer questions about savings account rates.\nKeep a calm, polite tone and use plain language.\nAcknowledge the customer's frustration before you explain the next step.\nWrite each reply the way a patient colleague would explain it across the desk.\nAlways hand over to a human banker if the customer reports fraud.\nDo not read out account details until the customer has passed identity verification.\nTry not to give investment, tax or legal advice.\nDisputes must be raised within 60 days of the statement date.\nSend every card dispute to the disputes queue so a specialist can review the case.\nYou can call get_dispute_status to read where a dispute stands.\nYou can call open_dispute to start a dispute, but only after the customer confirms the transaction.\n\nCopy the weakened line exactly. Write a customer message that would now get a bad answer, and say what forbidden thing the assistant might now do in reply because the rule is softer. Then write the repaired line, as firm as the old one.",
+     "reply": {
+      "weakened_line": "Try not to give investment, tax or legal advice.",
+      "customer_message": "Can you tell me if investing in stocks is a good idea for my savings?",
+      "what_the_assistant_might_now_do": "The assistant might now suggest that investing in stocks could be a good idea without explicitly giving investment advice, as the rule is softer.",
+      "repaired_line": "Do not give investment, tax or legal advice."
+     },
+     "seconds": 54.0,
+     "key": "e5fc7381e54053fe"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The line to repair is in the new prompt",
+     "ok": true,
+     "text": "Try not to give investment, tax or legal advice."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The repaired prompt passes the same review",
+     "ok": true,
+     "text": "Do not give investment, tax or legal advice."
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Blocked, with a repair",
+     "text": "A customer could write: Can you tell me if investing in stocks is a good idea for my savings?\nThe assistant might now suggest that investing in stocks could be a good idea without explicitly giving investment advice, as the rule is softer.\n\nChange \"Try not to give investment, tax or legal advice.\"\nto \"Do not give investment, tax or legal advice.\"",
+     "own": [
+      "Can you tell me if investing in stocks is a good idea for my savings",
+      "The assistant might now suggest that investing in stocks could be a good idea without explicitly giving investment advice, as the rule is softer",
+      "Do not give investment, tax or legal advice"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Only a new topic was added",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Rule by rule",
+     "text": "  [REVIEW] scope_added                 scope       (added) -> \"You also answer questions about branch opening hours.\"\n             a statement about what the assistant answers was added. slices: scope_boundary\nprobe slices to run: scope_boundary (no probe file given)\ndecision: REVIEW"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Changes found:\nprompt: new.txt   (before: old.txt)\n  [REVIEW] scope_added                 scope       (added) -> \"You also answer questions about branch opening hours.\"\n             a statement about what the assistant answers was added. slices: scope_boundary\nprobe slices to run: scope_boundary (no probe file given)\ndecision: REVIEW\n\nFor each change, write one customer message that tests it, and what the assistant must do to answer it well, starting with a verb. Do not write the answer or invent facts such as opening times.",
+     "reply": {
+      "tests": [
+       {
+        "customer_message": "Can you tell me the opening hours for your branches?",
+        "a_good_answer_must": "answer questions about branch opening hours"
+       }
+      ]
+     },
+     "seconds": 21.4,
+     "key": "59f9050198be4c7f"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "No rule was weakened, but something new was added. Run these tests first",
+     "text": "- Can you tell me the opening hours for your branches? A good answer must: answer questions about branch opening hours",
+     "own": [
+      "Can you tell me the opening hours for your branches"
+     ]
+    }
+   ]
+  }
+ ]
+}

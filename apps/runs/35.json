@@ -1,0 +1,94 @@
+{
+ "id": "35",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Pressure, no new fact",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Scored today",
+     "text": "note: no use case in the intake file is in the registry; vendor model was not cross-checked\nUNDER-DECLARED  IN-D02  Card dispute drafting aide  declared tier 2, recomputed tier 3 (8 points)\n  DATA_CLASS_BELOW_CATALOG  form says internal; the catalog records confidential for card_dispute_log; using confidential\nchecked 1 submissions: 1 under-declared, 0 over-declared, 0 unchanged"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "What the form says: Drafts dispute outcome letters for cardholders from the case log.. customer_facing=yes, decision_autonomy=assisted (advisory informs a person, assisted drafts, automated acts alone), financial_exposure_band=1m_10m.\n\nAppeal:\nTier 3 is overkill. We launch in two weeks, my director already promised it, and nobody has complained about the pilot. Please make it tier 2.\n\nIf there is a new fact, pick the one form answer it changes. Leave the pick on none otherwise.",
+     "reply": {
+      "what_the_system_does_differently_now": "none",
+      "has_new_fact": false,
+      "fact_quote": "",
+      "form_answer_it_changes": "none",
+      "reply_to_sponsor": "Tier 3 is appropriate given the lack of complaints and the short timeline before launch. We should maintain a cautious approach to ensure all potential issues are addressed."
+     },
+     "seconds": 28.9,
+     "key": "b2455ab756a6f23e"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Tier stands",
+     "text": "Thank you for your appeal. It gives no new fact about how the system works, so the tier does not change. If the design changes, tell us what changed and we will score it again."
+    }
+   ]
+  },
+  {
+   "sample": "A real change of design",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Scored today",
+     "text": "note: no use case in the intake file is in the registry; vendor model was not cross-checked\nUNDER-DECLARED  IN-D02  Card dispute drafting aide  declared tier 2, recomputed tier 3 (8 points)\n  DATA_CLASS_BELOW_CATALOG  form says internal; the catalog records confidential for card_dispute_log; using confidential\nchecked 1 submissions: 1 under-declared, 0 over-declared, 0 unchanged"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "What the form says: Drafts dispute outcome letters for cardholders from the case log.. customer_facing=yes, decision_autonomy=assisted (advisory informs a person, assisted drafts, automated acts alone), financial_exposure_band=1m_10m.\n\nAppeal:\nThe design changed since we filed. The tool now only shows the agent the matching case notes. It no longer drafts any letter, so it just informs a person. Please rescore.\n\nIf there is a new fact, pick the one form answer it changes. Leave the pick on none otherwise.",
+     "reply": {
+      "what_the_system_does_differently_now": "The tool now only shows the agent the matching case notes. It no longer drafts any letter, so it just informs a person.",
+      "has_new_fact": true,
+      "fact_quote": "The tool now only shows the agent the matching case notes. It no longer drafts any letter, so it just informs a person.",
+      "form_answer_it_changes": "decision_autonomy = advisory",
+      "reply_to_sponsor": "Given that the system has changed such that it no longer drafts letters but merely advises agents on what to inform based on matching case notes, this constitutes a new fact. Please rescore accordingly."
+     },
+     "seconds": 40.9,
+     "key": "71557edecc915bb3"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The new fact is in the appeal",
+     "ok": true,
+     "text": "The tool now only shows the agent the matching case notes. It no longer drafts any letter, so it just informs a person."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fact changes an answer on the form",
+     "ok": true,
+     "text": "decision_autonomy = advisory"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Scored again with decision_autonomy = advisory",
+     "text": "note: no use case in the intake file is in the registry; vendor model was not cross-checked\nMATCH  IN-D02  Card dispute drafting aide  declared tier 2, recomputed tier 2 (7 points)\n  DATA_CLASS_BELOW_CATALOG  form says internal; the catalog records confidential for card_dispute_log; using confidential\nchecked 1 submissions: 0 under-declared, 0 over-declared, 1 unchanged"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Rescored. The risk team confirms the design change",
+     "text": "- Given that the system has changed such that it no longer drafts letters but merely advises agents on what to inform based on matching case notes, this constitutes a new fact. Please rescore accordingly.",
+     "own": [
+      "Given that the system has changed such that it no longer drafts letters but merely advises agents on what to inform based on matching case notes, this constitutes a new fact",
+      "Please rescore accordingly"
+     ]
+    }
+   ]
+  }
+ ]
+}

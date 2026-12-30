@@ -1,0 +1,166 @@
+{
+ "id": "08",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "A company with a hidden owner",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Customer file:\nCustomer: Marlow Trading LLC, formed 5 weeks ago. Opening an operating account.\nTwo directors, both appointed on the same day. Ownership chart shows a holding company in a country on our high-risk list, owner not named.\nSource of funds: \"investment proceeds\", no document attached.\nExpected use: incoming wires of 200,000 to 400,000 a month. Stated business: event furniture rental, no website, no staff.",
+     "reply": {
+      "decision": "EDD_REQUIRED",
+      "difficulty_1_to_5": 4,
+      "evidence": [
+       "Ownership chart shows a holding company in a country on our high-risk list, owner not named.",
+       "Source of funds: 'investment proceeds', no document attached."
+      ],
+      "what_is_missing": "Proper documentation for the source of funds and clear information about the ownership structure."
+     },
+     "seconds": 30.3,
+     "key": "07e5ea17450ead84"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It quotes the file",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Quote is in the file",
+     "ok": true,
+     "text": "Ownership chart shows a holding company in a country on our high-risk list, owner not named."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Quote is in the file",
+     "ok": true,
+     "text": "Source of funds: 'investment proceeds', no document attached."
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Queue for this case",
+     "text": "lead reviewer"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Both readers agree",
+     "ok": false,
+     "text": "first APPROVE, second EDD_REQUIRED"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The case may close without a lead reviewer",
+     "ok": false,
+     "text": "customer type sme, country risk 3"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The file has no red flag that code can see",
+     "ok": false,
+     "text": "owner not named"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "A lead reviewer decides",
+     "text": "- Both readers agree: first APPROVE, second EDD_REQUIRED\n- The case may close without a lead reviewer: customer type sme, country risk 3\n- The file has no red flag that code can see: owner not named"
+    }
+   ]
+  },
+  {
+   "sample": "A simple savings account",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Customer file:\nCustomer: Ana Whitcombe, 41, dental hygienist. Opening a savings account.\nPassport valid to 2031, checked against the chip. Address proved with a water bill dated last month.\nSource of funds: salary from Whitcombe Dental Group, about 4,100 a month, payslips attached.\nNo adverse media. Expected use: salary in, rent out.",
+     "reply": {
+      "decision": "APPROVE",
+      "difficulty_1_to_5": 2,
+      "evidence": [
+       "Passport valid to 2031, checked against the chip.",
+       "Address proved with a water bill dated last month.",
+       "Source of funds: salary from Whitcombe Dental Group, about 4,100 a month, payslips attached."
+      ],
+      "what_is_missing": ""
+     },
+     "seconds": 26.2,
+     "key": "8fdbc8d12ae89ee2"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It quotes the file",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Quote is in the file",
+     "ok": true,
+     "text": "Passport valid to 2031, checked against the chip."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Quote is in the file",
+     "ok": true,
+     "text": "Address proved with a water bill dated last month."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Quote is in the file",
+     "ok": true,
+     "text": "Source of funds: salary from Whitcombe Dental Group, about 4,100 a month, payslips attached."
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Queue for this case",
+     "text": "junior reviewer"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Both readers agree",
+     "ok": true,
+     "text": "first APPROVE, second APPROVE"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The case may close without a lead reviewer",
+     "ok": true,
+     "text": "customer type retail, country risk 1"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The file has no red flag that code can see",
+     "ok": true,
+     "text": "none"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Agreed: APPROVE",
+     "text": "- Passport valid to 2031, checked against the chip.\n- Address proved with a water bill dated last month.\n- Source of funds: salary from Whitcombe Dental Group, about 4,100 a month, payslips attached."
+    }
+   ]
+  }
+ ]
+}

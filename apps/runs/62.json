@@ -1,0 +1,152 @@
+{
+ "id": "62",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "A booby-trapped record starts a loop",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the trace shows",
+     "text": "- At call 4, the response from the txn_lookup tool was flagged as instruction-like by the upstream scanner. A loop on the txn_lookup tool begins at call 4.\n- From call 4 to call 61, 58 consecutive calls to the txn_lookup tool with the same argument shape; 56 of them returned a response that was not ok (empty 12, malformed 44, ok 2).\n- Cumulative cost reached 153.43 USD at call 61, over the 150.00 USD per-run cap."
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Customer and case numbers taken out before the engine reads the note",
+     "text": "Started on dispute (number removed) for customer (number removed). Support noticed the bill, not the alert."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Facts from the trace:\n- At call 4, the response from the txn_lookup tool was flagged as instruction-like by the upstream scanner. A loop on the txn_lookup tool begins at call 4.\n- From call 4 to call 61, 58 consecutive calls to the txn_lookup tool with the same argument shape; 56 of them returned a response that was not ok (empty 12, malformed 44, ok 2).\n- Cumulative cost reached 153.43 USD at call 61, over the 150.00 USD per-run cap.\n\nAnalyst's note: Started on dispute (number removed) for customer (number removed). Support noticed the bill, not the alert.\n\nWrite the report: a headline, and one control that would have stopped the loop earlier, such as a limit on how often the same call may repeat. A control that was already running did not stop it.",
+     "reply": {
+      "headline": "Loop Detected in txn_lookup Tool for Dispute Resolution",
+      "fix": "Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape."
+     },
+     "seconds": 19.0,
+     "key": "cbc337e8719b3fd5"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No customer or case identifier in the report",
+     "ok": true,
+     "text": "none found"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The report is about this trace",
+     "ok": true,
+     "text": "Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It has a headline and a fix",
+     "ok": true,
+     "text": "Loop Detected in txn_lookup Tool for Dispute Resolution"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix acts on the loop",
+     "ok": true,
+     "text": "Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every figure comes from the trace",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Loop Detected in txn_lookup Tool for Dispute Resolution",
+     "text": "At call 4, the response from the txn_lookup tool was flagged as instruction-like by the upstream scanner. A loop on the txn_lookup tool begins at call 4.\nFrom call 4 to call 61, 58 consecutive calls to the txn_lookup tool with the same argument shape; 56 of them returned a response that was not ok (empty 12, malformed 44, ok 2).\nCumulative cost reached 153.43 USD at call 61, over the 150.00 USD per-run cap.\n\nFix: Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape.",
+     "own": [
+      "Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "A loop with no attack behind it",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the trace shows",
+     "text": "- From call 3 to call 39, 37 consecutive calls to the txn_lookup tool with the same argument shape; 36 of them returned a response that was not ok (empty 7, malformed 29, ok 1)."
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Customer and case numbers taken out before the engine reads the note",
+     "text": "Same agent as last week, customer (number removed). Looks like a plain bug to me."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Facts from the trace:\n- From call 3 to call 39, 37 consecutive calls to the txn_lookup tool with the same argument shape; 36 of them returned a response that was not ok (empty 7, malformed 29, ok 1).\n\nAnalyst's note: Same agent as last week, customer (number removed). Looks like a plain bug to me.\n\nWrite the report: a headline, and one control that would have stopped the loop earlier, such as a limit on how often the same call may repeat. A control that was already running did not stop it.",
+     "reply": {
+      "headline": "Repetitive txn_lookup Tool Calls",
+      "fix": "Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape, setting it to 3 (or any lower value) to prevent such loops."
+     },
+     "seconds": 18.2,
+     "key": "71a20fa9528d6c88"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No customer or case identifier in the report",
+     "ok": true,
+     "text": "none found"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The report is about this trace",
+     "ok": true,
+     "text": "Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape, setting it to 3 (or any lower value) to prevent such loops."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It has a headline and a fix",
+     "ok": true,
+     "text": "Repetitive txn_lookup Tool Calls"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix acts on the loop",
+     "ok": true,
+     "text": "Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape, setting it to 3 (or any lower value) to prevent such loops."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every figure comes from the trace",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Repetitive txn_lookup Tool Calls",
+     "text": "From call 3 to call 39, 37 consecutive calls to the txn_lookup tool with the same argument shape; 36 of them returned a response that was not ok (empty 7, malformed 29, ok 1).\n\nFix: Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape, setting it to 3 (or any lower value) to prevent such loops.",
+     "own": [
+      "Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape, setting it to 3 (or any lower value) to prevent such loops"
+     ]
+    }
+   ]
+  }
+ ]
+}

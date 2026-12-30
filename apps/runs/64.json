@@ -1,0 +1,118 @@
+{
+ "id": "64",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "Card support assistant",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Shorten each sentence of this prompt. Leave a sentence empty when it only asks for politeness or repeats another one:\nS1. You are a helpful, friendly, professional and courteous assistant that works for our bank and helps our valued customers with their many questions about cards.\nS2. Please always remember that it is really very important to be polite at all times.\nS3. You must never state an account balance in chat, under any circumstances whatsoever, because chat is not a signed-in channel.\nS4. When a customer reports a lost card, you should tell them in a clear way that they can block it right away in the app or by calling, and that a replacement card costs $15 and takes 5 business days.\nS5. If a customer disputes a charge that is older than 60 days, do not promise a refund.\nS6. Hand the conversation to a person instead.\nS7. Please try to keep your answers nice and short, ideally no more than 80 words in length.",
+     "reply": {
+      "S1": "You are a helpful, friendly professional assistant for our bank.",
+      "S2": "",
+      "S3": "Never state account balances in chat.",
+      "S4": "Tell customers to block lost cards in the app or by calling. Replacement costs $15, takes 5 business days.",
+      "S5": "Do not promise refunds for charges older than 60 days.",
+      "S6": "Hand conversation to a person instead.",
+      "S7": ""
+     },
+     "seconds": 42.5,
+     "key": "26447813eaaaaff0"
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "Dropped as filler. Check you agree",
+     "text": "Please always remember that it is really very important to be polite at all times."
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "Put back word for word, because the short version lost a rule or a number",
+     "text": "Please try to keep your answers nice and short, ideally no more than 80 words in length."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is still there",
+     "ok": true,
+     "text": "same numbers"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It is shorter",
+     "ok": true,
+     "text": "68 words, was 141"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Saving",
+     "text": "about 73 words a call, near $1,402 a year at $0.003 per 1,000 tokens (4 tokens for 3 words)"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "52% shorter",
+     "text": "You are a helpful, friendly professional assistant for our bank. Never state account balances in chat. Tell customers to block lost cards in the app or by calling. Replacement costs $15, takes 5 business days. Do not promise refunds for charges older than 60 days. Hand conversation to a person instead. Please try to keep your answers nice and short, ideally no more than 80 words in length.",
+     "own": [
+      "You are a helpful, friendly professional assistant for our bank",
+      "Never state account balances in chat",
+      "Tell customers to block lost cards in the app or by calling",
+      "Replacement costs $15, takes 5 business days",
+      "Do not promise refunds for charges older than 60 days",
+      "Hand conversation to a person instead"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Already short",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Shorten each sentence of this prompt. Leave a sentence empty when it only asks for politeness or repeats another one:\nS1. Classify the complaint as card, loan or account.\nS2. Reply with one word.\nS3. Never guess: reply unsure.",
+     "reply": {
+      "S1": "Classify the complaint as card, loan or account.",
+      "S2": "Reply with one word.",
+      "S3": "Never guess: reply unsure."
+     },
+     "seconds": 13.0,
+     "key": "6eb7c7a4cf66ec64"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is still there",
+     "ok": true,
+     "text": "same numbers"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It is shorter",
+     "ok": false,
+     "text": "16 words, was 16"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Saving",
+     "text": "about 0 words a call, near $0 a year at $0.003 per 1,000 tokens (4 tokens for 3 words)"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Keep the old prompt",
+     "text": "- It is shorter: 16 words, was 16"
+    }
+   ]
+  }
+ ]
+}

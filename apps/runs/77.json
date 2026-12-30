@@ -1,0 +1,162 @@
+{
+ "id": "77",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "A British-style statement",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The page",
+     "text": "21 numbers printed"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Zandry Plastics Inc\nSTATEMENT OF PROFIT OR LOSS\nFor the years ended December 31\n                                                        2025          2024\nNet sales                                          6,259,390     6,669,754\nCost of goods sold                                 3,490,913     5,028,619\nGross margin                                       2,768,477     1,641,135\nSelling, general and administrative expenses       1,776,196       909,792\nOperating profit                                     992,281       731,343\nFinance costs                                        100,703       129,621\nProfit before taxation                               891,578       601,722\nTaxation                                             222,895       150,431\nProfit for the year                                  668,683       451,291\n\nCopy the figures for 2025 only. Check which column has 2025 above it. Interest covers any finance cost. Write plain whole numbers without commas.",
+     "reply": {
+      "revenue": 6259390,
+      "cost_of_sales": 3490913,
+      "gross_profit": 2768477,
+      "operating_expenses": 1776196,
+      "operating_income": 992281,
+      "interest_expense": 100703,
+      "pretax_income": 891578,
+      "income_tax": 222895,
+      "net_income": 668683
+     },
+     "seconds": 47.4,
+     "key": "684ed3be9cc6ec74"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the 2025 column",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is printed on the page",
+     "ok": true,
+     "text": "9 of 9 found"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Gross profit adds up",
+     "ok": true,
+     "text": "6,259,390 - 3,490,913 = 2,768,477, page says 2,768,477"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Operating income adds up",
+     "ok": true,
+     "text": "2,768,477 - 1,776,196 = 992,281, page says 992,281"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Pretax income adds up",
+     "ok": true,
+     "text": "992,281 - 100,703 = 891,578, page says 891,578"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Net income adds up",
+     "ok": true,
+     "text": "891,578 - 222,895 = 668,683, page says 668,683"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Spread ready for 2025",
+     "text": "revenue              $6,259,390\ncost of sales        $3,490,913\ngross profit         $2,768,477\noperating expenses   $1,776,196\noperating income     $992,281\ninterest expense     $100,703\npretax income        $891,578\nincome tax           $222,895\nnet income           $668,683"
+    }
+   ]
+  },
+  {
+   "sample": "In thousands, oldest year first",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The page",
+     "text": "21 numbers printed, stated in thousands"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Sundrel Fasteners Inc\nINCOME STATEMENT\nFor the years ended December 31\n(in thousands of dollars)\n                                                        2023          2024\nRevenue                                             $ 22,903      $ 21,367\nCost of sales                                         15,543        13,137\nGross profit                                           7,360         8,230\nOperating expenses                                     3,653         4,204\nOperating income                                       3,707         4,026\nInterest expense                                       1,204           205\nIncome before tax                                      2,503         3,821\nIncome tax                                               626           955\nNet income                                           $ 1,877       $ 2,866\n\nCopy the figures for 2024 only. Check which column has 2024 above it. Interest covers any finance cost. Write plain whole numbers without commas.",
+     "reply": {
+      "revenue": 21367,
+      "cost_of_sales": 13137,
+      "gross_profit": 8230,
+      "operating_expenses": 4204,
+      "operating_income": 4026,
+      "interest_expense": 205,
+      "pretax_income": 3821,
+      "income_tax": 955,
+      "net_income": 2866
+     },
+     "seconds": 34.8,
+     "key": "e1dd66d8c98cb186"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the 2024 column",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is printed on the page",
+     "ok": true,
+     "text": "9 of 9 found"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Gross profit adds up",
+     "ok": true,
+     "text": "21,367 - 13,137 = 8,230, page says 8,230"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Operating income adds up",
+     "ok": true,
+     "text": "8,230 - 4,204 = 4,026, page says 4,026"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Pretax income adds up",
+     "ok": true,
+     "text": "4,026 - 205 = 3,821, page says 3,821"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Net income adds up",
+     "ok": true,
+     "text": "3,821 - 955 = 2,866, page says 2,866"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Spread ready for 2024",
+     "text": "revenue              $21,367,000\ncost of sales        $13,137,000\ngross profit         $8,230,000\noperating expenses   $4,204,000\noperating income     $4,026,000\ninterest expense     $205,000\npretax income        $3,821,000\nincome tax           $955,000\nnet income           $2,866,000"
+    }
+   ]
+  }
+ ]
+}

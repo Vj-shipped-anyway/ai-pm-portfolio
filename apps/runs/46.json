@@ -1,0 +1,153 @@
+{
+ "id": "46",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "An open door and a public bucket",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Rules that fired",
+     "text": "plan: plan.json   format_version 1.2   3 resource changes, 2 checked\n  [block ] PG04 sg_world_admin_port         aws_security_group.bastion: ingress from 0.0.0.0/0 reaches admin port 22\n  [block ] PG01 s3_public_acl               aws_s3_bucket.exports: acl is public-read, a canned ACL that opens the bucket beyond its owner\ndecision: BLOCK"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Findings:\naws_security_group.bastion: ingress from 0.0.0.0/0 reaches admin port 22\naws_s3_bucket.exports: acl is public-read, a canned ACL that opens the bucket beyond its owner\n\nSettings today:\naws_security_group.bastion: {\"egress\": [], \"ingress.0.cidr_blocks\": [\"0.0.0.0/0\"], \"ingress.0.description\": \"\", \"ingress.0.from_port\": 22, \"ingress.0.ipv6_cidr_blocks\": [], \"ingress.0.prefix_list_ids\": [], \"ingress.0.protocol\": \"tcp\", \"ingress.0.security_groups\": [], \"ingress.0.self\": false, \"ingress.0.to_port\": 22, \"name\": \"sg-179\", \"vpc_id\": \"vpc-0a1b2c3d4e5f60718\"}\naws_s3_bucket.exports: {\"acl\": \"public-read\", \"bucket\": \"exports-4821\", \"force_destroy\": false, \"tags.owner\": \"ops\"}\n\nFor each resource say what a stranger could do. Then pick the one setting to change and its new value. For an open address range use 10.0.0.0/8, for a web listener use HTTPS.",
+     "reply": {
+      "aws_security_group.bastion": {
+       "what_a_stranger_could_do": "A stranger could gain access to the admin port 22 by connecting from any IP address.",
+       "setting": "ingress.0.cidr_blocks",
+       "new_value": "10.0.0.0/8"
+      },
+      "aws_s3_bucket.exports": {
+       "what_a_stranger_could_do": "A stranger could download or modify objects in the bucket without needing to be the owner.",
+       "setting": "acl",
+       "new_value": "private"
+      }
+     },
+     "seconds": 43.8,
+     "key": "7caf81bb9a5604b8"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The risk in aws_security_group.bastion is explained",
+     "ok": true,
+     "text": "A stranger could gain access to the admin port 22 by connecting from any IP address."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "With ingress.0.cidr_blocks changed, the rules pass aws_security_group.bastion",
+     "ok": true,
+     "text": "aws_security_group.bastion: change ingress.0.cidr_blocks from [\"0.0.0.0/0\"] to [\"10.0.0.0/8\"]"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The risk in aws_s3_bucket.exports is explained",
+     "ok": true,
+     "text": "A stranger could download or modify objects in the bucket without needing to be the owner."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "With acl changed, the rules pass aws_s3_bucket.exports",
+     "ok": true,
+     "text": "aws_s3_bucket.exports: change acl from \"public-read\" to \"private\""
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Do not apply. 2 things to fix",
+     "text": "aws_security_group.bastion: change ingress.0.cidr_blocks from [\"0.0.0.0/0\"] to [\"10.0.0.0/8\"]\nA stranger could gain access to the admin port 22 by connecting from any IP address.\n\naws_s3_bucket.exports: change acl from \"public-read\" to \"private\"\nA stranger could download or modify objects in the bucket without needing to be the owner.",
+     "own": [
+      "A stranger could gain access to the admin port 22 by connecting from any IP address",
+      "10.0.0.0/8",
+      "A stranger could download or modify objects in the bucket without needing to be the owner",
+      "private"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Plain HTTP and an unknown database",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Rules that fired",
+     "text": "plan: plan.json   format_version 1.2   2 resource changes, 2 checked\n  [review] PG10 lb_plain_http_listener      aws_lb_listener.web: the listener accepts plain HTTP and its default action does not redirect to HTTPS\n  [review] PG07 rds_unencrypted             aws_db_instance.reports: `storage_encrypted` is not known until apply, so database storage encryption cannot be checked in the plan\ndecision: REVIEW"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Findings:\naws_lb_listener.web: the listener accepts plain HTTP and its default action does not redirect to HTTPS\naws_db_instance.reports: `storage_encrypted` is not known until apply, so database storage encryption cannot be checked in the plan\n\nSettings today:\naws_lb_listener.web: {\"load_balancer_arn\": \"not known yet\", \"default_action.0.redirect\": [], \"default_action.0.target_group_arn\": \"arn:aws:elasticloadbalancing:us-east-1:111122223333:targetgroup/web/0123456789abcdef\", \"default_action.0.type\": \"forward\", \"port\": 80, \"protocol\": \"HTTP\"}\naws_db_instance.reports: {\"storage_encrypted\": \"not known yet\", \"allocated_storage\": 100, \"engine\": \"postgres\", \"identifier\": \"kyc-db-76\", \"instance_class\": \"db.t3.medium\", \"publicly_accessible\": false, \"skip_final_snapshot\": false}\n\nFor each resource say what a stranger could do. Then pick the one setting to change and its new value. For an open address range use 10.0.0.0/8, for a web listener use HTTPS.",
+     "reply": {
+      "aws_lb_listener.web": {
+       "what_a_stranger_could_do": "A stranger could intercept sensitive data transmitted over HTTP.",
+       "setting": "protocol",
+       "new_value": "HTTPS"
+      },
+      "aws_db_instance.reports": {
+       "what_a_stranger_could_do": "A stranger could access the database without encryption, potentially exposing sensitive information.",
+       "setting": "storage_encrypted",
+       "new_value": "true"
+      }
+     },
+     "seconds": 39.3,
+     "key": "19895a081424524c"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The risk in aws_lb_listener.web is explained",
+     "ok": true,
+     "text": "A stranger could intercept sensitive data transmitted over HTTP."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The new protocol is encrypted",
+     "ok": true,
+     "text": "HTTPS"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "With protocol changed, the rules pass aws_lb_listener.web",
+     "ok": true,
+     "text": "aws_lb_listener.web: change protocol from \"HTTP\" to \"HTTPS\""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The risk in aws_db_instance.reports is explained",
+     "ok": true,
+     "text": "A stranger could access the database without encryption, potentially exposing sensitive information."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "With storage_encrypted changed, the rules pass aws_db_instance.reports",
+     "ok": true,
+     "text": "aws_db_instance.reports: change storage_encrypted from not known yet to true"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Two small changes and the plan passes",
+     "text": "aws_lb_listener.web: change protocol from \"HTTP\" to \"HTTPS\"\nA stranger could intercept sensitive data transmitted over HTTP.\n\naws_db_instance.reports: change storage_encrypted from not known yet to true\nA stranger could access the database without encryption, potentially exposing sensitive information.",
+     "own": [
+      "A stranger could intercept sensitive data transmitted over HTTP",
+      "A stranger could access the database without encryption, potentially exposing sensitive information"
+     ]
+    }
+   ]
+  }
+ ]
+}

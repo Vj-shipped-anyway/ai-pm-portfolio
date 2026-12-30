@@ -2,7 +2,7 @@
 
 Each prototype in this repo ends with a known miss. These ten results changed how I read the common approach to the same problem. All data is synthetic, and every number is 🟢 measured: the script named next to it prints it, so you can run it and see the same line. They show the method working on data I generated, not how any real bank behaves.
 
-[Back to the portfolio](./README.md) · [Open the demos](https://vj-shipped-anyway.github.io/ai-pm-portfolio/)
+[Back to the portfolio](./PORTFOLIO.md) · [Open the demos](https://vj-shipped-anyway.github.io/ai-pm-portfolio/)
 
 ---
 

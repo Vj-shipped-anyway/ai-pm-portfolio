@@ -2,6 +2,8 @@
 
 **A portfolio prototype for a five-layer defense-in-depth gateway that sits between user input and an internal BFSI copilot over confidential data — input classifier + retrieval scanner + tool-call gate + egress filter + per-session memory boundary. Aligned to [OWASP LLM01](https://genai.owasp.org/llm-top-10/), [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework), [MITRE ATLAS](https://atlas.mitre.org/), and [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) as reference frames; no audit or certification is claimed.**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 06` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#06) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/06-promptshield-prompt-injection-defense/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/06-promptshield-prompt-injection-defense/demo.html)

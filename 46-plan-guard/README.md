@@ -2,6 +2,8 @@
 
 **I wanted to know how much cloud change risk is already visible in a Terraform plan before anything is applied, and what a text search, a parser and ten rules each stop. This is a command-line check and a staged GitHub Action: it reads the JSON form of a plan, applies ten rules to what the plan creates or updates, and prints ALLOW, REVIEW or BLOCK.** It uses the ALLOW, REVIEW, BLOCK gate shape and exit codes of [28 Tool Schema Drift](../28-tool-schema-drift/), on a different input.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 46` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#46) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

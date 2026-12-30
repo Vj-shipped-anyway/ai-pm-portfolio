@@ -2,6 +2,8 @@
 
 **A portfolio prototype for cutting an AI agent's permissions to what it actually uses: a usage-versus-grant diff, a breadth score, a proposed least-privilege scope set per agent, a dry-run replay of 90 days of calls and a risk ranking. Aligned to the least-privilege theme of [NIST SP 800-53 Rev 5](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) (control AC-6), the excessive-agency theme in the [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/), the [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) and the ongoing-monitoring expectation in [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm) (which replaced SR 11-7, the 2011 predecessor, in April 2026).**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 23` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#23) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/23-scopekeeper-agent-permission-review/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/23-scopekeeper-agent-permission-review/demo.html)
@@ -85,7 +87,7 @@ Teams that notice excess agent access usually start with one of two things: the 
 
 The failure mode this prototype is built around: an AI agent calls tools, and each tool call needs a scope. Scopes are granted at launch from a template and added over time for one-off tasks. The control is an annual access recertification in which the agent's manager approves what is on the list. The list shows names, dates and ticket numbers. It does not show a single call, so a grant nobody has used looks the same as one used every day. A wildcard such as `accounts:*` looks like one line.
 
-This is a prototype on synthetic data. I wrote the generator, the truth files, the diff, the proposal rule, the replay and the ranking. The calls are produced by a seeded script, not by an agent or a model, and no model is used anywhere in this repo. The truth is known because the data is synthetic: the generator decides which grants each agent needs, so it can say which removals are right. A real estate does not hand you that, which is why the first job in a real deployment would be exporting a real grant store and a real tool-call log. Nothing here is a real bank, agent, platform, vendor or incident.
+This is a prototype on synthetic data. I wrote the generator, the truth files, the diff, the proposal rule, the replay and the ranking. The calls are produced by a seeded script, not by an agent or a model, and no model is used by these scripts. The truth is known because the data is synthetic: the generator decides which grants each agent needs, so it can say which removals are right. A real estate does not hand you that, which is why the first job in a real deployment would be exporting a real grant store and a real tool-call log. Nothing here is a real bank, agent, platform, vendor or incident.
 
 The data is dense on purpose (71 of 184 grants are unneeded by design, 10 are quarterly) so that every effect appears often enough to count. It is a test set, not an estimate of how many grants a real agent holds without need. The utility section scales the per-agent result to an estate with a named assumption.
 

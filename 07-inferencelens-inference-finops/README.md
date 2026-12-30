@@ -2,6 +2,8 @@
 
 **A portfolio prototype for a per-feature inference-economics layer that turns the bank's $4M/month aggregate compute spend into a per-feature, per-segment, per-day record — catches the misconfigured retrieval depth burning ~$6k/day before the quarterly cost review notices, recommends cheaper-model substitutions, flags dead features still racking up bill, and ranks features by ROI. Built against the [FinOps Foundation framework](https://www.finops.org/framework/), anchored on [Anthropic](https://www.anthropic.com/pricing) / [Azure OpenAI](https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/) / [AWS Bedrock](https://aws.amazon.com/bedrock/pricing/) pricing, aligned to the [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) Govern function.**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 07` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#07) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open on GitHub Pages](https://vj-shipped-anyway.github.io/ai-pm-portfolio/07-inferencelens-inference-finops/demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](https://vj-shipped-anyway.github.io/ai-pm-portfolio/07-inferencelens-inference-finops/demo.html)

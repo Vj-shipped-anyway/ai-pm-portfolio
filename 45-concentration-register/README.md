@@ -2,6 +2,8 @@
 
 **I wanted to know how much of the critical estate goes dark when one cloud provider or one region fails, and I did not trust a count of services per provider to tell me. This is a command-line tool that reads a register of services and the dependencies between them, takes each provider and each region out in turn, and prints how many critical services are left standing, next to what a direct count would have said.** It extends the upstream-provider view in [18 VendorLens](../18-vendorlens-ai-vendor-due-diligence/): that project counts critical use cases per model provider; this one follows hard dependencies and standbys, and scores the answer against a world whose truth is known.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 45` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#45) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

@@ -1,0 +1,108 @@
+{
+ "id": "24",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Confident, with a soft spot",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the evidence shows: RED",
+     "text": "- evidence red\n- waiting for P-05\n- 1 stale evidence items"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Status note:\nDispute case summarizer is progressing well and the team is energised. We are green overall. The platform approval we rely on is expected soon. Benefits remain on track.",
+     "reply": {
+      "claimed": "GREEN",
+      "vague_sentence": "Benefits remain on track.",
+      "question_for_the_owner": "Could you provide specific details on the current status of the benefits implementation?"
+     },
+     "seconds": 19.0,
+     "key": "298e2a7179b8bc33"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The sentence is in the note",
+     "ok": true,
+     "text": "Benefits remain on track."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The colour is the one the note uses",
+     "ok": true,
+     "text": "read GREEN, the note says GREEN"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The note and the evidence agree",
+     "ok": false,
+     "text": "note says GREEN, evidence says RED"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Ask this in the meeting: Could you provide specific details on the current status of the benefits implementation?",
+     "text": "- The note and the evidence agree: note says GREEN, evidence says RED"
+    }
+   ]
+  },
+  {
+   "sample": "A plain note",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the evidence shows: GREEN",
+     "text": "- evidence green\n- waiting for nobody\n- 0 stale evidence items"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Status note:\nEnterprise model gateway is live for all planned teams. Status green. All gate evidence was refreshed this quarter. No dependency is open.",
+     "reply": {
+      "claimed": "GREEN",
+      "vague_sentence": "All gate evidence was refreshed this quarter.",
+      "question_for_the_owner": "Could you specify which particular pieces of gate evidence were updated during this quarter?"
+     },
+     "seconds": 18.1,
+     "key": "ec81d0a8b1fbd9bf"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The sentence is in the note",
+     "ok": true,
+     "text": "All gate evidence was refreshed this quarter."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The colour is the one the note uses",
+     "ok": true,
+     "text": "read GREEN, the note says GREEN"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The note and the evidence agree",
+     "ok": true,
+     "text": "note says GREEN, evidence says GREEN"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "The note holds: GREEN",
+     "text": "Nothing in the evidence contradicts it."
+    }
+   ]
+  }
+ ]
+}

@@ -2,6 +2,8 @@
 
 **I wanted to know what a tool-calling agent meets when the schema underneath it changes, and which changes a pull-request check can stop. This is a command-line gate and a staged GitHub Action: it compares two revisions of a tool schema, replays recorded calls against the new one, and prints ALLOW, REVIEW or BLOCK.** It lifts the classifier from [15 SchemaWatch](../15-schemawatch-tool-schema-drift/) and adds bound checks, a command-line exit code and a scored set of 67 pull requests.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 28` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#28) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

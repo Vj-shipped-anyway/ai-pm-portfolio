@@ -1,4 +1,4 @@
-# How AI was used in this catalog
+# How AI was used in this repository
 
 The 77 projects in this repository predate the catalog and the explorer: every project folder was first committed
 by 2026-10-24, and the catalog's first commit is from 2026-12-18.
@@ -15,3 +15,8 @@ with the author, so their blind spots are correlated: they are AI review, not in
 has reviewed the catalog field by field. The status labels come from recorded checks and quoted sentences in the
 repository; where a review found a label wrong, the label was corrected against that evidence and the change is
 recorded.
+
+The apps with a language model inside were also written by Claude on Vijay's instructions: every `llm_app.py`, the
+`engine/` package, `run.py`, `tools/build_gallery.py`, `tools/check_apps.py`, `tools/attack_apps.py`, the gallery in `apps/` and the front page
+`README.md`. The apps reuse the projects' own code, which was not changed for them. The model answers in `apps/runs/` were
+not written by Claude or by a person: they are the unedited replies of Qwen2.5-7B-Instruct, run on an ordinary computer.

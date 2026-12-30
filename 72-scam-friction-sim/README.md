@@ -2,6 +2,8 @@
 
 **I wanted to know what holding a suspicious real-time payment for 20 minutes would actually do: how much scam value it stops, and how many people who did nothing wrong have to wait for it. This is a small simulator with named assumptions. It replays 12,000 synthetic payments against a hold policy and prints both columns side by side. The stop side rests on what a held victim does, which I had to invent; the friction side is the part a bank controls, and it is where a blanket rule and a scored rule differ most.**
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 72` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#72) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)

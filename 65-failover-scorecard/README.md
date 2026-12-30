@@ -2,6 +2,8 @@
 
 **I wanted to know, for every service in a bank's map, whether anyone has shown that it can come back from the loss of its primary region, as opposed to saying that a plan exists. This is a command-line scorecard: it reads a service map and a drill log and prints READY, or the single reason a service is not.** It extends the drill scorecard in [25 KillSwitch](../25-killswitch-ai-fallback-drills/), which judged fallback drills for one AI decision service on three questions: did it work, was it fast enough, was the rules version fresh. Here the unit is every service, and the rule adds the region and config version a drill ran against, the window for the tier, and the dependencies.
 
+**▶ Run it as an app, with a language model inside:** `python3 run.py 65` from the top folder · [recorded run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/#65) · [the code](./llm_app.py)
+
 **▶ Static demo, no install:** [open demo.html](./demo.html)
 
 [![The demo, first screen](./assets/demo-first-screen.png)](./demo.html)
