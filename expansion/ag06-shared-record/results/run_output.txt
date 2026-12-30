@@ -1,0 +1,10 @@
+Part 1: every interleaving of real SQLite connections, one statement at a time
+arm                        agents x updates  interleavings  lose an update  abandoned
+naive                                 2 x 1              6               4          0
+optimistic                            2 x 1              6               0          0
+locking                               2 x 1              2               0          0
+planted_no_version_check              2 x 1              6               4          0
+naive                                 3 x 2          34650           34560          0
+optimistic                            3 x 2      240040122               0          0
+locking                               3 x 2             90               0          0
+planted_no_version_check              3 x 2          34650           34560          0

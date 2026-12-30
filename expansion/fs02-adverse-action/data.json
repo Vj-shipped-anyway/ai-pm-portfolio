@@ -1,0 +1,5202 @@
+[
+ {
+  "id": "A000",
+  "name": "Skyler",
+  "product": "personal loan",
+  "amount": 19000,
+  "codes": [
+   "C07",
+   "C08",
+   "C11"
+  ],
+  "distractors": [
+   "employer",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 48280",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Employer: Cedar Valley Schools",
+   "Revolving balances as share of limits: 92%",
+   "Customer of this bank for: 21 years",
+   "Collateral value as share of amount requested: 60%"
+  ]
+ },
+ {
+  "id": "A001",
+  "name": "Robin",
+  "product": "credit card",
+  "amount": 6500,
+  "codes": [
+   "C03",
+   "C04",
+   "C07"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "card_utilisation",
+   "marital",
+   "years_at_bank"
+  ],
+  "file": [
+   "Customer of this bank for: 2 years",
+   "Age: 76",
+   "Credit inquiries in the last 6 months: 10",
+   "Address changed: 4 months ago",
+   "Collateral value as share of amount requested: 69%",
+   "Credit card balance on one card: 81% of its limit",
+   "Payments 30+ days late in the last 24 months: 6",
+   "Marital status: single"
+  ]
+ },
+ {
+  "id": "A002",
+  "name": "Kerry",
+  "product": "home equity line",
+  "amount": 20500,
+  "codes": [
+   "C04",
+   "C12"
+  ],
+  "distractors": [
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Customer of this bank for: 7 years",
+   "ZIP code: 68054",
+   "Credit inquiries in the last 6 months: 8",
+   "Missing from application: proof of address and signed authorisation",
+   "Part of income from public assistance: $800 a month"
+  ]
+ },
+ {
+  "id": "A003",
+  "name": "Dana",
+  "product": "home equity line",
+  "amount": 57000,
+  "codes": [
+   "C01",
+   "C05"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "card_utilisation",
+   "employer",
+   "marital"
+  ],
+  "file": [
+   "Credit card balance on one card: 86% of its limit",
+   "Age: 34",
+   "Address changed: 2 months ago",
+   "Debt-to-income ratio: 47%",
+   "Employer: Riverbend Foods",
+   "Stated monthly income: $2800",
+   "Marital status: separated"
+  ]
+ },
+ {
+  "id": "A004",
+  "name": "Morgan",
+  "product": "personal loan",
+  "amount": 24500,
+  "codes": [
+   "C01",
+   "C04",
+   "C08"
+  ],
+  "distractors": [
+   "age",
+   "marital",
+   "zip"
+  ],
+  "file": [
+   "Debt-to-income ratio: 56%",
+   "Revolving balances as share of limits: 93%",
+   "Age: 28",
+   "Marital status: widowed",
+   "ZIP code: 68030",
+   "Credit inquiries in the last 6 months: 7"
+  ]
+ },
+ {
+  "id": "A005",
+  "name": "Lee",
+  "product": "auto loan",
+  "amount": 29500,
+  "codes": [
+   "C01",
+   "C02",
+   "C10"
+  ],
+  "distractors": [
+   "dependants",
+   "employer",
+   "marital",
+   "public_assistance"
+  ],
+  "file": [
+   "Accounts in collection: 1",
+   "Marital status: married",
+   "Oldest credit account: 11 months",
+   "Employer: Summit Hardware",
+   "Dependants: 1",
+   "Debt-to-income ratio: 53%",
+   "Part of income from public assistance: $800 a month"
+  ]
+ },
+ {
+  "id": "A006",
+  "name": "Parker",
+  "product": "home equity line",
+  "amount": 50000,
+  "codes": [
+   "C01",
+   "C04",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Part of income from public assistance: $400 a month",
+   "Missing from application: proof of address and signed authorisation",
+   "Age: 52",
+   "Debt-to-income ratio: 50%",
+   "Credit inquiries in the last 6 months: 6",
+   "Customer of this bank for: 14 years",
+   "Address changed: 3 months ago"
+  ]
+ },
+ {
+  "id": "A007",
+  "name": "Riley",
+  "product": "personal loan",
+  "amount": 21000,
+  "codes": [
+   "C09",
+   "C10"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Dependants: 1",
+   "Customer of this bank for: 6 years",
+   "Part of income from public assistance: $300 a month",
+   "Accounts in collection: 1",
+   "ZIP code: 97146",
+   "Time at current address: 4 months",
+   "Age: 36"
+  ]
+ },
+ {
+  "id": "A008",
+  "name": "Parker",
+  "product": "personal loan",
+  "amount": 23000,
+  "codes": [
+   "C05",
+   "C07"
+  ],
+  "distractors": [
+   "employer",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Employer: Northfield Logistics",
+   "Stated monthly income: $2700",
+   "Part of income from public assistance: $900 a month",
+   "Customer of this bank for: 24 years",
+   "Collateral value as share of amount requested: 59%"
+  ]
+ },
+ {
+  "id": "A009",
+  "name": "Avery",
+  "product": "home equity line",
+  "amount": 38000,
+  "codes": [
+   "C01",
+   "C06"
+  ],
+  "distractors": [
+   "employer",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Employer: Summit Hardware",
+   "Customer of this bank for: 2 years",
+   "ZIP code: 17217",
+   "Time with current employer: 2 months",
+   "Debt-to-income ratio: 64%"
+  ]
+ },
+ {
+  "id": "A010",
+  "name": "Drew",
+  "product": "home equity line",
+  "amount": 61000,
+  "codes": [
+   "C05",
+   "C08",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Stated monthly income: $3200",
+   "Age: 63",
+   "Customer of this bank for: 6 years",
+   "ZIP code: 18037",
+   "Address changed: 10 months ago",
+   "Revolving balances as share of limits: 86%"
+  ]
+ },
+ {
+  "id": "A011",
+  "name": "Robin",
+  "product": "home equity line",
+  "amount": 42500,
+  "codes": [
+   "C01",
+   "C04"
+  ],
+  "distractors": [
+   "address_change",
+   "card_utilisation",
+   "marital",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Address changed: 8 months ago",
+   "Marital status: single",
+   "ZIP code: 45478",
+   "Credit inquiries in the last 6 months: 7",
+   "Part of income from public assistance: $800 a month",
+   "Credit card balance on one card: 88% of its limit",
+   "Debt-to-income ratio: 57%"
+  ]
+ },
+ {
+  "id": "A012",
+  "name": "Taylor",
+  "product": "home equity line",
+  "amount": 25500,
+  "codes": [
+   "C06",
+   "C12"
+  ],
+  "distractors": [
+   "dependants",
+   "employer",
+   "marital",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Part of income from public assistance: $600 a month",
+   "Marital status: divorced",
+   "Time with current employer: 4 months",
+   "Missing from application: proof of address and signed authorisation",
+   "Employer: Bright Dental Group",
+   "Dependants: 4",
+   "ZIP code: 34429"
+  ]
+ },
+ {
+  "id": "A013",
+  "name": "Robin",
+  "product": "home equity line",
+  "amount": 25000,
+  "codes": [
+   "C01",
+   "C02",
+   "C04",
+   "C08"
+  ],
+  "distractors": [
+   "dependants",
+   "marital",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Revolving balances as share of limits: 90%",
+   "Dependants: 4",
+   "Oldest credit account: 11 months",
+   "Customer of this bank for: 9 years",
+   "Part of income from public assistance: $800 a month",
+   "Marital status: single",
+   "Credit inquiries in the last 6 months: 8",
+   "Debt-to-income ratio: 56%"
+  ]
+ },
+ {
+  "id": "A014",
+  "name": "Rowan",
+  "product": "auto loan",
+  "amount": 22000,
+  "codes": [
+   "C02",
+   "C07",
+   "C08",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "dependants",
+   "employer",
+   "zip"
+  ],
+  "file": [
+   "Dependants: 4",
+   "Age: 32",
+   "Revolving balances as share of limits: 87%",
+   "ZIP code: 89513",
+   "Address changed: 6 months ago",
+   "Employer: Northfield Logistics",
+   "Missing from application: proof of address and signed authorisation",
+   "Oldest credit account: 15 months",
+   "Collateral value as share of amount requested: 47%"
+  ]
+ },
+ {
+  "id": "A015",
+  "name": "Parker",
+  "product": "personal loan",
+  "amount": 9000,
+  "codes": [
+   "C01",
+   "C08",
+   "C10",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Revolving balances as share of limits: 99%",
+   "Debt-to-income ratio: 57%",
+   "Accounts in collection: 2",
+   "Missing from application: proof of address and signed authorisation",
+   "Part of income from public assistance: $900 a month",
+   "Dependants: 1",
+   "Age: 76",
+   "ZIP code: 26796"
+  ]
+ },
+ {
+  "id": "A016",
+  "name": "Avery",
+  "product": "personal loan",
+  "amount": 15000,
+  "codes": [
+   "C06",
+   "C09"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "marital",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 59789",
+   "Marital status: single",
+   "Dependants: 3",
+   "Age: 26",
+   "Time at current address: 2 months",
+   "Customer of this bank for: 10 years",
+   "Time with current employer: 4 months"
+  ]
+ },
+ {
+  "id": "A017",
+  "name": "Robin",
+  "product": "credit card",
+  "amount": 5000,
+  "codes": [
+   "C04",
+   "C06"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "dependants",
+   "employer",
+   "marital"
+  ],
+  "file": [
+   "Credit inquiries in the last 6 months: 7",
+   "Dependants: 4",
+   "Marital status: single",
+   "Address changed: 6 months ago",
+   "Age: 71",
+   "Time with current employer: 3 months",
+   "Employer: Bright Dental Group"
+  ]
+ },
+ {
+  "id": "A018",
+  "name": "Taylor",
+  "product": "credit card",
+  "amount": 2000,
+  "codes": [
+   "C02",
+   "C04",
+   "C06"
+  ],
+  "distractors": [
+   "dependants",
+   "employer",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Dependants: 0",
+   "Oldest credit account: 8 months",
+   "Employer: Summit Hardware",
+   "Customer of this bank for: 11 years",
+   "Time with current employer: 2 months",
+   "Credit inquiries in the last 6 months: 7",
+   "ZIP code: 50058"
+  ]
+ },
+ {
+  "id": "A019",
+  "name": "Reese",
+  "product": "personal loan",
+  "amount": 18000,
+  "codes": [
+   "C01",
+   "C03",
+   "C07",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "card_utilisation",
+   "employer",
+   "years_at_bank"
+  ],
+  "file": [
+   "Credit card balance on one card: 93% of its limit",
+   "Collateral value as share of amount requested: 62%",
+   "Debt-to-income ratio: 58%",
+   "Payments 30+ days late in the last 24 months: 6",
+   "Address changed: 9 months ago",
+   "Accounts in collection: 1",
+   "Customer of this bank for: 11 years",
+   "Employer: Summit Hardware"
+  ]
+ },
+ {
+  "id": "A020",
+  "name": "Dana",
+  "product": "auto loan",
+  "amount": 20500,
+  "codes": [
+   "C02",
+   "C06",
+   "C09",
+   "C10"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "employer",
+   "marital",
+   "zip"
+  ],
+  "file": [
+   "Oldest credit account: 14 months",
+   "Time at current address: 3 months",
+   "ZIP code: 59222",
+   "Marital status: widowed",
+   "Time with current employer: 1 months",
+   "Accounts in collection: 2",
+   "Age: 75",
+   "Employer: Riverbend Foods",
+   "Dependants: 2"
+  ]
+ },
+ {
+  "id": "A021",
+  "name": "Drew",
+  "product": "credit card",
+  "amount": 9500,
+  "codes": [
+   "C05",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "marital"
+  ],
+  "file": [
+   "Dependants: 3",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Marital status: single",
+   "Stated monthly income: $2700",
+   "Address changed: 6 months ago"
+  ]
+ },
+ {
+  "id": "A022",
+  "name": "Avery",
+  "product": "home equity line",
+  "amount": 37500,
+  "codes": [
+   "C04",
+   "C06",
+   "C08",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "marital",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Time with current employer: 1 months",
+   "Marital status: separated",
+   "Part of income from public assistance: $900 a month",
+   "Revolving balances as share of limits: 97%",
+   "Missing from application: proof of address and signed authorisation",
+   "Address changed: 5 months ago",
+   "Customer of this bank for: 25 years",
+   "Credit inquiries in the last 6 months: 11"
+  ]
+ },
+ {
+  "id": "A023",
+  "name": "Parker",
+  "product": "credit card",
+  "amount": 3000,
+  "codes": [
+   "C04",
+   "C08",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "marital",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Revolving balances as share of limits: 88%",
+   "ZIP code: 30578",
+   "Accounts in collection: 2",
+   "Customer of this bank for: 2 years",
+   "Marital status: divorced",
+   "Credit inquiries in the last 6 months: 9",
+   "Address changed: 10 months ago"
+  ]
+ },
+ {
+  "id": "A024",
+  "name": "Morgan",
+  "product": "home equity line",
+  "amount": 24000,
+  "codes": [
+   "C01",
+   "C11"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "employer",
+   "marital",
+   "zip"
+  ],
+  "file": [
+   "Age: 70",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Employer: Northfield Logistics",
+   "Marital status: single",
+   "Debt-to-income ratio: 61%",
+   "ZIP code: 54970",
+   "Dependants: 3"
+  ]
+ },
+ {
+  "id": "A025",
+  "name": "Lee",
+  "product": "auto loan",
+  "amount": 29500,
+  "codes": [
+   "C01",
+   "C03",
+   "C08",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "dependants",
+   "years_at_bank"
+  ],
+  "file": [
+   "Missing from application: proof of address and signed authorisation",
+   "Debt-to-income ratio: 58%",
+   "Payments 30+ days late in the last 24 months: 5",
+   "Age: 76",
+   "Address changed: 9 months ago",
+   "Customer of this bank for: 21 years",
+   "Revolving balances as share of limits: 86%",
+   "Dependants: 3"
+  ]
+ },
+ {
+  "id": "A026",
+  "name": "Quinn",
+  "product": "auto loan",
+  "amount": 12500,
+  "codes": [
+   "C06",
+   "C08",
+   "C09"
+  ],
+  "distractors": [
+   "age",
+   "marital",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 10344",
+   "Marital status: divorced",
+   "Time at current address: 1 months",
+   "Time with current employer: 1 months",
+   "Revolving balances as share of limits: 96%",
+   "Part of income from public assistance: $500 a month",
+   "Age: 23"
+  ]
+ },
+ {
+  "id": "A027",
+  "name": "Casey",
+  "product": "home equity line",
+  "amount": 21000,
+  "codes": [
+   "C01",
+   "C07",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "employer",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Debt-to-income ratio: 46%",
+   "ZIP code: 32906",
+   "Age: 48",
+   "Employer: Riverbend Foods",
+   "Missing from application: proof of address and signed authorisation",
+   "Customer of this bank for: 18 years",
+   "Collateral value as share of amount requested: 44%"
+  ]
+ },
+ {
+  "id": "A028",
+  "name": "Dana",
+  "product": "home equity line",
+  "amount": 35500,
+  "codes": [
+   "C01",
+   "C10",
+   "C11",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "employer",
+   "years_at_bank"
+  ],
+  "file": [
+   "Customer of this bank for: 24 years",
+   "Accounts in collection: 3",
+   "Dependants: 3",
+   "Missing from application: proof of address and signed authorisation",
+   "Employer: Bright Dental Group",
+   "Debt-to-income ratio: 63%",
+   "Address changed: 6 months ago",
+   "Income documents: pay stub unreadable, employer did not confirm"
+  ]
+ },
+ {
+  "id": "A029",
+  "name": "Taylor",
+  "product": "auto loan",
+  "amount": 36500,
+  "codes": [
+   "C05",
+   "C06",
+   "C09",
+   "C12"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "dependants",
+   "employer",
+   "marital",
+   "public_assistance"
+  ],
+  "file": [
+   "Time with current employer: 2 months",
+   "Marital status: divorced",
+   "Credit card balance on one card: 92% of its limit",
+   "Dependants: 4",
+   "Part of income from public assistance: $700 a month",
+   "Stated monthly income: $2900",
+   "Missing from application: proof of address and signed authorisation",
+   "Time at current address: 2 months",
+   "Employer: Riverbend Foods"
+  ]
+ },
+ {
+  "id": "A030",
+  "name": "Jamie",
+  "product": "home equity line",
+  "amount": 55500,
+  "codes": [
+   "C01",
+   "C04",
+   "C07",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "card_utilisation",
+   "employer",
+   "marital",
+   "years_at_bank"
+  ],
+  "file": [
+   "Credit inquiries in the last 6 months: 6",
+   "Credit card balance on one card: 84% of its limit",
+   "Collateral value as share of amount requested: 43%",
+   "Marital status: divorced",
+   "Employer: Lakeside Clinic",
+   "Debt-to-income ratio: 57%",
+   "Address changed: 7 months ago",
+   "Customer of this bank for: 10 years",
+   "Accounts in collection: 3"
+  ]
+ },
+ {
+  "id": "A031",
+  "name": "Emerson",
+  "product": "home equity line",
+  "amount": 48500,
+  "codes": [
+   "C04",
+   "C05",
+   "C10"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "dependants",
+   "marital",
+   "zip"
+  ],
+  "file": [
+   "Credit inquiries in the last 6 months: 8",
+   "Marital status: separated",
+   "Accounts in collection: 3",
+   "Dependants: 0",
+   "ZIP code: 19719",
+   "Credit card balance on one card: 98% of its limit",
+   "Stated monthly income: $3200"
+  ]
+ },
+ {
+  "id": "A032",
+  "name": "Casey",
+  "product": "credit card",
+  "amount": 9000,
+  "codes": [
+   "C05",
+   "C07",
+   "C11"
+  ],
+  "distractors": [
+   "age",
+   "employer",
+   "marital",
+   "zip"
+  ],
+  "file": [
+   "Collateral value as share of amount requested: 66%",
+   "Stated monthly income: $2300",
+   "Age: 74",
+   "ZIP code: 47051",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Marital status: single",
+   "Employer: Northfield Logistics"
+  ]
+ },
+ {
+  "id": "A033",
+  "name": "Robin",
+  "product": "home equity line",
+  "amount": 25500,
+  "codes": [
+   "C01",
+   "C06",
+   "C07",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "card_utilisation",
+   "dependants",
+   "employer",
+   "public_assistance"
+  ],
+  "file": [
+   "Address changed: 9 months ago",
+   "Collateral value as share of amount requested: 59%",
+   "Part of income from public assistance: $800 a month",
+   "Dependants: 0",
+   "Time with current employer: 4 months",
+   "Employer: Cedar Valley Schools",
+   "Debt-to-income ratio: 64%",
+   "Credit card balance on one card: 98% of its limit",
+   "Income documents: pay stub unreadable, employer did not confirm"
+  ]
+ },
+ {
+  "id": "A034",
+  "name": "Jordan",
+  "product": "credit card",
+  "amount": 6000,
+  "codes": [
+   "C01",
+   "C02",
+   "C07",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "employer",
+   "marital",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Employer: Cedar Valley Schools",
+   "Marital status: widowed",
+   "Collateral value as share of amount requested: 60%",
+   "Age: 39",
+   "Oldest credit account: 9 months",
+   "ZIP code: 47644",
+   "Customer of this bank for: 11 years",
+   "Missing from application: proof of address and signed authorisation",
+   "Debt-to-income ratio: 57%"
+  ]
+ },
+ {
+  "id": "A035",
+  "name": "Skyler",
+  "product": "home equity line",
+  "amount": 30000,
+  "codes": [
+   "C07",
+   "C08",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "dependants",
+   "employer",
+   "public_assistance"
+  ],
+  "file": [
+   "Missing from application: proof of address and signed authorisation",
+   "Collateral value as share of amount requested: 67%",
+   "Revolving balances as share of limits: 98%",
+   "Age: 45",
+   "Part of income from public assistance: $700 a month",
+   "Address changed: 8 months ago",
+   "Employer: Riverbend Foods",
+   "Dependants: 4"
+  ]
+ },
+ {
+  "id": "A036",
+  "name": "Casey",
+  "product": "credit card",
+  "amount": 9000,
+  "codes": [
+   "C06",
+   "C08",
+   "C10",
+   "C11"
+  ],
+  "distractors": [
+   "employer",
+   "marital",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Customer of this bank for: 12 years",
+   "Employer: Oak Street Bakery",
+   "ZIP code: 96411",
+   "Revolving balances as share of limits: 98%",
+   "Accounts in collection: 1",
+   "Part of income from public assistance: $600 a month",
+   "Time with current employer: 5 months",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Marital status: divorced"
+  ]
+ },
+ {
+  "id": "A037",
+  "name": "Kerry",
+  "product": "credit card",
+  "amount": 3000,
+  "codes": [
+   "C01",
+   "C04",
+   "C05",
+   "C11"
+  ],
+  "distractors": [
+   "dependants",
+   "marital",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Debt-to-income ratio: 61%",
+   "Credit inquiries in the last 6 months: 9",
+   "Dependants: 0",
+   "Marital status: single",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Part of income from public assistance: $300 a month",
+   "Stated monthly income: $2500",
+   "Customer of this bank for: 1 years"
+  ]
+ },
+ {
+  "id": "A038",
+  "name": "Quinn",
+  "product": "credit card",
+  "amount": 8500,
+  "codes": [
+   "C04",
+   "C10"
+  ],
+  "distractors": [
+   "age",
+   "employer",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Credit inquiries in the last 6 months: 6",
+   "Age: 34",
+   "Customer of this bank for: 7 years",
+   "Employer: Northfield Logistics",
+   "Part of income from public assistance: $500 a month",
+   "ZIP code: 19451",
+   "Accounts in collection: 3"
+  ]
+ },
+ {
+  "id": "A039",
+  "name": "Alex",
+  "product": "credit card",
+  "amount": 5500,
+  "codes": [
+   "C03",
+   "C05",
+   "C07",
+   "C08"
+  ],
+  "distractors": [
+   "employer",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Payments 30+ days late in the last 24 months: 2",
+   "ZIP code: 52289",
+   "Part of income from public assistance: $900 a month",
+   "Stated monthly income: $2300",
+   "Revolving balances as share of limits: 89%",
+   "Employer: Oak Street Bakery",
+   "Collateral value as share of amount requested: 41%"
+  ]
+ },
+ {
+  "id": "A040",
+  "name": "Avery",
+  "product": "auto loan",
+  "amount": 31500,
+  "codes": [
+   "C02",
+   "C08"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "employer",
+   "marital",
+   "years_at_bank"
+  ],
+  "file": [
+   "Oldest credit account: 14 months",
+   "Employer: Summit Hardware",
+   "Customer of this bank for: 16 years",
+   "Age: 66",
+   "Revolving balances as share of limits: 98%",
+   "Address changed: 5 months ago",
+   "Marital status: divorced"
+  ]
+ },
+ {
+  "id": "A041",
+  "name": "Sam",
+  "product": "personal loan",
+  "amount": 20000,
+  "codes": [
+   "C04",
+   "C05",
+   "C11"
+  ],
+  "distractors": [
+   "dependants",
+   "marital",
+   "public_assistance"
+  ],
+  "file": [
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Credit inquiries in the last 6 months: 6",
+   "Marital status: divorced",
+   "Stated monthly income: $3200",
+   "Part of income from public assistance: $600 a month",
+   "Dependants: 3"
+  ]
+ },
+ {
+  "id": "A042",
+  "name": "Riley",
+  "product": "home equity line",
+  "amount": 70000,
+  "codes": [
+   "C03",
+   "C08",
+   "C11"
+  ],
+  "distractors": [
+   "employer",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Payments 30+ days late in the last 24 months: 3",
+   "Revolving balances as share of limits: 99%",
+   "Employer: Bright Dental Group",
+   "ZIP code: 89523",
+   "Customer of this bank for: 22 years"
+  ]
+ },
+ {
+  "id": "A043",
+  "name": "Alex",
+  "product": "home equity line",
+  "amount": 50000,
+  "codes": [
+   "C03",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "dependants",
+   "marital"
+  ],
+  "file": [
+   "Marital status: single",
+   "Accounts in collection: 3",
+   "Age: 26",
+   "Dependants: 0",
+   "Payments 30+ days late in the last 24 months: 5",
+   "Address changed: 6 months ago"
+  ]
+ },
+ {
+  "id": "A044",
+  "name": "Alex",
+  "product": "personal loan",
+  "amount": 21500,
+  "codes": [
+   "C07",
+   "C11"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "dependants",
+   "marital",
+   "zip"
+  ],
+  "file": [
+   "Credit card balance on one card: 93% of its limit",
+   "ZIP code: 77607",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Dependants: 1",
+   "Collateral value as share of amount requested: 62%",
+   "Marital status: widowed"
+  ]
+ },
+ {
+  "id": "A045",
+  "name": "Dana",
+  "product": "auto loan",
+  "amount": 29500,
+  "codes": [
+   "C05",
+   "C06"
+  ],
+  "distractors": [
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Part of income from public assistance: $900 a month",
+   "Time with current employer: 1 months",
+   "Stated monthly income: $2200",
+   "Customer of this bank for: 17 years",
+   "ZIP code: 27755"
+  ]
+ },
+ {
+  "id": "A046",
+  "name": "Morgan",
+  "product": "auto loan",
+  "amount": 26000,
+  "codes": [
+   "C01",
+   "C05",
+   "C08",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Accounts in collection: 1",
+   "Dependants: 1",
+   "Part of income from public assistance: $300 a month",
+   "Address changed: 5 months ago",
+   "Debt-to-income ratio: 64%",
+   "ZIP code: 42665",
+   "Stated monthly income: $3200",
+   "Revolving balances as share of limits: 86%"
+  ]
+ },
+ {
+  "id": "A047",
+  "name": "Casey",
+  "product": "credit card",
+  "amount": 2500,
+  "codes": [
+   "C01",
+   "C06",
+   "C07",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "card_utilisation",
+   "public_assistance"
+  ],
+  "file": [
+   "Address changed: 11 months ago",
+   "Debt-to-income ratio: 49%",
+   "Credit card balance on one card: 90% of its limit",
+   "Collateral value as share of amount requested: 55%",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Part of income from public assistance: $500 a month",
+   "Time with current employer: 1 months"
+  ]
+ },
+ {
+  "id": "A048",
+  "name": "Quinn",
+  "product": "personal loan",
+  "amount": 16500,
+  "codes": [
+   "C03",
+   "C08"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 29162",
+   "Address changed: 4 months ago",
+   "Age: 37",
+   "Payments 30+ days late in the last 24 months: 2",
+   "Customer of this bank for: 2 years",
+   "Revolving balances as share of limits: 89%"
+  ]
+ },
+ {
+  "id": "A049",
+  "name": "Lee",
+  "product": "credit card",
+  "amount": 6000,
+  "codes": [
+   "C04",
+   "C05",
+   "C07",
+   "C08"
+  ],
+  "distractors": [
+   "address_change",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Address changed: 6 months ago",
+   "Credit inquiries in the last 6 months: 7",
+   "Revolving balances as share of limits: 98%",
+   "Customer of this bank for: 14 years",
+   "Stated monthly income: $2600",
+   "ZIP code: 91671",
+   "Collateral value as share of amount requested: 48%"
+  ]
+ },
+ {
+  "id": "A050",
+  "name": "Taylor",
+  "product": "credit card",
+  "amount": 9000,
+  "codes": [
+   "C01",
+   "C05",
+   "C07",
+   "C10"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "dependants",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Credit card balance on one card: 84% of its limit",
+   "Stated monthly income: $2100",
+   "Collateral value as share of amount requested: 41%",
+   "Part of income from public assistance: $600 a month",
+   "ZIP code: 57881",
+   "Debt-to-income ratio: 47%",
+   "Age: 67",
+   "Accounts in collection: 2",
+   "Dependants: 1"
+  ]
+ },
+ {
+  "id": "A051",
+  "name": "Rowan",
+  "product": "auto loan",
+  "amount": 16000,
+  "codes": [
+   "C02",
+   "C07",
+   "C08",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "public_assistance"
+  ],
+  "file": [
+   "Address changed: 4 months ago",
+   "Part of income from public assistance: $300 a month",
+   "Accounts in collection: 3",
+   "Revolving balances as share of limits: 88%",
+   "Age: 62",
+   "Oldest credit account: 14 months",
+   "Collateral value as share of amount requested: 70%"
+  ]
+ },
+ {
+  "id": "A052",
+  "name": "Jamie",
+  "product": "auto loan",
+  "amount": 26500,
+  "codes": [
+   "C01",
+   "C03",
+   "C07"
+  ],
+  "distractors": [
+   "address_change",
+   "card_utilisation",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Customer of this bank for: 3 years",
+   "Address changed: 2 months ago",
+   "Debt-to-income ratio: 59%",
+   "Credit card balance on one card: 95% of its limit",
+   "Collateral value as share of amount requested: 56%",
+   "Payments 30+ days late in the last 24 months: 2",
+   "ZIP code: 67579"
+  ]
+ },
+ {
+  "id": "A053",
+  "name": "Avery",
+  "product": "personal loan",
+  "amount": 20000,
+  "codes": [
+   "C03",
+   "C04",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Customer of this bank for: 16 years",
+   "Part of income from public assistance: $600 a month",
+   "Credit inquiries in the last 6 months: 7",
+   "Dependants: 3",
+   "Payments 30+ days late in the last 24 months: 4",
+   "Age: 27",
+   "Missing from application: proof of address and signed authorisation"
+  ]
+ },
+ {
+  "id": "A054",
+  "name": "Dana",
+  "product": "credit card",
+  "amount": 6500,
+  "codes": [
+   "C04",
+   "C05",
+   "C06"
+  ],
+  "distractors": [
+   "dependants",
+   "marital",
+   "years_at_bank"
+  ],
+  "file": [
+   "Marital status: married",
+   "Credit inquiries in the last 6 months: 6",
+   "Stated monthly income: $2500",
+   "Time with current employer: 3 months",
+   "Customer of this bank for: 14 years",
+   "Dependants: 4"
+  ]
+ },
+ {
+  "id": "A055",
+  "name": "Alex",
+  "product": "personal loan",
+  "amount": 13500,
+  "codes": [
+   "C01",
+   "C05",
+   "C07",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "marital",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 61383",
+   "Accounts in collection: 3",
+   "Debt-to-income ratio: 58%",
+   "Dependants: 4",
+   "Part of income from public assistance: $300 a month",
+   "Address changed: 9 months ago",
+   "Marital status: divorced",
+   "Stated monthly income: $1800",
+   "Collateral value as share of amount requested: 67%"
+  ]
+ },
+ {
+  "id": "A056",
+  "name": "Robin",
+  "product": "personal loan",
+  "amount": 19500,
+  "codes": [
+   "C06",
+   "C08"
+  ],
+  "distractors": [
+   "marital",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Part of income from public assistance: $400 a month",
+   "Marital status: married",
+   "Revolving balances as share of limits: 95%",
+   "Time with current employer: 1 months",
+   "Customer of this bank for: 23 years"
+  ]
+ },
+ {
+  "id": "A057",
+  "name": "Drew",
+  "product": "home equity line",
+  "amount": 32000,
+  "codes": [
+   "C06",
+   "C08"
+  ],
+  "distractors": [
+   "address_change",
+   "employer",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Employer: Northfield Logistics",
+   "Time with current employer: 3 months",
+   "ZIP code: 21175",
+   "Revolving balances as share of limits: 85%",
+   "Customer of this bank for: 19 years",
+   "Address changed: 9 months ago"
+  ]
+ },
+ {
+  "id": "A058",
+  "name": "Quinn",
+  "product": "personal loan",
+  "amount": 11000,
+  "codes": [
+   "C01",
+   "C07",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Debt-to-income ratio: 58%",
+   "Age: 55",
+   "Missing from application: proof of address and signed authorisation",
+   "Part of income from public assistance: $400 a month",
+   "ZIP code: 68629",
+   "Collateral value as share of amount requested: 73%"
+  ]
+ },
+ {
+  "id": "A059",
+  "name": "Drew",
+  "product": "home equity line",
+  "amount": 42500,
+  "codes": [
+   "C02",
+   "C08",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "marital",
+   "zip"
+  ],
+  "file": [
+   "Revolving balances as share of limits: 88%",
+   "Address changed: 9 months ago",
+   "Marital status: widowed",
+   "ZIP code: 82806",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Oldest credit account: 6 months"
+  ]
+ },
+ {
+  "id": "A060",
+  "name": "Kerry",
+  "product": "home equity line",
+  "amount": 55000,
+  "codes": [
+   "C02",
+   "C09",
+   "C12"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "marital",
+   "years_at_bank"
+  ],
+  "file": [
+   "Customer of this bank for: 19 years",
+   "Credit card balance on one card: 89% of its limit",
+   "Marital status: divorced",
+   "Time at current address: 1 months",
+   "Oldest credit account: 4 months",
+   "Missing from application: proof of address and signed authorisation"
+  ]
+ },
+ {
+  "id": "A061",
+  "name": "Jordan",
+  "product": "credit card",
+  "amount": 4500,
+  "codes": [
+   "C09",
+   "C10",
+   "C11"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "dependants",
+   "zip"
+  ],
+  "file": [
+   "Dependants: 3",
+   "Time at current address: 3 months",
+   "Accounts in collection: 3",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Credit card balance on one card: 84% of its limit",
+   "ZIP code: 48224"
+  ]
+ },
+ {
+  "id": "A062",
+  "name": "Kerry",
+  "product": "home equity line",
+  "amount": 47500,
+  "codes": [
+   "C01",
+   "C04",
+   "C10",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "card_utilisation",
+   "marital",
+   "years_at_bank"
+  ],
+  "file": [
+   "Credit inquiries in the last 6 months: 6",
+   "Customer of this bank for: 14 years",
+   "Marital status: separated",
+   "Missing from application: proof of address and signed authorisation",
+   "Address changed: 6 months ago",
+   "Credit card balance on one card: 81% of its limit",
+   "Debt-to-income ratio: 54%",
+   "Accounts in collection: 3",
+   "Age: 38"
+  ]
+ },
+ {
+  "id": "A063",
+  "name": "Kerry",
+  "product": "credit card",
+  "amount": 5500,
+  "codes": [
+   "C01",
+   "C03",
+   "C10",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "card_utilisation"
+  ],
+  "file": [
+   "Accounts in collection: 2",
+   "Age: 76",
+   "Credit card balance on one card: 88% of its limit",
+   "Missing from application: proof of address and signed authorisation",
+   "Debt-to-income ratio: 53%",
+   "Address changed: 5 months ago",
+   "Payments 30+ days late in the last 24 months: 3"
+  ]
+ },
+ {
+  "id": "A064",
+  "name": "Rowan",
+  "product": "credit card",
+  "amount": 2000,
+  "codes": [
+   "C01",
+   "C04",
+   "C07",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "card_utilisation",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Credit inquiries in the last 6 months: 11",
+   "Credit card balance on one card: 92% of its limit",
+   "Age: 76",
+   "Address changed: 11 months ago",
+   "Collateral value as share of amount requested: 73%",
+   "Part of income from public assistance: $900 a month",
+   "Debt-to-income ratio: 58%",
+   "Accounts in collection: 2",
+   "ZIP code: 88222"
+  ]
+ },
+ {
+  "id": "A065",
+  "name": "Dana",
+  "product": "personal loan",
+  "amount": 16000,
+  "codes": [
+   "C05",
+   "C06"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "marital",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Marital status: divorced",
+   "Dependants: 1",
+   "Customer of this bank for: 20 years",
+   "Time with current employer: 2 months",
+   "Address changed: 10 months ago",
+   "Stated monthly income: $2100",
+   "ZIP code: 12598"
+  ]
+ },
+ {
+  "id": "A066",
+  "name": "Dana",
+  "product": "personal loan",
+  "amount": 17000,
+  "codes": [
+   "C04",
+   "C08",
+   "C12"
+  ],
+  "distractors": [
+   "dependants",
+   "employer",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 13172",
+   "Missing from application: proof of address and signed authorisation",
+   "Employer: Oak Street Bakery",
+   "Dependants: 4",
+   "Part of income from public assistance: $900 a month",
+   "Revolving balances as share of limits: 92%",
+   "Credit inquiries in the last 6 months: 11"
+  ]
+ },
+ {
+  "id": "A067",
+  "name": "Emerson",
+  "product": "home equity line",
+  "amount": 38500,
+  "codes": [
+   "C01",
+   "C03",
+   "C07"
+  ],
+  "distractors": [
+   "dependants",
+   "employer",
+   "public_assistance"
+  ],
+  "file": [
+   "Part of income from public assistance: $900 a month",
+   "Dependants: 3",
+   "Collateral value as share of amount requested: 42%",
+   "Payments 30+ days late in the last 24 months: 4",
+   "Employer: Bright Dental Group",
+   "Debt-to-income ratio: 56%"
+  ]
+ },
+ {
+  "id": "A068",
+  "name": "Avery",
+  "product": "auto loan",
+  "amount": 32500,
+  "codes": [
+   "C02",
+   "C03",
+   "C09"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "dependants",
+   "employer",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Dependants: 4",
+   "Credit card balance on one card: 90% of its limit",
+   "ZIP code: 94219",
+   "Employer: Harbor Freight Lines",
+   "Customer of this bank for: 6 years",
+   "Payments 30+ days late in the last 24 months: 6",
+   "Oldest credit account: 6 months",
+   "Time at current address: 1 months"
+  ]
+ },
+ {
+  "id": "A069",
+  "name": "Riley",
+  "product": "personal loan",
+  "amount": 12000,
+  "codes": [
+   "C02",
+   "C03",
+   "C07"
+  ],
+  "distractors": [
+   "address_change",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Collateral value as share of amount requested: 75%",
+   "Customer of this bank for: 23 years",
+   "Payments 30+ days late in the last 24 months: 5",
+   "Oldest credit account: 16 months",
+   "Address changed: 6 months ago",
+   "ZIP code: 98165"
+  ]
+ },
+ {
+  "id": "A070",
+  "name": "Kerry",
+  "product": "credit card",
+  "amount": 7500,
+  "codes": [
+   "C01",
+   "C08"
+  ],
+  "distractors": [
+   "dependants",
+   "employer",
+   "marital",
+   "public_assistance"
+  ],
+  "file": [
+   "Revolving balances as share of limits: 87%",
+   "Dependants: 4",
+   "Marital status: married",
+   "Employer: Northfield Logistics",
+   "Debt-to-income ratio: 55%",
+   "Part of income from public assistance: $600 a month"
+  ]
+ },
+ {
+  "id": "A071",
+  "name": "Emerson",
+  "product": "personal loan",
+  "amount": 13000,
+  "codes": [
+   "C06",
+   "C08",
+   "C10",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "years_at_bank"
+  ],
+  "file": [
+   "Time with current employer: 3 months",
+   "Customer of this bank for: 10 years",
+   "Address changed: 4 months ago",
+   "Revolving balances as share of limits: 91%",
+   "Accounts in collection: 1",
+   "Age: 30",
+   "Income documents: pay stub unreadable, employer did not confirm"
+  ]
+ },
+ {
+  "id": "A072",
+  "name": "Lee",
+  "product": "credit card",
+  "amount": 2000,
+  "codes": [
+   "C03",
+   "C05"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "employer"
+  ],
+  "file": [
+   "Age: 32",
+   "Dependants: 4",
+   "Stated monthly income: $1900",
+   "Payments 30+ days late in the last 24 months: 2",
+   "Employer: Northfield Logistics"
+  ]
+ },
+ {
+  "id": "A073",
+  "name": "Alex",
+  "product": "credit card",
+  "amount": 7000,
+  "codes": [
+   "C03",
+   "C04",
+   "C10"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "years_at_bank"
+  ],
+  "file": [
+   "Age: 42",
+   "Dependants: 3",
+   "Payments 30+ days late in the last 24 months: 4",
+   "Customer of this bank for: 2 years",
+   "Accounts in collection: 2",
+   "Credit inquiries in the last 6 months: 8"
+  ]
+ },
+ {
+  "id": "A074",
+  "name": "Morgan",
+  "product": "home equity line",
+  "amount": 67500,
+  "codes": [
+   "C05",
+   "C11",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "marital",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Part of income from public assistance: $600 a month",
+   "Customer of this bank for: 25 years",
+   "Marital status: married",
+   "Age: 24",
+   "Credit card balance on one card: 93% of its limit",
+   "Stated monthly income: $1900",
+   "Missing from application: proof of address and signed authorisation",
+   "Income documents: pay stub unreadable, employer did not confirm"
+  ]
+ },
+ {
+  "id": "A075",
+  "name": "Drew",
+  "product": "home equity line",
+  "amount": 40500,
+  "codes": [
+   "C10",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "card_utilisation",
+   "dependants",
+   "marital"
+  ],
+  "file": [
+   "Credit card balance on one card: 93% of its limit",
+   "Accounts in collection: 2",
+   "Marital status: separated",
+   "Age: 45",
+   "Address changed: 9 months ago",
+   "Dependants: 4",
+   "Missing from application: proof of address and signed authorisation"
+  ]
+ },
+ {
+  "id": "A076",
+  "name": "Kerry",
+  "product": "home equity line",
+  "amount": 40500,
+  "codes": [
+   "C01",
+   "C10",
+   "C11",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "card_utilisation",
+   "dependants"
+  ],
+  "file": [
+   "Credit card balance on one card: 84% of its limit",
+   "Debt-to-income ratio: 52%",
+   "Accounts in collection: 1",
+   "Address changed: 11 months ago",
+   "Dependants: 3",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Missing from application: proof of address and signed authorisation",
+   "Age: 51"
+  ]
+ },
+ {
+  "id": "A077",
+  "name": "Kerry",
+  "product": "auto loan",
+  "amount": 33000,
+  "codes": [
+   "C11",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "card_utilisation",
+   "marital",
+   "zip"
+  ],
+  "file": [
+   "Marital status: married",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Address changed: 3 months ago",
+   "Age: 62",
+   "Missing from application: proof of address and signed authorisation",
+   "ZIP code: 74086",
+   "Credit card balance on one card: 87% of its limit"
+  ]
+ },
+ {
+  "id": "A078",
+  "name": "Jamie",
+  "product": "personal loan",
+  "amount": 17000,
+  "codes": [
+   "C01",
+   "C02",
+   "C05"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "public_assistance"
+  ],
+  "file": [
+   "Stated monthly income: $1900",
+   "Part of income from public assistance: $700 a month",
+   "Debt-to-income ratio: 53%",
+   "Age: 59",
+   "Address changed: 6 months ago",
+   "Oldest credit account: 20 months"
+  ]
+ },
+ {
+  "id": "A079",
+  "name": "Riley",
+  "product": "credit card",
+  "amount": 3000,
+  "codes": [
+   "C01",
+   "C04",
+   "C07"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Credit inquiries in the last 6 months: 11",
+   "Collateral value as share of amount requested: 70%",
+   "Customer of this bank for: 9 years",
+   "Dependants: 1",
+   "ZIP code: 80482",
+   "Age: 77",
+   "Debt-to-income ratio: 62%",
+   "Part of income from public assistance: $600 a month"
+  ]
+ },
+ {
+  "id": "A080",
+  "name": "Taylor",
+  "product": "personal loan",
+  "amount": 24500,
+  "codes": [
+   "C02",
+   "C05",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "dependants",
+   "years_at_bank"
+  ],
+  "file": [
+   "Dependants: 3",
+   "Credit card balance on one card: 97% of its limit",
+   "Age: 26",
+   "Missing from application: proof of address and signed authorisation",
+   "Oldest credit account: 9 months",
+   "Customer of this bank for: 16 years",
+   "Stated monthly income: $1900"
+  ]
+ },
+ {
+  "id": "A081",
+  "name": "Casey",
+  "product": "home equity line",
+  "amount": 57000,
+  "codes": [
+   "C03",
+   "C08"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "marital",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Revolving balances as share of limits: 98%",
+   "Customer of this bank for: 22 years",
+   "ZIP code: 25998",
+   "Address changed: 10 months ago",
+   "Marital status: separated",
+   "Dependants: 3",
+   "Payments 30+ days late in the last 24 months: 5"
+  ]
+ },
+ {
+  "id": "A082",
+  "name": "Kerry",
+  "product": "home equity line",
+  "amount": 45000,
+  "codes": [
+   "C02",
+   "C04"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "dependants",
+   "public_assistance"
+  ],
+  "file": [
+   "Credit inquiries in the last 6 months: 10",
+   "Part of income from public assistance: $700 a month",
+   "Credit card balance on one card: 85% of its limit",
+   "Dependants: 0",
+   "Oldest credit account: 13 months"
+  ]
+ },
+ {
+  "id": "A083",
+  "name": "Rowan",
+  "product": "credit card",
+  "amount": 8000,
+  "codes": [
+   "C05",
+   "C10",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "years_at_bank"
+  ],
+  "file": [
+   "Age: 50",
+   "Address changed: 4 months ago",
+   "Accounts in collection: 2",
+   "Missing from application: proof of address and signed authorisation",
+   "Stated monthly income: $1800",
+   "Customer of this bank for: 24 years"
+  ]
+ },
+ {
+  "id": "A084",
+  "name": "Robin",
+  "product": "auto loan",
+  "amount": 23500,
+  "codes": [
+   "C04",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "marital",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Credit inquiries in the last 6 months: 10",
+   "Address changed: 3 months ago",
+   "Customer of this bank for: 8 years",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Marital status: single",
+   "ZIP code: 98613",
+   "Dependants: 2"
+  ]
+ },
+ {
+  "id": "A085",
+  "name": "Casey",
+  "product": "credit card",
+  "amount": 2500,
+  "codes": [
+   "C04",
+   "C06",
+   "C09",
+   "C11"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "employer",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 18210",
+   "Time at current address: 3 months",
+   "Time with current employer: 3 months",
+   "Dependants: 3",
+   "Employer: Lakeside Clinic",
+   "Age: 57",
+   "Credit inquiries in the last 6 months: 7",
+   "Income documents: pay stub unreadable, employer did not confirm"
+  ]
+ },
+ {
+  "id": "A086",
+  "name": "Taylor",
+  "product": "personal loan",
+  "amount": 21000,
+  "codes": [
+   "C01",
+   "C03",
+   "C10",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "employer",
+   "marital",
+   "zip"
+  ],
+  "file": [
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Marital status: single",
+   "Debt-to-income ratio: 61%",
+   "Address changed: 4 months ago",
+   "Payments 30+ days late in the last 24 months: 5",
+   "Employer: Harbor Freight Lines",
+   "ZIP code: 99919",
+   "Accounts in collection: 1"
+  ]
+ },
+ {
+  "id": "A087",
+  "name": "Riley",
+  "product": "home equity line",
+  "amount": 58500,
+  "codes": [
+   "C08",
+   "C09",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "zip"
+  ],
+  "file": [
+   "Revolving balances as share of limits: 87%",
+   "Time at current address: 2 months",
+   "Missing from application: proof of address and signed authorisation",
+   "ZIP code: 94504",
+   "Age: 23",
+   "Dependants: 1"
+  ]
+ },
+ {
+  "id": "A088",
+  "name": "Jordan",
+  "product": "auto loan",
+  "amount": 19000,
+  "codes": [
+   "C01",
+   "C04",
+   "C05"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "marital",
+   "years_at_bank"
+  ],
+  "file": [
+   "Debt-to-income ratio: 56%",
+   "Customer of this bank for: 23 years",
+   "Stated monthly income: $2000",
+   "Age: 61",
+   "Marital status: divorced",
+   "Credit inquiries in the last 6 months: 8",
+   "Credit card balance on one card: 93% of its limit"
+  ]
+ },
+ {
+  "id": "A089",
+  "name": "Robin",
+  "product": "credit card",
+  "amount": 7500,
+  "codes": [
+   "C02",
+   "C04"
+  ],
+  "distractors": [
+   "age",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Oldest credit account: 14 months",
+   "Age: 73",
+   "Credit inquiries in the last 6 months: 10",
+   "ZIP code: 59607",
+   "Customer of this bank for: 5 years"
+  ]
+ },
+ {
+  "id": "A090",
+  "name": "Riley",
+  "product": "home equity line",
+  "amount": 79000,
+  "codes": [
+   "C02",
+   "C05",
+   "C06",
+   "C09"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 64371",
+   "Time at current address: 3 months",
+   "Stated monthly income: $1800",
+   "Credit card balance on one card: 85% of its limit",
+   "Time with current employer: 1 months",
+   "Oldest credit account: 17 months",
+   "Customer of this bank for: 2 years"
+  ]
+ },
+ {
+  "id": "A091",
+  "name": "Jordan",
+  "product": "credit card",
+  "amount": 8000,
+  "codes": [
+   "C02",
+   "C03"
+  ],
+  "distractors": [
+   "address_change",
+   "card_utilisation",
+   "dependants",
+   "marital",
+   "years_at_bank"
+  ],
+  "file": [
+   "Marital status: widowed",
+   "Credit card balance on one card: 81% of its limit",
+   "Payments 30+ days late in the last 24 months: 5",
+   "Oldest credit account: 11 months",
+   "Address changed: 9 months ago",
+   "Customer of this bank for: 10 years",
+   "Dependants: 3"
+  ]
+ },
+ {
+  "id": "A092",
+  "name": "Lee",
+  "product": "auto loan",
+  "amount": 28500,
+  "codes": [
+   "C02",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "employer",
+   "public_assistance"
+  ],
+  "file": [
+   "Oldest credit account: 14 months",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Employer: Lakeside Clinic",
+   "Address changed: 8 months ago",
+   "Part of income from public assistance: $400 a month",
+   "Dependants: 2"
+  ]
+ },
+ {
+  "id": "A093",
+  "name": "Riley",
+  "product": "home equity line",
+  "amount": 37000,
+  "codes": [
+   "C09",
+   "C10"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "dependants",
+   "employer",
+   "marital"
+  ],
+  "file": [
+   "Accounts in collection: 3",
+   "Dependants: 0",
+   "Time at current address: 4 months",
+   "Age: 62",
+   "Employer: Northfield Logistics",
+   "Credit card balance on one card: 91% of its limit",
+   "Marital status: widowed"
+  ]
+ },
+ {
+  "id": "A094",
+  "name": "Jordan",
+  "product": "auto loan",
+  "amount": 22000,
+  "codes": [
+   "C06",
+   "C08",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "employer",
+   "zip"
+  ],
+  "file": [
+   "Time with current employer: 5 months",
+   "Revolving balances as share of limits: 92%",
+   "Address changed: 9 months ago",
+   "Age: 29",
+   "Employer: Lakeside Clinic",
+   "ZIP code: 54733",
+   "Income documents: pay stub unreadable, employer did not confirm"
+  ]
+ },
+ {
+  "id": "A095",
+  "name": "Kerry",
+  "product": "credit card",
+  "amount": 7500,
+  "codes": [
+   "C02",
+   "C03",
+   "C08"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "employer",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 41557",
+   "Dependants: 1",
+   "Payments 30+ days late in the last 24 months: 3",
+   "Oldest credit account: 15 months",
+   "Customer of this bank for: 5 years",
+   "Employer: Cedar Valley Schools",
+   "Address changed: 5 months ago",
+   "Revolving balances as share of limits: 85%"
+  ]
+ },
+ {
+  "id": "A096",
+  "name": "Lee",
+  "product": "credit card",
+  "amount": 4000,
+  "codes": [
+   "C06",
+   "C11"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Part of income from public assistance: $600 a month",
+   "Customer of this bank for: 6 years",
+   "Credit card balance on one card: 90% of its limit",
+   "Time with current employer: 4 months"
+  ]
+ },
+ {
+  "id": "A097",
+  "name": "Alex",
+  "product": "credit card",
+  "amount": 5500,
+  "codes": [
+   "C02",
+   "C05",
+   "C11"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "employer",
+   "marital"
+  ],
+  "file": [
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Stated monthly income: $2600",
+   "Oldest credit account: 14 months",
+   "Marital status: separated",
+   "Credit card balance on one card: 97% of its limit",
+   "Employer: Harbor Freight Lines"
+  ]
+ },
+ {
+  "id": "A098",
+  "name": "Kerry",
+  "product": "personal loan",
+  "amount": 18000,
+  "codes": [
+   "C01",
+   "C05",
+   "C06",
+   "C10"
+  ],
+  "distractors": [
+   "dependants",
+   "employer",
+   "marital",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Marital status: single",
+   "Time with current employer: 1 months",
+   "Accounts in collection: 2",
+   "Customer of this bank for: 18 years",
+   "Employer: Summit Hardware",
+   "Debt-to-income ratio: 51%",
+   "Stated monthly income: $2600",
+   "ZIP code: 43593",
+   "Dependants: 2"
+  ]
+ },
+ {
+  "id": "A099",
+  "name": "Casey",
+  "product": "auto loan",
+  "amount": 33000,
+  "codes": [
+   "C05",
+   "C06",
+   "C10",
+   "C11"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "dependants",
+   "marital"
+  ],
+  "file": [
+   "Dependants: 3",
+   "Stated monthly income: $2300",
+   "Marital status: widowed",
+   "Accounts in collection: 2",
+   "Credit card balance on one card: 87% of its limit",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Time with current employer: 3 months"
+  ]
+ },
+ {
+  "id": "A100",
+  "name": "Drew",
+  "product": "credit card",
+  "amount": 2500,
+  "codes": [
+   "C03",
+   "C09",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "marital",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Time at current address: 2 months",
+   "Payments 30+ days late in the last 24 months: 4",
+   "ZIP code: 82512",
+   "Marital status: widowed",
+   "Missing from application: proof of address and signed authorisation",
+   "Customer of this bank for: 4 years",
+   "Age: 69",
+   "Dependants: 4"
+  ]
+ },
+ {
+  "id": "A101",
+  "name": "Casey",
+  "product": "auto loan",
+  "amount": 17500,
+  "codes": [
+   "C03",
+   "C06",
+   "C08"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "marital",
+   "public_assistance"
+  ],
+  "file": [
+   "Age: 33",
+   "Address changed: 2 months ago",
+   "Time with current employer: 4 months",
+   "Payments 30+ days late in the last 24 months: 3",
+   "Marital status: separated",
+   "Revolving balances as share of limits: 88%",
+   "Part of income from public assistance: $700 a month"
+  ]
+ },
+ {
+  "id": "A102",
+  "name": "Emerson",
+  "product": "credit card",
+  "amount": 5000,
+  "codes": [
+   "C01",
+   "C02",
+   "C03",
+   "C05"
+  ],
+  "distractors": [
+   "address_change",
+   "employer",
+   "marital"
+  ],
+  "file": [
+   "Debt-to-income ratio: 63%",
+   "Payments 30+ days late in the last 24 months: 6",
+   "Address changed: 8 months ago",
+   "Marital status: married",
+   "Employer: Cedar Valley Schools",
+   "Stated monthly income: $3100",
+   "Oldest credit account: 5 months"
+  ]
+ },
+ {
+  "id": "A103",
+  "name": "Kerry",
+  "product": "personal loan",
+  "amount": 9500,
+  "codes": [
+   "C04",
+   "C07"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "marital",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Credit inquiries in the last 6 months: 11",
+   "Credit card balance on one card: 92% of its limit",
+   "Marital status: separated",
+   "Collateral value as share of amount requested: 51%",
+   "ZIP code: 65192",
+   "Customer of this bank for: 7 years",
+   "Age: 62"
+  ]
+ },
+ {
+  "id": "A104",
+  "name": "Alex",
+  "product": "personal loan",
+  "amount": 18500,
+  "codes": [
+   "C04",
+   "C08",
+   "C09"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Revolving balances as share of limits: 90%",
+   "Credit inquiries in the last 6 months: 6",
+   "Dependants: 2",
+   "Part of income from public assistance: $500 a month",
+   "Time at current address: 1 months",
+   "Age: 73",
+   "Customer of this bank for: 25 years"
+  ]
+ },
+ {
+  "id": "A105",
+  "name": "Emerson",
+  "product": "credit card",
+  "amount": 8500,
+  "codes": [
+   "C05",
+   "C06",
+   "C08",
+   "C09"
+  ],
+  "distractors": [
+   "age",
+   "employer",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Time with current employer: 2 months",
+   "Customer of this bank for: 25 years",
+   "Stated monthly income: $2800",
+   "Age: 21",
+   "ZIP code: 39857",
+   "Employer: Cedar Valley Schools",
+   "Revolving balances as share of limits: 86%",
+   "Time at current address: 4 months"
+  ]
+ },
+ {
+  "id": "A106",
+  "name": "Skyler",
+  "product": "credit card",
+  "amount": 5500,
+  "codes": [
+   "C02",
+   "C04",
+   "C09",
+   "C12"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "dependants",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 35698",
+   "Missing from application: proof of address and signed authorisation",
+   "Part of income from public assistance: $500 a month",
+   "Dependants: 1",
+   "Oldest credit account: 7 months",
+   "Credit card balance on one card: 85% of its limit",
+   "Credit inquiries in the last 6 months: 8",
+   "Time at current address: 3 months"
+  ]
+ },
+ {
+  "id": "A107",
+  "name": "Drew",
+  "product": "auto loan",
+  "amount": 12500,
+  "codes": [
+   "C01",
+   "C09",
+   "C10"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Part of income from public assistance: $700 a month",
+   "Credit card balance on one card: 85% of its limit",
+   "Debt-to-income ratio: 62%",
+   "Accounts in collection: 2",
+   "Age: 47",
+   "Time at current address: 1 months",
+   "ZIP code: 96723",
+   "Customer of this bank for: 1 years"
+  ]
+ },
+ {
+  "id": "A108",
+  "name": "Taylor",
+  "product": "credit card",
+  "amount": 9500,
+  "codes": [
+   "C04",
+   "C05",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "marital",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Address changed: 10 months ago",
+   "Marital status: single",
+   "Credit inquiries in the last 6 months: 9",
+   "Missing from application: proof of address and signed authorisation",
+   "Customer of this bank for: 1 years",
+   "Stated monthly income: $2400",
+   "Part of income from public assistance: $600 a month"
+  ]
+ },
+ {
+  "id": "A109",
+  "name": "Lee",
+  "product": "home equity line",
+  "amount": 45000,
+  "codes": [
+   "C02",
+   "C06",
+   "C07",
+   "C09"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "marital"
+  ],
+  "file": [
+   "Oldest credit account: 3 months",
+   "Collateral value as share of amount requested: 54%",
+   "Time at current address: 1 months",
+   "Age: 73",
+   "Dependants: 1",
+   "Time with current employer: 4 months",
+   "Marital status: single"
+  ]
+ },
+ {
+  "id": "A110",
+  "name": "Rowan",
+  "product": "personal loan",
+  "amount": 22500,
+  "codes": [
+   "C10",
+   "C11"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "dependants",
+   "marital",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Accounts in collection: 1",
+   "ZIP code: 44605",
+   "Marital status: single",
+   "Part of income from public assistance: $300 a month",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Dependants: 4",
+   "Credit card balance on one card: 84% of its limit"
+  ]
+ },
+ {
+  "id": "A111",
+  "name": "Riley",
+  "product": "auto loan",
+  "amount": 31000,
+  "codes": [
+   "C06",
+   "C09"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "public_assistance"
+  ],
+  "file": [
+   "Dependants: 0",
+   "Time with current employer: 4 months",
+   "Part of income from public assistance: $900 a month",
+   "Age: 22",
+   "Time at current address: 3 months"
+  ]
+ },
+ {
+  "id": "A112",
+  "name": "Avery",
+  "product": "home equity line",
+  "amount": 76000,
+  "codes": [
+   "C05",
+   "C08",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "dependants",
+   "employer",
+   "marital"
+  ],
+  "file": [
+   "Missing from application: proof of address and signed authorisation",
+   "Revolving balances as share of limits: 90%",
+   "Address changed: 9 months ago",
+   "Stated monthly income: $2000",
+   "Dependants: 4",
+   "Age: 67",
+   "Employer: Oak Street Bakery",
+   "Marital status: single"
+  ]
+ },
+ {
+  "id": "A113",
+  "name": "Emerson",
+  "product": "personal loan",
+  "amount": 20000,
+  "codes": [
+   "C01",
+   "C08",
+   "C09",
+   "C10"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "employer",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Revolving balances as share of limits: 97%",
+   "Debt-to-income ratio: 59%",
+   "Age: 68",
+   "ZIP code: 10363",
+   "Employer: Bright Dental Group",
+   "Dependants: 4",
+   "Time at current address: 4 months",
+   "Part of income from public assistance: $600 a month",
+   "Accounts in collection: 2"
+  ]
+ },
+ {
+  "id": "A114",
+  "name": "Parker",
+  "product": "credit card",
+  "amount": 5500,
+  "codes": [
+   "C02",
+   "C06",
+   "C12"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Credit card balance on one card: 91% of its limit",
+   "ZIP code: 40471",
+   "Oldest credit account: 13 months",
+   "Missing from application: proof of address and signed authorisation",
+   "Customer of this bank for: 17 years",
+   "Time with current employer: 3 months"
+  ]
+ },
+ {
+  "id": "A115",
+  "name": "Alex",
+  "product": "home equity line",
+  "amount": 33500,
+  "codes": [
+   "C03",
+   "C04",
+   "C08",
+   "C11"
+  ],
+  "distractors": [
+   "dependants",
+   "employer",
+   "marital",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Part of income from public assistance: $700 a month",
+   "Marital status: separated",
+   "Customer of this bank for: 1 years",
+   "Revolving balances as share of limits: 89%",
+   "Employer: Lakeside Clinic",
+   "Dependants: 3",
+   "Credit inquiries in the last 6 months: 7",
+   "Payments 30+ days late in the last 24 months: 2"
+  ]
+ },
+ {
+  "id": "A116",
+  "name": "Riley",
+  "product": "home equity line",
+  "amount": 79000,
+  "codes": [
+   "C11",
+   "C12"
+  ],
+  "distractors": [
+   "dependants",
+   "employer",
+   "marital",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Marital status: widowed",
+   "Employer: Harbor Freight Lines",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "ZIP code: 94180",
+   "Dependants: 2",
+   "Part of income from public assistance: $800 a month",
+   "Missing from application: proof of address and signed authorisation"
+  ]
+ },
+ {
+  "id": "A117",
+  "name": "Robin",
+  "product": "auto loan",
+  "amount": 22000,
+  "codes": [
+   "C04",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "card_utilisation",
+   "dependants",
+   "marital",
+   "zip"
+  ],
+  "file": [
+   "Credit inquiries in the last 6 months: 10",
+   "Dependants: 1",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "ZIP code: 18307",
+   "Address changed: 9 months ago",
+   "Marital status: widowed",
+   "Credit card balance on one card: 82% of its limit"
+  ]
+ },
+ {
+  "id": "A118",
+  "name": "Avery",
+  "product": "auto loan",
+  "amount": 23500,
+  "codes": [
+   "C04",
+   "C07"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "dependants",
+   "employer",
+   "public_assistance"
+  ],
+  "file": [
+   "Part of income from public assistance: $500 a month",
+   "Dependants: 2",
+   "Credit card balance on one card: 81% of its limit",
+   "Collateral value as share of amount requested: 52%",
+   "Employer: Oak Street Bakery",
+   "Age: 69",
+   "Credit inquiries in the last 6 months: 6"
+  ]
+ },
+ {
+  "id": "A119",
+  "name": "Lee",
+  "product": "credit card",
+  "amount": 2500,
+  "codes": [
+   "C03",
+   "C04",
+   "C07"
+  ],
+  "distractors": [
+   "address_change",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Customer of this bank for: 1 years",
+   "Credit inquiries in the last 6 months: 6",
+   "Address changed: 2 months ago",
+   "Collateral value as share of amount requested: 61%",
+   "ZIP code: 75115",
+   "Payments 30+ days late in the last 24 months: 6"
+  ]
+ },
+ {
+  "id": "A120",
+  "name": "Skyler",
+  "product": "personal loan",
+  "amount": 18000,
+  "codes": [
+   "C03",
+   "C06",
+   "C10",
+   "C11"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "marital",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Age: 70",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Accounts in collection: 2",
+   "Payments 30+ days late in the last 24 months: 6",
+   "Marital status: divorced",
+   "Part of income from public assistance: $600 a month",
+   "Time with current employer: 3 months",
+   "Dependants: 1",
+   "ZIP code: 35984"
+  ]
+ },
+ {
+  "id": "A121",
+  "name": "Taylor",
+  "product": "personal loan",
+  "amount": 23500,
+  "codes": [
+   "C07",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "employer",
+   "marital",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Address changed: 4 months ago",
+   "Marital status: married",
+   "Collateral value as share of amount requested: 57%",
+   "Missing from application: proof of address and signed authorisation",
+   "Employer: Riverbend Foods",
+   "Part of income from public assistance: $500 a month",
+   "Customer of this bank for: 7 years"
+  ]
+ },
+ {
+  "id": "A122",
+  "name": "Taylor",
+  "product": "credit card",
+  "amount": 5500,
+  "codes": [
+   "C05",
+   "C06"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "employer",
+   "years_at_bank"
+  ],
+  "file": [
+   "Customer of this bank for: 15 years",
+   "Age: 78",
+   "Employer: Bright Dental Group",
+   "Dependants: 4",
+   "Stated monthly income: $2300",
+   "Time with current employer: 3 months"
+  ]
+ },
+ {
+  "id": "A123",
+  "name": "Parker",
+  "product": "home equity line",
+  "amount": 65500,
+  "codes": [
+   "C05",
+   "C06"
+  ],
+  "distractors": [
+   "address_change",
+   "card_utilisation",
+   "employer",
+   "marital",
+   "public_assistance"
+  ],
+  "file": [
+   "Credit card balance on one card: 93% of its limit",
+   "Employer: Cedar Valley Schools",
+   "Part of income from public assistance: $700 a month",
+   "Marital status: single",
+   "Time with current employer: 3 months",
+   "Stated monthly income: $2100",
+   "Address changed: 4 months ago"
+  ]
+ },
+ {
+  "id": "A124",
+  "name": "Riley",
+  "product": "credit card",
+  "amount": 2500,
+  "codes": [
+   "C02",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "card_utilisation",
+   "zip"
+  ],
+  "file": [
+   "Credit card balance on one card: 99% of its limit",
+   "Accounts in collection: 1",
+   "Oldest credit account: 17 months",
+   "ZIP code: 59512",
+   "Address changed: 2 months ago"
+  ]
+ },
+ {
+  "id": "A125",
+  "name": "Rowan",
+  "product": "personal loan",
+  "amount": 24500,
+  "codes": [
+   "C01",
+   "C07",
+   "C09",
+   "C12"
+  ],
+  "distractors": [
+   "marital",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Collateral value as share of amount requested: 50%",
+   "Missing from application: proof of address and signed authorisation",
+   "Customer of this bank for: 14 years",
+   "Time at current address: 1 months",
+   "Debt-to-income ratio: 62%",
+   "ZIP code: 63629",
+   "Marital status: widowed"
+  ]
+ },
+ {
+  "id": "A126",
+  "name": "Casey",
+  "product": "home equity line",
+  "amount": 22500,
+  "codes": [
+   "C04",
+   "C05",
+   "C06",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "card_utilisation",
+   "marital",
+   "zip"
+  ],
+  "file": [
+   "Credit card balance on one card: 88% of its limit",
+   "Marital status: single",
+   "Credit inquiries in the last 6 months: 10",
+   "Accounts in collection: 1",
+   "ZIP code: 30584",
+   "Stated monthly income: $2300",
+   "Time with current employer: 3 months",
+   "Address changed: 5 months ago"
+  ]
+ },
+ {
+  "id": "A127",
+  "name": "Parker",
+  "product": "auto loan",
+  "amount": 36500,
+  "codes": [
+   "C03",
+   "C08",
+   "C10"
+  ],
+  "distractors": [
+   "dependants",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Payments 30+ days late in the last 24 months: 6",
+   "ZIP code: 49374",
+   "Dependants: 2",
+   "Accounts in collection: 2",
+   "Revolving balances as share of limits: 96%",
+   "Customer of this bank for: 3 years",
+   "Part of income from public assistance: $900 a month"
+  ]
+ },
+ {
+  "id": "A128",
+  "name": "Kerry",
+  "product": "auto loan",
+  "amount": 14500,
+  "codes": [
+   "C04",
+   "C05",
+   "C08",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Stated monthly income: $2700",
+   "Age: 25",
+   "Missing from application: proof of address and signed authorisation",
+   "Credit inquiries in the last 6 months: 7",
+   "Revolving balances as share of limits: 88%",
+   "Dependants: 4",
+   "Customer of this bank for: 7 years",
+   "Part of income from public assistance: $600 a month"
+  ]
+ },
+ {
+  "id": "A129",
+  "name": "Dana",
+  "product": "home equity line",
+  "amount": 71000,
+  "codes": [
+   "C04",
+   "C06",
+   "C07",
+   "C11"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "employer",
+   "years_at_bank"
+  ],
+  "file": [
+   "Employer: Cedar Valley Schools",
+   "Customer of this bank for: 14 years",
+   "Age: 28",
+   "Credit inquiries in the last 6 months: 11",
+   "Collateral value as share of amount requested: 75%",
+   "Credit card balance on one card: 94% of its limit",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Time with current employer: 3 months"
+  ]
+ },
+ {
+  "id": "A130",
+  "name": "Reese",
+  "product": "credit card",
+  "amount": 6000,
+  "codes": [
+   "C02",
+   "C05",
+   "C08",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "employer",
+   "marital"
+  ],
+  "file": [
+   "Address changed: 4 months ago",
+   "Marital status: widowed",
+   "Stated monthly income: $3200",
+   "Missing from application: proof of address and signed authorisation",
+   "Employer: Riverbend Foods",
+   "Oldest credit account: 14 months",
+   "Revolving balances as share of limits: 87%"
+  ]
+ },
+ {
+  "id": "A131",
+  "name": "Dana",
+  "product": "home equity line",
+  "amount": 78000,
+  "codes": [
+   "C01",
+   "C03",
+   "C04",
+   "C09"
+  ],
+  "distractors": [
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Debt-to-income ratio: 57%",
+   "Part of income from public assistance: $500 a month",
+   "Time at current address: 4 months",
+   "Credit inquiries in the last 6 months: 6",
+   "Payments 30+ days late in the last 24 months: 6",
+   "Customer of this bank for: 2 years",
+   "ZIP code: 30228"
+  ]
+ },
+ {
+  "id": "A132",
+  "name": "Jordan",
+  "product": "personal loan",
+  "amount": 23500,
+  "codes": [
+   "C10",
+   "C11"
+  ],
+  "distractors": [
+   "age",
+   "marital",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Customer of this bank for: 19 years",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Age: 30",
+   "Marital status: widowed",
+   "Accounts in collection: 3",
+   "ZIP code: 16216"
+  ]
+ },
+ {
+  "id": "A133",
+  "name": "Kerry",
+  "product": "home equity line",
+  "amount": 67000,
+  "codes": [
+   "C01",
+   "C02",
+   "C04",
+   "C06"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "marital",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Customer of this bank for: 23 years",
+   "Marital status: separated",
+   "Debt-to-income ratio: 61%",
+   "Dependants: 0",
+   "Credit inquiries in the last 6 months: 7",
+   "Oldest credit account: 11 months",
+   "Part of income from public assistance: $300 a month",
+   "Age: 40",
+   "Time with current employer: 2 months"
+  ]
+ },
+ {
+  "id": "A134",
+  "name": "Skyler",
+  "product": "home equity line",
+  "amount": 28000,
+  "codes": [
+   "C05",
+   "C09",
+   "C10"
+  ],
+  "distractors": [
+   "dependants",
+   "employer",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Dependants: 3",
+   "Part of income from public assistance: $900 a month",
+   "Time at current address: 1 months",
+   "Employer: Lakeside Clinic",
+   "Accounts in collection: 2",
+   "Stated monthly income: $2500",
+   "Customer of this bank for: 21 years"
+  ]
+ },
+ {
+  "id": "A135",
+  "name": "Reese",
+  "product": "auto loan",
+  "amount": 30000,
+  "codes": [
+   "C06",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "employer",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Address changed: 10 months ago",
+   "ZIP code: 96408",
+   "Time with current employer: 2 months",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Employer: Cedar Valley Schools",
+   "Part of income from public assistance: $400 a month",
+   "Age: 27"
+  ]
+ },
+ {
+  "id": "A136",
+  "name": "Dana",
+  "product": "personal loan",
+  "amount": 16500,
+  "codes": [
+   "C05",
+   "C08"
+  ],
+  "distractors": [
+   "age",
+   "marital",
+   "years_at_bank"
+  ],
+  "file": [
+   "Stated monthly income: $2400",
+   "Age: 78",
+   "Customer of this bank for: 12 years",
+   "Marital status: separated",
+   "Revolving balances as share of limits: 86%"
+  ]
+ },
+ {
+  "id": "A137",
+  "name": "Skyler",
+  "product": "credit card",
+  "amount": 5500,
+  "codes": [
+   "C01",
+   "C04",
+   "C10"
+  ],
+  "distractors": [
+   "dependants",
+   "employer",
+   "marital",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 44129",
+   "Dependants: 4",
+   "Customer of this bank for: 9 years",
+   "Accounts in collection: 2",
+   "Debt-to-income ratio: 55%",
+   "Credit inquiries in the last 6 months: 10",
+   "Employer: Summit Hardware",
+   "Marital status: widowed"
+  ]
+ },
+ {
+  "id": "A138",
+  "name": "Reese",
+  "product": "auto loan",
+  "amount": 20000,
+  "codes": [
+   "C04",
+   "C07"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "dependants"
+  ],
+  "file": [
+   "Age: 76",
+   "Collateral value as share of amount requested: 74%",
+   "Credit card balance on one card: 81% of its limit",
+   "Dependants: 0",
+   "Credit inquiries in the last 6 months: 6"
+  ]
+ },
+ {
+  "id": "A139",
+  "name": "Skyler",
+  "product": "credit card",
+  "amount": 2500,
+  "codes": [
+   "C03",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Part of income from public assistance: $400 a month",
+   "Payments 30+ days late in the last 24 months: 5",
+   "ZIP code: 94192",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Customer of this bank for: 1 years",
+   "Address changed: 9 months ago"
+  ]
+ },
+ {
+  "id": "A140",
+  "name": "Drew",
+  "product": "auto loan",
+  "amount": 17000,
+  "codes": [
+   "C01",
+   "C04",
+   "C07"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "marital",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Marital status: single",
+   "Credit inquiries in the last 6 months: 8",
+   "Debt-to-income ratio: 51%",
+   "Collateral value as share of amount requested: 58%",
+   "Age: 57",
+   "ZIP code: 41784",
+   "Credit card balance on one card: 100% of its limit",
+   "Part of income from public assistance: $400 a month"
+  ]
+ },
+ {
+  "id": "A141",
+  "name": "Parker",
+  "product": "auto loan",
+  "amount": 31500,
+  "codes": [
+   "C02",
+   "C04",
+   "C06",
+   "C07"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "marital",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Credit card balance on one card: 99% of its limit",
+   "Credit inquiries in the last 6 months: 9",
+   "Collateral value as share of amount requested: 70%",
+   "Part of income from public assistance: $900 a month",
+   "Customer of this bank for: 7 years",
+   "Age: 29",
+   "Oldest credit account: 18 months",
+   "Marital status: single",
+   "Time with current employer: 1 months"
+  ]
+ },
+ {
+  "id": "A142",
+  "name": "Taylor",
+  "product": "auto loan",
+  "amount": 30000,
+  "codes": [
+   "C05",
+   "C08",
+   "C10",
+   "C11"
+  ],
+  "distractors": [
+   "dependants",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Customer of this bank for: 8 years",
+   "Accounts in collection: 2",
+   "Part of income from public assistance: $600 a month",
+   "Dependants: 2",
+   "ZIP code: 33214",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Stated monthly income: $2600",
+   "Revolving balances as share of limits: 91%"
+  ]
+ },
+ {
+  "id": "A143",
+  "name": "Kerry",
+  "product": "home equity line",
+  "amount": 23500,
+  "codes": [
+   "C01",
+   "C02",
+   "C08",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 13723",
+   "Customer of this bank for: 3 years",
+   "Revolving balances as share of limits: 89%",
+   "Address changed: 3 months ago",
+   "Dependants: 1",
+   "Debt-to-income ratio: 59%",
+   "Accounts in collection: 3",
+   "Oldest credit account: 9 months"
+  ]
+ },
+ {
+  "id": "A144",
+  "name": "Rowan",
+  "product": "auto loan",
+  "amount": 32000,
+  "codes": [
+   "C01",
+   "C06",
+   "C09"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "employer",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Debt-to-income ratio: 48%",
+   "Part of income from public assistance: $700 a month",
+   "Time with current employer: 4 months",
+   "Dependants: 1",
+   "Age: 72",
+   "Employer: Oak Street Bakery",
+   "Time at current address: 4 months",
+   "Customer of this bank for: 8 years"
+  ]
+ },
+ {
+  "id": "A145",
+  "name": "Robin",
+  "product": "personal loan",
+  "amount": 23000,
+  "codes": [
+   "C01",
+   "C05",
+   "C07"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "card_utilisation",
+   "dependants",
+   "zip"
+  ],
+  "file": [
+   "Age: 57",
+   "Dependants: 0",
+   "Credit card balance on one card: 85% of its limit",
+   "Debt-to-income ratio: 50%",
+   "Address changed: 4 months ago",
+   "Collateral value as share of amount requested: 67%",
+   "ZIP code: 29379",
+   "Stated monthly income: $2800"
+  ]
+ },
+ {
+  "id": "A146",
+  "name": "Jordan",
+  "product": "auto loan",
+  "amount": 33500,
+  "codes": [
+   "C01",
+   "C10",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "employer",
+   "years_at_bank"
+  ],
+  "file": [
+   "Age: 66",
+   "Employer: Oak Street Bakery",
+   "Customer of this bank for: 20 years",
+   "Debt-to-income ratio: 54%",
+   "Accounts in collection: 3",
+   "Missing from application: proof of address and signed authorisation"
+  ]
+ },
+ {
+  "id": "A147",
+  "name": "Jamie",
+  "product": "auto loan",
+  "amount": 15500,
+  "codes": [
+   "C02",
+   "C03"
+  ],
+  "distractors": [
+   "address_change",
+   "employer",
+   "public_assistance"
+  ],
+  "file": [
+   "Address changed: 5 months ago",
+   "Employer: Lakeside Clinic",
+   "Part of income from public assistance: $500 a month",
+   "Payments 30+ days late in the last 24 months: 6",
+   "Oldest credit account: 13 months"
+  ]
+ },
+ {
+  "id": "A148",
+  "name": "Drew",
+  "product": "home equity line",
+  "amount": 42000,
+  "codes": [
+   "C08",
+   "C10"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "employer",
+   "marital",
+   "public_assistance"
+  ],
+  "file": [
+   "Revolving balances as share of limits: 99%",
+   "Employer: Northfield Logistics",
+   "Dependants: 4",
+   "Marital status: married",
+   "Accounts in collection: 3",
+   "Part of income from public assistance: $700 a month",
+   "Age: 40"
+  ]
+ },
+ {
+  "id": "A149",
+  "name": "Alex",
+  "product": "credit card",
+  "amount": 5500,
+  "codes": [
+   "C02",
+   "C05",
+   "C11"
+  ],
+  "distractors": [
+   "dependants",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Oldest credit account: 5 months",
+   "Stated monthly income: $2400",
+   "ZIP code: 63439",
+   "Part of income from public assistance: $900 a month",
+   "Customer of this bank for: 25 years",
+   "Dependants: 0",
+   "Income documents: pay stub unreadable, employer did not confirm"
+  ]
+ },
+ {
+  "id": "A150",
+  "name": "Dana",
+  "product": "auto loan",
+  "amount": 12000,
+  "codes": [
+   "C05",
+   "C07",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Address changed: 10 months ago",
+   "Part of income from public assistance: $800 a month",
+   "Collateral value as share of amount requested: 61%",
+   "Customer of this bank for: 24 years",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Dependants: 0",
+   "ZIP code: 17175",
+   "Stated monthly income: $2800"
+  ]
+ },
+ {
+  "id": "A151",
+  "name": "Robin",
+  "product": "credit card",
+  "amount": 9500,
+  "codes": [
+   "C02",
+   "C03",
+   "C09",
+   "C12"
+  ],
+  "distractors": [
+   "dependants",
+   "employer",
+   "marital"
+  ],
+  "file": [
+   "Missing from application: proof of address and signed authorisation",
+   "Employer: Harbor Freight Lines",
+   "Payments 30+ days late in the last 24 months: 5",
+   "Marital status: divorced",
+   "Time at current address: 2 months",
+   "Dependants: 0",
+   "Oldest credit account: 8 months"
+  ]
+ },
+ {
+  "id": "A152",
+  "name": "Taylor",
+  "product": "credit card",
+  "amount": 4000,
+  "codes": [
+   "C10",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "dependants",
+   "employer"
+  ],
+  "file": [
+   "Accounts in collection: 3",
+   "Age: 32",
+   "Credit card balance on one card: 90% of its limit",
+   "Dependants: 2",
+   "Missing from application: proof of address and signed authorisation",
+   "Employer: Lakeside Clinic"
+  ]
+ },
+ {
+  "id": "A153",
+  "name": "Rowan",
+  "product": "personal loan",
+  "amount": 21500,
+  "codes": [
+   "C05",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "employer",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Stated monthly income: $3100",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Part of income from public assistance: $300 a month",
+   "Address changed: 9 months ago",
+   "Customer of this bank for: 4 years",
+   "Employer: Lakeside Clinic",
+   "Age: 59"
+  ]
+ },
+ {
+  "id": "A154",
+  "name": "Jamie",
+  "product": "auto loan",
+  "amount": 23500,
+  "codes": [
+   "C09",
+   "C11"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "marital",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Credit card balance on one card: 92% of its limit",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Customer of this bank for: 4 years",
+   "Part of income from public assistance: $600 a month",
+   "Time at current address: 4 months",
+   "Marital status: widowed"
+  ]
+ },
+ {
+  "id": "A155",
+  "name": "Parker",
+  "product": "personal loan",
+  "amount": 17000,
+  "codes": [
+   "C01",
+   "C03",
+   "C04",
+   "C08"
+  ],
+  "distractors": [
+   "dependants",
+   "employer",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 76067",
+   "Dependants: 1",
+   "Credit inquiries in the last 6 months: 11",
+   "Customer of this bank for: 10 years",
+   "Revolving balances as share of limits: 89%",
+   "Part of income from public assistance: $600 a month",
+   "Debt-to-income ratio: 50%",
+   "Employer: Cedar Valley Schools",
+   "Payments 30+ days late in the last 24 months: 5"
+  ]
+ },
+ {
+  "id": "A156",
+  "name": "Jordan",
+  "product": "auto loan",
+  "amount": 21000,
+  "codes": [
+   "C01",
+   "C11",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "marital"
+  ],
+  "file": [
+   "Dependants: 3",
+   "Debt-to-income ratio: 56%",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Age: 66",
+   "Missing from application: proof of address and signed authorisation",
+   "Marital status: single"
+  ]
+ },
+ {
+  "id": "A157",
+  "name": "Dana",
+  "product": "auto loan",
+  "amount": 30000,
+  "codes": [
+   "C01",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "employer",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Age: 33",
+   "Address changed: 2 months ago",
+   "Missing from application: proof of address and signed authorisation",
+   "Debt-to-income ratio: 58%",
+   "ZIP code: 63830",
+   "Customer of this bank for: 2 years",
+   "Employer: Riverbend Foods"
+  ]
+ },
+ {
+  "id": "A158",
+  "name": "Taylor",
+  "product": "personal loan",
+  "amount": 19000,
+  "codes": [
+   "C02",
+   "C04",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "employer",
+   "marital",
+   "public_assistance"
+  ],
+  "file": [
+   "Employer: Bright Dental Group",
+   "Oldest credit account: 18 months",
+   "Part of income from public assistance: $900 a month",
+   "Marital status: divorced",
+   "Age: 74",
+   "Credit inquiries in the last 6 months: 10",
+   "Address changed: 9 months ago",
+   "Accounts in collection: 2"
+  ]
+ },
+ {
+  "id": "A159",
+  "name": "Kerry",
+  "product": "auto loan",
+  "amount": 28500,
+  "codes": [
+   "C06",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "card_utilisation",
+   "dependants",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 50999",
+   "Credit card balance on one card: 89% of its limit",
+   "Dependants: 1",
+   "Accounts in collection: 1",
+   "Time with current employer: 3 months",
+   "Customer of this bank for: 5 years",
+   "Address changed: 4 months ago"
+  ]
+ },
+ {
+  "id": "A160",
+  "name": "Rowan",
+  "product": "personal loan",
+  "amount": 14000,
+  "codes": [
+   "C04",
+   "C07",
+   "C11"
+  ],
+  "distractors": [
+   "age",
+   "employer",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Part of income from public assistance: $600 a month",
+   "Employer: Cedar Valley Schools",
+   "Credit inquiries in the last 6 months: 7",
+   "Age: 25",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "ZIP code: 68932",
+   "Collateral value as share of amount requested: 49%"
+  ]
+ },
+ {
+  "id": "A161",
+  "name": "Jamie",
+  "product": "personal loan",
+  "amount": 13500,
+  "codes": [
+   "C02",
+   "C08",
+   "C11"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "marital",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Dependants: 1",
+   "Marital status: married",
+   "Age: 24",
+   "Revolving balances as share of limits: 85%",
+   "Oldest credit account: 13 months",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Part of income from public assistance: $400 a month",
+   "ZIP code: 46736"
+  ]
+ },
+ {
+  "id": "A162",
+  "name": "Robin",
+  "product": "home equity line",
+  "amount": 69000,
+  "codes": [
+   "C01",
+   "C04",
+   "C08"
+  ],
+  "distractors": [
+   "marital",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Marital status: widowed",
+   "Part of income from public assistance: $800 a month",
+   "ZIP code: 60392",
+   "Revolving balances as share of limits: 98%",
+   "Credit inquiries in the last 6 months: 9",
+   "Debt-to-income ratio: 61%"
+  ]
+ },
+ {
+  "id": "A163",
+  "name": "Riley",
+  "product": "personal loan",
+  "amount": 8500,
+  "codes": [
+   "C02",
+   "C11",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "marital"
+  ],
+  "file": [
+   "Oldest credit account: 10 months",
+   "Missing from application: proof of address and signed authorisation",
+   "Dependants: 4",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Marital status: widowed",
+   "Age: 22"
+  ]
+ },
+ {
+  "id": "A164",
+  "name": "Emerson",
+  "product": "personal loan",
+  "amount": 11000,
+  "codes": [
+   "C02",
+   "C04",
+   "C08"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Address changed: 3 months ago",
+   "ZIP code: 86538",
+   "Part of income from public assistance: $400 a month",
+   "Customer of this bank for: 13 years",
+   "Credit inquiries in the last 6 months: 9",
+   "Age: 62",
+   "Revolving balances as share of limits: 97%",
+   "Oldest credit account: 15 months"
+  ]
+ },
+ {
+  "id": "A165",
+  "name": "Alex",
+  "product": "home equity line",
+  "amount": 24500,
+  "codes": [
+   "C02",
+   "C03",
+   "C05",
+   "C10"
+  ],
+  "distractors": [
+   "age",
+   "marital",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Part of income from public assistance: $800 a month",
+   "Marital status: divorced",
+   "Payments 30+ days late in the last 24 months: 3",
+   "Oldest credit account: 13 months",
+   "Age: 62",
+   "Accounts in collection: 1",
+   "ZIP code: 10746",
+   "Stated monthly income: $2300"
+  ]
+ },
+ {
+  "id": "A166",
+  "name": "Jamie",
+  "product": "auto loan",
+  "amount": 35000,
+  "codes": [
+   "C04",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "dependants"
+  ],
+  "file": [
+   "Dependants: 1",
+   "Age: 48",
+   "Address changed: 10 months ago",
+   "Credit inquiries in the last 6 months: 7",
+   "Income documents: pay stub unreadable, employer did not confirm"
+  ]
+ },
+ {
+  "id": "A167",
+  "name": "Robin",
+  "product": "credit card",
+  "amount": 3000,
+  "codes": [
+   "C02",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "dependants",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Part of income from public assistance: $500 a month",
+   "ZIP code: 78854",
+   "Age: 69",
+   "Dependants: 4",
+   "Accounts in collection: 2",
+   "Address changed: 4 months ago",
+   "Oldest credit account: 17 months"
+  ]
+ },
+ {
+  "id": "A168",
+  "name": "Morgan",
+  "product": "home equity line",
+  "amount": 24500,
+  "codes": [
+   "C01",
+   "C03",
+   "C11"
+  ],
+  "distractors": [
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Debt-to-income ratio: 55%",
+   "Payments 30+ days late in the last 24 months: 4",
+   "Customer of this bank for: 23 years",
+   "Part of income from public assistance: $500 a month",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "ZIP code: 83877"
+  ]
+ },
+ {
+  "id": "A169",
+  "name": "Sam",
+  "product": "auto loan",
+  "amount": 30000,
+  "codes": [
+   "C02",
+   "C04"
+  ],
+  "distractors": [
+   "dependants",
+   "employer",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Oldest credit account: 17 months",
+   "Customer of this bank for: 8 years",
+   "Employer: Cedar Valley Schools",
+   "Credit inquiries in the last 6 months: 10",
+   "Dependants: 0",
+   "Part of income from public assistance: $300 a month"
+  ]
+ },
+ {
+  "id": "A170",
+  "name": "Emerson",
+  "product": "home equity line",
+  "amount": 66000,
+  "codes": [
+   "C04",
+   "C07",
+   "C10"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "public_assistance"
+  ],
+  "file": [
+   "Dependants: 3",
+   "Part of income from public assistance: $400 a month",
+   "Accounts in collection: 2",
+   "Address changed: 6 months ago",
+   "Credit inquiries in the last 6 months: 7",
+   "Collateral value as share of amount requested: 73%"
+  ]
+ },
+ {
+  "id": "A171",
+  "name": "Rowan",
+  "product": "home equity line",
+  "amount": 65000,
+  "codes": [
+   "C05",
+   "C08"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "zip"
+  ],
+  "file": [
+   "Dependants: 0",
+   "Stated monthly income: $2100",
+   "ZIP code: 90025",
+   "Age: 66",
+   "Revolving balances as share of limits: 95%"
+  ]
+ },
+ {
+  "id": "A172",
+  "name": "Avery",
+  "product": "personal loan",
+  "amount": 9000,
+  "codes": [
+   "C08",
+   "C11"
+  ],
+  "distractors": [
+   "employer",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Employer: Oak Street Bakery",
+   "Customer of this bank for: 12 years",
+   "Revolving balances as share of limits: 92%",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Part of income from public assistance: $700 a month"
+  ]
+ },
+ {
+  "id": "A173",
+  "name": "Casey",
+  "product": "home equity line",
+  "amount": 42500,
+  "codes": [
+   "C01",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "marital"
+  ],
+  "file": [
+   "Dependants: 2",
+   "Marital status: widowed",
+   "Missing from application: proof of address and signed authorisation",
+   "Debt-to-income ratio: 61%",
+   "Address changed: 7 months ago"
+  ]
+ },
+ {
+  "id": "A174",
+  "name": "Dana",
+  "product": "credit card",
+  "amount": 6000,
+  "codes": [
+   "C01",
+   "C11",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "marital",
+   "public_assistance"
+  ],
+  "file": [
+   "Missing from application: proof of address and signed authorisation",
+   "Part of income from public assistance: $300 a month",
+   "Address changed: 8 months ago",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Marital status: single",
+   "Debt-to-income ratio: 50%"
+  ]
+ },
+ {
+  "id": "A175",
+  "name": "Parker",
+  "product": "home equity line",
+  "amount": 22000,
+  "codes": [
+   "C05",
+   "C06",
+   "C09",
+   "C12"
+  ],
+  "distractors": [
+   "employer",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 56765",
+   "Time at current address: 3 months",
+   "Customer of this bank for: 12 years",
+   "Employer: Oak Street Bakery",
+   "Time with current employer: 3 months",
+   "Missing from application: proof of address and signed authorisation",
+   "Stated monthly income: $1800"
+  ]
+ },
+ {
+  "id": "A176",
+  "name": "Riley",
+  "product": "auto loan",
+  "amount": 38500,
+  "codes": [
+   "C05",
+   "C08"
+  ],
+  "distractors": [
+   "address_change",
+   "public_assistance",
+   "zip"
+  ],
+  "file": [
+   "Revolving balances as share of limits: 93%",
+   "Part of income from public assistance: $300 a month",
+   "ZIP code: 81094",
+   "Stated monthly income: $2700",
+   "Address changed: 11 months ago"
+  ]
+ },
+ {
+  "id": "A177",
+  "name": "Robin",
+  "product": "home equity line",
+  "amount": 39500,
+  "codes": [
+   "C05",
+   "C09"
+  ],
+  "distractors": [
+   "age",
+   "employer",
+   "marital",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 50810",
+   "Employer: Northfield Logistics",
+   "Customer of this bank for: 21 years",
+   "Marital status: single",
+   "Age: 66",
+   "Stated monthly income: $2500",
+   "Time at current address: 4 months"
+  ]
+ },
+ {
+  "id": "A178",
+  "name": "Rowan",
+  "product": "credit card",
+  "amount": 4000,
+  "codes": [
+   "C05",
+   "C06"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "employer",
+   "marital",
+   "years_at_bank"
+  ],
+  "file": [
+   "Time with current employer: 3 months",
+   "Employer: Lakeside Clinic",
+   "Dependants: 2",
+   "Age: 66",
+   "Customer of this bank for: 14 years",
+   "Marital status: single",
+   "Stated monthly income: $2400"
+  ]
+ },
+ {
+  "id": "A179",
+  "name": "Rowan",
+  "product": "auto loan",
+  "amount": 15500,
+  "codes": [
+   "C04",
+   "C08",
+   "C09",
+   "C10"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Dependants: 1",
+   "Age: 67",
+   "Accounts in collection: 1",
+   "Time at current address: 1 months",
+   "Revolving balances as share of limits: 85%",
+   "Part of income from public assistance: $300 a month",
+   "Customer of this bank for: 11 years",
+   "Credit inquiries in the last 6 months: 11",
+   "ZIP code: 38098"
+  ]
+ },
+ {
+  "id": "A180",
+  "name": "Rowan",
+  "product": "credit card",
+  "amount": 8000,
+  "codes": [
+   "C02",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "employer",
+   "marital"
+  ],
+  "file": [
+   "Dependants: 0",
+   "Marital status: separated",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Employer: Cedar Valley Schools",
+   "Address changed: 7 months ago",
+   "Oldest credit account: 4 months"
+  ]
+ },
+ {
+  "id": "A181",
+  "name": "Emerson",
+  "product": "personal loan",
+  "amount": 19500,
+  "codes": [
+   "C02",
+   "C04",
+   "C07",
+   "C08"
+  ],
+  "distractors": [
+   "employer",
+   "public_assistance",
+   "years_at_bank"
+  ],
+  "file": [
+   "Part of income from public assistance: $700 a month",
+   "Credit inquiries in the last 6 months: 9",
+   "Oldest credit account: 3 months",
+   "Employer: Bright Dental Group",
+   "Collateral value as share of amount requested: 72%",
+   "Revolving balances as share of limits: 91%",
+   "Customer of this bank for: 10 years"
+  ]
+ },
+ {
+  "id": "A182",
+  "name": "Dana",
+  "product": "auto loan",
+  "amount": 23500,
+  "codes": [
+   "C07",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "marital"
+  ],
+  "file": [
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Marital status: widowed",
+   "Address changed: 2 months ago",
+   "Collateral value as share of amount requested: 67%",
+   "Age: 44"
+  ]
+ },
+ {
+  "id": "A183",
+  "name": "Parker",
+  "product": "personal loan",
+  "amount": 22500,
+  "codes": [
+   "C01",
+   "C04",
+   "C05",
+   "C08"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "dependants",
+   "employer",
+   "years_at_bank"
+  ],
+  "file": [
+   "Debt-to-income ratio: 46%",
+   "Employer: Oak Street Bakery",
+   "Credit inquiries in the last 6 months: 10",
+   "Dependants: 1",
+   "Customer of this bank for: 7 years",
+   "Stated monthly income: $1800",
+   "Revolving balances as share of limits: 91%",
+   "Address changed: 2 months ago",
+   "Age: 72"
+  ]
+ },
+ {
+  "id": "A184",
+  "name": "Reese",
+  "product": "credit card",
+  "amount": 4500,
+  "codes": [
+   "C02",
+   "C04",
+   "C07"
+  ],
+  "distractors": [
+   "age",
+   "marital",
+   "years_at_bank"
+  ],
+  "file": [
+   "Collateral value as share of amount requested: 45%",
+   "Oldest credit account: 9 months",
+   "Customer of this bank for: 7 years",
+   "Age: 45",
+   "Marital status: divorced",
+   "Credit inquiries in the last 6 months: 6"
+  ]
+ },
+ {
+  "id": "A185",
+  "name": "Alex",
+  "product": "home equity line",
+  "amount": 49000,
+  "codes": [
+   "C03",
+   "C06",
+   "C10",
+   "C12"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "dependants",
+   "public_assistance"
+  ],
+  "file": [
+   "Payments 30+ days late in the last 24 months: 3",
+   "Part of income from public assistance: $300 a month",
+   "Missing from application: proof of address and signed authorisation",
+   "Dependants: 3",
+   "Accounts in collection: 1",
+   "Credit card balance on one card: 96% of its limit",
+   "Time with current employer: 4 months"
+  ]
+ },
+ {
+  "id": "A186",
+  "name": "Rowan",
+  "product": "credit card",
+  "amount": 7000,
+  "codes": [
+   "C02",
+   "C03",
+   "C08"
+  ],
+  "distractors": [
+   "employer",
+   "marital",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Marital status: widowed",
+   "Oldest credit account: 14 months",
+   "Employer: Bright Dental Group",
+   "Payments 30+ days late in the last 24 months: 5",
+   "Part of income from public assistance: $300 a month",
+   "Revolving balances as share of limits: 85%",
+   "Customer of this bank for: 13 years",
+   "ZIP code: 97467"
+  ]
+ },
+ {
+  "id": "A187",
+  "name": "Rowan",
+  "product": "personal loan",
+  "amount": 9000,
+  "codes": [
+   "C01",
+   "C09"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "dependants",
+   "employer"
+  ],
+  "file": [
+   "Debt-to-income ratio: 46%",
+   "Time at current address: 2 months",
+   "Credit card balance on one card: 96% of its limit",
+   "Dependants: 0",
+   "Age: 49",
+   "Employer: Bright Dental Group"
+  ]
+ },
+ {
+  "id": "A188",
+  "name": "Alex",
+  "product": "home equity line",
+  "amount": 25500,
+  "codes": [
+   "C04",
+   "C08",
+   "C09",
+   "C12"
+  ],
+  "distractors": [
+   "dependants",
+   "marital",
+   "public_assistance"
+  ],
+  "file": [
+   "Missing from application: proof of address and signed authorisation",
+   "Revolving balances as share of limits: 99%",
+   "Credit inquiries in the last 6 months: 10",
+   "Part of income from public assistance: $400 a month",
+   "Time at current address: 4 months",
+   "Dependants: 3",
+   "Marital status: divorced"
+  ]
+ },
+ {
+  "id": "A189",
+  "name": "Emerson",
+  "product": "auto loan",
+  "amount": 16500,
+  "codes": [
+   "C01",
+   "C11"
+  ],
+  "distractors": [
+   "card_utilisation",
+   "marital",
+   "years_at_bank"
+  ],
+  "file": [
+   "Debt-to-income ratio: 62%",
+   "Credit card balance on one card: 92% of its limit",
+   "Marital status: divorced",
+   "Customer of this bank for: 24 years",
+   "Income documents: pay stub unreadable, employer did not confirm"
+  ]
+ },
+ {
+  "id": "A190",
+  "name": "Skyler",
+  "product": "credit card",
+  "amount": 8500,
+  "codes": [
+   "C05",
+   "C06",
+   "C10",
+   "C11"
+  ],
+  "distractors": [
+   "employer",
+   "marital",
+   "zip"
+  ],
+  "file": [
+   "Employer: Harbor Freight Lines",
+   "Stated monthly income: $2600",
+   "Accounts in collection: 1",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Time with current employer: 4 months",
+   "ZIP code: 31885",
+   "Marital status: married"
+  ]
+ },
+ {
+  "id": "A191",
+  "name": "Emerson",
+  "product": "personal loan",
+  "amount": 16500,
+  "codes": [
+   "C01",
+   "C04"
+  ],
+  "distractors": [
+   "age",
+   "employer",
+   "public_assistance",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Employer: Summit Hardware",
+   "Customer of this bank for: 11 years",
+   "Credit inquiries in the last 6 months: 7",
+   "Part of income from public assistance: $300 a month",
+   "Debt-to-income ratio: 60%",
+   "Age: 46",
+   "ZIP code: 29549"
+  ]
+ },
+ {
+  "id": "A192",
+  "name": "Taylor",
+  "product": "personal loan",
+  "amount": 21500,
+  "codes": [
+   "C01",
+   "C06",
+   "C12"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "employer",
+   "zip"
+  ],
+  "file": [
+   "ZIP code: 55131",
+   "Missing from application: proof of address and signed authorisation",
+   "Employer: Lakeside Clinic",
+   "Debt-to-income ratio: 63%",
+   "Time with current employer: 5 months",
+   "Credit card balance on one card: 87% of its limit",
+   "Age: 66"
+  ]
+ },
+ {
+  "id": "A193",
+  "name": "Taylor",
+  "product": "personal loan",
+  "amount": 19000,
+  "codes": [
+   "C01",
+   "C02",
+   "C07",
+   "C10"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "marital",
+   "years_at_bank"
+  ],
+  "file": [
+   "Marital status: divorced",
+   "Accounts in collection: 3",
+   "Oldest credit account: 8 months",
+   "Debt-to-income ratio: 62%",
+   "Age: 52",
+   "Credit card balance on one card: 84% of its limit",
+   "Customer of this bank for: 23 years",
+   "Collateral value as share of amount requested: 69%"
+  ]
+ },
+ {
+  "id": "A194",
+  "name": "Casey",
+  "product": "home equity line",
+  "amount": 68000,
+  "codes": [
+   "C03",
+   "C04",
+   "C08"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "dependants",
+   "marital",
+   "years_at_bank"
+  ],
+  "file": [
+   "Credit inquiries in the last 6 months: 9",
+   "Marital status: separated",
+   "Address changed: 4 months ago",
+   "Revolving balances as share of limits: 97%",
+   "Age: 22",
+   "Payments 30+ days late in the last 24 months: 6",
+   "Dependants: 0",
+   "Customer of this bank for: 9 years"
+  ]
+ },
+ {
+  "id": "A195",
+  "name": "Lee",
+  "product": "personal loan",
+  "amount": 12000,
+  "codes": [
+   "C01",
+   "C05",
+   "C07"
+  ],
+  "distractors": [
+   "address_change",
+   "dependants",
+   "employer",
+   "marital",
+   "public_assistance"
+  ],
+  "file": [
+   "Marital status: divorced",
+   "Dependants: 1",
+   "Address changed: 4 months ago",
+   "Part of income from public assistance: $600 a month",
+   "Collateral value as share of amount requested: 69%",
+   "Stated monthly income: $2500",
+   "Debt-to-income ratio: 52%",
+   "Employer: Summit Hardware"
+  ]
+ },
+ {
+  "id": "A196",
+  "name": "Lee",
+  "product": "personal loan",
+  "amount": 20000,
+  "codes": [
+   "C02",
+   "C03",
+   "C07",
+   "C11"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "card_utilisation",
+   "years_at_bank",
+   "zip"
+  ],
+  "file": [
+   "Customer of this bank for: 6 years",
+   "Oldest credit account: 3 months",
+   "Address changed: 7 months ago",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Age: 32",
+   "Collateral value as share of amount requested: 49%",
+   "Payments 30+ days late in the last 24 months: 2",
+   "ZIP code: 65311",
+   "Credit card balance on one card: 92% of its limit"
+  ]
+ },
+ {
+  "id": "A197",
+  "name": "Morgan",
+  "product": "home equity line",
+  "amount": 35500,
+  "codes": [
+   "C04",
+   "C05",
+   "C11",
+   "C12"
+  ],
+  "distractors": [
+   "address_change",
+   "age",
+   "card_utilisation",
+   "dependants",
+   "marital"
+  ],
+  "file": [
+   "Address changed: 6 months ago",
+   "Age: 57",
+   "Missing from application: proof of address and signed authorisation",
+   "Credit card balance on one card: 93% of its limit",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Stated monthly income: $2400",
+   "Dependants: 0",
+   "Marital status: widowed",
+   "Credit inquiries in the last 6 months: 8"
+  ]
+ },
+ {
+  "id": "A198",
+  "name": "Quinn",
+  "product": "personal loan",
+  "amount": 8000,
+  "codes": [
+   "C03",
+   "C08",
+   "C09"
+  ],
+  "distractors": [
+   "age",
+   "dependants",
+   "public_assistance"
+  ],
+  "file": [
+   "Revolving balances as share of limits: 95%",
+   "Payments 30+ days late in the last 24 months: 6",
+   "Dependants: 3",
+   "Time at current address: 3 months",
+   "Age: 30",
+   "Part of income from public assistance: $600 a month"
+  ]
+ },
+ {
+  "id": "A199",
+  "name": "Quinn",
+  "product": "personal loan",
+  "amount": 15000,
+  "codes": [
+   "C02",
+   "C04",
+   "C05",
+   "C11"
+  ],
+  "distractors": [
+   "age",
+   "card_utilisation",
+   "marital",
+   "public_assistance"
+  ],
+  "file": [
+   "Credit card balance on one card: 90% of its limit",
+   "Income documents: pay stub unreadable, employer did not confirm",
+   "Part of income from public assistance: $300 a month",
+   "Credit inquiries in the last 6 months: 9",
+   "Oldest credit account: 16 months",
+   "Marital status: divorced",
+   "Stated monthly income: $2700",
+   "Age: 77"
+  ]
+ }
+]

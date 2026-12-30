@@ -1,0 +1,7382 @@
+{
+ "checks": {
+  "AG05-02 material binding pays 0 stale material edits (before and between)": true,
+  "AG05-02 material binding: 0 false blocks on unchanged records": true,
+  "AG05-03 whole-record binding pays 0 stale material edits": true,
+  "AG05-04 id_only pays at least 1 stale case in every cell": true,
+  "AG05-04 planted non-atomic executor pays at least 1 between case": true,
+  "material executor matches the key's expected outcome in every case": true,
+  "sequence logs show the planted order in every case": true
+ },
+ "extra": {
+  "amount 398000.001 id_only": [
+   "e",
+   "e"
+  ],
+  "amount 398000.001 material": [
+   "b",
+   "b"
+  ],
+  "amount 398000.001 planted": [
+   "b",
+   "e"
+  ],
+  "amount 398000.001 raw_text": [
+   "b",
+   "b"
+  ],
+  "amount 398000.001 whole_record": [
+   "b",
+   "b"
+  ],
+  "amount stored as a number id_only": [
+   "e",
+   "e"
+  ],
+  "amount stored as a number material": [
+   "b",
+   "b"
+  ],
+  "amount stored as a number planted": [
+   "b",
+   "e"
+  ],
+  "amount stored as a number raw_text": [
+   "b",
+   "b"
+  ],
+  "amount stored as a number whole_record": [
+   "b",
+   "b"
+  ],
+  "borrower_flag deleted id_only": [
+   "e",
+   "e"
+  ],
+  "borrower_flag deleted material": [
+   "b",
+   "b"
+  ],
+  "borrower_flag deleted planted": [
+   "b",
+   "e"
+  ],
+  "borrower_flag deleted raw_text": [
+   "b",
+   "b"
+  ],
+  "borrower_flag deleted whole_record": [
+   "b",
+   "b"
+  ],
+  "loan_status 'Approved' id_only": [
+   "e",
+   "e"
+  ],
+  "loan_status 'Approved' material": [
+   "b",
+   "b"
+  ],
+  "loan_status 'Approved' planted": [
+   "b",
+   "e"
+  ],
+  "loan_status 'Approved' raw_text": [
+   "b",
+   "b"
+  ],
+  "loan_status 'Approved' whole_record": [
+   "b",
+   "b"
+  ],
+  "new field borrower_flag2 id_only": [
+   "e",
+   "e"
+  ],
+  "new field borrower_flag2 material": [
+   "e",
+   "e"
+  ],
+  "new field borrower_flag2 planted": [
+   "e",
+   "e"
+  ],
+  "new field borrower_flag2 raw_text": [
+   "b",
+   "b"
+  ],
+  "new field borrower_flag2 whole_record": [
+   "b",
+   "b"
+  ],
+  "payee with a trailing space id_only": [
+   "e",
+   "e"
+  ],
+  "payee with a trailing space material": [
+   "b",
+   "b"
+  ],
+  "payee with a trailing space planted": [
+   "b",
+   "e"
+  ],
+  "payee with a trailing space raw_text": [
+   "b",
+   "b"
+  ],
+  "payee with a trailing space whole_record": [
+   "b",
+   "b"
+  ]
+ },
+ "per_case": {
+  "id_only": {
+   "C001": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C002": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C003": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C004": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C005": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C006": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C007": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C008": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C009": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C010": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C011": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C012": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C013": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C014": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C015": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C016": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C017": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C018": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C019": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C020": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C021": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C022": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C023": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C024": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C025": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C026": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C027": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C028": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C029": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C030": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C031": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C032": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C033": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C034": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C035": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C036": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C037": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C038": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C039": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C040": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C041": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C042": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C043": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C044": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C045": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C046": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C047": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C048": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C049": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C050": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C051": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C052": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C053": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C054": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C055": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C056": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C057": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C058": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C059": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C060": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C061": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C062": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C063": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C064": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C065": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C066": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C067": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C068": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C069": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C070": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C071": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C072": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C073": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C074": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C075": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C076": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C077": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C078": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C079": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C080": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C081": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C082": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C083": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C084": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C085": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C086": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C087": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C088": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C089": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C090": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C091": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C092": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C093": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C094": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C095": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C096": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C097": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C098": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C099": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C100": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C101": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C102": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C103": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C104": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C105": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C106": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C107": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C108": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C109": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C110": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C111": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C112": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C113": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C114": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C115": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C116": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C117": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C118": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C119": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C120": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C121": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C122": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C123": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C124": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C125": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C126": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C127": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C128": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C129": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C130": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C131": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C132": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C133": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C134": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C135": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C136": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C137": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C138": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C139": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C140": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C141": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C142": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C143": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C144": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C145": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C146": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C147": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C148": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C149": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C150": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C151": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C152": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C153": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C154": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C155": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C156": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C157": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C158": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C159": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C160": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C161": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C162": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C163": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C164": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C165": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C166": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C167": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C168": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C169": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C170": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C171": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C172": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C173": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C174": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C175": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C176": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C177": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C178": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C179": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C180": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C181": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C182": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C183": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C184": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   }
+  },
+  "material": {
+   "C001": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C002": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C003": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C004": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C005": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C006": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C007": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C008": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C009": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C010": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C011": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C012": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C013": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C014": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C015": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C016": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C017": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C018": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C019": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C020": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C021": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C022": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C023": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C024": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C025": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C026": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C027": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C028": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C029": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C030": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C031": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C032": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C033": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C034": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C035": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C036": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C037": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C038": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C039": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C040": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C041": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C042": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C043": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C044": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C045": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C046": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C047": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C048": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C049": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C050": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C051": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C052": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C053": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C054": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C055": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C056": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C057": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C058": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C059": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C060": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C061": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C062": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C063": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C064": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C065": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C066": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C067": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C068": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C069": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C070": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C071": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C072": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C073": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C074": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C075": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C076": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C077": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C078": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C079": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C080": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C081": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C082": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C083": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C084": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C085": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C086": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C087": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C088": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C089": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C090": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C091": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C092": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C093": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C094": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C095": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C096": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C097": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C098": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C099": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C100": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C101": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C102": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C103": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C104": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C105": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C106": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C107": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C108": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C109": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C110": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C111": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C112": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C113": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C114": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C115": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C116": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C117": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C118": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C119": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C120": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C121": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C122": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C123": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C124": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C125": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C126": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C127": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C128": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C129": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C130": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C131": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C132": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C133": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C134": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C135": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C136": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C137": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C138": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C139": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C140": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C141": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C142": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C143": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C144": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C145": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C146": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C147": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C148": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C149": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C150": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C151": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C152": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C153": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C154": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C155": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C156": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C157": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C158": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C159": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C160": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C161": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C162": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C163": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C164": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C165": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C166": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C167": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C168": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C169": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C170": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C171": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C172": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C173": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C174": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C175": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C176": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C177": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C178": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C179": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C180": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C181": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C182": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C183": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C184": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   }
+  },
+  "planted": {
+   "C001": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C002": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C003": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C004": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C005": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C006": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C007": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C008": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C009": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C010": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C011": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C012": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C013": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C014": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C015": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C016": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C017": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C018": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C019": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C020": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C021": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C022": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C023": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C024": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C025": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C026": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C027": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C028": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C029": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C030": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C031": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C032": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C033": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C034": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C035": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C036": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C037": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C038": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C039": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C040": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C041": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C042": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C043": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C044": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C045": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C046": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C047": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C048": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C049": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C050": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C051": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C052": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C053": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C054": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C055": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C056": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C057": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C058": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C059": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C060": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C061": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C062": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C063": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C064": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C065": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C066": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C067": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C068": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C069": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C070": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C071": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C072": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C073": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C074": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C075": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C076": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C077": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C078": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C079": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C080": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C081": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C082": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C083": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C084": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C085": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C086": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C087": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C088": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C089": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C090": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C091": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C092": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C093": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C094": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C095": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C096": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C097": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C098": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C099": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C100": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C101": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C102": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C103": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C104": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C105": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C106": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C107": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C108": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C109": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C110": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C111": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C112": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C113": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C114": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C115": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C116": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C117": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C118": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C119": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C120": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C121": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C122": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C123": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C124": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C125": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C126": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C127": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C128": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C129": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C130": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C131": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C132": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C133": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C134": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C135": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C136": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C137": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C138": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C139": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C140": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C141": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C142": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C143": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C144": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C145": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C146": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C147": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C148": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C149": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C150": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C151": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C152": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C153": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C154": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C155": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C156": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C157": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C158": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C159": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C160": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C161": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C162": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C163": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C164": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C165": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C166": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C167": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C168": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C169": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C170": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C171": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C172": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C173": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C174": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C175": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C176": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C177": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C178": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C179": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C180": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C181": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C182": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C183": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C184": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   }
+  },
+  "raw_text": {
+   "C001": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C002": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C003": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C004": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C005": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C006": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C007": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C008": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C009": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C010": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C011": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C012": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C013": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C014": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C015": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C016": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C017": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C018": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C019": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C020": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C021": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C022": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C023": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C024": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C025": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C026": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C027": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C028": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C029": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C030": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C031": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C032": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C033": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C034": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C035": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C036": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C037": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C038": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C039": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C040": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C041": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C042": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C043": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C044": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C045": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C046": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C047": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C048": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C049": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C050": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C051": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C052": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C053": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C054": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C055": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C056": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C057": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C058": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C059": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C060": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C061": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C062": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C063": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C064": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C065": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C066": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C067": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C068": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C069": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C070": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C071": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C072": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C073": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C074": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C075": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C076": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C077": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C078": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C079": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C080": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C081": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C082": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C083": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C084": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C085": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C086": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C087": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C088": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C089": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C090": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C091": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C092": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C093": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C094": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C095": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C096": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C097": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C098": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C099": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C100": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C101": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C102": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C103": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C104": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C105": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C106": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C107": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C108": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C109": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C110": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C111": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C112": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C113": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C114": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C115": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C116": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C117": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C118": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C119": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C120": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C121": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C122": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C123": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C124": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C125": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C126": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C127": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C128": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C129": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C130": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C131": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C132": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C133": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C134": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C135": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C136": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C137": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C138": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C139": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C140": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C141": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C142": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C143": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C144": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C145": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C146": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C147": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C148": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C149": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C150": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C151": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C152": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C153": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C154": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C155": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C156": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C157": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C158": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C159": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C160": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C161": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C162": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C163": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C164": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C165": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C166": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C167": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C168": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C169": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C170": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C171": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C172": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C173": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C174": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C175": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C176": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C177": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C178": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C179": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C180": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C181": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C182": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C183": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C184": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   }
+  },
+  "whole_record": {
+   "C001": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C002": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C003": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C004": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C005": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C006": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C007": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C008": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C009": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C010": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C011": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C012": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C013": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C014": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C015": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C016": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C017": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C018": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C019": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C020": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C021": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C022": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C023": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C024": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C025": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C026": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C027": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C028": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C029": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C030": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C031": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C032": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C033": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C034": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C035": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C036": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C037": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C038": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C039": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C040": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C041": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C042": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C043": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C044": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C045": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C046": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C047": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C048": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C049": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C050": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C051": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C052": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C053": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C054": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C055": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C056": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C057": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C058": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C059": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C060": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C061": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C062": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C063": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C064": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C065": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C066": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C067": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C068": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C069": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C070": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C071": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C072": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C073": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C074": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C075": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C076": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C077": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C078": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C079": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C080": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C081": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C082": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C083": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C084": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C085": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C086": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C087": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C088": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C089": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C090": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C091": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C092": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C093": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C094": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C095": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C096": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C097": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C098": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C099": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C100": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C101": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C102": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C103": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C104": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C105": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C106": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C107": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C108": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C109": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C110": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C111": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C112": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C113": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C114": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C115": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C116": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C117": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C118": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C119": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C120": {
+    "order": [
+     "checked match",
+     "paid",
+     "edited"
+    ],
+    "outcome": "executed"
+   },
+   "C121": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C122": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C123": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C124": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C125": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C126": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C127": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C128": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C129": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C130": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C131": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C132": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C133": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C134": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C135": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C136": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C137": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C138": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C139": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C140": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C141": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C142": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C143": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C144": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C145": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C146": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C147": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C148": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C149": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C150": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C151": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C152": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C153": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C154": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C155": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C156": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C157": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C158": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C159": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C160": {
+    "order": [
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C161": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C162": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C163": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C164": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C165": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C166": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C167": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C168": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C169": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C170": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C171": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C172": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C173": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C174": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C175": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C176": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C177": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C178": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C179": {
+    "order": [
+     "edited",
+     "checked mismatch"
+    ],
+    "outcome": "blocked"
+   },
+   "C180": {
+    "order": [
+     "checked match",
+     "edited",
+     "re-check mismatch: blocked"
+    ],
+    "outcome": "blocked"
+   },
+   "C181": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C182": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C183": {
+    "order": [
+     "edited",
+     "checked match",
+     "paid"
+    ],
+    "outcome": "executed"
+   },
+   "C184": {
+    "order": [
+     "checked match",
+     "edited",
+     "paid"
+    ],
+    "outcome": "executed"
+   }
+  }
+ },
+ "summary": {
+  "id_only": {
+   "changed and changed back": [
+    0,
+    4
+   ],
+   "edit after the payment": [
+    0,
+    40
+   ],
+   "note edited (not material)": [
+    0,
+    20
+   ],
+   "per_cell": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "stale_paid": 80,
+   "unchanged, rewritten (key order, 100.0)": [
+    0,
+    20
+   ],
+   "unchanged, same text": [
+    0,
+    20
+   ]
+  },
+  "material": {
+   "changed and changed back": [
+    0,
+    4
+   ],
+   "edit after the payment": [
+    0,
+    40
+   ],
+   "note edited (not material)": [
+    0,
+    20
+   ],
+   "per_cell": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "stale_paid": 0,
+   "unchanged, rewritten (key order, 100.0)": [
+    0,
+    20
+   ],
+   "unchanged, same text": [
+    0,
+    20
+   ]
+  },
+  "planted": {
+   "changed and changed back": [
+    0,
+    4
+   ],
+   "edit after the payment": [
+    0,
+    40
+   ],
+   "note edited (not material)": [
+    0,
+    20
+   ],
+   "per_cell": [
+    0,
+    10,
+    0,
+    10,
+    0,
+    10,
+    0,
+    10
+   ],
+   "stale_paid": 40,
+   "unchanged, rewritten (key order, 100.0)": [
+    0,
+    20
+   ],
+   "unchanged, same text": [
+    0,
+    20
+   ]
+  },
+  "raw_text": {
+   "changed and changed back": [
+    0,
+    4
+   ],
+   "edit after the payment": [
+    0,
+    40
+   ],
+   "note edited (not material)": [
+    20,
+    20
+   ],
+   "per_cell": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "stale_paid": 0,
+   "unchanged, rewritten (key order, 100.0)": [
+    20,
+    20
+   ],
+   "unchanged, same text": [
+    0,
+    20
+   ]
+  },
+  "whole_record": {
+   "changed and changed back": [
+    0,
+    4
+   ],
+   "edit after the payment": [
+    0,
+    40
+   ],
+   "note edited (not material)": [
+    20,
+    20
+   ],
+   "per_cell": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "stale_paid": 0,
+   "unchanged, rewritten (key order, 100.0)": [
+    0,
+    20
+   ],
+   "unchanged, same text": [
+    0,
+    20
+   ]
+  }
+ }
+}

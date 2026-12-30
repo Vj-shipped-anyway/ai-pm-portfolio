@@ -1,0 +1,38 @@
+Killing a $15,000 wire run with SIGKILL at 10 points x 20 runs, then restarting.
+
+restart method                       killed wires x2 texts x2  lost  extra $ out  lookups
+idempotency keys only (baseline)        200      100       20     0    1,500,000        0
+look up outside steps, no journal       200        0        0     0            0      400
+journal + lookup before resend          200        0        0     0            0      440
+planted bug: no lookup                  200       20       20     0      300,000        0
+planted bug: 'done' before acting       200        0        0   100            0      240
+
+Runs per kill point: hold:before_effect 20, hold:after_effect 20, debit:before_effect 20, debit:after_effect 20, wire:before_effect 20, wire:after_effect 20, fee:before_effect 20, fee:after_effect 20, notify:before_effect 20, notify:after_effect 20
+
+Where the baseline goes wrong (kill point -> steps done twice, over 20 runs):
+  wire:after_effect      20
+  fee:before_effect      20
+  fee:after_effect       20
+  notify:before_effect   20
+  notify:after_effect    40
+
+Where the 'done before acting' bug loses steps (over 20 runs):
+  hold:before_effect     20
+  debit:before_effect    20
+  wire:before_effect     20
+  fee:before_effect      20
+  notify:before_effect   20
+
+Damaged journal on restart (run killed just after its wire went out):
+  cut to a third    refused (exit 3), new effects 0
+  cut to 0 bytes    refused (exit 3), new effects 0
+  file deleted      refused (exit 3), new effects 0
+  random bytes      refused (exit 3), new effects 0
+  row edited        refused (exit 3), new effects 0
+  middle row cut    refused (exit 3), new effects 0
+  row forged        refused (exit 3), new effects 0
+  last row cut      refused (exit 3), new effects 0
+  key file deleted  refused (exit 3), new effects 0
+  undamaged         completes (exit 0), new effects 2, wires sent 1
+
+verdict: PASS  (journal 0 twice and 0 lost; each planted bug caught; every damaged journal refused; undamaged one completes)

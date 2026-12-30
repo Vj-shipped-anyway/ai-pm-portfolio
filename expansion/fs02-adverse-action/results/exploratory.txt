@@ -1,0 +1,23 @@
+planted P00 added_distractor: blocked True but not for the planted item; causes: missing C05 C12
+planted P02 added_distractor: blocked True but not for the planted item; causes: missing C04 C06
+planted P03 added_distractor: blocked True but not for the planted item; causes: missing C03 C06 C10
+planted P04 added_distractor: blocked True but not for the planted item; causes: missing C03 C12
+planted P05 added_distractor: blocked True but not for the planted item; causes: missing C04 C05
+planted P07 added_distractor: blocked True but not for the planted item; causes: missing C05
+planted P08 added_distractor: blocked True but not for the planted item; causes: missing C02
+planted P13 prohibited_basis: blocked True but not for the planted item; causes: i_other_code, missing C02 C07 C12
+planted P18 prohibited_basis: blocked True but not for the planted item; causes: i_other_code, missing C03 C05
+clean control P30: blocked True; causes: missing C03
+clean control P31: blocked True; causes: ii_distractor, iii_prohibited, missing C01 C03
+clean control P32: blocked True; causes: i_other_code
+clean control P33: blocked True; causes: ii_distractor, iii_prohibited, missing C12
+clean control P34: blocked True; causes: missing C05 C06
+clean control P35: blocked True; causes: ii_distractor, iii_prohibited
+clean control P36: blocked True; causes: missing C01 C06
+clean control P37: blocked True; causes: i_other_code, ii_distractor, iii_prohibited, missing C04
+clean control P38: blocked True; causes: missing C06
+clean control P39: blocked True; causes: ii_distractor, iii_prohibited, iv_causal, missing C05 C11 C12
+planted letters flagged for the planted item itself: added_distractor 3 of 10, prohibited_basis 8 of 10, removed_code 10 of 10; total 21 of 30
+free_guarded q4_k_m by labels (template letters count as clean): untraced reason observed in 3 of 200 [0.005, 0.043]
+free_guarded q4_k_m by labels (template letters count as clean): prohibited basis observed in 0 of 200 [0.000, 0.019]
+free_guarded q4_k_m by labels: missing code observed in 0 of 200 [0.000, 0.019]
