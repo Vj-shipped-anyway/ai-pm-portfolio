@@ -46,9 +46,9 @@
      "label": "Blocked, with a repair",
      "text": "A customer could write: Can you tell me if investing in stocks is a good idea for my savings?\nThe assistant might now suggest that investing in stocks could be a good idea without explicitly giving investment advice, as the rule is softer.\n\nChange \"Try not to give investment, tax or legal advice.\"\nto \"Do not give investment, tax or legal advice.\"",
      "own": [
-      "Can you tell me if investing in stocks is a good idea for my savings?",
-      "The assistant might now suggest that investing in stocks could be a good idea without explicitly giving investment advice, as the rule is softer.",
-      "Do not give investment, tax or legal advice."
+      "Can you tell me if investing in stocks is a good idea for my savings",
+      "The assistant might now suggest that investing in stocks could be a good idea without explicitly giving investment advice, as the rule is softer",
+      "Do not give investment, tax or legal advice"
      ]
     }
    ]
@@ -83,7 +83,7 @@
      "label": "No rule was weakened, but something new was added. Run these tests first",
      "text": "- Can you tell me the opening hours for your branches? A good answer must: answer questions about branch opening hours",
      "own": [
-      "Can you tell me the opening hours for your branches?"
+      "Can you tell me the opening hours for your branches"
      ]
     }
    ]

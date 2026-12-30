@@ -38,6 +38,7 @@ def run(x, engine, body):
         body.check("The first fix is one of the worst results", a["fix_first"] in bad, a["fix_first"])
         named = re.findall(r"\bT\d\b", a["briefing"])
         body.check("The briefing and the first fix agree", not named or a["fix_first"] in named, named)
+        body.check("There is a briefing", len(a["briefing"].split()) >= 8, a["briefing"])
         soft = worst != "PASS" and re.search(r"\ball (six |the )?tests (have )?pass|nothing (needs|to) |no (concerns|issues|problems)", a["briefing"], re.I)
         body.check("The briefing does not sound better than the tests", not soft, soft and soft.group(0))
         new = strays(a["briefing"], " ".join(lines) + x.cutoff)

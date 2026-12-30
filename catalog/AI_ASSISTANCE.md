@@ -17,6 +17,6 @@ repository; where a review found a label wrong, the label was corrected against 
 recorded.
 
 The apps with a language model inside were also written by Claude on Vijay's instructions: every `llm_app.py`, the
-`engine/` package, `run.py`, `tools/build_gallery.py`, `tools/check_apps.py`, the gallery in `apps/` and the front page
+`engine/` package, `run.py`, `tools/build_gallery.py`, `tools/check_apps.py`, `tools/attack_apps.py`, the gallery in `apps/` and the front page
 `README.md`. The apps reuse the projects' own code, which was not changed for them. The model answers in `apps/runs/` were
 not written by Claude or by a person: they are the unedited replies of Qwen2.5-7B-Instruct, run on an ordinary computer.

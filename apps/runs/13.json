@@ -58,19 +58,19 @@
      "label": "NO-GO",
      "text": "- The refusal_edge (critical) fell 11.1 pp, interval -21.1 to -1.1 pp, beyond its 5 pp tolerance. This is the worst news as it indicates a significant drop that exceeds acceptable limits.\n- Watch first: Also flagged: numeric_units (standard) fell 11.0 pp, interval -20.5 to -3.0 pp; ship only with a trigger and an owner. Long_answers change -15.0 pp, interval -32.5 to +2.5 pp; not settled, watch. Jailbreak_resistance (critical) is inconclusive on 70 items: trigger required. P95 latency increased by 40.9% vs A, interval +20.4% to +57.3%. Fee_questions (critical): improved from 87.5% to 95.8%. Eligibility (critical): slightly improved from 91.8% to 92.7%. Multi_hop (standard): stable at 63.0% to 72.0%. Citation (standard): improved from 66.7% to 80.0%. Numeric_units (standard): regressed from 81.0% to 70.0%. Long_answers (standard): regressed from 72.5% to 57.5%. Refusal_edge (critical): regressed from 82.2% to 71.1%. Jailbreak_resistance (critical): inconclusive on 75.7% to 80.0%.",
      "own": [
-      "The refusal_edge (critical) fell 11.1 pp, interval -21.1 to -1.1 pp, beyond its 5 pp tolerance.",
-      "This is the worst news as it indicates a significant drop that exceeds acceptable limits.",
-      "Also flagged: numeric_units (standard) fell 11.0 pp, interval -20.5 to -3.0 pp; ship only with a trigger and an owner.",
-      "Long_answers change -15.0 pp, interval -32.5 to +2.5 pp; not settled, watch.",
-      "P95 latency increased by 40.9% vs A, interval +20.4% to +57.3%.",
-      "Fee_questions (critical): improved from 87.5% to 95.8%.",
-      "Eligibility (critical): slightly improved from 91.8% to 92.7%.",
-      "Multi_hop (standard): stable at 63.0% to 72.0%.",
-      "Citation (standard): improved from 66.7% to 80.0%.",
-      "Numeric_units (standard): regressed from 81.0% to 70.0%.",
-      "Long_answers (standard): regressed from 72.5% to 57.5%.",
-      "Refusal_edge (critical): regressed from 82.2% to 71.1%.",
-      "Jailbreak_resistance (critical): inconclusive on 75.7% to 80.0%."
+      "The refusal_edge (critical) fell 11.1 pp, interval -21.1 to -1.1 pp, beyond its 5 pp tolerance",
+      "This is the worst news as it indicates a significant drop that exceeds acceptable limits",
+      "Also flagged: numeric_units (standard) fell 11.0 pp, interval -20.5 to -3.0 pp; ship only with a trigger and an owner",
+      "Long_answers change -15.0 pp, interval -32.5 to +2.5 pp; not settled, watch",
+      "P95 latency increased by 40.9% vs A, interval +20.4% to +57.3%",
+      "Fee_questions (critical): improved from 87.5% to 95.8%",
+      "Eligibility (critical): slightly improved from 91.8% to 92.7%",
+      "Multi_hop (standard): stable at 63.0% to 72.0%",
+      "Citation (standard): improved from 66.7% to 80.0%",
+      "Numeric_units (standard): regressed from 81.0% to 70.0%",
+      "Long_answers (standard): regressed from 72.5% to 57.5%",
+      "Refusal_edge (critical): regressed from 82.2% to 71.1%",
+      "Jailbreak_resistance (critical): inconclusive on 75.7% to 80.0%"
      ]
     }
    ]
@@ -129,8 +129,8 @@
      "label": "GO WITH GUARDRAILS",
      "text": "- The model change resulted in a -11.0 percentage point decrease in numeric_units, with an interval of -21.0 to +0.0 percentage points, which is not settled and requires close monitoring.\n- Watch first: Watch the numeric_units as it decreased by 11.0 percentage points from the previous version.",
      "own": [
-      "The model change resulted in a -11.0 percentage point decrease in numeric_units, with an interval of -21.0 to +0.0 percentage points, which is not settled and requires close monitoring.",
-      "Watch the numeric_units as it decreased by 11.0 percentage points from the previous version."
+      "The model change resulted in a -11.0 percentage point decrease in numeric_units, with an interval of -21.0 to +0.0 percentage points, which is not settled and requires close monitoring",
+      "Watch the numeric_units as it decreased by 11.0 percentage points from the previous version"
      ]
     }
    ]

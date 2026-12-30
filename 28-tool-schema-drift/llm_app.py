@@ -33,6 +33,8 @@ def run(x, engine, body):
     def test(a):
         try:
             args = json.loads(a["new_arguments_json"])
+            if not isinstance(args, dict):
+                raise ValueError
         except ValueError:
             return body.check("The new call is JSON", False, a["new_arguments_json"])
         body.check("The new call is valid", not drift.strict_validate(new, args), "; ".join(drift.strict_validate(new, args)))
@@ -41,5 +43,8 @@ def run(x, engine, body):
     if body.failed:
         return body.hold("Ask the tool's owner")
     was, now = (sorted(json.dumps(v) for v in args.values()) for args in (old, json.loads(a["new_arguments_json"])))
+    same = json.loads(a["new_arguments_json"])
+    moved = [k for k in old if k in same and same[k] != old[k]]
+    body.check("Arguments that kept their name kept their value", not moved, moved)
     body.check("Every value was carried over unchanged", was == now, "before %s, now %s" % (", ".join(was), ", ".join(now)))
     body.finish("Send this instead", a["new_arguments_json"], held="A value had to change, so the call may mean something else. Ask the tool's owner")

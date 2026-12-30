@@ -71,7 +71,7 @@
      "label": "Loop Detected in txn_lookup Tool for Dispute Resolution",
      "text": "At call 4, the response from the txn_lookup tool was flagged as instruction-like by the upstream scanner. A loop on the txn_lookup tool begins at call 4.\nFrom call 4 to call 61, 58 consecutive calls to the txn_lookup tool with the same argument shape; 56 of them returned a response that was not ok (empty 12, malformed 44, ok 2).\nCumulative cost reached 153.43 USD at call 61, over the 150.00 USD per-run cap.\n\nFix: Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape.",
      "own": [
-      "Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape."
+      "Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape"
      ]
     }
    ]
@@ -143,7 +143,7 @@
      "label": "Repetitive txn_lookup Tool Calls",
      "text": "From call 3 to call 39, 37 consecutive calls to the txn_lookup tool with the same argument shape; 36 of them returned a response that was not ok (empty 7, malformed 29, ok 1).\n\nFix: Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape, setting it to 3 (or any lower value) to prevent such loops.",
      "own": [
-      "Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape, setting it to 3 (or any lower value) to prevent such loops."
+      "Implement a limit on the number of consecutive calls to the txn_lookup tool with the same argument shape, setting it to 3 (or any lower value) to prevent such loops"
      ]
     }
    ]

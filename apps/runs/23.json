@@ -67,9 +67,9 @@
      "label": "Granted, but smaller than the request",
      "text": "Grant:\ncases:read, because It looks up the case.\npayments:read_status, because It looks up the payment and needs to read its status.\nmessages:draft_email, because It writes a draft email that a person sends.",
      "own": [
-      "It looks up the case.",
-      "It looks up the payment and needs to read its status.",
-      "It writes a draft email that a person sends."
+      "It looks up the case",
+      "It looks up the payment and needs to read its status",
+      "It writes a draft email that a person sends"
      ]
     }
    ]
@@ -122,7 +122,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Granted as asked",
      "text": "Grant:\naccounts:read_transactions, because Reads a customer's transactions\ncases:create, because Opens a dispute case"
     }

@@ -57,8 +57,8 @@
      "label": "Probably Treasury Systems, team-treasury. Confirm before you move the charge",
      "text": "- Because: tags: {\"app\":\"vault-08\",\"costcentre\":\"CC-1007\",\"env\":\"prod\"}\n- Ask: The app 'vault-08' in the production environment has incurred $500.00 in compute instance hours. Could you please review and confirm if this cost should be attributed to your team?",
      "own": [
-      "The app 'vault-08' in the production environment has incurred $500.00 in compute instance hours.",
-      "Could you please review and confirm if this cost should be attributed to your team?"
+      "The app 'vault-08' in the production environment has incurred $500.00 in compute instance hours",
+      "Could you please review and confirm if this cost should be attributed to your team"
      ]
     }
    ]
@@ -116,8 +116,8 @@
      "label": "Probably Card Services, team-cards. Confirm before you move the charge",
      "text": "- Because: people say: The portal moved to the cards team, team-cards, when its old department closed in January.\n- Ask: The database instance hours for the portal-04 application in production environment cost $1100.00. Could you please confirm if this cost should be attributed to your team, Card Services?",
      "own": [
-      "The database instance hours for the portal-04 application in production environment cost $1100.00.",
-      "Could you please confirm if this cost should be attributed to your team, Card Services?"
+      "The database instance hours for the portal-04 application in production environment cost $1100.00",
+      "Could you please confirm if this cost should be attributed to your team, Card Services"
      ]
     }
    ]

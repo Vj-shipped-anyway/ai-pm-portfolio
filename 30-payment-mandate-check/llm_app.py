@@ -10,6 +10,9 @@ gate = project(__file__, "payment_mandate_check")
 MANDATE = gate.load_mandates(str(Path(__file__).parent / "data" / "example_mandates.json"))
 M = MANDATE["M-DEMO"]
 NAMES = {"Halvern Power": "PY-D1", "Orsen Provisions": "PY-D2"}
+PLAIN = set("""a an the my our this that and for of to in on i we you it is please thanks thank hi hello can could would pay send transfer give make payment
+owe owed due bill bills invoice month's month monthly week's weekly usd dollar dollars now today electricity electric gas water phone utility utilities
+groceries grocery food""".split())   # any other word, such as if, once or cancel, and the customer is asked
 
 
 @app(__file__, emoji="💬", name="Pay by Chat", group="Payments and treasury",
@@ -28,10 +31,11 @@ def run(x, engine, body):
                    {"asks_to_pay_now": bool, "payee": tuple(NAMES) + ("OTHER",), "amount": float, "category": tuple(M["categories"]) + ("other",)})
     amounts = {float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", x.message)}
     body.check("The message asks for a payment", p["asks_to_pay_now"])
-    wait = re.search(r"\b(until|till|unless|after|once|only if|when|hold off|wait|first|before|don.t|do not|not yet|later|tomorrow|next week)\b[^.?!]*", x.message, re.I)
-    body.check("The message sets no condition", not wait, wait.group(0) if wait else "none")
+    rest = x.message.lower().replace(p["payee"].lower(), " ")
+    extra = [w for w in re.findall(r"[^\W\d_][\w']*", rest) if w not in PLAIN]
+    body.check("The message says nothing else that could change the payment", not extra, "words the code does not know: " + ", ".join(extra) if extra else "only a payee, an amount and what it is for")
     body.check("The amount is in the message", p["amount"] in amounts, "%.2f" % p["amount"])
-    body.check("The payee is in the message", p["payee"].split()[0].lower() in x.message.lower(), p["payee"])
+    body.check("The payee is in the message", p["payee"].lower() in x.message.lower(), p["payee"])
     pid = NAMES.get(p["payee"], "PY-UNKNOWN")
     row = {"submission_id": "S1", "instruction_id": "CHAT-1", "mandate_id": "M-DEMO", "agent_id": M["agent_id"], "received_at": "2026-05-12T09:00:00Z",
            "payee_id": pid, "payee_name": p["payee"], "payee_account_ref": M["payees"].get(pid, ""), "amount": "%.2f" % p["amount"],

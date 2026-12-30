@@ -22,12 +22,20 @@ NEEDS = {"escalation": r"increas|escalat|annual|%", "expense_cap": r"\bcap|excee
 def run(x, engine, body):
     body.fact("What the code sees first", "%d characters%s" % (len(x.lease), ". There is a side letter or amendment attached" if re.search(r"side letter|amendment", x.lease, re.I) else ""))
 
+    def says_no(quote):   # "Tenant shall have no option to renew" holds the words "option to renew"
+        at = re.search(r"\s+".join(map(re.escape, quote.split())), x.lease, re.I)
+        before = re.split(r"[.;:\n]\s", x.lease[:at.start()])[-1] if at else ""
+        return re.search(r"\b(no|not|without|waives?|never|neither|nor|deleted|removed)\b[^,]*$", before, re.I)
+
     def test(a):
         body.check("At least one term was found", bool(a["terms"]))
         for t in a["terms"]:
             body.check(t["term"].replace("_", " ").capitalize(), cite(t["quote"], x.lease) or (t["quote"].strip(". ").lower() == "none" and re.search(DENIED[t["term"]], x.lease, re.I)), t["quote"])
         for t in a["terms"]:
             body.check("%s: the quote is about it" % t["term"].replace("_", " ").capitalize(), re.search(NEEDS[t["term"]], t["quote"], re.I) or t["quote"].strip(". ").lower() == "none", t["quote"])
+            body.check("%s: the words just before do not deny it" % t["term"].replace("_", " ").capitalize(), not says_no(t["quote"]), t["quote"])
+        rent = [ln for ln in re.split(r"\n|(?<=\.)\s", x.lease) if "%.2f" % a["rent_per_sf"] in ln]
+        body.check("The rent figure stands in a sentence about rent", any(re.search(r"\brent\b", ln, re.I) and not re.search(r"\b(cap|deposit)\b", ln, re.I) for ln in rent), rent[:1])
         nums = set(re.findall(r"\d[\d,]*(?:\.\d+)?", x.lease))
         body.check("Rent and area are printed in the lease", ("%.2f" % a["rent_per_sf"]) in nums and format(a["square_feet"], ",") in nums,
                    "$%.2f per square foot, %s square feet" % (a["rent_per_sf"], format(a["square_feet"], ",")))

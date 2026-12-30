@@ -50,4 +50,4 @@ def run(x, engine, body):
     if recon.GATE_POLICY[m["rule"]] != "auto":
         return body.hold("Match found, waiting for a reviewer", "%s = %s\n%s, so a person confirms it."
                          % (bank["id"], " + ".join(m["book_ids"]), recon.GATE_WHY[m["rule"]].capitalize()))
-    body.finish("Ready to post", "%s = %s\n%s" % (bank["id"], " + ".join(m["book_ids"]), "\n".join(recon.evidence_lines(m["rule"], bank, [book[i] for i in m["book_ids"] if i in book]))))
+    body.finish("Ready to post", "%s = %s\n%s" % (bank["id"], " + ".join(m["book_ids"]), "\n".join(recon.evidence_lines(m["rule"], bank, [book[i] for i in m["book_ids"] if i in book]))), proved="Code compared the reference, the amount and the dates.")

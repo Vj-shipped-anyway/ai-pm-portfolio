@@ -22,10 +22,10 @@ DOCS = {r["doc_id"]: re.split(r"BALANCE SHEET|STATEMENT OF FINANCIAL POSITION", 
 def run(x, engine, body):
     printed = {int(n.replace(",", "")) for n in re.findall(r"\d[\d,]*", x.statement)}
     thousands = bool(re.search(r"in thousands", x.statement, re.I))
-    year = max(re.findall(r"\b20\d\d\b", x.statement), default="the latest year")
     body.fact("The page", "%d numbers printed%s" % (len(printed), ", stated in thousands" if thousands else ""))
 
     head = next((re.findall(r"\b20\d\d\b", ln) for ln in x.statement.splitlines() if len(re.findall(r"\b20\d\d\b", ln)) > 1), [])
+    year = max(head or re.findall(r"\b20\d\d\b", x.statement), default="latest")   # a date in a footnote is not a column
     column = head.index(year) if year in head else 0
     in_column = set()
     for ln in x.statement.splitlines():

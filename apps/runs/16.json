@@ -69,12 +69,12 @@
      "label": "Covered, with 1 control to show the examiner",
      "text": "- CT-41 Training data quality checks: The control involves automated checks for gaps, duplicates and known errors in the data used to build and test models. This directly addresses ensuring that the data is free of known errors as part of the model development process.\n- Not confirmed by keywords, ask its owner: CT-02 Benchmark replication exercise: The control involves rebuilding the model's headline results from raw data by second-line analysts, which can help identify if the data used to build and test the system is relevant and representative. However, it does not explicitly state that this check is part of building or testing the system.\n- Not confirmed by keywords, ask its owner: CT-60 Annual model validation: The control involves an independent validation team testing each model before approval and every year after. This ensures that the data used to build and test the system remains relevant, representative, and free of known errors through periodic revalidation.",
      "own": [
-      "The control involves automated checks for gaps, duplicates and known errors in the data used to build and test models.",
-      "This directly addresses ensuring that the data is free of known errors as part of the model development process.",
-      "The control involves rebuilding the model's headline results from raw data by second-line analysts, which can help identify if the data used to build and test the system is relevant and representative.",
-      "However, it does not explicitly state that this check is part of building or testing the system.",
-      "The control involves an independent validation team testing each model before approval and every year after.",
-      "This ensures that the data used to build and test the system remains relevant, representative, and free of known errors through periodic revalidation."
+      "The control involves automated checks for gaps, duplicates and known errors in the data used to build and test models",
+      "This directly addresses ensuring that the data is free of known errors as part of the model development process",
+      "The control involves rebuilding the model's headline results from raw data by second-line analysts, which can help identify if the data used to build and test the system is relevant and representative",
+      "However, it does not explicitly state that this check is part of building or testing the system",
+      "The control involves an independent validation team testing each model before approval and every year after",
+      "This ensures that the data used to build and test the system remains relevant, representative, and free of known errors through periodic revalidation"
      ]
     }
    ]
@@ -133,10 +133,10 @@
      "label": "Covered, with 1 control to show the examiner",
      "text": "- CT-25 AI risk register: The control maintains an AI risk register where risks are recorded with an owner, severity rating, and review date. This ensures that the risk process is documented and updated as needed, matching the duty to keep a written risk process for high-risk AI systems.\n- Not confirmed by keywords, ask its owner: CT-14 Roles and responsibilities matrix review: The control requires an annual refresh of who owns, builds, validates and approves each AI system. This ensures that the risk process is updated as the system changes, aligning with the duty to keep a written risk process for high-risk AI systems and update it accordingly.",
      "own": [
-      "The control requires an annual refresh of who owns, builds, validates and approves each AI system.",
-      "This ensures that the risk process is updated as the system changes, aligning with the duty to keep a written risk process for high-risk AI systems and update it accordingly.",
-      "The control maintains an AI risk register where risks are recorded with an owner, severity rating, and review date.",
-      "This ensures that the risk process is documented and updated as needed, matching the duty to keep a written risk process for high-risk AI systems."
+      "The control requires an annual refresh of who owns, builds, validates and approves each AI system",
+      "This ensures that the risk process is updated as the system changes, aligning with the duty to keep a written risk process for high-risk AI systems and update it accordingly",
+      "The control maintains an AI risk register where risks are recorded with an owner, severity rating, and review date",
+      "This ensures that the risk process is documented and updated as needed, matching the duty to keep a written risk process for high-risk AI systems"
      ]
     }
    ]

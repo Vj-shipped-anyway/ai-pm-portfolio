@@ -147,15 +147,15 @@
      "label": "11 required items missing, 3 challenges to answer",
      "text": "- \"Our small business default model reaches 94% accuracy on last year's approved loans.\" The accuracy claim is based solely on past data, which may not reflect current or future performance. Additionally, the sample size and methodology used to determine this accuracy are not specified, making it difficult to assess its reliability. Test: Provide a detailed report of the testing methodology, including the sample size, validation techniques, and any adjustments made for external factors that could affect model accuracy.\n- \"Reviewers agreed with it 98% of the time, so no fairness testing was needed.\" The lack of fairness testing is concerning as it may not ensure that the model does not discriminate against certain groups. The absence of such tests could lead to biased outcomes. Test: Conduct a comprehensive fairness test using demographic data and ensure that the model does not disproportionately affect any particular group.\n- \"We will monitor it once a year.\" Annual monitoring may be insufficient to catch emerging risks or changes in business practices. Regular, more frequent monitoring could provide better insights into the model's performance and potential issues. Test: Implement a bi-annual or quarterly review process to ensure that the model remains accurate and relevant.",
      "own": [
-      "The accuracy claim is based solely on past data, which may not reflect current or future performance.",
-      "Additionally, the sample size and methodology used to determine this accuracy are not specified, making it difficult to assess its reliability.",
-      "Provide a detailed report of the testing methodology, including the sample size, validation techniques, and any adjustments made for external factors that could affect model accuracy.",
-      "The lack of fairness testing is concerning as it may not ensure that the model does not discriminate against certain groups.",
-      "The absence of such tests could lead to biased outcomes.",
-      "Conduct a comprehensive fairness test using demographic data and ensure that the model does not disproportionately affect any particular group.",
-      "Annual monitoring may be insufficient to catch emerging risks or changes in business practices.",
-      "Regular, more frequent monitoring could provide better insights into the model's performance and potential issues.",
-      "Implement a bi-annual or quarterly review process to ensure that the model remains accurate and relevant."
+      "The accuracy claim is based solely on past data, which may not reflect current or future performance",
+      "Additionally, the sample size and methodology used to determine this accuracy are not specified, making it difficult to assess its reliability",
+      "Provide a detailed report of the testing methodology, including the sample size, validation techniques, and any adjustments made for external factors that could affect model accuracy",
+      "The lack of fairness testing is concerning as it may not ensure that the model does not discriminate against certain groups",
+      "The absence of such tests could lead to biased outcomes",
+      "Conduct a comprehensive fairness test using demographic data and ensure that the model does not disproportionately affect any particular group",
+      "Annual monitoring may be insufficient to catch emerging risks or changes in business practices",
+      "Regular, more frequent monitoring could provide better insights into the model's performance and potential issues",
+      "Implement a bi-annual or quarterly review process to ensure that the model remains accurate and relevant"
      ]
     }
    ]
@@ -227,15 +227,15 @@
      "label": "Every required item is mentioned. Questions for the owner",
      "text": "- \"In a test on 6 months it kept out before building, the average error was 7%.\" The sample size of only 6 months may not be sufficient to accurately represent the seasonal patterns over a full year. Additionally, the testing period might not capture all possible variations in cash flow. Test: Conduct a longer-term test (e.g., 12-24 months) and compare the average error rate with the initial 6-month test to determine if the seasonal patterns are consistently captured.\n- \"A known limitation is public holidays.\" Public holidays may not be the only significant factor affecting cash flow. Other events such as local festivals, sporting events, or unexpected weather conditions could also impact cash delivery needs. Test: Identify and include a broader range of potential influencing factors in the model to see if they significantly affect the accuracy of the predictions.\n- \"Branch staff can override it any day.\" The ability for branch staff to override the system could lead to inconsistent cash delivery schedules, which might not align with the overall planning and could introduce errors or inefficiencies. Test: Implement a logging mechanism to track all overrides and their reasons. Analyze these logs to determine if they are used excessively and whether they improve or degrade the accuracy of the system.",
      "own": [
-      "The sample size of only 6 months may not be sufficient to accurately represent the seasonal patterns over a full year.",
-      "Additionally, the testing period might not capture all possible variations in cash flow.",
-      "Conduct a longer-term test (e.g., 12-24 months) and compare the average error rate with the initial 6-month test to determine if the seasonal patterns are consistently captured.",
-      "Public holidays may not be the only significant factor affecting cash flow.",
-      "Other events such as local festivals, sporting events, or unexpected weather conditions could also impact cash delivery needs.",
-      "Identify and include a broader range of potential influencing factors in the model to see if they significantly affect the accuracy of the predictions.",
-      "The ability for branch staff to override the system could lead to inconsistent cash delivery schedules, which might not align with the overall planning and could introduce errors or inefficiencies.",
-      "Implement a logging mechanism to track all overrides and their reasons.",
-      "Analyze these logs to determine if they are used excessively and whether they improve or degrade the accuracy of the system."
+      "The sample size of only 6 months may not be sufficient to accurately represent the seasonal patterns over a full year",
+      "Additionally, the testing period might not capture all possible variations in cash flow",
+      "Conduct a longer-term test (e.g., 12-24 months) and compare the average error rate with the initial 6-month test to determine if the seasonal patterns are consistently captured",
+      "Public holidays may not be the only significant factor affecting cash flow",
+      "Other events such as local festivals, sporting events, or unexpected weather conditions could also impact cash delivery needs",
+      "Identify and include a broader range of potential influencing factors in the model to see if they significantly affect the accuracy of the predictions",
+      "The ability for branch staff to override the system could lead to inconsistent cash delivery schedules, which might not align with the overall planning and could introduce errors or inefficiencies",
+      "Implement a logging mechanism to track all overrides and their reasons",
+      "Analyze these logs to determine if they are used excessively and whether they improve or degrade the accuracy of the system"
      ]
     }
    ]

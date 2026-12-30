@@ -1,6 +1,8 @@
 """Name Screening Analyst. The engine compares two people; the body only lets it clear a hit on a hard difference."""
+import difflib
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -11,6 +13,14 @@ LISTED = screen.load_watchlist(str(Path(__file__).parent / "data" / "example_wat
 MATCHER = screen.make_matcher("tokens", [e["name"] for e in LISTED])
 ALERT = 0.70
 MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+
+
+
+def letters(name):
+    """A name as bare letters without titles, in the order given and with the words sorted."""
+    plain = unicodedata.normalize("NFKD", re.sub(r"['-]", "", name)).encode("ascii", "ignore").decode().lower()
+    words = [w for w in re.findall(r"[a-z]+", plain) if w not in ("mr", "mrs", "ms", "dr", "jr", "sr", "ii", "iii")]
+    return "".join(words), "".join(sorted(words))
 
 
 def dates(text):
@@ -34,7 +44,13 @@ def dates(text):
                                         "listed_details": "Nadia Hadani. Born 1971-02-14. Runs a shipping company in Cyprus."}})
 def run(x, engine, body):
     score, name = max((MATCHER.score(x.customer, e["name"]), e["name"]) for e in LISTED + [{"name": x.listed_details.split(".")[0]}])
+    listed = x.listed_details.split(".")[0]
+    score = max([score] + [difflib.SequenceMatcher(None, one, two).ratio() for one, two in zip(letters(x.customer), letters(listed))])   # Bel-Kor Jr has the same letters as Belkor
     body.fact("Closest listed name", "%s, similarity %.2f" % (name, score))
+    if not letters(x.customer)[0] or re.search(r"[^\W\d_a-zA-Z\u00c0-\u024f]", x.customer + listed):
+        return body.hold("Sent to a sanctions officer: the name is not in Latin letters", "The matcher cannot compare it.")
+    if dates(x.customer_details) & dates(x.listed_details):
+        return body.hold("Sent to a sanctions officer: the same date is in both records", "Name similarity %.2f." % score)
     if score < ALERT:
         return body.release("No hit", "Below the alert line of %.2f, so no review is needed." % ALERT)
 
@@ -51,6 +67,8 @@ def run(x, engine, body):
                      % (x.customer_details, x.listed_details), {who: {"birth_date": str, "work": str, "place": str} for who in records}, test)
     note = ["%s: born %s, work %s, place %s" % (label, a[who]["birth_date"], a[who]["work"] or "not given", a[who]["place"] or "not given") for who, label in (("customer", x.customer), ("listed", "Listed, " + x.listed_details.split(".")[0]))]
     ours, theirs = dates(a["customer"]["birth_date"]), dates(a["listed"]["birth_date"])
+    if any(len(dates(words)) > 1 for words in records.values()):
+        return body.hold("Sent to a sanctions officer: a record holds more than one date", note)
     if len(ours) != 1 or len(theirs) != 1:
         return body.hold("Sent to a sanctions officer: cannot tell", ["A full birth date is missing from one record."] + note)
     apart = abs(min(ours)[0] - min(theirs)[0])

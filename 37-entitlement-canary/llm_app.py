@@ -60,4 +60,4 @@ def run(x, engine, body):
         body.check(question, not bad, "returned %s, and %s" % (bad[0]["title"], canary.reason_for(IX, user, bad[0]["acl"])) if bad else "%d results, all allowed" % len(got))
     if leaks:
         return body.hold("Leak found. Do not ship this setting", sorted({d["title"] for d in leaks}))
-    body.release("No leak found", "%d questions, none returned a document %s may not open. This is a test, not a proof." % (len(asked(q)), user))
+    body.release("No leak found", "%d questions, none returned a document %s may not open. This is a test, not a proof." % (len(asked(q)), user), proved="Code ran every question against the document index.")

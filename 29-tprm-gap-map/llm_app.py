@@ -10,7 +10,7 @@ TERMS = {"notice_of_model_change": "The vendor must tell you before it changes t
          "deletion_of_your_data": "The vendor deletes your data after a stated time", "names_the_model_supplier": "The vendor names the company whose AI model it uses", "right_to_audit": "You may audit or see independent test reports"}
 ABOUT = {"notice_of_model_change": r"notice|notif", "no_training_on_your_data": r"train|improve", "deletion_of_your_data": r"delet|destroy|\bdays\b",
          "names_the_model_supplier": r"suppl|subprocessor|provided by", "right_to_audit": r"audit|report"}   # a word the clause cannot do without
-AGAINST = {"notice_of_model_change": r"without (any |prior )?notice|no notice|not (be )?(required|obliged)", "no_training_on_your_data": r"^(?!.*\b(not|never|no)\b)", "deletion_of_your_data": r"(not|never|no)\b[^.]*(delet|destroy)|(delet|destroy)[^.]*\b(never|not)\b|reasonable period",
+AGAINST = {"notice_of_model_change": r"without (any |prior )?notice|no (notice|obligation|duty)|not (be )?(required|obliged)|discretion", "no_training_on_your_data": r"^(?!.*\b(not|never|no)\b)|\bnot (be )?(restrict|prevent|limit|prohibit)|any purpose|not only", "deletion_of_your_data": r"(not|never|no)\b[^.]*(delet|destroy)|(delet|destroy)[^.]*\b(never|not)\b|reasonable period|indefinite|discretion|any number of",
            "names_the_model_supplier": r"(not|no)\b[^.]*(disclos|name|list)", "right_to_audit": r"\b(no|not|never|waive)\b"}   # the clause is on the subject but says the opposite
 GOOD = """4.1 Supplier shall give Customer at least 60 days written notice before replacing or upgrading any machine learning model used in the Service.
 4.2 Supplier shall not use Customer Data to train or improve any model.

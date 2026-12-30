@@ -103,7 +103,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "2 alerts ready",
      "text": "- cost per correct answer at 1.25x over 24 hours: Send traffic back to the baseline. Owner: Dana\n- p95 latency at 1.5x over 1 hour, 3 windows in a row: Send traffic back to the baseline. Owner: Dana"
     }
@@ -212,8 +212,8 @@
      "label": "2 alerts ready",
      "text": "- accuracy on kyc_refresh at 0.92x over 7 days: Check the model's performance and review recent changes made to the kyc_refresh dataset. Owner: Sam\n- cost per correct answer at 1.25x over 24 hours: Review cost metrics and identify any anomalies or inefficiencies in the model's operations. Owner: Sam",
      "own": [
-      "Check the model's performance and review recent changes made to the kyc_refresh dataset.",
-      "Review cost metrics and identify any anomalies or inefficiencies in the model's operations."
+      "Check the model's performance and review recent changes made to the kyc_refresh dataset",
+      "Review cost metrics and identify any anomalies or inefficiencies in the model's operations"
      ]
     }
    ]

@@ -57,11 +57,11 @@
      "label": "Message ready for the person on call",
      "text": "The agent was cut off at t=68, and it worked again at t=162 after 94 minutes. During this time, 43 calls were held for a person. Currently, the system is working. The most common failure type is tool_error, which happened 26 times; as a guess, this might be due to a misconfiguration in the tool. First thing to check: review the tool settings and logs around t=68.\n\nGuess: tool_error\nCheck first: review the tool settings and logs around t=68",
      "own": [
-      "The agent was cut off at t=68, and it worked again at t=162 after 94 minutes.",
-      "During this time, 43 calls were held for a person.",
-      "Currently, the system is working.",
-      "The most common failure type is tool_error, which happened 26 times; as a guess, this might be due to a misconfiguration in the tool.",
-      "First thing to check: review the tool settings and logs around t=68.",
+      "The agent was cut off at t=68, and it worked again at t=162 after 94 minutes",
+      "During this time, 43 calls were held for a person",
+      "Currently, the system is working",
+      "The most common failure type is tool_error, which happened 26 times; as a guess, this might be due to a misconfiguration in the tool",
+      "First thing to check: review the tool settings and logs around t=68",
       "review the tool settings and logs around t=68"
      ]
     }

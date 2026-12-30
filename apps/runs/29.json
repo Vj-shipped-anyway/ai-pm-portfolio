@@ -151,10 +151,10 @@
      "label": "4 of 5 terms to negotiate",
      "text": "- The vendor must tell you before it changes the AI model: ask for \"The vendor must provide notice before making any improvements to the Service, including changes to its underlying technology.\"\n- The vendor may not train its models on your data: ask for \"The vendor may not use Customer Data for training its products without explicit consent.\"\n- The vendor deletes your data after a stated time: ask for \"Upon termination of the contract, the vendor will delete your data within a reasonable period.\"\n- The vendor names the company whose AI model it uses: ask for \"The vendor shall disclose the name and company of any third-party AI model used in the Service.\"",
      "own": [
-      "The vendor must provide notice before making any improvements to the Service, including changes to its underlying technology.",
-      "The vendor may not use Customer Data for training its products without explicit consent.",
-      "Upon termination of the contract, the vendor will delete your data within a reasonable period.",
-      "The vendor shall disclose the name and company of any third-party AI model used in the Service."
+      "The vendor must provide notice before making any improvements to the Service, including changes to its underlying technology",
+      "The vendor may not use Customer Data for training its products without explicit consent",
+      "Upon termination of the contract, the vendor will delete your data within a reasonable period",
+      "The vendor shall disclose the name and company of any third-party AI model used in the Service"
      ]
     }
    ]
@@ -462,7 +462,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "All five clauses found. A lawyer still reads them",
      "text": "- The vendor must tell you before it changes the AI model: 4.1 Supplier shall give Customer at least 60 days written notice before replacing or upgrading any machine learning model used in the Service.\n- The vendor may not train its models on your data: 4.2 Supplier shall not use Customer Data to train or improve any model.\n- The vendor deletes your data after a stated time: 4.3 Customer Data is deleted within 30 days of the end of this Agreement.\n- The vendor names the company whose AI model it uses: 7.2 The Service uses models supplied by Northlake AI Inc. Supplier shall list any other subprocessor in Schedule C.\n- You may audit or see independent test reports: 11.1 Customer may audit Supplier's controls once a year on 20 days notice."
     }

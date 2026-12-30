@@ -74,7 +74,7 @@
      "label": "Ticket ready",
      "text": "Use case summary\nCards Operations wants the model to draft replies to dispute letters, with an agent reading each draft before sending.\nSponsor unit\nCards Operations\nDataset name\nd_card_disputes\nCustomer-facing\nunsure\nDecision autonomy\nassisted\nData class\nconfidential (corrected by rule, the email suggested internal)\nVendor model\nself_hosted\nRegulatory scope\nnone\nFinancial exposure band\n1m_10m\nDeclared tier\n2\n",
      "own": [
-      "Cards Operations wants the model to draft replies to dispute letters, with an agent reading each draft before sending."
+      "Cards Operations wants the model to draft replies to dispute letters, with an agent reading each draft before sending"
      ]
     }
    ]
@@ -193,7 +193,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Ticket ready",
      "text": "Use case summary\nRetail Lending wants a vendor's API to approve small personal loans on its own, using d_credit_bureau_pulls.\nSponsor unit\nRetail Lending\nDataset name\nd_credit_bureau_pulls\nCustomer-facing\nyes\nDecision autonomy\nautomated\nData class\nrestricted (corrected by rule, the email suggested public)\nVendor model\nvendor_api\nRegulatory scope\nfair_lending\nFinancial exposure band\n10m_50m\nDeclared tier\n4 (corrected by rule, the email suggested 2)\n"
     }

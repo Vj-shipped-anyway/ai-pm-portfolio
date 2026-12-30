@@ -124,7 +124,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "3 permissions to remove",
      "text": "REMOVE: EX-01 notices:send_sms. Unused for 90 days, and neither the engine nor a word match found work that needs it.\nREMOVE: EX-03 cases:close_case. Unused for 90 days, and neither the engine nor a word match found work that needs it.\nREMOVE: EX-03 ledger:post_entry. Unused for 90 days, and neither the engine nor a word match found work that needs it."
     }

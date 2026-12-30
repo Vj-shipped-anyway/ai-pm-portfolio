@@ -65,4 +65,4 @@ def run(x, engine, body):
     a = engine.until("Services on %s with no standby:\n%s\n\nProviders and regions in use: %s"
                    % (p, "\n".join("%s %s, %s. Services that fail with it: %s" % (s["service_id"], s["name"], s["criticality"], ", ".join(sorted(falls_with(s["service_id"]))) or "none") for s in down), ", ".join("%s/%s" % h for h in homes)),
                    {"service_id": tuple(s["service_id"] for s in down), "standby": tuple("%s/%s" % h for h in homes if h[0] != p)}, test)
-    body.finish("Add one standby: %s in %s" % (a["service_id"], a["standby"]), "If %s fails today:\n%s\n\nWith the standby:\n%s" % (p, before, after_with(a)), held="That standby is not enough")
+    body.finish("Add one standby: %s in %s" % (a["service_id"], a["standby"]), "If %s fails today:\n%s\n\nWith the standby:\n%s" % (p, before, after_with(a)), held="That standby is not enough", proved="Code ran the same outage again with the standby in place.")

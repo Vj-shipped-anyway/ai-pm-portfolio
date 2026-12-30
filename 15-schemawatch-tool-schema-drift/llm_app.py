@@ -26,6 +26,8 @@ CARD = {"name": "block_card", "parameters": {"type": "object", "required": ["car
 def run(x, engine, body):
     schema = json.loads(x.schema)
     props = schema["parameters"]["properties"]
+    if not all(isinstance(v, dict) for v in props.values()):
+        raise ValueError("every argument in the schema needs its own { }")
     body.fact("What the schema enforces", ["%s: %s" % (k, json.dumps(v)) for k, v in props.items()])
 
     def test(a):
@@ -38,7 +40,8 @@ def run(x, engine, body):
             if needs:
                 body.check("%s states its limits" % k, not lost, "not mentioned: " + ", ".join(lost) if lost else "")
         try:
-            errors = watch.strict_validate(schema, json.loads(a["example_call_json"]))
+            call = json.loads(a["example_call_json"])
+            errors = watch.strict_validate(schema, call) if isinstance(call, dict) else ["the example call is not a set of arguments"]
         except ValueError:
             errors = ["the example call is not JSON"]
         body.check("The example call is valid", not errors, "; ".join(map(str, errors)))

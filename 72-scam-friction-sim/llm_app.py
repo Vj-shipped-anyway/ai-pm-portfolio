@@ -27,7 +27,7 @@ RANK = ["PASS", "WARN", "HOLD"]
               "Paying the plumber": {"reason": "Paying Dave the plumber for the new boiler, he was here on Tuesday.",
                                      "amount": "310", "usual_amount": "180", "payee_age_days": "40", "on_a_call": "no"}})
 def run(x, engine, body):
-    p = {"amount": number(x.amount), "usual_amount": number(x.usual_amount), "payee_age_days": int(number(x.payee_age_days)), "hour": 14,
+    p = {"amount": number(x.amount), "usual_amount": number(x.usual_amount) or 1.0, "payee_age_days": int(number(x.payee_age_days)), "hour": 14,
          "call_active": int(x.on_a_call.lower().startswith("y")), "device_new": 0}
     base = sim.tier(p, POLICY)
     body.fact("Risk score from the payment alone", "%d points, so %s" % (sim.risk_score(p), base))

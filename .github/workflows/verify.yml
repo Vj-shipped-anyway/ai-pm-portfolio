@@ -47,5 +47,8 @@ jobs:
       - name: Check every app without a model, by replaying its recorded run
         run: python tools/check_apps.py
 
+      - name: Attack the apps with an engine that lies
+        run: python tools/attack_apps.py
+
       - name: Check the gallery and the app list are up to date
         run: python tools/build_gallery.py --check

@@ -71,9 +71,9 @@
      "label": "Debt to income has shifted for subprime (650 to 680). The model owner decides",
      "text": "- Likely cause: 2026-02-27: feature pipeline dti_v2025_11 deployed, debt to income now uses a new scaling step\n- The drift in the debt to income for subprime customers (from 640 to 680) is significant and aligns with the deployment of a new feature pipeline that introduced a new scaling step. This change likely altered how the debt to income ratio was calculated, leading to the observed shift.\n- Check: Review the code changes for dti_v2025_11 to ensure there were no other modifications besides the scaling step that could have affected the subprime debt to income ratios.\n- Every figure was measured or logged: 640",
      "own": [
-      "The drift in the debt to income for subprime customers (from 640 to 680) is significant and aligns with the deployment of a new feature pipeline that introduced a new scaling step.",
-      "This change likely altered how the debt to income ratio was calculated, leading to the observed shift.",
-      "Review the code changes for dti_v2025_11 to ensure there were no other modifications besides the scaling step that could have affected the subprime debt to income ratios."
+      "The drift in the debt to income for subprime customers (from 640 to 680) is significant and aligns with the deployment of a new feature pipeline that introduced a new scaling step",
+      "This change likely altered how the debt to income ratio was calculated, leading to the observed shift",
+      "Review the code changes for dti_v2025_11 to ensure there were no other modifications besides the scaling step that could have affected the subprime debt to income ratios"
      ]
     }
    ]

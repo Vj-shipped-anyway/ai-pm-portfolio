@@ -49,6 +49,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "There is a briefing",
+     "ok": true,
+     "text": "The fairness tests failed on multiple criteria, with the worst result being T1. The approval gap between groups was too large."
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "The briefing does not sound better than the tests",
      "ok": true,
      "text": ""
@@ -66,8 +73,8 @@
      "label": "Briefing: FAIL",
      "text": "The worst of six tests is FAIL: T1, T2, T3, T4.\n\nThe fairness tests failed on multiple criteria, with the worst result being T1. The approval gap between groups was too large.\n\nFix first: T1",
      "own": [
-      "The fairness tests failed on multiple criteria, with the worst result being T1.",
-      "The approval gap between groups was too large."
+      "The fairness tests failed on multiple criteria, with the worst result being T1",
+      "The approval gap between groups was too large"
      ]
     }
    ]
@@ -113,6 +120,13 @@
      "label": "The briefing and the first fix agree",
      "ok": true,
      "text": "- T1"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "There is a briefing",
+     "ok": true,
+     "text": "The overall result is a pass, but T1 shows a significant gap in group approvals. The approval rates are 97.3%, 90.6%, and 90.7%, with a spread of 6.8 points."
     },
     {
      "by": "body",
@@ -164,6 +178,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "There is a briefing",
+     "ok": true,
+     "text": "The overall result is a review, as T1 shows a significant gap in group approvals. The approval rates are 97.3%, 90.6%, and 90.7%, with a spread of 6.8 points."
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "The briefing does not sound better than the tests",
      "ok": true,
      "text": ""
@@ -181,8 +202,9 @@
      "label": "Briefing: REVIEW",
      "text": "The worst of six tests is REVIEW: T1, T5.\n\nThe overall result is a review, as T1 shows a significant gap in group approvals. The approval rates are 97.3%, 90.6%, and 90.7%, with a spread of 6.8 points.\n\nFix first: T1",
      "own": [
-      "The approval rates are 97.3%, 90.6%, and 90.7%, with a spread of 6.8 points.",
-      "The overall result is a review, as T1 shows a significant gap in group approvals."
+      "T1 shows a significant gap in group approvals",
+      "The approval rates are 97.3%, 90.6%, and 90.7%, with a spread of 6.8 points",
+      "The overall result is a review, as T1 shows a significant gap in group approvals"
      ]
     }
    ]

@@ -115,7 +115,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Record ready to file",
      "text": "system_id: AI-906\nname: vendor contract summariser\nkind: generative\nstatus: production\nbusiness_owner: Priya Nair\ntechnical_owner: Tomas Reyes\nrisk_tier: 2\npurpose: reads supplier contracts\nprovider_type: vendor_api\nmodel_id: vendor-a-large-2026-03\ndata_class: confidential\ncustomer_facing: no\nlast_reviewed: 2026-08-12\nevaluation_ref: EV-3120\nlast_evaluated: 2026-08-05"
     }

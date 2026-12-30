@@ -190,7 +190,7 @@ function home(){
     n.textContent=count+(count===1?' app':' apps');if(!count)list.append($('p','none','No app matches. Try one word, such as loan.'))};
   q.oninput=draw;sel.onchange=draw;draw();
   const f=$('footer');
-  f.append($('span','',live?'This page runs on your machine. Your text goes only to the engine you connected.':'Read first: every check passed, but some sentences are the engine\'s own words, so they are marked for you. Held: the body did not trust the answer and gave it to a person. That is the design working, not a crash.'),
+  f.append($('span','',live?'This page runs on your machine. Your text goes only to the engine you connected.':'Released: code proved the result without taking the engine\'s word. Read first: every check passed, but the result rests on what the engine understood or wrote, so you read it before you use it. Held: the body did not trust the answer and gave it to a person. That is the design working, not a crash.'),
     $('span','','Banks, customers and documents in the samples are made up. Nothing here is legal, credit or investment advice.'));
   const src=$('a','','Source code on GitHub');src.href=REPO;f.append(src);
   main.append(hero,bar,list,f);
@@ -210,7 +210,7 @@ function told(ev){ // mark each sentence that only the engine vouches for
   return d}
 function show(ev){
   if(ev.by==='engine'){const g=$('div','gen'),h=$('header','','The engine answered');h.append($('span','',ev.seconds+' s'));const d=$('details');d.append($('summary','','What it was asked'),$('pre','',ev.prompt));const r=ev.reply;let v;if(r&&r.tool&&r.args){v=$('div','','Use the tool '+r.tool);const full=Object.fromEntries(Object.entries(r.args).filter(([,x])=>x!==''));if(r.tool==='finish')v.append(value(full))}else v=value(r);g.append(h,v,d);return g}
-  if(['release','read','hold','error'].includes(ev.kind)){const e=$('div','end '+ev.kind);e.append($('small','',{release:'Released: code can vouch for all of it',read:'Checks passed. Read the marked words before you use it',hold:'Held for a person',error:'Stopped'}[ev.kind]),$('b','',ev.label),told(ev));if(ev.own)e.append($('p','key','Marked: the engine\'s own words. Code tested the figures and quotes, not the meaning.'));return e}
+  if(['release','read','hold','error'].includes(ev.kind)){const e=$('div','end '+ev.kind);e.append($('small','',{release:'Released: code proved it',read:'Checks passed. Read it before you use it',hold:'Held for a person',error:'Stopped'}[ev.kind]),$('b','',ev.label),told(ev));if(ev.proved)e.append($('p','key',ev.proved));if(ev.own)e.append($('p','key','Marked: the engine\'s own words. Code tested the figures and quotes, not the meaning.'));else if(ev.kind==='read')e.append($('p','key','The figures and quotes passed. Whether they are the right ones rests on how the engine read your text, so compare them with the original.'));return e}
   const tool=ev.kind==='tool',test=ev.kind==='check'||tool,s=$('div','step '+(test?'check'+(ev.ok?tool?'':' ok':' bad'):ev.kind==='finding'?'find':'')+(/\n.*\s{3,}|[{}]|^\s*\[/.test(ev.text)?' code':''));
   s.append($('b','',tool?'Tool: '+ev.label:ev.label));if(ev.text)s.append($('div','t',ev.text));return s}
 

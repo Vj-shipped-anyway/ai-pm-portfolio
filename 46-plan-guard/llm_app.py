@@ -11,6 +11,8 @@ guard = project(__file__, "plan_guard")
 PLAN = json.loads(load(__file__, "example_plan.json"))
 
 
+KNOWN = {"aws_security_group", "aws_security_group_rule", "aws_vpc_security_group_ingress_rule", "aws_s3_bucket", "aws_s3_bucket_acl", "aws_s3_bucket_public_access_block",
+         "aws_s3_bucket_policy", "aws_ebs_volume", "aws_db_instance", "aws_efs_file_system", "aws_lb_listener", "aws_alb_listener"}   # what the rules can read
 FOUND = re.compile(r"^\s*\[(\w+)\s*\] (PG\d+) \S+\s+(\S+): (.+)$", re.M)
 
 
@@ -61,7 +63,10 @@ def run(x, engine, body):
     found = FOUND.findall(report)
     body.fact("Rules that fired", report)
     if not found:
-        return body.release("Nothing to stop this plan", "No rule fired. The rules cover access, encryption and public exposure.")
+        unread = sorted({r["address"] for r in plan["resource_changes"] if r["type"] not in KNOWN})
+        if unread:
+            return body.hold("No rule fired, but no rule covers part of this plan", ["Read this one yourself: " + r for r in unread])
+        return body.release("No rule fired", "The rules look at access, encryption and public exposure. They do not look at cost or names.")
     where = tuple(dict.fromkeys(f[2] for f in found))
     change = {r["address"]: r["change"] for r in plan["resource_changes"]}
     now = {w: dict({k: "not known yet" for k, v in change[w].get("after_unknown", {}).items() if v is True and k not in ("id", "arn")}, **settings(change[w]["after"])) for w in where}
@@ -74,6 +79,8 @@ def run(x, engine, body):
             fixed, old, new = patched(plan, name, r["setting"], r["new_value"])
             left = [f for f in FOUND.findall(review(fixed)) if f[2] == name]
             r["change"] = "%s: change %s from %s to %s" % (name, r["setting"], json.dumps(old) if old is not None else "not known yet", json.dumps(new))
+            if r["setting"] == "protocol":
+                body.check("The new protocol is encrypted", new in ("HTTPS", "TLS"), new)
             body.check("With %s changed, the rules pass %s" % (r["setting"], name), not left, ["%s: %s" % (f[1], f[3]) for f in left] or r["change"])
 
     a = engine.until("Findings:\n%s\n\nSettings today:\n%s\n\nFor each resource say what a stranger could do. Then pick the one setting to change and its new value. For an open address range use 10.0.0.0/8, for a web listener use HTTPS."
@@ -81,5 +88,5 @@ def run(x, engine, body):
                      {w: {"what_a_stranger_could_do": str, "setting": tuple(now[w]), "new_value": str} for w in where}, test)
     text = "\n\n".join("%s\n%s" % (r["change"], r["risk"]) for r in a.values())
     if "BLOCK" in report or body.failed:
-        return body.hold("Do not apply. %d things to fix" % len(found), text)
+        return body.hold("Do not apply. %d %s to fix" % (len(found), "thing" if len(found) == 1 else "things"), text)
     body.release("Two small changes and the plan passes" if len(a) == 2 else "Change this and the plan passes", text)

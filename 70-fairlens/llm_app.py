@@ -47,7 +47,7 @@ def run(x, engine, body):
         allowed = " ".join(REASONS[c] for c in codes)
         for p in a["reasons"]:
             body.check("%s says what the bank decided on" % p["code"], len(stems(p["in_plain_words"]) & stems(REASONS[p["code"]])) >= 2, p["in_plain_words"])
-        extra = re.search(r"postcode|zip|neighbo|\barea\b|where you live|address|race|ethnic|religio|gender|\bage\b|marri|national|bankrupt|criminal|job|employ", text, re.I)
+        extra = re.search(r"postcode|zip|neighbo|district|\btown|\bcity\b|localit|suburb|street|region|\barea\b|where you live|address|race|ethnic|religio|gender|\bage\b|marri|national|bankrupt|criminal|job|employ", text, re.I)
         body.check("No reason the bank did not give", not extra or extra.group(0).lower() in allowed.lower(), extra.group(0) if extra else "none")
         body.check("No promise of approval", not any(w in text.lower() for w in ("will be approved", "guarantee", "you will qualify")))
 

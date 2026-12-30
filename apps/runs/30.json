@@ -36,9 +36,9 @@
     {
      "by": "body",
      "kind": "check",
-     "label": "The message sets no condition",
+     "label": "The message says nothing else that could change the payment",
      "ok": true,
-     "text": "none"
+     "text": "only a payee, an amount and what it is for"
     },
     {
      "by": "body",
@@ -63,7 +63,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Ready to pay: Halvern Power $180.00",
      "text": "For utilities, from the AG-DEMO mandate."
     }
@@ -101,9 +101,9 @@
     {
      "by": "body",
      "kind": "check",
-     "label": "The message sets no condition",
+     "label": "The message says nothing else that could change the payment",
      "ok": true,
-     "text": "none"
+     "text": "only a payee, an amount and what it is for"
     },
     {
      "by": "body",

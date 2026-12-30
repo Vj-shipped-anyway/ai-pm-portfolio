@@ -70,8 +70,8 @@
      "label": "Payment paused",
      "text": "The bank would never ask you to move your money to a safe account over the phone or through a text. Check the details before making any payments.\n\nWhy: someone contacted them and told them to pay; the money is being moved to keep it safe, which a bank never asks for",
      "own": [
-      "The bank would never ask you to move your money to a safe account over the phone or through a text.",
-      "Check the details before making any payments."
+      "The bank would never ask you to move your money to a safe account over the phone or through a text",
+      "Check the details before making any payments"
      ]
     }
    ]
@@ -121,7 +121,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Payment goes ahead",
      "text": "Your payment of $310 is on its way."
     }

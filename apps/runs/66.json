@@ -57,9 +57,9 @@
      "label": "Late: start today. Move statement-explainer off ft-dispute-v2",
      "text": "- Owner: team-payments\n- ft-dispute-v2 is switched off on 2026-11-15. The move needs 105 days and 75 are left: 30 days short.\n- Change: Train our tuned version again on va-fast@2025-09. Then, in svc/statement-explainer/config.yaml:primary_model, point primary at it.\n- Why it matters: If the system incorrectly identifies a dispute, it could lead to incorrect resolution of financial transactions, causing significant financial loss and customer dissatisfaction.\n- Suggested test: Collect cases where the model has previously made difficult decisions, including borderline disputes. Compare the primary_model's old answer (ft-dispute-v2) with the new va-fast@2025-09 on these cases to ensure consistency in decision-making.",
      "own": [
-      "If the system incorrectly identifies a dispute, it could lead to incorrect resolution of financial transactions, causing significant financial loss and customer dissatisfaction.",
-      "Collect cases where the model has previously made difficult decisions, including borderline disputes.",
-      "Compare the primary_model's old answer (ft-dispute-v2) with the new va-fast@2025-09 on these cases to ensure consistency in decision-making."
+      "If the system incorrectly identifies a dispute, it could lead to incorrect resolution of financial transactions, causing significant financial loss and customer dissatisfaction",
+      "Collect cases where the model has previously made difficult decisions, including borderline disputes",
+      "Compare the primary_model's old answer (ft-dispute-v2) with the new va-fast@2025-09 on these cases to ensure consistency in decision-making"
      ]
     }
    ]
@@ -117,9 +117,9 @@
      "label": "Ticket ready. Move kyc-doc-reader off vb-core@2025-01",
      "text": "- Owner: team-retail\n- vb-core@2025-01 is switched off on 2027-01-20. The move needs 60 days and 141 are left: 81 to spare.\n- Change: In svc/kyc-doc-reader/config.yaml:primary_model, change primary from vb-core@2025-01 to vb-core@2026-03.\n- Why it matters: team-retail would be hurt by a wrong answer from this system, as incorrect document processing could lead to financial losses and legal issues.\n- Suggested test: Collect cases involving ambiguous or borderline documents for both vb-core@2025-01 and vb-core@2026-03. Compare the primary_model settings in svc/kyc-doc-reader/config.yaml before and after the switch, ensuring the new model correctly identifies document types.",
      "own": [
-      "team-retail would be hurt by a wrong answer from this system, as incorrect document processing could lead to financial losses and legal issues.",
-      "Collect cases involving ambiguous or borderline documents for both vb-core@2025-01 and vb-core@2026-03.",
-      "Compare the primary_model settings in svc/kyc-doc-reader/config.yaml before and after the switch, ensuring the new model correctly identifies document types."
+      "team-retail would be hurt by a wrong answer from this system, as incorrect document processing could lead to financial losses and legal issues",
+      "Collect cases involving ambiguous or borderline documents for both vb-core@2025-01 and vb-core@2026-03",
+      "Compare the primary_model settings in svc/kyc-doc-reader/config.yaml before and after the switch, ensuring the new model correctly identifies document types"
      ]
     }
    ]

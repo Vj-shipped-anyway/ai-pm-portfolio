@@ -66,9 +66,9 @@
      "label": "Do not apply. 2 things to fix",
      "text": "aws_security_group.bastion: change ingress.0.cidr_blocks from [\"0.0.0.0/0\"] to [\"10.0.0.0/8\"]\nA stranger could gain access to the admin port 22 by connecting from any IP address.\n\naws_s3_bucket.exports: change acl from \"public-read\" to \"private\"\nA stranger could download or modify objects in the bucket without needing to be the owner.",
      "own": [
-      "A stranger could gain access to the admin port 22 by connecting from any IP address.",
+      "A stranger could gain access to the admin port 22 by connecting from any IP address",
       "10.0.0.0/8",
-      "A stranger could download or modify objects in the bucket without needing to be the owner.",
+      "A stranger could download or modify objects in the bucket without needing to be the owner",
       "private"
      ]
     }
@@ -112,6 +112,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The new protocol is encrypted",
+     "ok": true,
+     "text": "HTTPS"
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "With protocol changed, the rules pass aws_lb_listener.web",
      "ok": true,
      "text": "aws_lb_listener.web: change protocol from \"HTTP\" to \"HTTPS\""
@@ -136,8 +143,8 @@
      "label": "Two small changes and the plan passes",
      "text": "aws_lb_listener.web: change protocol from \"HTTP\" to \"HTTPS\"\nA stranger could intercept sensitive data transmitted over HTTP.\n\naws_db_instance.reports: change storage_encrypted from not known yet to true\nA stranger could access the database without encryption, potentially exposing sensitive information.",
      "own": [
-      "A stranger could intercept sensitive data transmitted over HTTP.",
-      "A stranger could access the database without encryption, potentially exposing sensitive information."
+      "A stranger could intercept sensitive data transmitted over HTTP",
+      "A stranger could access the database without encryption, potentially exposing sensitive information"
      ]
     }
    ]

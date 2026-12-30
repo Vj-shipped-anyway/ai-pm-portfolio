@@ -34,6 +34,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "Arguments that kept their name kept their value",
+     "ok": false,
+     "text": "- reason"
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "Every value was carried over unchanged",
      "ok": false,
      "text": "before \"CAR-566350\", \"customer_request\", false, now \"CAR-566350\", \"lost\", false"
@@ -42,7 +49,7 @@
      "by": "body",
      "kind": "hold",
      "label": "A value had to change, so the call may mean something else. Ask the tool's owner",
-     "text": "- Every value was carried over unchanged: before \"CAR-566350\", \"customer_request\", false, now \"CAR-566350\", \"lost\", false"
+     "text": "- Arguments that kept their name kept their value: - reason\n- Every value was carried over unchanged: before \"CAR-566350\", \"customer_request\", false, now \"CAR-566350\", \"lost\", false"
     }
    ]
   },
@@ -70,6 +77,13 @@
      "by": "body",
      "kind": "check",
      "label": "The new call is valid",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Arguments that kept their name kept their value",
      "ok": true,
      "text": ""
     },

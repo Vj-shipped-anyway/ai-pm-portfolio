@@ -29,7 +29,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Tier stands",
      "text": "Thank you for your appeal. It gives no new fact about how the system works, so the tier does not change. If the design changes, tell us what changed and we will score it again."
     }
@@ -84,8 +84,8 @@
      "label": "Rescored. The risk team confirms the design change",
      "text": "- Given that the system has changed such that it no longer drafts letters but merely advises agents on what to inform based on matching case notes, this constitutes a new fact. Please rescore accordingly.",
      "own": [
-      "Given that the system has changed such that it no longer drafts letters but merely advises agents on what to inform based on matching case notes, this constitutes a new fact.",
-      "Please rescore accordingly."
+      "Given that the system has changed such that it no longer drafts letters but merely advises agents on what to inform based on matching case notes, this constitutes a new fact",
+      "Please rescore accordingly"
      ]
     }
    ]

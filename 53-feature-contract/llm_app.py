@@ -42,6 +42,8 @@ def run(x, engine, body):
                 n = "%g" % f[end]
                 if f["has_range"] and f[end]:
                     body.check("%s %s comes from the notes" % (f["name"], end), n in x.notes.replace(",", "") or (f[end] >= 1e6 and "%g million" % (f[end] / 1e6) in x.notes), "{:,}".format(f[end]))
+            if f["type"] != "string" and f["has_range"] and re.search(r"ratio|_pct|rate$", f["name"]) and f["max"] > 100:
+                body.check("%s has a sane upper limit" % f["name"], False, "%g is far too high for a ratio" % f["max"])
         used = {"%g" % f[e] for f in a["fields"] if f["has_range"] for e in ("min", "max")} | {"%g" % (f["max"] / 1e6) for f in a["fields"] if f["has_range"]}
         lost = [n for n in re.findall(r"\d+(?:\.\d+)?", x.notes.replace(",", "")) if "%g" % float(n) not in used]
         body.check("Every limit in the notes became a rule", not lost, "not used: " + ", ".join(lost) if lost else "")

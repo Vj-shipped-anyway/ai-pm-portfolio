@@ -63,7 +63,9 @@ class App:
         body = Body(emit, [str(values[k]) for k in self.inputs])
         try:
             self.run(SimpleNamespace(**{k: str(values[k]) for k in self.inputs}), Driver(engine, self.system, body), body)
-        except (KeyError, IndexError, TypeError, AttributeError, StopIteration) as e:
+        except ValueError:
+            raise
+        except Exception as e:
             if body._asked:   # after the engine spoke, a crash is a bug and must be seen
                 raise
             raise ValueError("this input does not have the layout the app expects. Compare it with a sample") from e
@@ -109,29 +111,51 @@ class Body:
         old, self.failed = self.failed, []
         return old
 
-    def finish(self, title, text, held="Held for a person", rules=False):
+    def finish(self, title, text, held="Held for a person", rules=False, proved=""):
         """Release the answer when every check passed, otherwise hold it and say which checks failed."""
         if self.failed:
             self.hold(held, self.failed)
         else:
-            self.release(title, text, rules)
+            self.release(title, text, rules, proved)
 
-    def _end(self, kind, title, text):
+    def _end(self, kind, title, text, proved=""):
         """Every piece of the result is accounted for: code wrote it, it is copied from the input or a looked-up fact,
         or it is the engine's own wording. The last kind is listed in "own" and marked on the page, because code can test
         its figures and quotes but not its meaning. "Pay it, but only after they call back" has no wrong figure in it.
-        So a result that holds any of it is never a plain "release". It becomes "read": the checks passed, a person reads the marked words."""
-        text, given = as_text(text), flat("\n".join(self._given))
-        own = [s for s in dict.fromkeys(self._engine_said) if re.search(r"(?<!\w)%s(?!\w)" % re.escape(s), text) and flat(s) not in given]
-        if own and kind == "release":
+        So a result that holds any of it is never a plain "release". It becomes "read": the checks passed, a person reads the marked words.
+        The same goes for a result that rests on how the engine understood a text, even when every word shown is a quote:
+        a real sentence can still be the wrong sentence. Only an app that proved the result another way says so with proved=."""
+        text = as_text(text)
+        own = [part for _, part in self._own(text)]
+        if kind == "release" and (own or (self._asked and not proved)):
             kind = "read"
         self.outcome = {"by": "body", "kind": kind, "label": title, "text": text}
+        if kind == "release" and proved:
+            self.outcome["proved"] = proved
         if own:
             self.outcome["own"] = own
         self._emit(self.outcome)
 
-    def release(self, title, text="", rules=False):
-        """Send the result. If the engine slipped in a condition or an order that is nowhere in the input or the facts, a person reads it first.
+    def _own(self, text):
+        """The engine's sentences that show up in the text, each with the part that does. An app may trim a full stop or
+        change the opening words, so a run of four words or more counts as the engine's."""
+        given, found = flat("\n".join(self._given)), []
+        for s in dict.fromkeys(self._engine_said):
+            if flat(s) in given:
+                continue
+            words = [re.escape(w) for w in s.rstrip(".!? ").split()]
+            m = re.search(r"(?<!\w)%s(?!\w)" % r"\s+".join(words), text) if words else None
+            for first in range(1, len(words) - 3):
+                m = m or re.search(r"(?<!\w)%s(?!\w)" % r"\s+".join(words[first:]), text)
+            for last in range(len(words) - 1, 3, -1):
+                m = m or re.search(r"(?<!\w)%s(?!\w)" % r"\s+".join(words[:last]), text)
+            if m and flat(m.group(0)) not in given:
+                found.append((s, m.group(0)))
+        return found
+
+    def release(self, title, text="", rules=False, proved=""):
+        """Send the result. proved says how code established it without taking the engine's word, for example by running the
+        outage again. Without it, an answer the engine had a part in ends as "read". If the engine slipped in a condition or an order that is nowhere in the input or the facts, a person reads it first.
         An app whose job is to write rules passes rules=True."""
         text = as_text(text)
         added = [] if rules else self._conditions(text)
@@ -139,18 +163,17 @@ class Body:
             self.check("The engine added no condition of its own", False, added)
             self._end("hold", "Read this first: the engine added a condition", text)
         else:
-            self._end("release", title, text)
+            self._end("release", title, text, proved)
 
     def _conditions(self, text):
         given = flat("\n".join(self._given + self._asked))   # a condition the app itself asked for is fine
-        own = [s for s in dict.fromkeys(self._engine_said) if s in text and flat(s) not in given]
-        return [s for s in own if any(flat(m.group(0)) not in given for m in CONDITION.finditer(flat(s)))]
+        return [s for s, _ in self._own(text) if any(flat(m.group(0)) not in given for m in CONDITION.finditer(flat(s)))]
 
     def hold(self, title, text=""):
         self._end("hold", title, text or self.failed)
 
 
-CONDITION = re.compile(r"\b(until|unless|only (?:after|if|when|once)|as long as|provided that|on condition|before you|do not|don.t|never|must not|wait for|hold off|hold the|hold this|till|pending|subject to|contingent|refrain|avoid|await|not yet)\b(?:\s+\w+)?", re.I)   # a word list, so it catches the usual ones and no more
+CONDITION = re.compile(r"\b(until|unless|only (?:after|if|when|once)|as long as|as soon as (?!possible)|provided (?:that|they|he|she|you|it)|on condition|before you|do not|don.t|never|must not|wait for|hold off|hold the|hold this|till|pending|subject to|contingent|refrain|avoid|await|not yet)\b(?:\s+\w+)?", re.I)   # a word list, so it catches the usual ones and no more
 
 MANNERS = "\n\nWhen a field asks for a quote, copy it word for word from the text you were given, as one unbroken piece. Write every other field in your own words, with numbers exactly as printed."
 
@@ -325,7 +348,7 @@ def about(text, *sources):
 def cite(quote, source):
     """True when the quote is really in the source, ignoring case, spacing and quote marks.
 
-    A scrap proves nothing, so it takes whole words and at least three of them, or the whole of a shorter line."""
+    A scrap proves nothing, so it takes whole words: three of them, 15 letters, a dollar amount, or the whole of a shorter line."""
     q = flat(quote)
     if len(q.split()) < 3 and len(q) < 15 and not re.fullmatch(r"\$?\d[\d,]*\.\d\d", q) and q not in {flat(line) for line in source.splitlines()}:
         return False
