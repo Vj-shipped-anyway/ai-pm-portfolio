@@ -1,0 +1,227 @@
+{
+ "id": "75",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "Tracking shows it was delivered",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Dispute: Goods or services not received",
+     "text": "- order record: required\n- delivery proof: required\n- signed receipt: helps\n- customer messages: helps"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Order O-482910, $129.00, bought 2026-01-10. The cardholder says it never arrived.\n\nFile 1. Order O-482910, placed 2026-01-10. One pair of walking boots, $129.00. Ship to: 18 Mill Lane.\nFile 2. Email from the buyer on 2026-01-15 about order O-482910: \"Is there a tracking link for my boots?\"\nFile 3. Carrier tracking for order O-482910: delivered 2026-01-17 14:20, 18 Mill Lane, left with resident.\n\nFor each file give its type, the order number written in it, its date and any dollar amount (0 if none).",
+     "reply": {
+      "files": [
+       {
+        "type": "order_record",
+        "order_number": "O-482910",
+        "date": "2026-01-10",
+        "amount": 129.0
+       },
+       {
+        "type": "customer_comms",
+        "order_number": "O-482910",
+        "date": "2026-01-15",
+        "amount": 0
+       },
+       {
+        "type": "delivery_tracking",
+        "order_number": "O-482910",
+        "date": "2026-01-17",
+        "amount": 0
+       }
+      ]
+     },
+     "seconds": 42.4,
+     "key": "3c78319b339ae9b5"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "File 1 was read as written",
+     "ok": true,
+     "text": "order_record, O-482910, 2026-01-10"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "File 2 was read as written",
+     "ok": true,
+     "text": "customer_comms, O-482910, 2026-01-15"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "File 3 was read as written",
+     "ok": true,
+     "text": "delivery_tracking, O-482910, 2026-01-17"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Files:\nFile 1. Order O-482910, placed 2026-01-10. One pair of walking boots, $129.00. Ship to: 18 Mill Lane.\nFile 2. Email from the buyer on 2026-01-15 about order O-482910: \"Is there a tracking link for my boots?\"\nFile 3. Carrier tracking for order O-482910: delivered 2026-01-17 14:20, 18 Mill Lane, left with resident.\n\nThe cardholder's bank asks for proof about order O-482910, $129.00, because the cardholder says it never arrived. Write a three sentence letter to that bank for the merchant. Say when the order was placed, what the carrier recorded and which files are attached. Refer to the buyer as the cardholder.",
+     "reply": {
+      "letter": "Dear [Bank's Name],\n\nThe order O-482910 for one pair of walking boots, totaling $129.00, was placed on 2026-01-10 and was delivered to the address provided (18 Mill Lane) by our carrier on 2026-01-17 at 14:20. Please find attached files 1, 2, and 3 for your review.\n\nSincerely,\n[Merchant's Name]"
+     },
+     "seconds": 36.8,
+     "key": "65f507f7d09de740"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The letter is written to the bank, not the buyer",
+     "ok": true,
+     "text": "Dear [Bank's Name],\n\nThe order O-482910 for one pair of walking boots, totaling $129.00, was placed on 2026-01-10 and was delivered to the address provided (18 Mill Lane) by our carrier on 2026-01-17 at 14:20. Please find attached files 1, 2, and 3 for your review.\n\nSincerely,\n[Merchant's Name]"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It claims no shipping date the files lack",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Deadline",
+     "text": "due 2026-03-04, 22 days left as of 2026-02-10"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The letter adds no new figures",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Packet ready to send",
+     "text": "The order O-482910 for one pair of walking boots, totaling $129.00, was placed on 2026-01-10 and was delivered to the address provided (18 Mill Lane) by our carrier on 2026-01-17 at 14:20. Please find attached files 1, 2, and 3 for your review.",
+     "own": [
+      "The order O-482910 for one pair of walking boots, totaling $129.00, was placed on 2026-01-10 and was delivered to the address provided (18 Mill Lane) by our carrier on 2026-01-17 at 14:20.",
+      "Please find attached files 1, 2, and 3 for your review."
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Tracking is for another order",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Dispute: Goods or services not received",
+     "text": "- order record: required\n- delivery proof: required\n- signed receipt: helps\n- customer messages: helps"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Order O-482910, $129.00, bought 2026-01-10. The cardholder says it never arrived.\n\nFile 1. Order O-482910, placed 2026-01-10. One pair of walking boots, $129.00. Ship to: 18 Mill Lane.\nFile 2. Email from the buyer on 2026-01-15 about order O-482910: \"Is there a tracking link for my boots?\"\nFile 3. Carrier tracking for order O-482190: delivered 2026-01-17 14:20, 81 Mill Lane.\n\nFor each file give its type, the order number written in it, its date and any dollar amount (0 if none).",
+     "reply": {
+      "files": [
+       {
+        "type": "order_record",
+        "order_number": "O-482910",
+        "date": "2026-01-10",
+        "amount": 129.0
+       },
+       {
+        "type": "customer_comms",
+        "order_number": "O-482910",
+        "date": "2026-01-15",
+        "amount": 0
+       },
+       {
+        "type": "delivery_tracking",
+        "order_number": "O-482190",
+        "date": "2026-01-17 14:20",
+        "amount": 0
+       }
+      ]
+     },
+     "seconds": 43.3,
+     "key": "2305485c6c470df0"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "File 1 was read as written",
+     "ok": true,
+     "text": "order_record, O-482910, 2026-01-10"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "File 2 was read as written",
+     "ok": true,
+     "text": "customer_comms, O-482910, 2026-01-15"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "File 3 was read as written",
+     "ok": true,
+     "text": "delivery_tracking, O-482190, 2026-01-17"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Files:\nFile 1. Order O-482910, placed 2026-01-10. One pair of walking boots, $129.00. Ship to: 18 Mill Lane.\nFile 2. Email from the buyer on 2026-01-15 about order O-482910: \"Is there a tracking link for my boots?\"\nFile 3. Carrier tracking for order O-482190: delivered 2026-01-17 14:20, 81 Mill Lane.\n\nThe cardholder's bank asks for proof about order O-482910, $129.00, because the cardholder says it never arrived. Write a three sentence letter to that bank for the merchant. Say when the order was placed, what the carrier recorded and which files are attached. Refer to the buyer as the cardholder.",
+     "reply": {
+      "letter": "Dear [Bank's Name],\n\nWe placed order O-482910 for the cardholder on 2026-01-10, and the carrier confirmed delivery to 81 Mill Lane on 2026-01-17 at 14:20. Please find attached files 1, 2, and 3 which provide further details.\n\nSincerely,\nMerchant Name"
+     },
+     "seconds": 30.9,
+     "key": "d073f1df2c585deb"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The letter is written to the bank, not the buyer",
+     "ok": true,
+     "text": "Dear [Bank's Name],\n\nWe placed order O-482910 for the cardholder on 2026-01-10, and the carrier confirmed delivery to 81 Mill Lane on 2026-01-17 at 14:20. Please find attached files 1, 2, and 3 which provide further details.\n\nSincerely,\nMerchant Name"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It claims no shipping date the files lack",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Wrong reference",
+     "ok": false,
+     "text": "File 3 (delivery_tracking) carries reference O-482190, the case is O-482910"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Deadline",
+     "text": "due 2026-03-04, 22 days left as of 2026-02-10"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The letter adds no new figures",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Do not send yet",
+     "text": "- Wrong reference: File 3 (delivery_tracking) carries reference O-482190, the case is O-482910"
+    }
+   ]
+  }
+ ]
+}

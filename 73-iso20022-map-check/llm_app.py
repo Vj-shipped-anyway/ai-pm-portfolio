@@ -8,7 +8,7 @@ from engine import app, project
 
 iso = project(__file__, "iso20022_map_check")
 BUNDLE = iso.load_bundle(str(Path(__file__).parent / "data"))
-LIMIT = {"Nm": 140, "StrtNm": 140, "BldgNb": 16, "Flr": 70, "PstBx": 16, "PstCd": 16, "TwnNm": 140, "CtrySubDvsn": 35, "Ctry": 2}
+LIMIT = {"Nm": 140, "StrtNm": 140, "BldgNb": 16, "Flr": 70, "Room": 70, "PstBx": 16, "PstCd": 16, "TwnNm": 140, "CtrySubDvsn": 35, "Ctry": 2}
 LOST = [f for f in iso.check_mapping(BUNDLE) if "AD" in str(f)]
 
 
@@ -29,6 +29,10 @@ def run(x, engine, body):
         body.fact("Why it matters: this bank's field-by-field converter would lose address data", ["%s: %s" % (f["subject"], f["detail"]) for f in LOST[:2]])
 
     def test(a):
+        for k, v in a.items():   # the old line says MUENCHEN; if the engine wrote München, put the old spelling back
+            plain = v.replace("ß", "ss").translate({ord(c): t for c, t in zip("äöüÄÖÜ", ("ae", "oe", "ue", "AE", "OE", "UE"))})
+            plain = re.sub(r"(?i)^(postfach|p\.?\s?o\.? ?box|suite|room|floor)\s+", "", plain) if k in ("PstBx", "Room", "Flr") else plain
+            a[k] = plain.upper() if plain != v and x.lines.isupper() else plain
         kept = {k: v.strip() for k, v in a.items() if v.strip()}
         invented = [k for k, v in kept.items() if letters(v) not in letters(x.lines) and k != "Ctry"]
         body.check("Every field was copied from the old lines", not invented, invented)
@@ -38,7 +42,7 @@ def run(x, engine, body):
         body.check("Every field fits its limit", all(len(v) <= LIMIT[k] for k, v in kept.items()))
         body.check("Town and country are present", kept.get("TwnNm") and len(kept.get("Ctry", "")) == 2)
 
-    a = engine.until("Address lines:\n%s\n\nFill the fields. Nm name, StrtNm street without the number, BldgNb building number, Flr floor or suite, "
+    a = engine.until("Address lines:\n%s\n\nFill the fields. Nm name, StrtNm street without the number, BldgNb building number, Flr floor, Room suite or room number, "
                      "PstBx post office box, PstCd postal code, TwnNm town, CtrySubDvsn state or region, Ctry two-letter country (work it out if it is not written). "
                      "Leave a field empty if the lines do not have it." % x.lines, {k: str for k in LIMIT}, test)
     country, zipped = a["Ctry"].strip().upper(), re.search(r"\b([A-Z]{2}) \d{5}\b", x.lines)

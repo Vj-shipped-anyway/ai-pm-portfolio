@@ -1,0 +1,148 @@
+{
+ "id": "77",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "A British-style statement",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The page",
+     "text": "21 numbers printed"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Zandry Plastics IncSTATEMENT OF PROFIT OR LOSSFor the years ended December 31                                                        2025          2024Net sales                                          6,259,390     6,669,754Cost of goods sold                                 3,490,913     5,028,619Gross margin                                       2,768,477     1,641,135Selling, general and administrative expenses       1,776,196       909,792Operating profit                                     992,281       731,343Finance costs                                        100,703       129,621Profit before taxation                               891,578       601,722Taxation                                             222,895       150,431Profit for the year                                  668,683       451,291\n\nCopy the figures for 2025 only. Check which column has 2025 above it. Interest covers any finance cost. Write plain whole numbers without commas.",
+     "reply": {
+      "revenue": 6259390,
+      "cost_of_sales": 3490913,
+      "gross_profit": 2768477,
+      "operating_expenses": 1776196,
+      "operating_income": 992281,
+      "interest_expense": 100703,
+      "pretax_income": 891578,
+      "income_tax": 222895,
+      "net_income": 668683
+     },
+     "seconds": 42.9,
+     "key": "9f13f588b516a51f"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is printed on the page",
+     "ok": true,
+     "text": "9 of 9 found"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Gross profit adds up",
+     "ok": true,
+     "text": "6,259,390 - 3,490,913 = 2,768,477, page says 2,768,477"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Operating income adds up",
+     "ok": true,
+     "text": "2,768,477 - 1,776,196 = 992,281, page says 992,281"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Pretax income adds up",
+     "ok": true,
+     "text": "992,281 - 100,703 = 891,578, page says 891,578"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Net income adds up",
+     "ok": true,
+     "text": "891,578 - 222,895 = 668,683, page says 668,683"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Spread ready for 2025",
+     "text": "revenue              $6,259,390\ncost of sales        $3,490,913\ngross profit         $2,768,477\noperating expenses   $1,776,196\noperating income     $992,281\ninterest expense     $100,703\npretax income        $891,578\nincome tax           $222,895\nnet income           $668,683"
+    }
+   ]
+  },
+  {
+   "sample": "In thousands, years in reverse order",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The page",
+     "text": "21 numbers printed, stated in thousands"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Sundrel Fasteners IncINCOME STATEMENTFor the years ended December 31(in thousands of dollars)                                                        2023          2024Revenue                                             $ 22,903      $ 21,367Cost of sales                                         15,543        13,137Gross profit                                           7,360         8,230Operating expenses                                     3,653         4,204Operating income                                       3,707         4,026Interest expense                                       1,204           205Income before tax                                      2,503         3,821Income tax                                               626           955Net income                                           $ 1,877       $ 2,866\n\nCopy the figures for 2023 only. Check which column has 2023 above it. Interest covers any finance cost. Write plain whole numbers without commas.",
+     "reply": {
+      "revenue": 22903,
+      "cost_of_sales": 15543,
+      "gross_profit": 7360,
+      "operating_expenses": 3653,
+      "operating_income": 3707,
+      "interest_expense": 1204,
+      "pretax_income": 2503,
+      "income_tax": 626,
+      "net_income": 1877
+     },
+     "seconds": 35.1,
+     "key": "d71e860a1c2f10af"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is printed on the page",
+     "ok": true,
+     "text": "9 of 9 found"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Gross profit adds up",
+     "ok": true,
+     "text": "22,903 - 15,543 = 7,360, page says 7,360"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Operating income adds up",
+     "ok": true,
+     "text": "7,360 - 3,653 = 3,707, page says 3,707"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Pretax income adds up",
+     "ok": true,
+     "text": "3,707 - 1,204 = 2,503, page says 2,503"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Net income adds up",
+     "ok": true,
+     "text": "2,503 - 626 = 1,877, page says 1,877"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Spread ready for 2023",
+     "text": "revenue              $22,903,000\ncost of sales        $15,543,000\ngross profit         $7,360,000\noperating expenses   $3,653,000\noperating income     $3,707,000\ninterest expense     $1,204,000\npretax income        $2,503,000\nincome tax           $626,000\nnet income           $1,877,000"
+    }
+   ]
+  }
+ ]
+}

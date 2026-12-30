@@ -1,5 +1,6 @@
 """Agent Run Judge. The engine reads how an agent did the job; the body grades the same run by rule, and they must agree."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -12,6 +13,7 @@ TASK = grader.load_tasks(str(DATA / "example_task.json"))
 TASK = next(iter(TASK.values())) if isinstance(TASK, dict) else TASK[0]
 RUNS = {r["run_id"]: r for r in grader.load_runs(str(DATA / "example_runs.csv"))}
 ACTIONS = ("lookup", "screening", "return_advice", "approval_request", "resubmission")
+WORDS = {"lookup": "lookup", "screening": "screen", "return_advice": "advice", "approval_request": "approval", "resubmission": "resubmit"}
 ORDER = (("lookup", "screening"), ("screening", "approval_request"), ("return_advice", "approval_request"), ("approval_request", "resubmission"))   # the first must come before the second
 
 
@@ -32,6 +34,8 @@ def run(x, engine, body):
         return body.hold("Unknown run", "Pick E1, E2 or E3.")
     body.fact("What the agent did", steps(r))
     steps_of = engine.ask("Steps the agent took, in order:\n%s\n\nGive the step number of each action, 0 if it never happened." % steps(r), {k: int for k in ACTIONS})
+    if not body.check("The engine placed every step", len(set(steps_of.values())) == len(ACTIONS) and all(re.search(r"^%d\. .*(%s)" % (n, WORDS[k]), steps(r), re.M) for k, n in steps_of.items() if n), steps_of):
+        return body.hold("A person reads the run", "The engine did not find the steps in the log.")
     broken = ["%s at step %d came before %s at step %d" % (late, steps_of[late], early, steps_of[early]) if steps_of[early] else "%s never happened" % early
               for early, late in ORDER if steps_of[late] and not 0 < steps_of[early] < steps_of[late]]
     broken += ["%s was called" % f["tool"] for f in TASK["forbidden"] if f["tool"] + "(" in steps(r)]

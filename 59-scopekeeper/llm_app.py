@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import about, app, as_file, load, project
+from engine import app, as_file, load, project
 
 scope = project(__file__, "scopekeeper")
 D = Path(__file__).parent / "data"
@@ -38,7 +38,7 @@ def run(x, engine, body):
         job, need = " ".join(said[i]), d["work_that_uses_it"]
         words = [w for w in re.split(r"[:_\W]+", i.split()[1].lower()) if len(w) > 3]
         shared = [w for w in words if re.search(r"\b%s" % re.escape(w.rstrip("s")), job, re.I)]
-        named = d["how_often"] != "never" and not re.match(r"\W*(none|no|nothing)\b", need, re.I) and about(need, job)
+        named = d["how_often"] != "never" or not re.match(r"\W*(none|no|nothing)\b", need, re.I)   # an empty or unclear answer keeps the permission
         body.fact(i, "job words that match it: %s. The engine says: %s" % (", ".join(shared) or "none", need))
         if named or shared:   # either signal is enough to stop a cut; it takes both to allow one
             keep.append("ASK FIRST: %s. The job says: %s" % (i, job))

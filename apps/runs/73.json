@@ -16,20 +16,21 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Address lines:\nPRAIRIE FREIGHT LLC\n5936 ORCHARD AVENUE\nSPRINGDALE AZ 22156\nSUITE 210\n\nFill the fields. Nm name, StrtNm street without the number, BldgNb building number, Flr floor or suite, PstBx post office box, PstCd postal code, TwnNm town, CtrySubDvsn state or region, Ctry two-letter country (work it out if it is not written). Leave a field empty if the lines do not have it.",
+     "prompt": "Address lines:\nPRAIRIE FREIGHT LLC\n5936 ORCHARD AVENUE\nSPRINGDALE AZ 22156\nSUITE 210\n\nFill the fields. Nm name, StrtNm street without the number, BldgNb building number, Flr floor, Room suite or room number, PstBx post office box, PstCd postal code, TwnNm town, CtrySubDvsn state or region, Ctry two-letter country (work it out if it is not written). Leave a field empty if the lines do not have it.",
      "reply": {
       "Nm": "PRAIRIE FREIGHT LLC",
       "StrtNm": "ORCHARD AVENUE",
       "BldgNb": "5936",
-      "Flr": "210",
+      "Flr": "",
+      "Room": "210",
       "PstBx": "",
       "PstCd": "22156",
       "TwnNm": "SPRINGDALE",
       "CtrySubDvsn": "AZ",
       "Ctry": "US"
      },
-     "seconds": 29.1,
-     "key": "4c337dca037498df"
+     "seconds": 29.7,
+     "key": "d4e3b533b8cd4d27"
     },
     {
      "by": "body",
@@ -63,7 +64,7 @@
      "by": "body",
      "kind": "hold",
      "label": "Confirm the country: US. The old address does not name it",
-     "text": "Nm: PRAIRIE FREIGHT LLC\nStrtNm: ORCHARD AVENUE\nBldgNb: 5936\nFlr: 210\nPstCd: 22156\nTwnNm: SPRINGDALE\nCtrySubDvsn: AZ\nCtry: US"
+     "text": "Nm: PRAIRIE FREIGHT LLC\nStrtNm: ORCHARD AVENUE\nBldgNb: 5936\nRoom: 210\nPstCd: 22156\nTwnNm: SPRINGDALE\nCtrySubDvsn: AZ\nCtry: US"
     }
    ]
   },
@@ -79,80 +80,35 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Address lines:\nVIZE PLASTICS GMBH\nLINDENSTRASSE 14\nPOSTFACH 2207\n80331 MUENCHEN DE\n\nFill the fields. Nm name, StrtNm street without the number, BldgNb building number, Flr floor or suite, PstBx post office box, PstCd postal code, TwnNm town, CtrySubDvsn state or region, Ctry two-letter country (work it out if it is not written). Leave a field empty if the lines do not have it.",
+     "prompt": "Address lines:\nVIZE PLASTICS GMBH\nLINDENSTRASSE 14\nPOSTFACH 2207\n80331 MUENCHEN DE\n\nFill the fields. Nm name, StrtNm street without the number, BldgNb building number, Flr floor, Room suite or room number, PstBx post office box, PstCd postal code, TwnNm town, CtrySubDvsn state or region, Ctry two-letter country (work it out if it is not written). Leave a field empty if the lines do not have it.",
      "reply": {
       "Nm": "VIZE PLASTICS GMBH",
       "StrtNm": "Lindenstraße",
       "BldgNb": "14",
       "Flr": "",
-      "PstBx": "2207",
+      "Room": "",
+      "PstBx": "POSTFACH 2207",
       "PstCd": "80331",
       "TwnNm": "München",
       "CtrySubDvsn": "",
       "Ctry": "DE"
      },
-     "seconds": 25.7,
-     "key": "fa78f65113022374"
+     "seconds": 26.8,
+     "key": "aa4b0241bbf786c7"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Every field was copied from the old lines",
-     "ok": false,
-     "text": "- StrtNm\n- TwnNm"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "Nothing was dropped",
-     "ok": false,
-     "text": "- lindenstrasse\n- muenchen"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "Every field fits its limit",
      "ok": true,
      "text": ""
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "Town and country are present",
+     "label": "Nothing was dropped",
      "ok": true,
      "text": ""
-    },
-    {
-     "by": "engine",
-     "kind": "reply",
-     "prompt": "Your answer failed these checks:\n- Every field was copied from the old lines: - StrtNm\n- TwnNm\n- Nothing was dropped: - lindenstrasse\n- muenchen\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
-     "reply": {
-      "Nm": "VIZE PLASTICS GMBH",
-      "StrtNm": "Lindenstraße",
-      "BldgNb": "14",
-      "Flr": "",
-      "PstBx": "2207",
-      "PstCd": "80331",
-      "TwnNm": "München",
-      "CtrySubDvsn": "",
-      "Ctry": "DE"
-     },
-     "seconds": 27.8,
-     "key": "7882f10c81f38ebd"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "Every field was copied from the old lines",
-     "ok": false,
-     "text": "- StrtNm\n- TwnNm"
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "Nothing was dropped",
-     "ok": false,
-     "text": "- lindenstrasse\n- muenchen"
     },
     {
      "by": "body",
@@ -170,9 +126,9 @@
     },
     {
      "by": "body",
-     "kind": "hold",
-     "label": "An operator types it in",
-     "text": "- Every field was copied from the old lines: - StrtNm - TwnNm\n- Nothing was dropped: - lindenstrasse - muenchen"
+     "kind": "release",
+     "label": "Structured address",
+     "text": "Nm: VIZE PLASTICS GMBH\nStrtNm: LINDENSTRASSE\nBldgNb: 14\nPstBx: 2207\nPstCd: 80331\nTwnNm: MUENCHEN\nCtry: DE"
     }
    ]
   }

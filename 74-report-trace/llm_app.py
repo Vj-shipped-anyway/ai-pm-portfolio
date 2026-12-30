@@ -1,5 +1,6 @@
 """Report Number Explainer. Where does this figure come from? The body traces it to source rows; the engine answers in plain words."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -11,9 +12,11 @@ FILED = {r["cell_id"]: int(r["value"]) for r in rows(load(__file__, "example_rep
 THEN, NOW = (rows(load(__file__, "example_loans_%s.csv" % w)) for w in ("filed", "now"))
 ADJ = rows(load(__file__, "example_adjustments.csv"))
 
+WORDS = "no one two three four five six seven eight nine ten eleven twelve".split()
+
 
 def money(c):
-    return "{:,.2f}".format(c / 100)
+    return ("-" if c < 0 else "") + "${:,.2f}".format(abs(c) / 100)
 
 
 @app(__file__, emoji="🧵", name="Report Number Explainer", group="Governance and audit",
@@ -45,8 +48,11 @@ def run(x, engine, body):
         known = "\n".join(facts) + SPEC["as_of"] + c["label"]
         body.check("Every figure is traced", not strays(a["explanation"], known), ", ".join(strays(a["explanation"], known)))
         body.check("The explanation is about this figure", about(a["explanation"], known), a["explanation"])
+        mixed = re.search(r"\$\S+ loans", a["explanation"])
+        body.check("Dollars are not counted as loans", not mixed, mixed.group(0) if mixed else "")
+        body.check("The number of loans is right", re.search(r"\b(%d|%s)\b" % (len(then), WORDS[len(then)] if len(then) < len(WORDS) else len(then)), a["explanation"], re.I), "%d loans" % len(then))
         body.check("It says whether the number adds up", a["adds_up"] == (gap == 0), "it said %s" % a["adds_up"])
-    a = engine.until("Product %s, loans %s to %s days past due.\n%s" % (c["product"], b["min"], b["max"] if b["max"] is not None else "any number of", "\n".join(facts)), {"adds_up": bool, "explanation": str}, test)
+    a = engine.until("Product %s, loans %s to %s days past due.\n%s\n\nWrite the explanation as three full sentences, not as a list." % (c["product"], b["min"], b["max"] if b["max"] is not None else "any number of", "\n".join(facts)), {"adds_up": bool, "explanation": str}, test)
     if gap and not body.failed:
         return body.hold("%s has no source. Finance must explain it" % money(gap), a["explanation"])
     body.finish("The number is traced", a["explanation"], held="Trace it by hand")

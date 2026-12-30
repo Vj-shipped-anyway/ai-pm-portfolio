@@ -41,7 +41,8 @@ def run(x, engine, body):
         lost = digits(rule) ^ digits(new)
         firm = re.search(r"\bmust\b|" + NO, rule, re.I)
         strict = re.search(NO + r"|\b(under|at most|up to|max\w*|within|limit)\b", new, re.I) or not re.search(NO, rule, re.I)
-        if lost or (firm and not (strict and stems(new) & stems(rule))):
+        filler = re.search(r"please|polite|helpful|friendly|courteous|thank|welcome", rule, re.I)
+        if lost or (firm and not strict) or (new and not stems(new) & stems(rule)) or (not new and not filler):
             body.finding("Put back word for word, because the short version lost a rule or a number", rule)
             new = rule
         elif not new:

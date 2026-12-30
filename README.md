@@ -49,12 +49,13 @@ A real run on a small local model. The underlined sentences are the model's own 
 
 <!-- apps:start (written by tools/build_gallery.py) -->
 
-### Lending (4)
+### Lending (5)
 
 - 📐 [**Fair Lending Explainer**](17-fairlens-credit-model-fairness/): Runs six fairness tests on a credit score and explains the result to a committee in one minute
 - 📝 [**Credit Memo Writer**](51-memo-tieout/): Writes the financial section of a credit memo and ties every figure back to the spread
 - 📖 [**Credit Policy Navigator**](67-credit-policy-needle/): Ask in your own words what one applicant can get. It finds the exception buried in another section
 - ✉️ [**Decline Letter Writer**](70-fairlens/): Writes the letter that tells an applicant why they were declined, unless the reason is their postcode
+- 🧮 [**Financial Statement Reader**](77-spread-extraction-eval/): Pulls an income statement out of plain text, whatever the borrower calls each line
 
 ### Commercial real estate (2)
 
@@ -70,13 +71,23 @@ A real run on a small local model. The underlined sentences are the model's own 
 - 🏢 [**Business Owner Finder**](68-kyb-packet-check/): Reads a new business customer's packet and names the people who own 25% or more
 - 🛎️ [**Small Business Help Desk**](69-smb-faq-abstain/): Drafts replies to small business owners and sends only the ones a source can prove
 
-### Payments and treasury (3)
+### Payments and treasury (5)
 
 - 🧭 [**Returned Payment Investigator**](27-agentkit-reference-agent-and-playbook/): Finds out why a payment bounced and proposes the fix, with a person holding the send button
 - 💬 [**Pay by Chat**](30-payment-mandate-check/): Pays a bill from a chat message, but only inside the limits the customer signed
 - 🔧 [**Payment Repair Agent**](36-payment-repair/): Works a rejected cross-border payment field by field and refuses to guess an account or a name
+- ⚖️ [**Reconciliation Agent**](57-recon-agent/): Matches a bank line to the right book entries, even when a fee or a batch hides the match
+- 🏷️ [**Payment Address Structurer**](73-iso20022-map-check/): Turns old free-form payment addresses into the structured fields ISO 20022 asks for
 
-### Agents and tools (7)
+### Fraud and disputes (5)
+
+- 🕵️ [**Suspicious Activity Writer**](41-narrative-trace/): Drafts the narrative of a suspicious activity report with every sentence tied to a transaction
+- ⏱️ [**Dispute Intake**](49-dispute-clock/): Reads a customer's complaint, opens the dispute and starts every deadline
+- 📵 [**Scam Call Interrupter**](72-scam-friction-sim/): Steps in when a customer is being talked into a payment, with a message that breaks the spell
+- 📦 [**Chargeback Packet Builder**](75-chargeback-packet/): Reads a merchant's order files and builds the evidence packet, or says what is missing
+- 🪪 [**Name Screening Analyst**](76-name-match-eval/): Works a watchlist hit: is this customer the listed person, or someone with a similar name?
+
+### Agents and tools (12)
 
 - 🚨 [**Runaway Agent Reporter**](05-agentwatch-agent-observability/): Finds what an agent did wrong from its call log and writes the handover to its owner
 - 🪧 [**Tool Description Writer**](15-schemawatch-tool-schema-drift/): Writes the description an agent reads before it calls your tool, and tests it with a real call
@@ -85,27 +96,47 @@ A real run on a small local model. The underlined sentences are the model's own 
 - 🧯 [**Fallback Drill Writer**](25-killswitch-ai-fallback-drills/): Writes a surprise drill for the day your AI goes down, built from what went wrong last time
 - 🔭 [**Automation Scout**](26-stepscout-task-mining-agent-candidates/): Reads how someone does their job and shows which steps an agent should take, and which it must not
 - 🧬 [**Tool Call Migrator**](28-tool-schema-drift/): A tool changed under your agent: rewrites the old calls, or says which ones have no honest translation
+- 👥 [**Shadow Mode Analyst**](33-shadow-score/): Answers "is this agent ready to go live?" from its record of working next to people
+- 🔬 [**Agent Run Judge**](42-trajectory-eval/): Judges how an agent did the work, not only whether the final answer looks right
+- 🔌 [**Agent Circuit Breaker**](43-agent-breaker/): Stops an agent that keeps failing, sends its work to people, and explains the outage
+- 📟 [**Runbook Writer**](54-runbook-dryrun/): Turns "here is how I fix it" into a runbook that is safe to follow at 3 a.m.
+- ✂️ [**Agent Permission Trimmer**](59-scopekeeper/): Takes back permissions an agent has not used, without breaking the job it does once a year
 
-### Guardrails and security (4)
+### Guardrails and security (9)
 
 - 🛡️ [**Prompt Injection Guard**](06-promptshield-prompt-injection-defense/): Checks a message or document for hidden orders before your assistant reads it
 - 🔐 [**Permission-Aware Search**](20-corpusgate-rag-entitlements/): Answers from company documents, using only the ones this person is allowed to open
 - 🔦 [**Shadow AI Triage**](22-shadowscan-unsanctioned-ai-discovery/): Turns a line in the network log into a friendly note that points staff to the approved AI tool
+- 🐤 [**Leak Hunter**](37-entitlement-canary/): Tries to get a search system to show one person another team's documents, before a real person does
 - 🥊 [**Guardrail Stress Test**](38-injection-pack/): Finds the wording your prompt filter misses, before you ship the filter
+- 📋 [**Prompt Change Reviewer**](52-prompt-diff-risk/): Reads an edit to a system prompt like a code reviewer and repairs the rule it weakened
+- 🧪 [**Control Test Writer**](56-aigf-checks/): Turns a line in the risk register into ten live tests, and shows what your control really stops
+- 🧹 [**Tool Permission Linter**](61-mcp-scope-lint/): Reads a tool server's manifest and finds permissions no tool needs
+- 🗞️ [**Attack Report Writer**](62-atlas-case-study/): Turns an agent's trace into an incident report you can share outside the company
 
-### Evals and releases (4)
+### Evals and releases (9)
 
 - 📉 [**Drift Diagnosis**](02-driftsentinel-model-drift-monitoring/): The overall numbers look fine, but one group of customers is being scored differently: finds it and why
 - 🧑‍⚖️ [**Answer Grader**](04-evalforge-llm-eval-platform/): Grades a chatbot's answer against a written rubric, and says when its own grade should not be trusted
 - 🔁 [**Model Swap Brief**](13-swapbrief-model-migration/): Should you move to the vendor's new model? Reads 600 simulated test answers and writes the decision on one page
 - 🪡 [**Fine Print Tester**](14-policyneedle-long-context-fidelity/): Asks your model a policy question whose answer is changed by a footnote or a later amendment
+- 🧷 [**Evidence-Backed Summary**](39-claims-check/): Writes the highlights of a test run, then refuses to publish any number the run did not print
+- 🚦 [**Eval Failure Explainer**](40-eval-gate/): Your release was blocked by its test set: says what broke, in one pattern instead of thirty rows
+- ↩️ [**Rollback Plan Writer**](47-swapbrief/): Writes the alerts that send traffic back to the old model, before the new one goes live
+- 🤝 [**Data Contract Writer**](53-feature-contract/): Turns notes about a data feed into checks, and catches the day someone sends percent instead of a ratio
+- 🌱 [**Test Data Planner**](58-plant/): Builds test data your filter has not seen: bad rows that hide well, and good rows that look guilty
 
-### AI cost and cloud (2)
+### AI cost and cloud (7)
 
 - 🔀 [**Model Router**](07-inferencelens-inference-finops/): Sends each request to the cheapest model that can handle it, except where the topic is too serious to save on
 - 💸 [**AI Benefit Claim Checker**](12-valueledger-ai-benefit-tracking/): "Our AI tool saves $2 million a year." Recomputes the claim and asks what the money was
+- 🪟 [**Terraform Plan Reviewer**](46-plan-guard/): Reads a Terraform plan before you apply it and explains what a stranger could reach afterwards
+- 🗜️ [**Prompt Shrinker**](64-cost-gate/): Cuts the words you pay for on every call, and shows where each rule went
+- 🪂 [**Failover Drill Reader**](65-failover-scorecard/): "The failover test went well." Reads the write-up and says whether it proves anything
+- 🌇 [**Model Retirement Planner**](66-deprecation-impact/): Your vendor is switching a model off: finds every system that breaks and writes the first ticket
+- 🧾 [**Cloud Bill Detective**](71-tag-chargeback/): Finds the likely owner of a cloud charge nobody claims, and drafts the question that confirms it
 
-### Governance and audit (8)
+### Governance and audit (17)
 
 - 🏛️ [**Decision Explainer**](09-lineagelog-ai-decision-audit/): An examiner asks why the AI made one decision: rebuilds what it knew and says what was never recorded
 - 🗂️ [**Use-Case Intake Interviewer**](11-tiergate-ai-usecase-intake/): Describe your AI idea in a sentence or two and get its risk tier and the paperwork it will need
@@ -114,7 +145,16 @@ A real run on a small local model. The underlined sentences are the model's own 
 - 🚥 [**Steering Note Checker**](24-portfolioboard-ai-program-portfolio/): Compares what a program's status note says with what its evidence shows, before the steering meeting
 - 📑 [**AI Contract Gap Finder**](29-tprm-gap-map/): Checks an AI vendor's contract for the five clauses that standard contracts leave out
 - 📨 [**Email to Intake Ticket**](31-intake-tier-action/): Turns "quick question about an AI idea" into a complete intake ticket with the right risk label
+- 🗳️ [**Change Record Filler**](32-evidence-gate/): Fills in the evidence record for an AI change from your notes, and blocks the merge if proof is missing
+- ⛓️ [**Audit Trail Q&A**](34-audit-chain/): Answers an auditor's question from an agent's log, but only if nobody has altered the log
+- 🙋 [**Risk Tier Appeal**](35-tiergate/): "This should not be tier 3." Separates new facts from complaints and rescores only the facts
+- 📇 [**Inventory Record Builder**](44-inventory-check/): Builds the official record of an AI system from emails and notes, and leaves a gap where nobody knew
 - 🌩️ [**Outage What-If**](45-concentration-register/): What goes dark if this cloud provider fails? Proposes one standby and shows how many services it would keep running
+- 📜 [**Obligation Reader**](48-controlmap/): Paste a paragraph of a rule and see which duties you can already prove, and which you cannot
+- 🧑‍💻 [**Review Desk Planner**](50-review-capacity/): How many people does it take to check the AI's work? Describe the desk and get a number you can defend
+- 🥷 [**Model Challenger**](55-challenge-pack/): Reads a model's write-up like a sceptical validator and asks the questions its owner hopes nobody asks
+- 🧱 [**Operating Review Writer**](60-ai-ops-operating-model/): "We are in production." Checks the evidence stage by stage and writes the honest status
+- 🧵 [**Report Number Explainer**](74-report-trace/): Someone points at a number in a regulatory report and asks where it came from: answers from the source rows
 
 <!-- apps:end -->
 

@@ -2,11 +2,12 @@
 import csv
 import io
 import json
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, as_file, load, printed, project, rows
+from engine import about, app, as_file, load, printed, project, rows
 
 charge = project(__file__, "tag_chargeback")
 DATA = Path(__file__).parent / "data"
@@ -42,12 +43,21 @@ def run(x, engine, body):
     clues = ["%s, %s, $%s" % (m["service"], m["usage_type"], m["cost_usd"]), "tags: " + m["tags_json"], "account: %s, default cost center %s" % (acct.get("account_name", "unknown"), acct.get("default_cost_center") or "none"), "people say: " + x.hint]
     body.fact("Clues", clues)
     before = unowned(lines)
-    a = engine.ask("Clues:\n%s\n\nOpen cost centers:\n%s" % ("\n".join(clues), "\n".join("%s %s" % kv for kv in OPEN.items())),
-                   {"clue_that_decides": str, "owner": tuple(OPEN) + ("NOBODY_YET",), "question_to_confirm": str})
+    asks = lambda a: (body.check("The question can be sent as it is", "?" in a["question_to_confirm"] and len(a["question_to_confirm"].split()) >= 6, a["question_to_confirm"]),
+                      body.check("The question is about this charge", about(a["question_to_confirm"], "\n".join(clues), OPEN.get(a["owner"], ""))))
+    a = engine.until("Clues:\n%s\n\nOpen cost centers:\n%s\n\nPick the owner. Then write the question you would send that team, naming the app and the amount." % ("\n".join(clues), "\n".join("%s %s" % kv for kv in OPEN.items())),
+                   {"owner": tuple(OPEN) + ("NOBODY_YET",), "question_to_confirm": str}, asks)
+    if body.failed:
+        return body.hold("A person traces this one", clues)
     if a["owner"] == "NOBODY_YET":
         return body.hold("Owner still unknown", a["question_to_confirm"])
+    names = [a["owner"].lower()] + re.findall(r"team-\w+", OPEN[a["owner"]].lower())
+    proof = [c for c in clues[1:] if any(n in c.lower() for n in names)]
+    body.check("A clue names that owner", proof, proof or "none does")
+    if not proof:
+        return body.hold("No clue names %s. A person traces this one" % OPEN[a["owner"]], clues)
     for l in mine:
         tags = {k: v for k, v in json.loads(l["tags_json"]).items() if k.lower().replace("-", "").replace("_", "") not in ("costcenter", "costcentre")}
         l["tags_json"] = json.dumps(dict(tags, **{"cost-center": a["owner"]}))
     body.fact("The bill before, and with this owner", [before, unowned(lines)])
-    body.hold("Probably %s. Confirm before you move the charge" % OPEN[a["owner"]], ["Because: " + a["clue_that_decides"], "Ask: " + a["question_to_confirm"]])
+    body.hold("Probably %s. Confirm before you move the charge" % OPEN[a["owner"]], ["Because: " + proof[0], "Ask: " + a["question_to_confirm"]])

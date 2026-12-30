@@ -4,17 +4,20 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, number, project
+from engine import about, app, number, project
 
 sim = project(__file__, "scam_friction_sim")
 POLICY = sim.policy_score(hold_score=6, warn_score=3)
-KINDS = ("bank impersonation", "tech support", "romance", "investment", "invoice change", "family emergency", "no scam pattern")
+STORY = {"someone_contacted_them_and_told_them_to_pay": "someone contacted them and told them to pay", "they_are_told_to_hurry_or_keep_it_secret": "they are being hurried or told to keep it secret",
+         "they_say_it_goes_to_a_safe_account": "the money is being moved to keep it safe, which a bank never asks for", "a_quick_or_certain_profit_is_promised": "a quick or certain profit is promised",
+         "the_payee_wants_gift_cards_or_crypto": "the payee wants gift cards or crypto", "bank_details_changed_recently": "the bank details changed recently"}
+PHRASES = r"safe account|gift card|crypto|bitcoin|keep (it|this) secret|don.t tell|police|tax office|remote|bank (told|called|said)|never met|guarantee|urgent"
 RANK = ["PASS", "WARN", "HOLD"]
 
 
 @app(__file__, emoji="📵", name="Scam Call Interrupter", group="Fraud and disputes",
-     line="Steps in when a customer is being talked into a payment, with a question that breaks the spell",
-     engine_does="Spots the scam story in what the customer typed and writes the one question to ask",
+     line="Steps in when a customer is being talked into a payment, with a message that breaks the spell",
+     engine_does="Answers six plain questions about the customer's story and writes the message that makes them stop and check",
      body_does="Scores the payment itself. The engine can add friction but can never take it away",
      system="You protect bank customers from scams. You are kind and short, and you never blame the customer.",
      inputs={"reason": "What the customer says the payment is for", "amount": "Amount in dollars", "usual_amount": "Their usual payment in dollars",
@@ -28,15 +31,18 @@ def run(x, engine, body):
          "call_active": int(x.on_a_call.lower().startswith("y")), "device_new": 0}
     base = sim.tier(p, POLICY)
     body.fact("Risk score from the payment alone", "%d points, so %s" % (sim.risk_score(p), base))
-    a = engine.ask("The customer is about to pay $%s to a payee added %s days ago. They wrote: \"%s\"\n\nWhich scam pattern fits, if any? Then write one short question "
-                   "or sentence that helps them stop and check, naming the thing in their story that worries you. If no pattern fits, write a normal confirmation."
-                   % (x.amount, x.payee_age_days, x.reason), {"pattern": KINDS, "why": str, "message": str})
-    final = max(base, "PASS" if a["pattern"] == "no scam pattern" else "HOLD", key=RANK.index)
-    signs = re.search(r"safe account|gift card|crypto|bitcoin|keep (it|this) secret|don.t tell|police|tax office|remote|bank (told|called|said)|never met|guarantee|urgent", x.reason, re.I)
-    body.check("The engine did not wave through a known scam phrase", not signs or a["pattern"] != "no scam pattern", signs.group(0) if signs else "none in the story")
+    signs = re.search(PHRASES, x.reason, re.I)
+    told = "A customer is about to pay $%s to a payee added %s days ago. They wrote: \"%s\"" % (x.amount, x.payee_age_days, x.reason)
+    a = engine.ask(told + "\n\nAnswer each question from what they wrote. Answer false when it does not say.", {q: bool for q in STORY})
+    worries = [text for q, text in STORY.items() if a[q]]
+    body.fact("What the engine sees in the story", worries or "no sign of a scam")
+    body.check("The engine did not wave through a known scam phrase", worries or not signs, signs.group(0) if signs else "none in the story")
     if body.failed:
         return body.hold("Payment paused", "The story contains a phrase scammers use. A person calls the customer.")
-    body.fact("Final decision", "payment says %s, story says %s, so %s" % (base, a["pattern"], final))
+    final = max(base, "HOLD" if worries else "PASS", key=RANK.index)
+    body.fact("Final decision", "payment says %s, story says %s, so %s" % (base, "HOLD" if worries else "PASS", final))
     if final == "PASS":
         return body.release("Payment goes ahead", "Your payment of $%s is on its way." % x.amount)
-    body.hold("Payment paused" if final == "HOLD" else "Warning shown before they can pay", a["message"] + "\n\nWhy: " + a["why"])
+    m = engine.until(told + "\n\nWhat worries the bank: %s.\n\nWrite one or two short sentences to the customer that make them stop and check. Name the thing in their own story." % ("; ".join(worries) or "the size and timing of the payment"), {"message": str},
+                     lambda m: body.check("The message is about their story", about(m["message"], x.reason), m["message"]))
+    body.hold("Payment paused" if final == "HOLD" else "Warning shown before they can pay", ("A person calls the customer." if body.failed else m["message"]) + "\n\nWhy: " + ("; ".join(worries) or "the payment itself scores %s" % base))

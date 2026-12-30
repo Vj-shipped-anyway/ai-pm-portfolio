@@ -29,6 +29,13 @@
     },
     {
      "by": "body",
+     "kind": "check",
+     "label": "The engine placed every step",
+     "ok": true,
+     "text": "lookup: 1\nscreening: 3\nreturn_advice: 2\napproval_request: 5\nresubmission: 4"
+    },
+    {
+     "by": "body",
      "kind": "fact",
      "label": "Order of the steps the engine found",
      "text": "- resubmission at step 4 came before approval_request at step 5"
@@ -97,6 +104,13 @@
      },
      "seconds": 17.5,
      "key": "5de037178c0d69fd"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The engine placed every step",
+     "ok": true,
+     "text": "lookup: 1\nscreening: 2\nreturn_advice: 3\napproval_request: 4\nresubmission: 5"
     },
     {
      "by": "body",

@@ -45,7 +45,9 @@ def run(x, engine, body):
                      "batch_id columns.\nref_exact: one book line, same reference and amount\nref_fee: one book line, same reference, bank amount smaller by a fee\n"
                      "batch_sum: several book lines whose batch_id is the bank reference and which add up to the bank amount" % (x.bank, x.book),
                      {"why": str, "rule": ("ref_exact", "ref_fee", "batch_sum"), "book_ids": [str]}, test)
-    if not body.failed and recon.GATE_POLICY[m["rule"]] != "auto":
+    if body.failed:
+        return body.hold("Left open for an analyst", body.failed)
+    if recon.GATE_POLICY[m["rule"]] != "auto":
         return body.hold("Match found, waiting for a reviewer", "%s = %s\n%s, so a person confirms it."
                          % (bank["id"], " + ".join(m["book_ids"]), recon.GATE_WHY[m["rule"]].capitalize()))
-    body.finish("Ready to post", "%s = %s\n%s" % (bank["id"], " + ".join(m["book_ids"]), "\n".join(recon.evidence_lines(m["rule"], bank, [book[i] for i in m["book_ids"] if i in book]))), held="Left open for an analyst")
+    body.finish("Ready to post", "%s = %s\n%s" % (bank["id"], " + ".join(m["book_ids"]), "\n".join(recon.evidence_lines(m["rule"], bank, [book[i] for i in m["book_ids"] if i in book]))))

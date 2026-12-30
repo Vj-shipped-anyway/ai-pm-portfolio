@@ -16,14 +16,23 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "The customer is about to pay $4800 to a payee added 0 days ago. They wrote: \"The bank's fraud team called me. They said my account is under attack and I must move my savings to a safe account right now.\"\n\nWhich scam pattern fits, if any? Then write one short question or sentence that helps them stop and check, naming the thing in their story that worries you. If no pattern fits, write a normal confirmation.",
+     "prompt": "A customer is about to pay $4800 to a payee added 0 days ago. They wrote: \"The bank's fraud team called me. They said my account is under attack and I must move my savings to a safe account right now.\"\n\nAnswer each question from what they wrote. Answer false when it does not say.",
      "reply": {
-      "pattern": "bank impersonation",
-      "why": "The bank's fraud team called you? This is unusual and could be a scam.",
-      "message": "Be cautious of unexpected calls from the bank asking for immediate action. Verify by calling your bank directly using a known number."
+      "someone_contacted_them_and_told_them_to_pay": true,
+      "they_are_told_to_hurry_or_keep_it_secret": false,
+      "they_say_it_goes_to_a_safe_account": true,
+      "a_quick_or_certain_profit_is_promised": false,
+      "the_payee_wants_gift_cards_or_crypto": false,
+      "bank_details_changed_recently": false
      },
-     "seconds": 22.1,
-     "key": "0a7e66bd572a640e"
+     "seconds": 30.2,
+     "key": "6ad01fd4d9ad5a60"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the engine sees in the story",
+     "text": "- someone contacted them and told them to pay\n- the money is being moved to keep it safe, which a bank never asks for"
     },
     {
      "by": "body",
@@ -36,18 +45,33 @@
      "by": "body",
      "kind": "fact",
      "label": "Final decision",
-     "text": "payment says HOLD, story says bank impersonation, so HOLD"
+     "text": "payment says HOLD, story says HOLD, so HOLD"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "A customer is about to pay $4800 to a payee added 0 days ago. They wrote: \"The bank's fraud team called me. They said my account is under attack and I must move my savings to a safe account right now.\"\n\nWhat worries the bank: someone contacted them and told them to pay; the money is being moved to keep it safe, which a bank never asks for.\n\nWrite one or two short sentences to the customer that make them stop and check. Name the thing in their own story.",
+     "reply": {
+      "message": "The bank would never ask you to move your money to a safe account over the phone or through a text. Check the details before making any payments."
+     },
+     "seconds": 10.2,
+     "key": "208b7deb5d2a35cd"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The message is about their story",
+     "ok": true,
+     "text": "The bank would never ask you to move your money to a safe account over the phone or through a text. Check the details before making any payments."
     },
     {
      "by": "body",
      "kind": "hold",
      "label": "Payment paused",
-     "text": "Be cautious of unexpected calls from the bank asking for immediate action. Verify by calling your bank directly using a known number.\n\nWhy: The bank's fraud team called you? This is unusual and could be a scam.",
+     "text": "The bank would never ask you to move your money to a safe account over the phone or through a text. Check the details before making any payments.\n\nWhy: someone contacted them and told them to pay; the money is being moved to keep it safe, which a bank never asks for",
      "own": [
-      "The bank's fraud team called you?",
-      "This is unusual and could be a scam.",
-      "Be cautious of unexpected calls from the bank asking for immediate action.",
-      "Verify by calling your bank directly using a known number."
+      "The bank would never ask you to move your money to a safe account over the phone or through a text.",
+      "Check the details before making any payments."
      ]
     }
    ]
@@ -64,14 +88,23 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "The customer is about to pay $310 to a payee added 40 days ago. They wrote: \"Paying Dave the plumber for the new boiler, he was here on Tuesday.\"\n\nWhich scam pattern fits, if any? Then write one short question or sentence that helps them stop and check, naming the thing in their story that worries you. If no pattern fits, write a normal confirmation.",
+     "prompt": "A customer is about to pay $310 to a payee added 40 days ago. They wrote: \"Paying Dave the plumber for the new boiler, he was here on Tuesday.\"\n\nAnswer each question from what they wrote. Answer false when it does not say.",
      "reply": {
-      "pattern": "family emergency",
-      "why": "The payee was added just 40 days ago, which is a short time to establish a new relationship, especially for a service like plumbing.",
-      "message": "It's unusual that Dave was here on Tuesday. Could you verify when you last communicated with him about the payment?"
+      "someone_contacted_them_and_told_them_to_pay": false,
+      "they_are_told_to_hurry_or_keep_it_secret": false,
+      "they_say_it_goes_to_a_safe_account": false,
+      "a_quick_or_certain_profit_is_promised": false,
+      "the_payee_wants_gift_cards_or_crypto": false,
+      "bank_details_changed_recently": false
      },
-     "seconds": 22.9,
-     "key": "982c4bd8eb2653ec"
+     "seconds": 29.0,
+     "key": "bbb3078cf608a854"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What the engine sees in the story",
+     "text": "no sign of a scam"
     },
     {
      "by": "body",
@@ -84,18 +117,13 @@
      "by": "body",
      "kind": "fact",
      "label": "Final decision",
-     "text": "payment says PASS, story says family emergency, so HOLD"
+     "text": "payment says PASS, story says PASS, so PASS"
     },
     {
      "by": "body",
-     "kind": "hold",
-     "label": "Payment paused",
-     "text": "It's unusual that Dave was here on Tuesday. Could you verify when you last communicated with him about the payment?\n\nWhy: The payee was added just 40 days ago, which is a short time to establish a new relationship, especially for a service like plumbing.",
-     "own": [
-      "The payee was added just 40 days ago, which is a short time to establish a new relationship, especially for a service like plumbing.",
-      "It's unusual that Dave was here on Tuesday.",
-      "Could you verify when you last communicated with him about the payment?"
-     ]
+     "kind": "release",
+     "label": "Payment goes ahead",
+     "text": "Your payment of $310 is on its way."
     }
    ]
   }

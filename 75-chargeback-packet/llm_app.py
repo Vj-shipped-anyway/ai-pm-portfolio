@@ -1,5 +1,6 @@
 """Chargeback Packet Builder. The engine reads the merchant's files; the body decides if the packet can win and is on time."""
 import datetime
+import re
 import sys
 from pathlib import Path
 
@@ -27,15 +28,22 @@ def run(x, engine, body):
     spec = RULES["reason_codes"]["RC-02"]
     body.fact("Dispute: " + spec["name"], ["%s%s" % (s["label"], ": required" if s["required"] else ": helps") for s in spec["slots"]])
     d = engine.ask("Order %s, $%s, bought %s. The cardholder says it never arrived.\n\n%s\n\nFor each file give its type, the order number written in it, its date and any dollar amount "
-                   "(0 if none). Then write a three sentence rebuttal letter that uses only these files."
-                   % (x.order_id, x.amount, x.bought, x.files), {"files": [{"type": tuple(TYPES), "order_number": str, "date": str, "amount": float}], "letter": str})
+                   "(0 if none)."
+                   % (x.order_id, x.amount, x.bought, x.files), {"files": [{"type": tuple(TYPES), "order_number": str, "date": str, "amount": float}]})
     docs = []
     for i, f in enumerate(d["files"], 1):
+        day = re.search(r"\d{4}-\d\d-\d\d", f["date"])   # a carrier line often adds the time of day
+        f["date"] = day.group(0) if day else ""
         doc = {"doc_id": "File %d" % i, "doc_type": f["type"], "ref_id": f["order_number"] or "none", "doc_date": f["date"], "pages": 1}
         docs.append(dict(doc, amount_cents=round(f["amount"] * 100)) if f["amount"] else doc)
         body.check("File %d was read as written" % i, f["date"].strip() and f["date"] in x.files and f["order_number"] in x.files, "%s, %s, %s" % (f["type"], f["order_number"], f["date"]))
     if body.failed:
         return body.hold("A person reads the files")
+    sent = engine.until("Files:\n%s\n\nThe cardholder's bank asks for proof about order %s, $%s, because the cardholder says it never arrived. Write a three sentence letter to that bank for the merchant. Say when the order was placed, "
+                        "what the carrier recorded and which files are attached. Refer to the buyer as the cardholder." % (x.files, x.order_id, x.amount), {"letter": str},
+                        lambda a: (body.check("The letter is written to the bank, not the buyer", not re.search(r"\b(your order|you ordered|your purchase|if you have|your boots)\b", a["letter"], re.I), a["letter"]),
+                                   body.check("It claims no shipping date the files lack", re.search(r"shipped|dispatched", x.files, re.I) or not re.search(r"shipped on|dispatched on", a["letter"], re.I))))
+    d["letter"] = " ".join(t.strip() for t in sent["letter"].splitlines() if t.strip() and not re.match(r"\s*(dear|sincerely|regards|yours|\[|merchant)", t, re.I))   # greeting and signature are the merchant's
     case = {"case_id": "NEW", "order_id": x.order_id, "amount_cents": round(float(x.amount) * 100), "reason_code": "RC-02", "received_date": x.received,
             "txn_date": x.bought, "submitted_date": "", "docs": docs}
     result = packet.check_case(case, RULES, datetime.date.fromisoformat(x.today))
