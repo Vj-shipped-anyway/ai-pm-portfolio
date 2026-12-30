@@ -16,11 +16,15 @@ MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
 
 
 
-def letters(name):
-    """A name as bare letters without titles, in the order given and with the words sorted."""
+def words_of(name):
+    """The words of a name as bare letters, without titles."""
     plain = unicodedata.normalize("NFKD", re.sub(r"['-]", "", name)).encode("ascii", "ignore").decode().lower()
-    words = [w for w in re.findall(r"[a-z]+", plain) if w not in ("mr", "mrs", "ms", "dr", "jr", "sr", "ii", "iii")]
-    return "".join(words), "".join(sorted(words))
+    return [w for w in re.findall(r"[a-z]+", plain) if w not in ("mr", "mrs", "ms", "dr", "jr", "sr", "ii", "iii")]
+
+
+def letters(name):
+    """A name as one run of letters, in the order given and with the words sorted."""
+    return "".join(words_of(name)), "".join(sorted(words_of(name)))
 
 
 def dates(text):
@@ -51,8 +55,12 @@ def run(x, engine, body):
         return body.hold("Sent to a sanctions officer: the name is not in Latin letters", "The matcher cannot compare it.")
     if dates(x.customer_details) & dates(x.listed_details):
         return body.hold("Sent to a sanctions officer: the same date is in both records", "Name similarity %.2f." % score)
-    if score < ALERT:
-        return body.release("No hit", "Below the alert line of %.2f, so no review is needed." % ALERT)
+    aliases = [re.split(r"[,(]|also known", listed)[0]] + re.findall(r"(?:also known as|aka|a\.k\.a\.|alias)\s+([A-Z][\w'-]+(?: [A-Z][\w'-]+)*)", x.listed_details)
+    inside = [n for n in aliases if all(any(difflib.SequenceMatcher(None, w, c).ratio() >= 0.75 for c in words_of(x.customer)) for w in words_of(n))]
+    if score < ALERT and inside:
+        body.fact("The whole listed name is inside the customer's name", inside)
+    if score < ALERT and not inside:
+        return body.release("No hit", "The names are below the alert line of %.2f." % ALERT)
 
     records = {"customer": x.customer_details, "listed": x.listed_details}
 

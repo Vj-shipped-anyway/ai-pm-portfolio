@@ -91,9 +91,10 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Clean",
-     "text": "Every permission is used by a tool."
+     "text": "Every permission is used by a tool.",
+     "rules_only": true
     }
    ]
   }

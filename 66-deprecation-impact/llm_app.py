@@ -26,6 +26,9 @@ def run(x, engine, body):
     report = printed(plan.main, args)
     body.fact("What breaks, and when", report)
     hits = [dict(m.groupdict(), slack=int(m["slack"])) for m in re.finditer(r"^  (?P<state>LATE|TIGHT|ROOM)\s+(?P<feature>\S+) (?P<role>\S+) on (?P<model>\S+) retires (?P<date>\S+) slack (?P<slack>-?\d+) days \(needs (?P<needs>\d+)\)(?P<note>.*)$", report, re.M)]
+    strange = sorted({u["model_ref"] for u in rows(x.usages)} - {n for f in FILES.values() for r in rows(f) for n in r.values()})
+    if strange or not rows(x.usages):
+        return body.hold("Some models are not on the vendor's list", strange or "No usage rows were given.")
     if not hits:
         return body.release("Nothing to move", "None of your systems call a model that is being switched off.")
     h = min(hits, key=lambda h: h["slack"])   # the least time left goes first

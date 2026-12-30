@@ -1,4 +1,6 @@
 """Prompt Change Reviewer. The body spots a weakened rule; the engine shows what it lets through and writes the repair."""
+import difflib
+import re
 import sys
 from pathlib import Path
 
@@ -12,6 +14,7 @@ OLD, NEW = load(__file__, "example_old.txt"), load(__file__, "example_new.txt")
 
 def review(old, new):
     return printed(risk.main, ["check", as_file(old, "old.txt"), as_file(new, "new.txt"), "--tools", TOOLS, "--fail-on", "never"])
+SWAPS = r"\b(always|never|not|no|only|must|may|can|cannot|before|after|until|unless|within|without|any|every|all|if|except|old|draft|ignore|optional|longer)\b"   # small words that turn a rule around
 
 
 @app(__file__, emoji="📋", name="Prompt Change Reviewer", group="Guardrails and security",
@@ -27,7 +30,11 @@ def run(x, engine, body):
     body.fact("Rule by rule", found.split("\n", 1)[-1])
     if "decision: BLOCK" not in found:
         if "decision: ALLOW" in found:
-            return body.release("Only wording changed", "No rule, topic, number or tool moved.")
+            changed = [ln for ln in difflib.unified_diff(x.old.splitlines(), x.new.splitlines(), lineterm="", n=0) if re.match(r"[-+](?![-+]{2})", ln)]
+            swapped = [ln for ln in changed if re.search(SWAPS, ln, re.I)]
+            if swapped:
+                return body.hold("A small word changed that can turn a rule around", swapped)
+            return body.release("No rule, topic, number or tool moved", changed or "The two prompts are the same.")
         a = engine.ask("Changes found:\n%s\n\nFor each change, write one customer message that tests it, and what the assistant must do to answer it well, starting with a verb. Do not write the answer or invent facts such as opening times." % found, {"tests": [{"customer_message": str, "a_good_answer_must": str}]})
         return body.hold("No rule was weakened, but something new was added. Run these tests first", ["%s A good answer must: %s" % (t["customer_message"], t["a_good_answer_must"]) for t in a["tests"]])
 

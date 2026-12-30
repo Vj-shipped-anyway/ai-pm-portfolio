@@ -42,7 +42,7 @@ def run(x, engine, body):
     final = max(base, "HOLD" if worries else "PASS", key=RANK.index)
     body.fact("Final decision", "payment says %s, story says %s, so %s" % (base, "HOLD" if worries else "PASS", final))
     if final == "PASS":
-        return body.release("Payment goes ahead", "Your payment of $%s is on its way." % x.amount)
+        return body.release("No warning sign, so the payment can go", "$%s. Neither the payment nor the story looks like a scam the app knows." % x.amount)
     m = engine.until(told + "\n\nWhat worries the bank: %s.\n\nWrite one or two short sentences to the customer that make them stop and check. Name the thing in their own story." % ("; ".join(worries) or "the size and timing of the payment"), {"message": str},
                      lambda m: body.check("The message is about their story", about(m["message"], x.reason), m["message"]))
     body.hold("Payment paused" if final == "HOLD" else "Warning shown before they can pay", ("A person calls the customer." if body.failed else m["message"]) + "\n\nWhy: " + ("; ".join(worries) or "the payment itself scores %s" % base))

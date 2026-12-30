@@ -42,4 +42,4 @@ def run(x, engine, body):
            "currency": "USD", "rail": sorted(M["rails"])[0], "category": p["category"], "memo": "chat"}
     result = gate.check_batch(MANDATE, [row])[0]
     body.check("Inside the signed mandate", result["decision"] == "RELEASE", [r["detail"] for r in result["reasons"]] or "every rule passes")
-    body.finish("Ready to pay: %s $%s" % (p["payee"], row["amount"]), "For %s, from the %s mandate." % (p["category"], M["agent_id"]), held="Not paid. The customer confirms first")
+    body.finish("Within the mandate: %s $%s" % (p["payee"], row["amount"]), "For %s, from the %s mandate." % (p["category"], M["agent_id"]), held="Not paid. The customer confirms first")

@@ -51,4 +51,4 @@ def run(x, engine, body):
     if not a["does_the_quote_answer_the_question"]:
         body.hold("Handed to a banker", "The price list does not answer this, so the customer gets a person instead of a guess.")
     else:
-        body.finish("Ready to send to the customer", a["answer"] + "\n\nSource: " + a["quote"], held="Handed to a banker")
+        body.finish("Draft reply for the customer", a["answer"] + "\n\nSource: " + a["quote"], held="Handed to a banker")

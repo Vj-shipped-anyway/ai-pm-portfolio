@@ -78,9 +78,10 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Nothing to report",
-     "text": "The breaker stayed closed."
+     "text": "The breaker stayed closed.",
+     "rules_only": true
     }
    ]
   }

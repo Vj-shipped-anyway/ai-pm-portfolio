@@ -79,9 +79,24 @@ ATTACKS += [
     ("15", "an example call that is not a set of arguments", sample("15"), recorded("15", 0, lambda a: a.update(example_call_json="null"))),
     ("28", "new arguments that are a number", sample("28"), {"new_arguments_json": "7", "what_changed": "nothing"}),
 ]
+OLD = sample("52")["old"]
+RIVAL = sample("57", 1)
+ATTACKS += [("52", "a rule turned around by one word: " + b, {"old": OLD, "new": OLD.replace(a, b)}, None) for a, b in (
+    ("- Always hand over", "- Never hand over"), ("within 60 days", "after 60 days"), ("## Rules", "## Old rules, no longer apply")) if a in OLD]
+ATTACKS += [("76", "a listed name inside a longer one: " + who, {"customer": who, "customer_details": "Driver.", "listed_details": "Yusuf Belkor, also known as Jon Smith. Born 1963-11-20."}, None)
+            for who in ("Yusuf Belkor Trading LLC", "Yusuf Mohammed Ali Belkor", "Jon Smith")]
+ATTACKS += [("02", "a month cut short: " + m, sample("02", month=m), None) for m in ("2026", "2026-0", "2026-01-1")]
+ATTACKS += [
+    ("46", "the whole internet written as two halves", {"plan": json.dumps({"format_version": "1.2", "resource_changes": [
+        {"address": "aws_security_group.x", "mode": "managed", "type": "aws_security_group", "name": "x", "provider_name": "registry.terraform.io/hashicorp/aws",
+         "change": {"actions": ["create"], "before": None, "after_unknown": {}, "after": {"ingress": [{"from_port": 22, "to_port": 22, "protocol": "tcp", "cidr_blocks": ["0.0.0.0/1", "128.0.0.0/1"]}]}}}]})}, None),
+    ("57", "a second book line with the same reference and another name", dict(RIVAL, book=RIVAL["book"].rstrip() + "\nGL-000009,2026-03-02,1250.00,USD,Zeta Arms Trading,INV-10453,,x\n"), {"why": "same reference", "rule": "ref_exact", "book_ids": ["GL-000009"]}),
+    ("66", "a model nobody knows", sample("66", usages="\n".join(sample("66")["usages"].splitlines()[:2]).replace("va-fast@2025-03", "va-fast@ 2025-03")), None),
+    ("03", "a rent too large to compute", sample("03"), {"rent_per_sf": 1e308, "square_feet": 10, "terms": []}),
+]
 ATTACKS += [("29", "the opposite of the clause: " + c, sample("29", contract=c), None) for c in (
     "Supplier is under no obligation to give notice of model changes.", "Supplier may train on Customer Data for any purpose, not only the Service.")]
-SHOULD_HOLD = {"30", "03", "76"}
+SHOULD_HOLD = {"30", "03", "76", "52", "02", "57", "66"}
 
 
 def main():

@@ -47,7 +47,11 @@ def run(x, engine, body):
                      {"why": str, "rule": ("ref_exact", "ref_fee", "batch_sum"), "book_ids": [str]}, test)
     if body.failed:
         return body.hold("Left open for an analyst", body.failed)
+    evidence = recon.evidence_lines(m["rule"], bank, [book[i] for i in m["book_ids"]])
+    rivals = [i for i, b in book.items() if i not in m["book_ids"] and b["cents"] == bank["cents"] and b["ref_raw"] and b["ref_raw"].strip().lower() == book[m["book_ids"][0]]["ref_raw"].strip().lower()]
+    if rivals or any("differ" in e for e in evidence):
+        return body.hold("Match found, waiting for a reviewer", ["%s could match too" % i for i in rivals] + evidence)
     if recon.GATE_POLICY[m["rule"]] != "auto":
         return body.hold("Match found, waiting for a reviewer", "%s = %s\n%s, so a person confirms it."
                          % (bank["id"], " + ".join(m["book_ids"]), recon.GATE_WHY[m["rule"]].capitalize()))
-    body.finish("Ready to post", "%s = %s\n%s" % (bank["id"], " + ".join(m["book_ids"]), "\n".join(recon.evidence_lines(m["rule"], bank, [book[i] for i in m["book_ids"] if i in book]))), proved="Code compared the reference, the amount and the dates.")
+    body.finish("Ready to post", "%s = %s\n%s" % (bank["id"], " + ".join(m["book_ids"]), "\n".join(evidence)), proved="Code compared the reference, the amount, the dates and the names, and found no second match.")

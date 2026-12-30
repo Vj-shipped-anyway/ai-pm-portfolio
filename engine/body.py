@@ -127,11 +127,13 @@ class Body:
         a real sentence can still be the wrong sentence. Only an app that proved the result another way says so with proved=."""
         text = as_text(text)
         own = [part for _, part in self._own(text)]
-        if kind == "release" and (own or (self._asked and not proved)):
+        if kind == "release" and (own or not proved):
             kind = "read"
         self.outcome = {"by": "body", "kind": kind, "label": title, "text": text}
         if kind == "release" and proved:
             self.outcome["proved"] = proved
+        if kind == "read" and not self._asked:
+            self.outcome["rules_only"] = True
         if own:
             self.outcome["own"] = own
         self._emit(self.outcome)
@@ -155,7 +157,7 @@ class Body:
 
     def release(self, title, text="", rules=False, proved=""):
         """Send the result. proved says how code established it without taking the engine's word, for example by running the
-        outage again. Without it, an answer the engine had a part in ends as "read". If the engine slipped in a condition or an order that is nowhere in the input or the facts, a person reads it first.
+        outage again. Without it the result ends as "read". That goes for fixed rules too: "no rule fired" is not proof that all is well. If the engine slipped in a condition or an order that is nowhere in the input or the facts, a person reads it first.
         An app whose job is to write rules passes rules=True."""
         text = as_text(text)
         added = [] if rules else self._conditions(text)
@@ -192,6 +194,8 @@ class Driver:
         self._messages.append({"role": "user", "content": question})
         self._body._asked.append(question)
         value, seconds = self._engine.reply(self._system, self._messages, shape)
+        if any(abs(n) > 1e15 for n in numbers_in(value)):
+            raise ValueError("the engine answered with a number no app can use. Run it again")
         self._messages.append({"role": "assistant", "content": json.dumps(value)})
         self._body._engine_said += list(sentences(value, shape))
         self._body._emit({"by": "engine", "kind": "reply", "prompt": question, "reply": json.loads(self._messages[-1]["content"]), "seconds": seconds,
@@ -256,6 +260,16 @@ def sentences(value, shape):
     elif isinstance(shape, list):
         for v in value:
             yield from sentences(v, shape[0])
+
+
+def numbers_in(value):
+    if isinstance(value, dict):
+        value = list(value.values())
+    if isinstance(value, list):
+        for v in value:
+            yield from numbers_in(v)
+    elif isinstance(value, (int, float)) and not isinstance(value, bool):
+        yield value
 
 
 def fingerprint(system, messages):

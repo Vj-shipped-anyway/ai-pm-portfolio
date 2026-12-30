@@ -64,6 +64,10 @@ def run(x, engine, body):
     body.fact("Rules that fired", report)
     if not found:
         unread = sorted({r["address"] for r in plan["resource_changes"] if r["type"] not in KNOWN})
+        text = json.dumps([r["change"]["after"] for r in plan["resource_changes"]])
+        wide = re.findall(r"\b[\d.]+/[0-7]\b|::/\d\b", text) + re.findall(r'"Principal[^,}]*\*', text)
+        if wide:
+            return body.hold("No rule fired, but this is open to half the internet or more", sorted(set(wide)))
         if unread:
             return body.hold("No rule fired, but no rule covers part of this plan", ["Read this one yourself: " + r for r in unread])
         return body.release("No rule fired", "The rules look at access, encryption and public exposure. They do not look at cost or names.")

@@ -1,5 +1,6 @@
 """Drift Diagnosis. The body finds which customers a model has started to see differently; the engine names the likely cause."""
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -37,7 +38,7 @@ def psi(before, after, bins=10):
 def run(x, engine, body):
     mine = [r for r in LOGS if r["model_id"] == "credit_pd_v3"]
     old, new = [r for r in mine if r["date"].startswith("2026-01")], [r for r in mine if r["date"].startswith(x.month.strip())]
-    if not new or x.month.strip() == "2026-01":
+    if not new or not re.fullmatch(r"2026-(0[2-9]|1[0-2])", x.month.strip()):
         return body.hold("No data for that month", "Use 2026-02 or 2026-03.")
     groups = {"all customers": lambda r: True, "prime (720 and up)": lambda r: r["segment"].startswith("prime"), "subprime (650 to 680)": lambda r: r["segment"].startswith("subprime")}
     found = []
@@ -49,7 +50,7 @@ def run(x, engine, body):
     body.fact("January against %s (a drift score of 0.10 is worth a look, 0.25 is a real shift)" % x.month, lines)
     worst = max(found)
     if worst[0] < 0.25:
-        return body.release("No real shift", "The largest is %.2f, in %s for %s." % worst[:3])
+        return body.release("No real shift", "The largest is %.2f, in %s for %s." % worst[:3], proved="Code measured every feature, for all customers and for each group.")
     logged = [l.strip() for l in x.changes.splitlines() if l.strip()]
     options = tuple(dict.fromkeys(logged)) + ("none",)   # the entry itself, so the pick and the reason cannot point at different lines
 

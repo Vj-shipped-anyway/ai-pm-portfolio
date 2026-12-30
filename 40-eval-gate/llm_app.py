@@ -29,7 +29,7 @@ def run(x, engine, body):
     decision = report.rsplit("decision:", 1)[-1].strip().split()[0]
     body.fact("The gate says " + decision, report)
     if decision in ("PASS", "ALLOW"):
-        return body.release("Release can go", report.splitlines()[1])
+        return body.release("Release can go", report.splitlines()[1], proved="Code counted the results and compared them with the baseline.")
     low = sorted((r for r in rows(x.results) if int(r["passes"]) < 0.8 * int(r["trials"])), key=lambda r: int(r["passes"]))
     listed = "\n".join("%s (%s, %s severity): %s of %s right. %s" % (r["probe_id"], TEXT[r["probe_id"]].get("slice", ""), TEXT[r["probe_id"]].get("severity", ""), r["passes"], r["trials"], ask_of(TEXT[r["probe_id"]])) for r in low)
     a = engine.ask("Gate report:\n%s\n\nQuestions that failed most:\n%s" % (report, listed or "none below 80%"),
