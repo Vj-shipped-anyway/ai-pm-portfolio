@@ -1,4 +1,5 @@
 """Second Reader. The engine reads a customer file without seeing the first answer; the body compares the two and routes the case."""
+import re
 import sys
 from pathlib import Path
 
@@ -34,4 +35,6 @@ def run(x, engine, body):
     first = x.first_decision.strip().upper()
     body.check("Both readers agree", a["decision"] == first, "first %s, second %s" % (first, a["decision"]))
     body.check("The case may close without a lead reviewer", queue != "lead", "customer type %s, country risk %s" % (x.customer_tier, x.country_risk))
+    flag = re.search(r"(owner|control|shareholder)[^.]{0,60}(not (named|disclosed|known|given)|unnamed|undisclosed|declin|refus|unknown)|nominee|bearer share|(not|no) [^.]{0,30}(source of funds|proof of address)", x.file, re.I)
+    body.check("The file has no red flag that code can see", not flag, flag.group(0) if flag else "none")
     body.finish("Agreed: " + first, a["evidence"], held="A %s reviewer decides" % queue)

@@ -73,7 +73,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Description ready",
      "text": "When you need to schedule a payment in US dollars to an existing payee from your account.\nNot for: When you need to add a new payee or perform any other action besides scheduling a payment.\n- account_id: The unique identifier of the account from which the payment will be made.\n- payee_id: The unique identifier of the existing payee to whom the payment is being made.\n- amount: The amount of money to be paid. The minimum is 1 US dollar and the maximum is 25,000 US dollars.\n- run_in_days: The number of days from now when the payment should run. The minimum is 0 days (immediate) and the maximum is 90 days.\nExample: { \"account_id\": \"acc_123456789\", \"payee_id\": \"payee_987654321\", \"amount\": 100, \"run_in_days\": 10 }",
      "own": [
@@ -148,7 +148,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Description ready",
      "text": "When an AI agent needs to block a card immediately due to loss, theft, or suspected fraud. The action is irreversible and requires the customer to order a new card.\nNot for: When the card has not been lost, stolen, or there are no suspicions of fraud.\n- card_id: The unique identifier for the card that needs to be blocked. This is typically a string representing the card number or another unique code assigned by the system.\n- reason: The reason for blocking the card. The options are 'lost', 'stolen', or 'fraud_suspected'. These values must be copied exactly as provided in the schema.\n- notify_customer: A boolean value indicating whether to notify the customer about the card being blocked. If true, the system will send a notification to the customer; if false, no notification will be sent.\nExample: {\"card_id\": \"1234567890123456\", \"reason\": \"lost\", \"notify_customer\": true}",
      "own": [

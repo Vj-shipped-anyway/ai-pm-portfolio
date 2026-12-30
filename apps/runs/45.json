@@ -34,13 +34,6 @@
     {
      "by": "body",
      "kind": "check",
-     "label": "The reason is about these services",
-     "ok": true,
-     "text": "identity platform, critical. Services that fail with it: P-2, S-01, S-02, S-03, S-04, S-05, S-06"
-    },
-    {
-     "by": "body",
-     "kind": "check",
      "label": "The fix changes the outcome",
      "ok": true,
      "text": ""
@@ -56,10 +49,7 @@
      "by": "body",
      "kind": "release",
      "label": "Add one standby: P-1 in CP-3/R1",
-     "text": "identity platform, critical. Services that fail with it: P-2, S-01, S-02, S-03, S-04, S-05, S-06",
-     "own": [
-      "Services that fail with it: P-2, S-01, S-02, S-03, S-04, S-05, S-06"
-     ]
+     "text": "If CP-2 fails today:\nP:CP-2       1 of 7 (14.3%)   6 of 7 (85.7%)  OVER\n\nWith the standby:\nP:CP-2       1 of 7 (14.3%)   2 of 7 (28.6%)"
     }
    ]
   },
@@ -93,13 +83,6 @@
     {
      "by": "body",
      "kind": "check",
-     "label": "The reason is about these services",
-     "ok": true,
-     "text": "Fixing the shared service many others depend on. The standby must be with a different provider than the primary."
-    },
-    {
-     "by": "body",
-     "kind": "check",
      "label": "The fix changes the outcome",
      "ok": true,
      "text": ""
@@ -115,11 +98,7 @@
      "by": "body",
      "kind": "release",
      "label": "Add one standby: S-01 in CP-2/R1",
-     "text": "Fixing the shared service many others depend on. The standby must be with a different provider than the primary.",
-     "own": [
-      "Fixing the shared service many others depend on.",
-      "The standby must be with a different provider than the primary."
-     ]
+     "text": "If CP-1 fails today:\nP:CP-1       3 of 7 (42.9%)   2 of 7 (28.6%)\n\nWith the standby:\nP:CP-1       3 of 7 (42.9%)   1 of 7 (14.3%)"
     }
    ]
   }

@@ -376,9 +376,14 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "An agent could carry 9 of 24 minutes",
-     "text": "- Pull the record: agent\n- Type owner names: agent\n- Call the owner: person, agent prepares\n- Approve account: person only"
+     "text": "- Pull the record: agent\n- Type owner names: agent\n- Call the owner: person, agent prepares\n- Approve account: person only",
+     "own": [
+      "Pull the record",
+      "Type owner names",
+      "Approve account"
+     ]
     }
    ]
   }

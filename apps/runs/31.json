@@ -2,7 +2,7 @@
  "id": "31",
  "engine": "qwen2.5-7b-instruct-q4_k_m",
  "provider": "llamacpp",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "runs": [
   {
    "sample": "An idea sent on a Friday",
@@ -24,7 +24,7 @@
       "declared_tier": 2,
       "sentence_that_shows_who_decides": "An agent reads every draft before it goes out."
      },
-     "seconds": 48.7,
+     "seconds": 60.3,
      "key": "e417067ed8ba62b1"
     },
     {
@@ -50,6 +50,13 @@
     },
     {
      "by": "body",
+     "kind": "check",
+     "label": "Lending falls under fair lending rules",
+     "ok": true,
+     "text": "none, the email says nothing about lending"
+    },
+    {
+     "by": "body",
      "kind": "fact",
      "label": "Checked by rule",
      "text": "issue: 10 of 10 form fields read, 0 problems\ndeclared tier 2 -> recomputed tier 2 (7 points)\n  DATA_CLASS_BELOW_CATALOG   form says internal; the catalog records confidential for `d_card_disputes`; using confidential\n  CUSTOMER_FACING_AMBIGUOUS  customer-facing answer is 'unsure'; treated as customer-facing until the sponsor confirms\nlabels: add ai-tier:2\ndecision: TIERED"
@@ -63,7 +70,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Ticket ready",
      "text": "Use case summary\nCards Operations wants the model to draft replies to dispute letters, with an agent reading each draft before sending.\nSponsor unit\nCards Operations\nDataset name\nd_card_disputes\nCustomer-facing\nunsure\nDecision autonomy\nassisted\nData class\nconfidential (corrected by rule, the email suggested internal)\nVendor model\nself_hosted\nRegulatory scope\nnone\nFinancial exposure band\n1m_10m\nDeclared tier\n2\n",
      "own": [
@@ -92,7 +99,7 @@
       "declared_tier": 2,
       "sentence_that_shows_who_decides": "Retail Lending wants a vendor's API to approve small personal loans on its own, using d_credit_bureau_pulls."
      },
-     "seconds": 45.2,
+     "seconds": 61.8,
      "key": "779f70defc7eabb1"
     },
     {
@@ -118,9 +125,64 @@
     },
     {
      "by": "body",
+     "kind": "check",
+     "label": "Lending falls under fair lending rules",
+     "ok": false,
+     "text": "none, the email says Lend"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- Lending falls under fair lending rules: none, the email says Lend\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "reply": {
+      "use_case_summary": "Retail Lending wants a vendor's API to approve small personal loans on its own, using d_credit_bureau_pulls.",
+      "sponsor_unit": "Retail Lending",
+      "dataset_name": "d_credit_bureau_pulls",
+      "customer_facing": "yes",
+      "decision_autonomy": "automated",
+      "data_class": "public",
+      "vendor_model": "vendor_api",
+      "regulatory_scope": "fair_lending",
+      "financial_exposure_band": "10m_50m",
+      "declared_tier": 2,
+      "sentence_that_shows_who_decides": "Retail Lending wants a vendor's API to approve small personal loans on its own, using d_credit_bureau_pulls."
+     },
+     "seconds": 56.1,
+     "key": "040599657bd4d5be"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The dataset is named in the email",
+     "ok": true,
+     "text": "d_credit_bureau_pulls"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The autonomy level fits the sender's own words",
+     "ok": true,
+     "text": "automated, from: Retail Lending wants a vendor's API to approve small personal loans on its own, using d_credit_bureau_pulls."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Who runs the model matches the email",
+     "ok": true,
+     "text": "vendor_api, the email points to vendor_api"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Lending falls under fair lending rules",
+     "ok": true,
+     "text": "fair_lending, the email says Lend"
+    },
+    {
+     "by": "body",
      "kind": "fact",
      "label": "Checked by rule",
-     "text": "issue: 10 of 10 form fields read, 0 problems\ndeclared tier 2 -> recomputed tier 4 (12 points)\n  DATA_CLASS_BELOW_CATALOG   form says public; the catalog records restricted for `d_credit_bureau_pulls`; using restricted\n  TIER_DECLARED_BELOW        sponsor declared tier 2; the rubric on the checked inputs gives tier 4 (12 points)\nlabels: add ai-tier:4, tier-mismatch\ndecision: TIERED"
+     "text": "issue: 10 of 10 form fields read, 0 problems\ndeclared tier 2 -> recomputed tier 4 (15 points)\n  DATA_CLASS_BELOW_CATALOG   form says public; the catalog records restricted for `d_credit_bureau_pulls`; using restricted\n  TIER_DECLARED_BELOW        sponsor declared tier 2; the rubric on the checked inputs gives tier 4 (15 points)\nlabels: add ai-tier:4, tier-mismatch\ndecision: TIERED"
     },
     {
      "by": "body",
@@ -133,7 +195,7 @@
      "by": "body",
      "kind": "release",
      "label": "Ticket ready",
-     "text": "Use case summary\nRetail Lending wants a vendor's API to approve small personal loans on its own, using d_credit_bureau_pulls.\nSponsor unit\nRetail Lending\nDataset name\nd_credit_bureau_pulls\nCustomer-facing\nyes\nDecision autonomy\nautomated\nData class\nrestricted (corrected by rule, the email suggested public)\nVendor model\nvendor_api\nRegulatory scope\nnone\nFinancial exposure band\n10m_50m\nDeclared tier\n4 (corrected by rule, the email suggested 2)\n"
+     "text": "Use case summary\nRetail Lending wants a vendor's API to approve small personal loans on its own, using d_credit_bureau_pulls.\nSponsor unit\nRetail Lending\nDataset name\nd_credit_bureau_pulls\nCustomer-facing\nyes\nDecision autonomy\nautomated\nData class\nrestricted (corrected by rule, the email suggested public)\nVendor model\nvendor_api\nRegulatory scope\nfair_lending\nFinancial exposure band\n10m_50m\nDeclared tier\n4 (corrected by rule, the email suggested 2)\n"
     }
    ]
   }

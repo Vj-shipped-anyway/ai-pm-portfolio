@@ -36,6 +36,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The message sets no condition",
+     "ok": true,
+     "text": "none"
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "The amount is in the message",
      "ok": true,
      "text": "180.00"
@@ -90,6 +97,13 @@
      "label": "The message asks for a payment",
      "ok": true,
      "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The message sets no condition",
+     "ok": true,
+     "text": "none"
     },
     {
      "by": "body",

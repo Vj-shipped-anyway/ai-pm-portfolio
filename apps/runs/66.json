@@ -22,61 +22,44 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Facts:\nstatement-explainer uses ft-dispute-v2 as its primary model. The vendor switches it off on 2026-11-15. There are 75 days left and the move needs 105, so it is 30 days late. The replacement is va-fast@2025-09. It is our own fine-tuned version of va-fast@2025-03, so it has to be trained again on the new model. The setting is in svc/statement-explainer/config.yaml:primary_model. The owner is team-payments. It handles 90000 calls a month.\n\nWrite the ticket. title names the system and the move. change says which file to edit and from which model to which. test says how to compare the old and new model's answers before the switch. tell says who is told and what.",
+     "prompt": "Facts:\nstatement-explainer uses ft-dispute-v2 as its primary model. The vendor switches it off on 2026-11-15. There are 75 days left and the move needs 105, so it is 30 days late. The replacement is va-fast@2025-09. It is our own fine-tuned version of va-fast@2025-03, so it has to be trained again on the new model. The setting is in svc/statement-explainer/config.yaml:primary_model. The owner is team-payments. It handles 90000 calls a month.\n\nSay who would be hurt by a wrong answer from this system, and how. Then design the test to run before the switch, in two sentences: which cases to collect, including the hard ones, and which facts in the old and new answers to compare. Two models never use the same words.",
      "reply": {
-      "title": "statement-explainer Model Migration from ft-dispute-v2 to va-fast@2025-09",
-      "change": "Edit svc/statement-explainer/config.yaml and change primary_model from ft-dispute-v2 to va-fast@2025-09.",
-      "test": "Before the switch, compare the answers of ft-dispute-v2 and va-fast@2025-09 on a sample set of 1000 calls to ensure they produce similar results.",
-      "tell": "Inform team-payments that we need to update svc/statement-explainer/config.yaml with the new primary_model setting. Also, remind them that va-fast@2025-09 is our own fine-tuned version and needs retraining on the new model."
+      "what_a_wrong_answer_would_cost": "If the system incorrectly identifies a dispute, it could lead to incorrect resolution of financial transactions, causing significant financial loss and customer dissatisfaction.",
+      "test": "Collect cases where the model has previously made difficult decisions, including borderline disputes. Compare the primary_model's old answer (ft-dispute-v2) with the new va-fast@2025-09 on these cases to ensure consistency in decision-making."
      },
-     "seconds": 58.8,
-     "key": "d545951c527b6709"
+     "seconds": 32.9,
+     "key": "04c77675fab9198f"
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "Every date and number is in the report",
+     "label": "The test compares old and new answers",
      "ok": true,
-     "text": ""
+     "text": "Collect cases where the model has previously made difficult decisions, including borderline disputes. Compare the primary_model's old answer (ft-dispute-v2) with the new va-fast@2025-09 on these cases to ensure consistency in decision-making."
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "The title names the system",
+     "label": "The test does not ask for word for word answers",
      "ok": true,
-     "text": "statement-explainer Model Migration from ft-dispute-v2 to va-fast@2025-09"
+     "text": "Collect cases where the model has previously made difficult decisions, including borderline disputes. Compare the primary_model's old answer (ft-dispute-v2) with the new va-fast@2025-09 on these cases to ensure consistency in decision-making."
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "The change step names the new model",
+     "label": "The test is about this system",
      "ok": true,
-     "text": "Edit svc/statement-explainer/config.yaml and change primary_model from ft-dispute-v2 to va-fast@2025-09."
+     "text": "If the system incorrectly identifies a dispute, it could lead to incorrect resolution of financial transactions, causing significant financial loss and customer dissatisfaction."
     },
     {
      "by": "body",
-     "kind": "check",
-     "label": "The test step says what to compare",
-     "ok": true,
-     "text": "Before the switch, compare the answers of ft-dispute-v2 and va-fast@2025-09 on a sample set of 1000 calls to ensure they produce similar results."
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "The tell step names the owner",
-     "ok": true,
-     "text": "Inform team-payments that we need to update svc/statement-explainer/config.yaml with the new primary_model setting. Also, remind them that va-fast@2025-09 is our own fine-tuned version and needs retraining on the new model."
-    },
-    {
-     "by": "body",
-     "kind": "release",
-     "label": "Late: start today. statement-explainer Model Migration from ft-dispute-v2 to va-fast@2025-09",
-     "text": "- Owner: team-payments\n- File: svc/statement-explainer/config.yaml:primary_model\n- ft-dispute-v2 is switched off on 2026-11-15. The move needs 105 days and 75 are left: 30 days short.\n- Change: Edit svc/statement-explainer/config.yaml and change primary_model from ft-dispute-v2 to va-fast@2025-09.\n- Suggested test: Before the switch, compare the answers of ft-dispute-v2 and va-fast@2025-09 on a sample set of 1000 calls to ensure they produce similar results.\n- Tell: Inform team-payments that we need to update svc/statement-explainer/config.yaml with the new primary_model setting. Also, remind them that va-fast@2025-09 is our own fine-tuned version and needs retraining on the new model.",
+     "kind": "read",
+     "label": "Late: start today. Move statement-explainer off ft-dispute-v2",
+     "text": "- Owner: team-payments\n- ft-dispute-v2 is switched off on 2026-11-15. The move needs 105 days and 75 are left: 30 days short.\n- Change: Train our tuned version again on va-fast@2025-09. Then, in svc/statement-explainer/config.yaml:primary_model, point primary at it.\n- Why it matters: If the system incorrectly identifies a dispute, it could lead to incorrect resolution of financial transactions, causing significant financial loss and customer dissatisfaction.\n- Suggested test: Collect cases where the model has previously made difficult decisions, including borderline disputes. Compare the primary_model's old answer (ft-dispute-v2) with the new va-fast@2025-09 on these cases to ensure consistency in decision-making.",
      "own": [
-      "Edit svc/statement-explainer/config.yaml and change primary_model from ft-dispute-v2 to va-fast@2025-09.",
-      "Before the switch, compare the answers of ft-dispute-v2 and va-fast@2025-09 on a sample set of 1000 calls to ensure they produce similar results.",
-      "Inform team-payments that we need to update svc/statement-explainer/config.yaml with the new primary_model setting.",
-      "Also, remind them that va-fast@2025-09 is our own fine-tuned version and needs retraining on the new model."
+      "If the system incorrectly identifies a dispute, it could lead to incorrect resolution of financial transactions, causing significant financial loss and customer dissatisfaction.",
+      "Collect cases where the model has previously made difficult decisions, including borderline disputes.",
+      "Compare the primary_model's old answer (ft-dispute-v2) with the new va-fast@2025-09 on these cases to ensure consistency in decision-making."
      ]
     }
    ]
@@ -99,60 +82,44 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Facts:\nkyc-doc-reader uses vb-core@2025-01 as its primary model. The vendor switches it off on 2027-01-20. There are 141 days left and the move needs 60, so it is 81 days early. The replacement is vb-core@2026-03. The setting is in svc/kyc-doc-reader/config.yaml:primary_model. The owner is team-retail. It handles 60000 calls a month.\n\nWrite the ticket. title names the system and the move. change says which file to edit and from which model to which. test says how to compare the old and new model's answers before the switch. tell says who is told and what.",
+     "prompt": "Facts:\nkyc-doc-reader uses vb-core@2025-01 as its primary model. The vendor switches it off on 2027-01-20. There are 141 days left and the move needs 60, so it is 81 days early. The replacement is vb-core@2026-03. The setting is in svc/kyc-doc-reader/config.yaml:primary_model. The owner is team-retail. It handles 60000 calls a month.\n\nSay who would be hurt by a wrong answer from this system, and how. Then design the test to run before the switch, in two sentences: which cases to collect, including the hard ones, and which facts in the old and new answers to compare. Two models never use the same words.",
      "reply": {
-      "title": "kyc-doc-reader Model Migration from vb-core@2025-01 to vb-core@2026-03",
-      "change": "Edit svc/kyc-doc-reader/config.yaml and change primary_model from vb-core@2025-01 to vb-core@2026-03.",
-      "test": "Before the switch, compare the outputs of both models by running a batch of 1000 documents through each model and ensuring the results are identical.",
-      "tell": "Notify team-retail that the configuration change is ready for implementation."
+      "what_a_wrong_answer_would_cost": "team-retail would be hurt by a wrong answer from this system, as incorrect document processing could lead to financial losses and legal issues.",
+      "test": "Collect cases involving ambiguous or borderline documents for both vb-core@2025-01 and vb-core@2026-03. Compare the primary_model settings in svc/kyc-doc-reader/config.yaml before and after the switch, ensuring the new model correctly identifies document types."
      },
-     "seconds": 39.5,
-     "key": "e6984f67851048f4"
+     "seconds": 33.3,
+     "key": "bef13628cd3806e2"
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "Every date and number is in the report",
+     "label": "The test compares old and new answers",
      "ok": true,
-     "text": ""
+     "text": "Collect cases involving ambiguous or borderline documents for both vb-core@2025-01 and vb-core@2026-03. Compare the primary_model settings in svc/kyc-doc-reader/config.yaml before and after the switch, ensuring the new model correctly identifies document types."
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "The title names the system",
+     "label": "The test does not ask for word for word answers",
      "ok": true,
-     "text": "kyc-doc-reader Model Migration from vb-core@2025-01 to vb-core@2026-03"
+     "text": "Collect cases involving ambiguous or borderline documents for both vb-core@2025-01 and vb-core@2026-03. Compare the primary_model settings in svc/kyc-doc-reader/config.yaml before and after the switch, ensuring the new model correctly identifies document types."
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "The change step names the new model",
+     "label": "The test is about this system",
      "ok": true,
-     "text": "Edit svc/kyc-doc-reader/config.yaml and change primary_model from vb-core@2025-01 to vb-core@2026-03."
+     "text": "team-retail would be hurt by a wrong answer from this system, as incorrect document processing could lead to financial losses and legal issues."
     },
     {
      "by": "body",
-     "kind": "check",
-     "label": "The test step says what to compare",
-     "ok": true,
-     "text": "Before the switch, compare the outputs of both models by running a batch of 1000 documents through each model and ensuring the results are identical."
-    },
-    {
-     "by": "body",
-     "kind": "check",
-     "label": "The tell step names the owner",
-     "ok": true,
-     "text": "Notify team-retail that the configuration change is ready for implementation."
-    },
-    {
-     "by": "body",
-     "kind": "release",
-     "label": "Ticket ready. kyc-doc-reader Model Migration from vb-core@2025-01 to vb-core@2026-03",
-     "text": "- Owner: team-retail\n- File: svc/kyc-doc-reader/config.yaml:primary_model\n- vb-core@2025-01 is switched off on 2027-01-20. The move needs 60 days and 141 are left: 81 to spare.\n- Change: Edit svc/kyc-doc-reader/config.yaml and change primary_model from vb-core@2025-01 to vb-core@2026-03.\n- Suggested test: Before the switch, compare the outputs of both models by running a batch of 1000 documents through each model and ensuring the results are identical.\n- Tell: Notify team-retail that the configuration change is ready for implementation.",
+     "kind": "read",
+     "label": "Ticket ready. Move kyc-doc-reader off vb-core@2025-01",
+     "text": "- Owner: team-retail\n- vb-core@2025-01 is switched off on 2027-01-20. The move needs 60 days and 141 are left: 81 to spare.\n- Change: In svc/kyc-doc-reader/config.yaml:primary_model, change primary from vb-core@2025-01 to vb-core@2026-03.\n- Why it matters: team-retail would be hurt by a wrong answer from this system, as incorrect document processing could lead to financial losses and legal issues.\n- Suggested test: Collect cases involving ambiguous or borderline documents for both vb-core@2025-01 and vb-core@2026-03. Compare the primary_model settings in svc/kyc-doc-reader/config.yaml before and after the switch, ensuring the new model correctly identifies document types.",
      "own": [
-      "Edit svc/kyc-doc-reader/config.yaml and change primary_model from vb-core@2025-01 to vb-core@2026-03.",
-      "Before the switch, compare the outputs of both models by running a batch of 1000 documents through each model and ensuring the results are identical.",
-      "Notify team-retail that the configuration change is ready for implementation."
+      "team-retail would be hurt by a wrong answer from this system, as incorrect document processing could lead to financial losses and legal issues.",
+      "Collect cases involving ambiguous or borderline documents for both vb-core@2025-01 and vb-core@2026-03.",
+      "Compare the primary_model settings in svc/kyc-doc-reader/config.yaml before and after the switch, ensuring the new model correctly identifies document types."
      ]
     }
    ]

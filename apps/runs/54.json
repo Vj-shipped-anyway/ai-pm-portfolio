@@ -75,7 +75,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Runbook ready",
      "text": "runbook: draft\ntitle: \"Roll the scoring model back\"\nsteps:\n  - id: s1\n    title: \"Read the current state of the scorer-v7 model\"\n    effect: read\n    risk: low\n    run: \"modelctl status --target scorer-v7\"\n  - id: s2\n    title: \"Roll back the scoring model to version scorer-v6\"\n    effect: write\n    risk: medium\n    run: \"modelctl rollback --target scorer-v7 --to scorer-v6\"\n    rollback: \"modelctl rollback --target scorer-v6 --to scorer-v7\"\n  - id: s3\n    title: \"Notify the team about the rollback action\"\n    effect: notify\n    risk: low\n    run: \"chatctl post --channel ai-incident 'Rolled back scoring model to version scorer-v6 due to increased errors above 5%.'\"\n  - id: s4\n    title: \"Verify the rollback by checking the status of the scorer-v6 model\"\n    effect: read\n    risk: low\n    run: \"modelctl status --target scorer-v6\"\n",
      "own": [

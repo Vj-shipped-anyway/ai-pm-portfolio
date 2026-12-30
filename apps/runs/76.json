@@ -92,13 +92,16 @@
      "by": "body",
      "kind": "fact",
      "label": "Birth years",
-     "text": "31 apart. Two or more clears a hit. Less could be a typing mistake"
+     "text": "31 apart. Two or more points to another person. Less could be a typing mistake"
     },
     {
      "by": "body",
-     "kind": "release",
-     "label": "Hit cleared: born 31 years apart",
-     "text": "- Yousef Belkor: born 1994-05-02, work Nurse, place Ohio\n- Listed, Yusuf Belkor: born 1963-11-20, work Former port director, place not given"
+     "kind": "hold",
+     "label": "Probably another person, born 31 years apart. An officer closes it",
+     "text": "- Yousef Belkor: born 1994-05-02, work Nurse, place Ohio\n- Listed, Yusuf Belkor: born 1963-11-20, work Former port director, place not given",
+     "own": [
+      "not given"
+     ]
     }
    ]
   },
@@ -190,7 +193,10 @@
      "by": "body",
      "kind": "hold",
      "label": "Sent to a sanctions officer: cannot tell",
-     "text": "- A full birth date is missing from one record.\n- N. Hadani: born not given, work works in shipping, place cyprus\n- Listed, Nadia Hadani: born 1971-02-14, work runs a shipping company, place cyprus"
+     "text": "- A full birth date is missing from one record.\n- N. Hadani: born not given, work works in shipping, place cyprus\n- Listed, Nadia Hadani: born 1971-02-14, work runs a shipping company, place cyprus",
+     "own": [
+      "not given"
+     ]
     }
    ]
   }

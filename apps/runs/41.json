@@ -126,7 +126,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Draft narrative for the investigator",
      "text": "On February 2, 2026, the account received $4900.00 by cash [txn: T-E001]. On February 3, 2026, the account received $4950.00 by cash [txn: T-E002]. On February 5, 2026, the account received $4875.00 by cash [txn: T-E003]. On February 6, 2026, the account sent $14500.00 by wire to Tessel Trading Ltd [txn: T-E004]. On February 10, 2026, the account received $2300.00 by ACH from Brindle Foods Inc [txn: T-E005]. On February 12, 2026, the account sent $3100.00 by wire to Ostrel Marine LLC [txn: T-E006].\n\nPattern to look at: The transactions show a series of cash deposits followed by large wire transfers out of the account, with one additional ACH deposit and another smaller wire transfer.",
      "own": [

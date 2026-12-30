@@ -208,7 +208,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "2 alerts ready",
      "text": "- accuracy on kyc_refresh at 0.92x over 7 days: Check the model's performance and review recent changes made to the kyc_refresh dataset. Owner: Sam\n- cost per correct answer at 1.25x over 24 hours: Review cost metrics and identify any anomalies or inefficiencies in the model's operations. Owner: Sam",
      "own": [

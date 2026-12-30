@@ -223,7 +223,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Every required item is mentioned. Questions for the owner",
      "text": "- \"In a test on 6 months it kept out before building, the average error was 7%.\" The sample size of only 6 months may not be sufficient to accurately represent the seasonal patterns over a full year. Additionally, the testing period might not capture all possible variations in cash flow. Test: Conduct a longer-term test (e.g., 12-24 months) and compare the average error rate with the initial 6-month test to determine if the seasonal patterns are consistently captured.\n- \"A known limitation is public holidays.\" Public holidays may not be the only significant factor affecting cash flow. Other events such as local festivals, sporting events, or unexpected weather conditions could also impact cash delivery needs. Test: Identify and include a broader range of potential influencing factors in the model to see if they significantly affect the accuracy of the predictions.\n- \"Branch staff can override it any day.\" The ability for branch staff to override the system could lead to inconsistent cash delivery schedules, which might not align with the overall planning and could introduce errors or inefficiencies. Test: Implement a logging mechanism to track all overrides and their reasons. Analyze these logs to determine if they are used excessively and whether they improve or degrade the accuracy of the system.",
      "own": [

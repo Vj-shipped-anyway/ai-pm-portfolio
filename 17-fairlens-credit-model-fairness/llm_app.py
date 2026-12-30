@@ -36,6 +36,8 @@ def run(x, engine, body):
     def test(a):
         body.check("The overall view matches the worst test", a["overall"] == worst, "tests say %s, briefing says %s" % (worst, a["overall"]))
         body.check("The first fix is one of the worst results", a["fix_first"] in bad, a["fix_first"])
+        named = re.findall(r"\bT\d\b", a["briefing"])
+        body.check("The briefing and the first fix agree", not named or a["fix_first"] in named, named)
         soft = worst != "PASS" and re.search(r"\ball (six |the )?tests (have )?pass|nothing (needs|to) |no (concerns|issues|problems)", a["briefing"], re.I)
         body.check("The briefing does not sound better than the tests", not soft, soft and soft.group(0))
         new = strays(a["briefing"], " ".join(lines) + x.cutoff)
@@ -43,5 +45,5 @@ def run(x, engine, body):
 
     a = engine.until("%s\n\nAIR is a group's approval rate divided by the highest group's rate. Below 0.80 is a common warning line.\n\nWrite a briefing of three short sentences for people who "
                      "have not seen these tests. The overall result is the worst single result." % "\n".join(lines),
-                     {"overall": ("PASS", "REVIEW", "FAIL"), "briefing": str, "fix_first": tuple(t["id"] for t in results)}, test)
+                     {"overall": ("PASS", "REVIEW", "FAIL"), "fix_first": tuple(t["id"] for t in results), "briefing": str}, test)
     body.finish("Briefing: " + a["overall"], "The worst of six tests is %s: %s.\n\n" % (worst, ", ".join(bad)) + a["briefing"] + "\n\nFix first: " + a["fix_first"], held="The fair lending team writes the briefing")

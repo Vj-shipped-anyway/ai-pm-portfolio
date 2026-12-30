@@ -27,7 +27,7 @@ def show(e):
     c = INK if sys.stdout.isatty() else dict.fromkeys(INK, "")
     if e["by"] == "engine":
         print("\n%sENGINE%s  (%.1f s)\n%s" % (c["engine"], c["off"], e["seconds"], as_text(e["reply"])))
-    elif e["kind"] in ("release", "hold"):
+    elif e["kind"] in ("release", "read", "hold"):
         print("\n%s%s%s  %s\n%s" % (c["good" if e["kind"] == "release" else "bad"], e["kind"].upper(), c["off"], e["label"], e["text"]))
         if e.get("own"):
             print("\n%sIn the engine's own words, so read before use:%s\n%s" % (c["engine"], c["off"], "\n".join("  " + s for s in e["own"])))

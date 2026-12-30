@@ -16,7 +16,7 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Zandry Plastics IncSTATEMENT OF PROFIT OR LOSSFor the years ended December 31                                                        2025          2024Net sales                                          6,259,390     6,669,754Cost of goods sold                                 3,490,913     5,028,619Gross margin                                       2,768,477     1,641,135Selling, general and administrative expenses       1,776,196       909,792Operating profit                                     992,281       731,343Finance costs                                        100,703       129,621Profit before taxation                               891,578       601,722Taxation                                             222,895       150,431Profit for the year                                  668,683       451,291\n\nCopy the figures for 2025 only. Check which column has 2025 above it. Interest covers any finance cost. Write plain whole numbers without commas.",
+     "prompt": "Zandry Plastics Inc\nSTATEMENT OF PROFIT OR LOSS\nFor the years ended December 31\n                                                        2025          2024\nNet sales                                          6,259,390     6,669,754\nCost of goods sold                                 3,490,913     5,028,619\nGross margin                                       2,768,477     1,641,135\nSelling, general and administrative expenses       1,776,196       909,792\nOperating profit                                     992,281       731,343\nFinance costs                                        100,703       129,621\nProfit before taxation                               891,578       601,722\nTaxation                                             222,895       150,431\nProfit for the year                                  668,683       451,291\n\nCopy the figures for 2025 only. Check which column has 2025 above it. Interest covers any finance cost. Write plain whole numbers without commas.",
      "reply": {
       "revenue": 6259390,
       "cost_of_sales": 3490913,
@@ -28,8 +28,15 @@
       "income_tax": 222895,
       "net_income": 668683
      },
-     "seconds": 42.9,
-     "key": "9f13f588b516a51f"
+     "seconds": 47.4,
+     "key": "684ed3be9cc6ec74"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the 2025 column",
+     "ok": true,
+     "text": ""
     },
     {
      "by": "body",
@@ -75,7 +82,7 @@
    ]
   },
   {
-   "sample": "In thousands, years in reverse order",
+   "sample": "In thousands, oldest year first",
    "events": [
     {
      "by": "body",
@@ -86,20 +93,27 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Sundrel Fasteners IncINCOME STATEMENTFor the years ended December 31(in thousands of dollars)                                                        2023          2024Revenue                                             $ 22,903      $ 21,367Cost of sales                                         15,543        13,137Gross profit                                           7,360         8,230Operating expenses                                     3,653         4,204Operating income                                       3,707         4,026Interest expense                                       1,204           205Income before tax                                      2,503         3,821Income tax                                               626           955Net income                                           $ 1,877       $ 2,866\n\nCopy the figures for 2023 only. Check which column has 2023 above it. Interest covers any finance cost. Write plain whole numbers without commas.",
+     "prompt": "Sundrel Fasteners Inc\nINCOME STATEMENT\nFor the years ended December 31\n(in thousands of dollars)\n                                                        2023          2024\nRevenue                                             $ 22,903      $ 21,367\nCost of sales                                         15,543        13,137\nGross profit                                           7,360         8,230\nOperating expenses                                     3,653         4,204\nOperating income                                       3,707         4,026\nInterest expense                                       1,204           205\nIncome before tax                                      2,503         3,821\nIncome tax                                               626           955\nNet income                                           $ 1,877       $ 2,866\n\nCopy the figures for 2024 only. Check which column has 2024 above it. Interest covers any finance cost. Write plain whole numbers without commas.",
      "reply": {
-      "revenue": 22903,
-      "cost_of_sales": 15543,
-      "gross_profit": 7360,
-      "operating_expenses": 3653,
-      "operating_income": 3707,
-      "interest_expense": 1204,
-      "pretax_income": 2503,
-      "income_tax": 626,
-      "net_income": 1877
+      "revenue": 21367,
+      "cost_of_sales": 13137,
+      "gross_profit": 8230,
+      "operating_expenses": 4204,
+      "operating_income": 4026,
+      "interest_expense": 205,
+      "pretax_income": 3821,
+      "income_tax": 955,
+      "net_income": 2866
      },
-     "seconds": 35.1,
-     "key": "d71e860a1c2f10af"
+     "seconds": 34.8,
+     "key": "e1dd66d8c98cb186"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every number is in the 2024 column",
+     "ok": true,
+     "text": ""
     },
     {
      "by": "body",
@@ -113,34 +127,34 @@
      "kind": "check",
      "label": "Gross profit adds up",
      "ok": true,
-     "text": "22,903 - 15,543 = 7,360, page says 7,360"
+     "text": "21,367 - 13,137 = 8,230, page says 8,230"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Operating income adds up",
      "ok": true,
-     "text": "7,360 - 3,653 = 3,707, page says 3,707"
+     "text": "8,230 - 4,204 = 4,026, page says 4,026"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Pretax income adds up",
      "ok": true,
-     "text": "3,707 - 1,204 = 2,503, page says 2,503"
+     "text": "4,026 - 205 = 3,821, page says 3,821"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Net income adds up",
      "ok": true,
-     "text": "2,503 - 626 = 1,877, page says 1,877"
+     "text": "3,821 - 955 = 2,866, page says 2,866"
     },
     {
      "by": "body",
      "kind": "release",
-     "label": "Spread ready for 2023",
-     "text": "revenue              $22,903,000\ncost of sales        $15,543,000\ngross profit         $7,360,000\noperating expenses   $3,653,000\noperating income     $3,707,000\ninterest expense     $1,204,000\npretax income        $2,503,000\nincome tax           $626,000\nnet income           $1,877,000"
+     "label": "Spread ready for 2024",
+     "text": "revenue              $21,367,000\ncost of sales        $13,137,000\ngross profit         $8,230,000\noperating expenses   $4,204,000\noperating income     $4,026,000\ninterest expense     $205,000\npretax income        $3,821,000\nincome tax           $955,000\nnet income           $2,866,000"
     }
    ]
   }

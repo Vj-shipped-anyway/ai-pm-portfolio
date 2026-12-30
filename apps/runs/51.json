@@ -2,7 +2,7 @@
  "id": "51",
  "engine": "qwen2.5-7b-instruct-q4_k_m",
  "provider": "llamacpp",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "runs": [
   {
    "sample": "A healthy toolmaker",
@@ -16,31 +16,31 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Borrower: Alder Quay Tooling, machined parts. Year: FY2024.\nrevenue = $47.3 million\nrevenue_growth_pct = 7.9%\nebitda = $7.1 million\nebitda_margin_pct = 15.0%\ndebt_ebitda_x = 2.2x\ndscr_x = 3.0x\ncurrent_ratio_x = 1.6x\n\nWrite four sentences for a lender, most important first. Each one is a full sentence that copies one figure exactly as written\nand says what it means. Name the source of the figure from the list. dscr_x is cash flow divided by debt payments; below 1.0x\nthe business cannot pay its debt. Then give your overall view and the one question to ask the borrower first.",
+     "prompt": "Borrower: Alder Quay Tooling, machined parts. Year: FY2024.\nrevenue = $47.3 million\nrevenue_growth_pct = 7.9%\nebitda = $7.1 million\nebitda_margin_pct = 15.0%\ndebt_ebitda_x = 2.2x\ndscr_x = 3.0x\ncurrent_ratio_x = 1.6x\n\nWrite four sentences for a lender, most important first. The year is over, so write in the past tense: revenue grew or revenue fell. Each one is a full sentence that copies one figure exactly as written\nand says what it means. Name the source of the figure from the list. dscr_x is cash flow divided by debt payments; below 1.0x\nthe business cannot pay its debt. Then give your overall view and the one question to ask the borrower first.",
      "reply": {
       "sentences": [
        {
-        "source": "dscr_x",
-        "text": "The debt service coverage ratio (DSCR) is 3.0x, indicating strong cash flow to cover debt payments."
+        "source": "revenue_growth_pct",
+        "text": "Revenue grew by 7.9% in FY2024."
        },
        {
         "source": "ebitda_margin_pct",
-        "text": "The EBITDA margin is 15.0%, showing a healthy profit before interest, taxes, depreciation, and amortization."
-       },
-       {
-        "source": "revenue_growth_pct",
-        "text": "Revenue growth for the fiscal year FY2024 is projected at 7.9%."
+        "text": "The EBITDA margin was 15.0% in FY2024."
        },
        {
         "source": "debt_ebitda_x",
-        "text": "The debt to EBITDA ratio is 2.2x, suggesting manageable debt levels relative to earnings."
+        "text": "Debt to EBITDA ratio was 2.2x in FY2024."
+       },
+       {
+        "source": "dscr_x",
+        "text": "Cash flow to debt service coverage ratio (DSCR) was 3.0x in FY2024, indicating strong cash flow cover for debt payments."
        }
       ],
       "view": "COMFORTABLE",
-      "ask_first": "What specific projects will the additional revenue from FY2024 be allocated towards?"
+      "ask_first": "What specific measures are in place to ensure the continued growth and stability of your business?"
      },
-     "seconds": 78.0,
-     "key": "1a847071bcf4d04c"
+     "seconds": 75.1,
+     "key": "dedba779f230bae6"
     },
     {
      "by": "body",
@@ -59,21 +59,35 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "Past results are not called a forecast",
+     "ok": true,
+     "text": "none"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No sentence contradicts the debt coverage",
+     "ok": true,
+     "text": "none"
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "The view agrees with debt coverage",
      "ok": true,
      "text": "cash flow covers debt payments 3.0 times and the memo says COMFORTABLE"
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Draft memo, ready for a credit officer",
-     "text": "The debt service coverage ratio (DSCR) is 3.0x, indicating strong cash flow to cover debt payments.\nThe EBITDA margin is 15.0%, showing a healthy profit before interest, taxes, depreciation, and amortization.\nRevenue growth for the fiscal year FY2024 is projected at 7.9%.\nThe debt to EBITDA ratio is 2.2x, suggesting manageable debt levels relative to earnings.\n\nView: COMFORTABLE\nAsk first: What specific projects will the additional revenue from FY2024 be allocated towards?",
+     "text": "Revenue grew by 7.9% in FY2024.\nThe EBITDA margin was 15.0% in FY2024.\nDebt to EBITDA ratio was 2.2x in FY2024.\nCash flow to debt service coverage ratio (DSCR) was 3.0x in FY2024, indicating strong cash flow cover for debt payments.\n\nView: COMFORTABLE\nAsk first: What specific measures are in place to ensure the continued growth and stability of your business?",
      "own": [
-      "The debt service coverage ratio (DSCR) is 3.0x, indicating strong cash flow to cover debt payments.",
-      "The EBITDA margin is 15.0%, showing a healthy profit before interest, taxes, depreciation, and amortization.",
-      "Revenue growth for the fiscal year FY2024 is projected at 7.9%.",
-      "The debt to EBITDA ratio is 2.2x, suggesting manageable debt levels relative to earnings.",
-      "What specific projects will the additional revenue from FY2024 be allocated towards?"
+      "Revenue grew by 7.9% in FY2024.",
+      "The EBITDA margin was 15.0% in FY2024.",
+      "Debt to EBITDA ratio was 2.2x in FY2024.",
+      "Cash flow to debt service coverage ratio (DSCR) was 3.0x in FY2024, indicating strong cash flow cover for debt payments.",
+      "What specific measures are in place to ensure the continued growth and stability of your business?"
      ]
     }
    ]
@@ -90,31 +104,31 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Borrower: Alder Quay Tooling, machined parts. Year: FY2024.\nrevenue = $31.6 million\nrevenue_growth_pct = -27.9%\nebitda = $-8.6 million\nebitda_margin_pct = -27.2%\ndebt_ebitda_x = -1.8x\ndscr_x = -3.7x\ncurrent_ratio_x = 1.6x\n\nWrite four sentences for a lender, most important first. Each one is a full sentence that copies one figure exactly as written\nand says what it means. Name the source of the figure from the list. dscr_x is cash flow divided by debt payments; below 1.0x\nthe business cannot pay its debt. Then give your overall view and the one question to ask the borrower first.",
+     "prompt": "Borrower: Alder Quay Tooling, machined parts. Year: FY2024.\nrevenue = $31.6 million\nrevenue_growth_pct = -27.9%\nebitda = $-8.6 million\nebitda_margin_pct = -27.2%\ndebt_ebitda_x = -1.8x\ndscr_x = -3.7x\ncurrent_ratio_x = 1.6x\n\nWrite four sentences for a lender, most important first. The year is over, so write in the past tense: revenue grew or revenue fell. Each one is a full sentence that copies one figure exactly as written\nand says what it means. Name the source of the figure from the list. dscr_x is cash flow divided by debt payments; below 1.0x\nthe business cannot pay its debt. Then give your overall view and the one question to ask the borrower first.",
      "reply": {
       "sentences": [
        {
-        "source": "dscr_x",
-        "text": "The debt service coverage ratio (DSCR) is -3.7x, indicating that the business's cash flow is insufficient to cover its debt payments."
+        "source": "revenue_growth_pct",
+        "text": "Revenue fell by 27.9% in FY2024."
        },
        {
         "source": "ebitda_margin_pct",
-        "text": "The EBITDA margin is -27.2%, suggesting that the business is not generating enough profit from its core operations."
-       },
-       {
-        "source": "revenue_growth_pct",
-        "text": "Revenue growth for FY2024 is projected to be -27.9%, indicating a decline in sales compared to the previous year."
+        "text": "The EBITDA margin was -27.2%, indicating a significant loss."
        },
        {
         "source": "debt_ebitda_x",
-        "text": "The debt-to-EBITDA ratio is -1.8x, which suggests that the business has negative EBITDA and may not be generating enough earnings to cover its debt obligations."
+        "text": "The debt-to-EBITDA ratio was -1.8x, suggesting the company is not generating enough EBITDA to cover its debt."
+       },
+       {
+        "source": "dscr_x",
+        "text": "The cash flow coverage ratio (DSCR) was -3.7x, meaning the business cannot generate sufficient cash flow to meet its debt obligations."
        }
       ],
       "view": "COMFORTABLE",
-      "ask_first": "What steps are being taken to improve revenue and profitability?"
+      "ask_first": "What steps are you taking to improve your revenue and EBITDA performance?"
      },
-     "seconds": 81.9,
-     "key": "892200ccfdfa39e8"
+     "seconds": 72.6,
+     "key": "725c9619330a9fc4"
     },
     {
      "by": "body",
@@ -133,6 +147,20 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "Past results are not called a forecast",
+     "ok": true,
+     "text": "none"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No sentence contradicts the debt coverage",
+     "ok": true,
+     "text": "none"
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "The view agrees with debt coverage",
      "ok": false,
      "text": "cash flow covers debt payments -3.7 times and the memo says COMFORTABLE"
@@ -144,42 +172,68 @@
      "reply": {
       "sentences": [
        {
+        "source": "revenue_growth_pct",
+        "text": "Revenue fell by 27.9% in FY2024."
+       },
+       {
+        "source": "ebitda_margin_pct",
+        "text": "The EBITDA margin was -27.2%, indicating a significant loss."
+       },
+       {
+        "source": "debt_ebitda_x",
+        "text": "The debt-to-EBITDA ratio was -1.8x, suggesting the company is not generating enough EBITDA to cover its debt."
+       },
+       {
         "source": "dscr_x",
-        "text": "The debt service coverage ratio (DSCR) is -3.7x, indicating that the business's cash flow is insufficient to cover its debt payments."
+        "text": "The cash flow coverage ratio (DSCR) was -3.7x, meaning the business cannot generate sufficient cash flow to meet its debt obligations."
        }
       ],
-      "view": "CONCERN",
-      "ask_first": "What steps are being taken to improve revenue and profitability?"
+      "view": "COMFORTABLE",
+      "ask_first": "What steps are you taking to improve your revenue and EBITDA performance?"
      },
-     "seconds": 33.3,
-     "key": "b252d5921e31136d"
+     "seconds": 76.6,
+     "key": "a847cc957267a3e1"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Every figure ties to the spread",
      "ok": true,
-     "text": "1 figures, all tie"
+     "text": "4 figures, all tie"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The memo is long enough to use",
-     "ok": false,
-     "text": "1 sentences, four are asked for"
+     "ok": true,
+     "text": "4 sentences, four are asked for"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Past results are not called a forecast",
+     "ok": true,
+     "text": "none"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No sentence contradicts the debt coverage",
+     "ok": true,
+     "text": "none"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The view agrees with debt coverage",
-     "ok": true,
-     "text": "cash flow covers debt payments -3.7 times and the memo says CONCERN"
+     "ok": false,
+     "text": "cash flow covers debt payments -3.7 times and the memo says COMFORTABLE"
     },
     {
      "by": "body",
      "kind": "hold",
      "label": "The memo stays in draft",
-     "text": "- The memo is long enough to use: 1 sentences, four are asked for"
+     "text": "- The view agrees with debt coverage: cash flow covers debt payments -3.7 times and the memo says COMFORTABLE"
     }
    ]
   }

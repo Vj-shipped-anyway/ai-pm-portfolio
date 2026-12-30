@@ -6,7 +6,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/body-engine-dark.svg">
-  <img alt="Your text goes into the body. The body looks up facts, asks the engine, checks the answer, and releases it or holds it for a person." src="assets/body-engine-light.svg" width="100%">
+  <img alt="Your text goes into the body. The body looks up facts, asks the engine, checks the answer, and then releases it, marks what you should read, or holds it for a person." src="assets/body-engine-light.svg" width="100%">
 </picture>
 
 **[Watch the apps run](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/)** · [How they are built](engine/README.md) · [The projects behind them](PORTFOLIO.md) · [The AI-native bank](https://vj-shipped-anyway.github.io/ai-pm-portfolio/explorer/)
@@ -167,7 +167,7 @@ def run(x, engine, body):
     a = engine.until("Notes:\n" + x.notes, {"tasks": [{"task": str, "quote": str}]},                # the engine answers in this shape
                      lambda a: [body.check("A task was found", a["tasks"])] +                       # the body tests it
                                [body.check("The notes say this", cite(t["quote"], x.notes)) for t in a["tasks"]])
-    body.finish("Tasks ready", [t["task"] for t in a["tasks"]], held="Check the notes yourself")    # released, or held for a person
+    body.finish("Tasks ready", [t["task"] for t in a["tasks"]], held="Check the notes yourself")    # released, marked to read first, or held
 ```
 
 If a check fails, most apps tell the engine why and give it one more try. If it still fails, a person decides. To add your own app, copy one and follow [the guide](engine/README.md).
@@ -176,7 +176,7 @@ If a check fails, most apps tell the engine why and give it one more try. If it 
 
 - **Real:** every run in the [gallery](https://vj-shipped-anyway.github.io/ai-pm-portfolio/apps/) is an unedited recording of a 7-billion-parameter open model (Qwen2.5-7B-Instruct, 4-bit) on an ordinary 4-core computer with no graphics card. The author read earlier runs and improved the prompts and checks, so these are the last runs, not the first. Answers that were still poor are left in.
 - **Made up:** the customers, banks, payments and documents in the samples. One project can also fetch a public loan log.
-- **What "released" means:** the decision passed every check that code can make. Sentences in the engine's own words are marked, because code can test a figure or a quote but not a meaning. Read those before you use them.
+- **Three endings.** *Released* means code can vouch for every sentence. *Read first* means the checks passed, but some sentences are the engine's own words. They are marked, because code can test a figure or a quote but not a meaning. *Held* means a person must decide.
 - **Not tried yet:** the Claude, GPT and Gemini connections follow the providers' documentation, but the author has not run them.
 - **Not measured:** two samples per app show how it works. They do not show how often the engine is right. The [measured results](PORTFOLIO.md) belong to the project scripts, which use no language model.
 - **Not advice:** nothing here is legal, credit or investment advice, and none of it has run in a bank.

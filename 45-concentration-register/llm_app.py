@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import about, app, as_file, load, printed, project, rows
+from engine import app, as_file, load, printed, project, rows
 
 reg = project(__file__, "concentration_register")
 SERVICES, DEPS = load(__file__, "example_services.csv"), load(__file__, "example_deps.csv")
@@ -52,15 +52,17 @@ def run(x, engine, body):
     down = [s for s in services if s["provider"] == p and s["resilience"] == "single"]
     if not down:
         return body.release("Nothing to add", "Every service on %s already has a standby." % p)
-    def test(a):
+
+    def after_with(a):
         where = a["standby"].split("/")
-        fixed = [dict(s, resilience="active_active", standby_provider=where[0], standby_region=where[1]) if s["service_id"] == a["service_id"] else s for s in services]
-        after = lost(report(fixed), p)
+        return lost(report([dict(s, resilience="active_active", standby_provider=where[0], standby_region=where[1]) if s["service_id"] == a["service_id"] else s for s in services]), p)
+
+    def test(a):
+        after = after_with(a)
         body.fact("The same outage with a standby for %s in %s" % (a["service_id"], a["standby"]), after)
-        body.check("The reason is about these services", about(a["why"], [s["name"] for s in services], "service provider depend standby region fail outage"), a["why"])
         body.check("The fix changes the outcome", after != before, "a standby for %s protects nothing that others depend on" % a["service_id"] if after == before else "")
         body.check("Losses are now under the limit", "OVER" not in after, after)
     a = engine.until("Services on %s with no standby:\n%s\n\nProviders and regions in use: %s"
                    % (p, "\n".join("%s %s, %s. Services that fail with it: %s" % (s["service_id"], s["name"], s["criticality"], ", ".join(sorted(falls_with(s["service_id"]))) or "none") for s in down), ", ".join("%s/%s" % h for h in homes)),
-                   {"service_id": tuple(s["service_id"] for s in down), "standby": tuple("%s/%s" % h for h in homes if h[0] != p), "why": str}, test)
-    body.finish("Add one standby: %s in %s" % (a["service_id"], a["standby"]), a["why"], held="That standby is not enough")
+                   {"service_id": tuple(s["service_id"] for s in down), "standby": tuple("%s/%s" % h for h in homes if h[0] != p)}, test)
+    body.finish("Add one standby: %s in %s" % (a["service_id"], a["standby"]), "If %s fails today:\n%s\n\nWith the standby:\n%s" % (p, before, after_with(a)), held="That standby is not enough")

@@ -88,7 +88,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Drill ready. It tests: rules version stale: rejected current product codes",
      "text": "- Minute 0, Shift Lead: Announce the drill and confirm that all agents have the latest rulebook.\n- Minute 5, Agent: Receive a card dispute with a product code not listed in the current rules.\n- Minute 10, Shift Lead: Verify that the agent has correctly identified the issue and is about to reject the case due to an outdated rule.\n- Minute 15, Agent: Check for any updates or new rules in the system, then resolve the dispute according to the latest guidelines.\n- Minute 20, Shift Lead: Conclude the drill by reviewing the process and ensuring all agents understand how to handle such cases with updated rules.\n- Pass: done within 25 minutes\n- Stop: If real customers are affected during the drill, immediately halt the exercise and revert to standard procedures. Inform the IT team to update the rulebook as soon as possible.",
      "own": [
@@ -187,11 +187,13 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Drill ready. It tests: switch config not deployed to one segment",
      "text": "- Minute 0, Team Leader: Initiates the drill by simulating a network outage affecting one segment of the switch configuration.\n- Minute 5, Loan Operations Team: Notices discrepancies in loan status updates due to the simulated network issue.\n- Minute 10, Engineer on Call: Diagnoses the problem and confirms that the switch configuration for one segment is not updated.\n- Minute 20, Team Leader: Verifies the fix by restoring the correct configuration to the affected segment.\n- Minute 30, Loan Operations Team: Confirms that all loan status updates are now accurate and consistent.\n- Pass: done within 35 minutes\n- Stop: The drill should be stopped immediately if real customers are affected or if the team cannot resolve the issue within the allotted time.",
      "own": [
+      "Team Leader",
       "Initiates the drill by simulating a network outage affecting one segment of the switch configuration.",
+      "Loan Operations Team",
       "Notices discrepancies in loan status updates due to the simulated network issue.",
       "Diagnoses the problem and confirms that the switch configuration for one segment is not updated.",
       "Verifies the fix by restoring the correct configuration to the affected segment.",

@@ -2,7 +2,7 @@
  "id": "12",
  "engine": "qwen2.5-7b-instruct-q4_k_m",
  "provider": "llamacpp",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "runs": [
   {
    "sample": "A big round number",
@@ -18,11 +18,11 @@
       "hourly_cost_usd": 50,
       "licence_per_person_per_month_usd": 32,
       "claimed_yearly_usd": 2500000,
-      "has_comparison_group": false,
-      "weakest_sentence": "Users love it.",
-      "question_to_ask": "How many minutes does the tool save in total per day and how does this compare to other similar tools?"
+      "sentence_that_compares_with_and_without": "Users love it.",
+      "weakest_sentence": "Licences are $32 per person per month.",
+      "question_to_ask": "How is the tool performing in terms of actual time saved and cost reduction compared to not using the tool?"
      },
-     "seconds": 48.0,
+     "seconds": 42.8,
      "key": "222973e53981abdc"
     },
     {
@@ -30,7 +30,7 @@
      "kind": "check",
      "label": "The sentence is in the claim",
      "ok": true,
-     "text": "Users love it."
+     "text": "Licences are $32 per person per month."
     },
     {
      "by": "body",
@@ -57,7 +57,7 @@
      "kind": "check",
      "label": "People with and without the tool were compared",
      "ok": false,
-     "text": ""
+     "text": "Users love it."
     },
     {
      "by": "body",
@@ -69,8 +69,8 @@
     {
      "by": "body",
      "kind": "hold",
-     "label": "Do not book this as savings. Ask: How many minutes does the tool save in total per day and how does this compare to other similar tools?",
-     "text": "- People with and without the tool were compared\n- Time spent fixing its output is counted: the claim does not mention rework"
+     "label": "Do not book this as savings. Ask: How is the tool performing in terms of actual time saved and cost reduction compared to not using the tool?",
+     "text": "- People with and without the tool were compared: Users love it.\n- Time spent fixing its output is counted: the claim does not mention rework"
     }
    ]
   },
@@ -88,11 +88,11 @@
       "hourly_cost_usd": 48,
       "licence_per_person_per_month_usd": 24,
       "claimed_yearly_usd": 748800,
-      "has_comparison_group": true,
-      "weakest_sentence": "It saved 6 minutes per use after rework,",
-      "question_to_ask": "How was the rework defined and measured?"
+      "sentence_that_compares_with_and_without": "We compared 200 people with the assistant to 90 without it.",
+      "weakest_sentence": "It saved 6 minutes per use after rework, at 3 uses a day.",
+      "question_to_ask": "What is the total cost of licenses for all users over the year?"
      },
-     "seconds": 45.9,
+     "seconds": 47.9,
      "key": "d38484535c29fb43"
     },
     {
@@ -100,7 +100,7 @@
      "kind": "check",
      "label": "The sentence is in the claim",
      "ok": true,
-     "text": "It saved 6 minutes per use after rework,"
+     "text": "It saved 6 minutes per use after rework, at 3 uses a day."
     },
     {
      "by": "body",
@@ -127,22 +127,22 @@
      "kind": "check",
      "label": "People with and without the tool were compared",
      "ok": true,
-     "text": ""
+     "text": "We compared 200 people with the assistant to 90 without it."
     },
     {
      "by": "body",
      "kind": "check",
      "label": "Time spent fixing its output is counted",
      "ok": true,
-     "text": "the claim does not mention rework"
+     "text": "It saved 6 minutes per use after rework, at 3 uses a day"
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "The time saving holds: $691,200 after licences",
-     "text": "This is time, not cash. How was the rework defined and measured?",
+     "text": "This is time, not cash. What is the total cost of licenses for all users over the year?",
      "own": [
-      "How was the rework defined and measured?"
+      "What is the total cost of licenses for all users over the year?"
      ]
     }
    ]

@@ -9,6 +9,8 @@ from engine import app, cite, load
 LEASES = {n: load(__file__, "leases/" + f) for n, f in (("retail", "lease_01_standard_retail.txt"), ("office", "lease_05_with_side_letter.txt"))}
 DENIED = {"escalation": r"no\s+escalat", "expense_cap": r"no\s+cap", "renewal_option": r"no\s+renewal", "first_offer_right": r"no\s+right\s+of\s+first"}   # how a lease says it does not give one
 
+NEEDS = {"escalation": r"increas|escalat|annual|%", "expense_cap": r"\bcap|exceed|limit|controllable", "renewal_option": r"renew|extend|extension|option", "first_offer_right": r"first (offer|refusal|deliver|give|present)|rofo|rofr"}
+
 
 @app(__file__, emoji="🏬", name="Lease Reader", group="Commercial real estate",
      line="Pulls the terms that move value out of a commercial lease, each with the sentence that proves it",
@@ -24,6 +26,8 @@ def run(x, engine, body):
         body.check("At least one term was found", bool(a["terms"]))
         for t in a["terms"]:
             body.check(t["term"].replace("_", " ").capitalize(), cite(t["quote"], x.lease) or (t["quote"].strip(". ").lower() == "none" and re.search(DENIED[t["term"]], x.lease, re.I)), t["quote"])
+        for t in a["terms"]:
+            body.check("%s: the quote is about it" % t["term"].replace("_", " ").capitalize(), re.search(NEEDS[t["term"]], t["quote"], re.I) or t["quote"].strip(". ").lower() == "none", t["quote"])
         nums = set(re.findall(r"\d[\d,]*(?:\.\d+)?", x.lease))
         body.check("Rent and area are printed in the lease", ("%.2f" % a["rent_per_sf"]) in nums and format(a["square_feet"], ",") in nums,
                    "$%.2f per square foot, %s square feet" % (a["rent_per_sf"], format(a["square_feet"], ",")))
@@ -33,4 +37,4 @@ def run(x, engine, body):
                      {"rent_per_sf": float, "square_feet": int,
                       "terms": [{"term": ("escalation", "expense_cap", "renewal_option", "first_offer_right"), "quote": str}]}, test)
     body.finish("Lease summary", ["First-year rent: $%s ($%.2f x %s square feet)" % (format(round(a["rent_per_sf"] * a["square_feet"]), ","), a["rent_per_sf"], format(a["square_feet"], ","))]
-                + ["%s: %s" % (t["term"].replace("_", " "), t["quote"]) for t in a["terms"]], held="A person reads the lease")
+                + ["%s: %s" % (t["term"].replace("_", " "), t["quote"]) for t in a["terms"]] + ["%s: not found. Look for it yourself" % k.replace("_", " ") for k in NEEDS if k not in {t["term"] for t in a["terms"]}], held="A person reads the lease")

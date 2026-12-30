@@ -18,14 +18,24 @@ DOCS = {r["doc_id"]: re.split(r"BALANCE SHEET|STATEMENT OF FINANCIAL POSITION", 
      system="You read company income statements and copy numbers exactly. You never calculate or guess a number.",
      inputs={"statement": "Income statement, pasted as text"},
      samples={"A British-style statement": {"statement": DOCS["S001"]},
-              "In thousands, years in reverse order": {"statement": DOCS["S016"]}})
+              "In thousands, oldest year first": {"statement": DOCS["S016"]}})
 def run(x, engine, body):
     printed = {int(n.replace(",", "")) for n in re.findall(r"\d[\d,]*", x.statement)}
     thousands = bool(re.search(r"in thousands", x.statement, re.I))
     year = max(re.findall(r"\b20\d\d\b", x.statement), default="the latest year")
     body.fact("The page", "%d numbers printed%s" % (len(printed), ", stated in thousands" if thousands else ""))
 
+    head = next((re.findall(r"\b20\d\d\b", ln) for ln in x.statement.splitlines() if len(re.findall(r"\b20\d\d\b", ln)) > 1), [])
+    column = head.index(year) if year in head else 0
+    in_column = set()
+    for ln in x.statement.splitlines():
+        cells = [int(n.replace(",", "")) for n in re.findall(r"(?<!\w)\d[\d,]*(?!\w)", ln)]
+        if len(cells) == max(1, len(head)):
+            in_column.add(cells[column])
+
     def test(a):
+        other = ["%s = %s" % (f, a[f]) for f in FIELDS if abs(a[f]) not in in_column]
+        body.check("Every number is in the %s column" % year, not other, other)
         missing = ["%s = %s" % (f, a[f]) for f in FIELDS if abs(a[f]) not in printed]
         body.check("Every number is printed on the page", not missing, missing or "%d of %d found" % (len(FIELDS), len(FIELDS)))
         for name, result, plus, minus in spread.IDENTITIES[:4]:

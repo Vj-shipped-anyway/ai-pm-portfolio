@@ -72,7 +72,7 @@ code.cmd{font:14px var(--mono);background:var(--panel);border:1px solid var(--li
 .card span.l{color:var(--soft);font-size:14.5px;flex:1}
 .card .o{display:flex;gap:6px;font-size:12.5px;align-items:center}
 .pill{border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:650;white-space:nowrap}
-.release{background:var(--ok-wash);color:var(--ok)}.hold,.error{background:var(--held-wash);color:var(--held)}
+.release{background:var(--ok-wash);color:var(--ok)}.read{background:var(--hot-wash);color:var(--hot-ink)}.hold,.error{background:var(--held-wash);color:var(--held)}
 .none{padding:60px 0;text-align:center;color:var(--soft)}
 footer{margin:64px 0 40px;padding-top:20px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:grid;gap:6px;max-width:70em}
 
@@ -129,7 +129,7 @@ textarea[readonly]{color:var(--soft)}
 .end div{white-space:pre-wrap;color:var(--ink);font-size:15px}
 .end mark{background:var(--hot-wash);color:inherit;border-bottom:2px solid var(--hot);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .end .key{margin:12px 0 0;font-size:13px;color:var(--soft)}
-@media(max-width:860px){.hero,.bench{grid-template-columns:minmax(0,1fr)}.hero{gap:28px;padding:16px 0 36px}.wrap{padding:0 16px}.rig{padding:18px}.rig .row{grid-template-columns:1fr}.slot{min-height:84px}.port{display:none}.rig p{min-height:0}.duo{grid-template-columns:1fr}.plug span{max-width:32vw}.bar output{display:none}}
+@media(max-width:860px){.hero,.bench{grid-template-columns:minmax(0,1fr)}.hero{gap:28px;padding:16px 0 36px}.wrap{padding:0 16px}.rig{padding:18px}.rig .row{grid-template-columns:1fr}.slot{min-height:84px}.port{padding:10px 14px}.slot{min-height:92px}.rig p{min-height:0}.duo{grid-template-columns:1fr}.plug span{max-width:32vw}.bar output{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -161,12 +161,12 @@ function home(){
   document.title='Outer body, swappable engine: LLM apps for banking';
   main.replaceChildren();
   const hero=$('section','hero'),left=$('div'),h=$('h1');
-  h.append(DATA.apps.length+' working apps. ',$('em','','One engine you can swap.'));
+  h.append(DATA.apps.length+' apps. ',$('em','','One engine you can swap.'));
   const go=$('div','go'),cmd=$('code','cmd','python3 run.py'),b=$('button','main','See the apps');b.type='button';b.onclick=()=>document.querySelector('.bar').scrollIntoView();
   go.append(b,cmd);
   left.append(h,$('p','lead','Ordinary code is the body: it finds the facts, checks the answer and decides whether you may use it. The language model is the engine inside. Change it and the checks stay.'),go);
   const rig=$('div','rig'),row=$('div','row'),slot=$('div','slot'),say=$('p');
-  row.append($('div','port',' Looks up the real data first',$('span')),slot,$('div','port',' Tests every answer, then releases it or holds it for a person',$('span')));
+  row.append($('div','port',' Looks up the real data first',$('span')),slot,$('div','port',' Test what code can test. The rest is marked for you, or held for a person',$('span')));
   row.firstChild.prepend($('b','','Facts'));row.lastChild.prepend($('b','','Checks'));
   const swap=$('div','swap');
   ENGINES.forEach((e,i)=>{const s=$('button','',e[0]);s.type='button';s.onclick=()=>pick(i,true);swap.append(s)});
@@ -174,7 +174,7 @@ function home(){
   rig.append($('div','tag','The body: one short Python file per app'),row,swap,say);pick(0);
   hero.append(left,rig);
   const bar=$('div','bar'),q=$('input'),sel=$('select'),n=$('output');
-  q.type='search';q.placeholder='Search: loan, vendor, agent, fraud';q.setAttribute('aria-label','Search apps');q.value=query;
+  q.type='search';q.placeholder=innerWidth<600?'Search':'Search: loan, vendor, agent, fraud';q.setAttribute('aria-label','Search apps');q.value=query;
   sel.setAttribute('aria-label','Group');sel.append(new Option('All groups',''));
   const names=[...new Set(DATA.apps.map(a=>a.group))].sort((a,b)=>(order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99);
   names.forEach(g=>sel.append(new Option(g,g)));sel.value=group;
@@ -185,12 +185,12 @@ function home(){
       const hits=DATA.apps.filter(a=>a.group===g&&words.every(w=>(a.name+' '+a.line+' '+a.group+' '+a.id).toLowerCase().includes(w)));if(!hits.length)return;count+=hits.length;
       const s=$('section','grp'),t=$('h2','',g+' ');t.append($('small','',hits.length));const c=$('div','cards');
       hits.forEach(a=>{const k=$('a','card');k.href='#'+a.id;k.append($('span','e',a.emoji),$('b','',a.name),$('span','l',a.line));
-        const r=DATA.recorded&&DATA.recorded[a.id];if(r){const o=$('div','o');o.append(...r.outcomes.map(x=>$('span','pill '+x,x==='release'?'Released':x==='hold'?'Held':'Stopped')));k.append(o)}c.append(k)});
+        const r=DATA.recorded&&DATA.recorded[a.id];if(r){const o=$('div','o');o.append(...r.outcomes.map(x=>$('span','pill '+x,({release:'Released',read:'Read first',hold:'Held'})[x]||'Stopped')));k.append(o)}c.append(k)});
       s.append(t,c);list.append(s)});
     n.textContent=count+(count===1?' app':' apps');if(!count)list.append($('p','none','No app matches. Try one word, such as loan.'))};
   q.oninput=draw;sel.onchange=draw;draw();
   const f=$('footer');
-  f.append($('span','',live?'This page runs on your machine. Your text goes only to the engine you connected.':'Held means the body did not trust the answer and gave it to a person. That is the design working, not a crash.'),
+  f.append($('span','',live?'This page runs on your machine. Your text goes only to the engine you connected.':'Read first: every check passed, but some sentences are the engine\'s own words, so they are marked for you. Held: the body did not trust the answer and gave it to a person. That is the design working, not a crash.'),
     $('span','','Banks, customers and documents in the samples are made up. Nothing here is legal, credit or investment advice.'));
   const src=$('a','','Source code on GitHub');src.href=REPO;f.append(src);
   main.append(hero,bar,list,f);
@@ -210,7 +210,7 @@ function told(ev){ // mark each sentence that only the engine vouches for
   return d}
 function show(ev){
   if(ev.by==='engine'){const g=$('div','gen'),h=$('header','','The engine answered');h.append($('span','',ev.seconds+' s'));const d=$('details');d.append($('summary','','What it was asked'),$('pre','',ev.prompt));const r=ev.reply;let v;if(r&&r.tool&&r.args){v=$('div','','Use the tool '+r.tool);const full=Object.fromEntries(Object.entries(r.args).filter(([,x])=>x!==''));if(r.tool==='finish')v.append(value(full))}else v=value(r);g.append(h,v,d);return g}
-  if(ev.kind==='release'||ev.kind==='hold'||ev.kind==='error'){const e=$('div','end '+ev.kind);e.append($('small','',{release:'Released',hold:'Held for a person',error:'Stopped'}[ev.kind]),$('b','',ev.label),told(ev));if(ev.own)e.append($('p','key','Marked: the engine\'s own words. Code tested the figures and quotes, not the meaning.'));return e}
+  if(['release','read','hold','error'].includes(ev.kind)){const e=$('div','end '+ev.kind);e.append($('small','',{release:'Released: code can vouch for all of it',read:'Checks passed. Read the marked words before you use it',hold:'Held for a person',error:'Stopped'}[ev.kind]),$('b','',ev.label),told(ev));if(ev.own)e.append($('p','key','Marked: the engine\'s own words. Code tested the figures and quotes, not the meaning.'));return e}
   const tool=ev.kind==='tool',test=ev.kind==='check'||tool,s=$('div','step '+(test?'check'+(ev.ok?tool?'':' ok':' bad'):ev.kind==='finding'?'find':'')+(/\n.*\s{3,}|[{}]|^\s*\[/.test(ev.text)?' code':''));
   s.append($('b','',tool?'Tool: '+ev.label:ev.label));if(ev.text)s.append($('div','t',ev.text));return s}
 
@@ -235,7 +235,7 @@ function view(a){
   const waiting=()=>{const w=$('div','wait');w.append($('i'),live?'Working. A local model can take a minute.':'The engine is answering');return w};
   form.onsubmit=async e=>{e.preventDefault();const mine=++go;run.disabled=true;let w=waiting();trace.replaceChildren(w);
     const ok=()=>mine===go&&me===turn;
-    const put=ev=>{if(!ok())return;w.before(show(ev));if(['release','hold','error'].includes(ev.kind)){w.remove()}};
+    const put=ev=>{if(!ok())return;w.before(show(ev));if(['release','read','hold','error'].includes(ev.kind)){w.remove()}};
     try{
       if(live){
         const r=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:a.id,values:Object.fromEntries(Object.entries(boxes).map(([k,t])=>[k,t.value]))})});

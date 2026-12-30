@@ -10,6 +10,8 @@ TERMS = {"notice_of_model_change": "The vendor must tell you before it changes t
          "deletion_of_your_data": "The vendor deletes your data after a stated time", "names_the_model_supplier": "The vendor names the company whose AI model it uses", "right_to_audit": "You may audit or see independent test reports"}
 ABOUT = {"notice_of_model_change": r"notice|notif", "no_training_on_your_data": r"train|improve", "deletion_of_your_data": r"delet|destroy|\bdays\b",
          "names_the_model_supplier": r"suppl|subprocessor|provided by", "right_to_audit": r"audit|report"}   # a word the clause cannot do without
+AGAINST = {"notice_of_model_change": r"without (any |prior )?notice|no notice|not (be )?(required|obliged)", "no_training_on_your_data": r"^(?!.*\b(not|never|no)\b)", "deletion_of_your_data": r"(not|never|no)\b[^.]*(delet|destroy)|(delet|destroy)[^.]*\b(never|not)\b|reasonable period",
+           "names_the_model_supplier": r"(not|no)\b[^.]*(disclos|name|list)", "right_to_audit": r"\b(no|not|never|waive)\b"}   # the clause is on the subject but says the opposite
 GOOD = """4.1 Supplier shall give Customer at least 60 days written notice before replacing or upgrading any machine learning model used in the Service.
 4.2 Supplier shall not use Customer Data to train or improve any model.
 4.3 Customer Data is deleted within 30 days of the end of this Agreement.
@@ -38,6 +40,7 @@ def run(x, engine, body):
             if v["status"] != "MISSING":
                 body.check("The clause exists: " + TERMS[t], v["quote"], "[%d] %s" % (v["clause"], v["quote"]))
             if v["status"] == "PRESENT":
+                body.check("The clause does not say the opposite: " + TERMS[t], not re.search(AGAINST[t], v["quote"], re.I | re.S), v["quote"])
                 body.check("The clause is about it: " + TERMS[t], re.search(ABOUT[t], v["quote"], re.I), v["quote"])
             else:
                 body.check("There is wording to ask for: " + TERMS[t], len(v["proposed_wording"].split()) >= 5, v["proposed_wording"])

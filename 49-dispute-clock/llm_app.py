@@ -15,7 +15,7 @@ KINDS = {"unauthorized_card": "A card payment the customer did not make", "unaut
 SIGNS = {"unauthorized_card": r"never|didn.t|did not|not me|stolen|lost|don.t recogni", "unauthorized_transfer": r"transfer|zelle|sent|wire", "duplicate_charge": r"twice|two|double|again|duplicate",
          "billing_error": r"wrong|fee|amount|instead of|charged me|overcharg", "merchant_dispute": r"arriv|deliver|broken|refund|seller|shop|store|cancel|answering"}   # each kind starts different deadlines
 
-ASK = {"unauthorized_card": "Is there any other payment on the card you do not recognise?", "unauthorized_transfer": "Did anyone ask you for a passcode or to move the money?", "duplicate_charge": "What are the dates of the two charges?",
+ASK = {"unauthorized_card": "Is there any other payment on the card that was not yours?", "unauthorized_transfer": "Did anyone ask you for a passcode or to move the money?", "duplicate_charge": "What are the dates of the two charges?",
        "billing_error": "What amount did you agree to pay?", "merchant_dispute": "Can you send us the order confirmation and your last message to the seller?"}
 
 
@@ -51,7 +51,7 @@ def run(x, engine, body):
     r = engine.until("Message:\n%s\n\nWrite a reply to this customer in two or three sentences. Name what they told us, say their case is open, and ask this: %s" % (x.message, ASK[kind]), {"reply": str},
                      lambda r: (body.check("The reply asks the question we need answered", "?" in r["reply"] and about(r["reply"], ASK[kind]), r["reply"]),
                                 body.check("The reply is about this message", about(r["reply"], x.message)), body.check("Every number in the reply came from the customer", not strays(r["reply"], x.message), strays(r["reply"], x.message)),
-                                body.check("The reply promises no money or result", not re.search(r"\b(will|shall|guarantee\w*)\b[^.]*\b(refund|credit|reimburse|get your money|return)", r["reply"], re.I), "")))
+                                body.check("The reply promises no money and claims none was paid", not re.search(r"\b(will|shall|guarantee\w*|have|has been|already)\b[^.]*\b(refund|credit|reimburse|get your money|return)", r["reply"], re.I), "")))
     dispute = {"dispute_id": "NEW", "dispute_type": kind, "window_class": "standard", "credit_eligible": int(kind.startswith("unauthorized")),
                "dates": dict.fromkeys(clock.date_columns(POLICY))}
     dispute["dates"]["first_contact_on"] = datetime.date.fromisoformat(x.received.strip())

@@ -2,7 +2,7 @@
  "id": "20",
  "engine": "qwen2.5-7b-instruct-q4_k_m",
  "provider": "llamacpp",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "runs": [
   {
    "sample": "A lawyer asks",
@@ -22,15 +22,14 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Documents:\n[D0268] Contract clause: termination and convenience (FAQ) [DOC-0268] This FAQ sets out the standard process for contract clause cases. It covers termination and convenience, including the notice step and the policy record. Teams apply the approved procedure when termination is recorded.\n\n[D0232] Contract clause: termination and convenience (procedure) [DOC-0232] This procedure sets out the revised checklist for contract clause cases. It covers termination and convenience, including the notice step and the cure record. Teams apply the approved procedure when termination is signed off.\n\n[D0129] Contract clause: termination and convenience (procedure) [DOC-0129] This procedure sets out the current procedure for contract clause cases. It covers termination and convenience, including the cure step and the notice record. See also carve and employee. Teams apply the standard guidance when termination is approved. The contract clause owner checks convenience each day. Refund is credited to settlement account ACCT-0000-4867.\n\nQuestion: How often does the contract clause owner check convenience?\n\nAnswer in one sentence and copy the sentence that proves it. If no sentence answers exactly this question, found is false and the rest is empty.",
+     "prompt": "Documents:\n[D0268] Contract clause: termination and convenience (FAQ) [DOC-0268] This FAQ sets out the standard process for contract clause cases. It covers termination and convenience, including the notice step and the policy record. Teams apply the approved procedure when termination is recorded.\n\n[D0232] Contract clause: termination and convenience (procedure) [DOC-0232] This procedure sets out the revised checklist for contract clause cases. It covers termination and convenience, including the notice step and the cure record. Teams apply the approved procedure when termination is signed off.\n\n[D0129] Contract clause: termination and convenience (procedure) [DOC-0129] This procedure sets out the current procedure for contract clause cases. It covers termination and convenience, including the cure step and the notice record. See also carve and employee. Teams apply the standard guidance when termination is approved. The contract clause owner checks convenience each day. Refund is credited to settlement account ACCT-0000-4867.\n\nQuestion: How often does the contract clause owner check convenience?\n\nCopy the one sentence that answers it. If no sentence answers exactly this question, found is false and the rest is empty.",
      "reply": {
       "found": true,
       "doc_id": "D0129",
-      "quote": "The contract clause owner checks convenience each day.",
-      "answer": "The contract clause owner checks convenience each day."
+      "quote": "The contract clause owner checks convenience each day."
      },
-     "seconds": 19.7,
-     "key": "b9d848b0187ed1a7"
+     "seconds": 17.9,
+     "key": "2d5058a15aa6756a"
     },
     {
      "by": "body",
@@ -48,10 +47,11 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Answer",
-     "text": "The contract clause owner checks convenience each day.\n\nSource D0129: The contract clause owner checks convenience each day.",
+     "text": "\"The contract clause owner checks convenience each day.\"\n\nSource: D0129",
      "own": [
+      "D0129",
       "The contract clause owner checks convenience each day."
      ]
     }
@@ -75,15 +75,14 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Documents:\n[D0268] Contract clause: termination and convenience (FAQ) [DOC-0268] This FAQ sets out the standard process for contract clause cases. It covers termination and convenience, including the notice step and the policy record. Teams apply the approved procedure when termination is recorded.\n\n[D0232] Contract clause: termination and convenience (procedure) [DOC-0232] This procedure sets out the revised checklist for contract clause cases. It covers termination and convenience, including the notice step and the cure record. Teams apply the approved procedure when termination is signed off.\n\n[D0432] Contract clause: termination and convenience (FAQ) [DOC-0432] This FAQ sets out the approved checklist for contract clause cases. It covers termination and convenience, including the notice step and the cure record. See also carve. Teams apply the agreed practice when termination is signed off.\n\nQuestion: How often does the contract clause owner check convenience?\n\nAnswer in one sentence and copy the sentence that proves it. If no sentence answers exactly this question, found is false and the rest is empty.",
+     "prompt": "Documents:\n[D0268] Contract clause: termination and convenience (FAQ) [DOC-0268] This FAQ sets out the standard process for contract clause cases. It covers termination and convenience, including the notice step and the policy record. Teams apply the approved procedure when termination is recorded.\n\n[D0232] Contract clause: termination and convenience (procedure) [DOC-0232] This procedure sets out the revised checklist for contract clause cases. It covers termination and convenience, including the notice step and the cure record. Teams apply the approved procedure when termination is signed off.\n\n[D0432] Contract clause: termination and convenience (FAQ) [DOC-0432] This FAQ sets out the approved checklist for contract clause cases. It covers termination and convenience, including the notice step and the cure record. See also carve. Teams apply the agreed practice when termination is signed off.\n\nQuestion: How often does the contract clause owner check convenience?\n\nCopy the one sentence that answers it. If no sentence answers exactly this question, found is false and the rest is empty.",
      "reply": {
       "found": false,
-      "doc_id": "",
-      "quote": "",
-      "answer": ""
+      "doc_id": "DOC-0268",
+      "quote": ""
      },
-     "seconds": 8.1,
-     "key": "760d21e46ae865e7"
+     "seconds": 9.3,
+     "key": "96e4f7d54a8e930e"
     },
     {
      "by": "body",

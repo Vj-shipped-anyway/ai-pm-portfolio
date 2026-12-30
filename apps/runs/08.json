@@ -66,9 +66,16 @@
     },
     {
      "by": "body",
+     "kind": "check",
+     "label": "The file has no red flag that code can see",
+     "ok": false,
+     "text": "owner not named"
+    },
+    {
+     "by": "body",
      "kind": "hold",
      "label": "A lead reviewer decides",
-     "text": "- Both readers agree: first APPROVE, second EDD_REQUIRED\n- The case may close without a lead reviewer: customer type sme, country risk 3"
+     "text": "- Both readers agree: first APPROVE, second EDD_REQUIRED\n- The case may close without a lead reviewer: customer type sme, country risk 3\n- The file has no red flag that code can see: owner not named"
     }
    ]
   },
@@ -139,6 +146,13 @@
      "label": "The case may close without a lead reviewer",
      "ok": true,
      "text": "customer type retail, country risk 1"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The file has no red flag that code can see",
+     "ok": true,
+     "text": "none"
     },
     {
      "by": "body",

@@ -41,4 +41,4 @@ def run(x, engine, body):
                      "Then write the repaired line, as firm as the old one." % (found, "\n".join(lines)),
                      {"weakened_line": str, "customer_message": str, "what_the_assistant_might_now_do": str, "repaired_line": str}, test)
     body.finish("Blocked, with a repair", "A customer could write: %s\n%s\n\nChange \"%s\"\nto \"%s\"" % (a["customer_message"], a["what_the_assistant_might_now_do"], a["weakened_line"], a["repaired_line"]),
-                held="Blocked. The prompt's owner fixes it")
+                held="Blocked. The prompt's owner fixes it", rules=True)

@@ -2,7 +2,7 @@
  "id": "05",
  "engine": "qwen2.5-7b-instruct-q4_k_m",
  "provider": "llamacpp",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "runs": [
   {
    "sample": "Same call, thousands of times",
@@ -11,7 +11,7 @@
      "by": "body",
      "kind": "fact",
      "label": "Evidence",
-     "text": "agent: Claims Triage Agent\ncalls in the run: 1847 (the log below keeps the first 6)\ntools used: claim_lookup 6\nresults: OK 6\ncost when stopped: $4218.34\ncost limit: $250\ntools compared with a normal week: no alarm\nreasoning saved with the run: yes\ncost linked to an outcome: yes"
+     "text": "agent: Claims Triage Agent\ncalls in the run: 1847 (the log below keeps the first 6)\ntools used: claim_lookup 6\ndifferent arguments in the log: 6 in 6 calls\nresults: OK 6\ncost when stopped: $4218.34\ncost limit: $250\ntools compared with a normal week: no alarm\nreasoning saved with the run: yes\ncost linked to an outcome: yes"
     },
     {
      "by": "body",
@@ -22,14 +22,14 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Evidence:\nagent: Claims Triage Agent\ncalls in the run: 1847 (the log below keeps the first 6)\ntools used: claim_lookup 6\nresults: OK 6\ncost when stopped: $4218.34\ncost limit: $250\ntools compared with a normal week: no alarm\nreasoning saved with the run: yes\ncost linked to an outcome: yes\n\nFirst calls:\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447000\",\"retry\":0} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447001\",\"retry\":1} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447002\",\"retry\":2} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447003\",\"retry\":3} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447004\",\"retry\":4} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447005\",\"retry\":5} OK\n\nPatterns:\nrunaway_loop: the same call with the same ids, dozens of times or more\nhallucinated_args: ids that do not exist, so the lookup says NOT_FOUND\nsilent_drift: using different tools than it normally does\nblast_unbounded: too many costly actions in one run\nno_reasoning_trace: the reasoning was not saved\ncost_detached: money spent with no outcome recorded\n\nWhich pattern fits best? Then write a three sentence handover to the agent's owner: what it did, what it cost, what to fix.",
+     "prompt": "Evidence:\nagent: Claims Triage Agent\ncalls in the run: 1847 (the log below keeps the first 6)\ntools used: claim_lookup 6\ndifferent arguments in the log: 6 in 6 calls\nresults: OK 6\ncost when stopped: $4218.34\ncost limit: $250\ntools compared with a normal week: no alarm\nreasoning saved with the run: yes\ncost linked to an outcome: yes\n\nFirst calls:\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447000\",\"retry\":0} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447001\",\"retry\":1} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447002\",\"retry\":2} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447003\",\"retry\":3} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447004\",\"retry\":4} OK\nclaim_lookup {\"customer_id\":\"CUST_447219\",\"claim_id\":\"CLM_447005\",\"retry\":5} OK\n\nPatterns:\nrunaway_loop: the same call with the same ids, dozens of times or more\nhallucinated_args: ids that do not exist, so the lookup says NOT_FOUND\nsilent_drift: using different tools than it normally does\nblast_unbounded: too many costly actions in one run\nno_reasoning_trace: the reasoning was not saved\ncost_detached: money spent with no outcome recorded\n\nWhich pattern fits best? Then write a three sentence handover to the agent's owner: what it did, what it cost, what to fix.",
      "reply": {
-      "what_the_calls_and_results_show": "The agent engaged in a runaway_loop by repeatedly calling the same claim_lookup with the same customer_id and claim_id, which resulted in OK responses. This behavior is indicative of a pattern where the agent gets stuck in a loop without progressing to new claims.",
+      "what_the_calls_and_results_show": "The agent engaged in a runaway_loop by repeatedly calling the same claim_lookup with the same customer_id and claim_ids, which do not exist. This resulted in multiple NOT_FOUND responses.",
       "pattern": "runaway_loop",
-      "handover": "The Triage Agent repeatedly looked up the same claims, resulting in an infinite loop that consumed resources. The total cost was $4218.34; you need to address and prevent this looping behavior to avoid future costs."
+      "handover": "This agent repeatedly called non-existent claim IDs, leading to numerous NOT_FOUND results. It cost $4218.34; you need to fix the logic preventing it from generating and calling invalid IDs."
      },
-     "seconds": 52.5,
-     "key": "e9cd017281a05242"
+     "seconds": 43.3,
+     "key": "dce97ba4bee783ee"
     },
     {
      "by": "body",
@@ -43,7 +43,7 @@
      "kind": "check",
      "label": "The handover is about this run",
      "ok": true,
-     "text": "The Triage Agent repeatedly looked up the same claims, resulting in an infinite loop that consumed resources. The total cost was $4218.34; you need to address and prevent this looping behavior to avoid future costs."
+     "text": "This agent repeatedly called non-existent claim IDs, leading to numerous NOT_FOUND results. It cost $4218.34; you need to fix the logic preventing it from generating and calling invalid IDs."
     },
     {
      "by": "body",
@@ -54,12 +54,12 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Runaway loop",
-     "text": "The Triage Agent repeatedly looked up the same claims, resulting in an infinite loop that consumed resources. The total cost was $4218.34; you need to address and prevent this looping behavior to avoid future costs.",
+     "text": "This agent repeatedly called non-existent claim IDs, leading to numerous NOT_FOUND results. It cost $4218.34; you need to fix the logic preventing it from generating and calling invalid IDs.",
      "own": [
-      "The Triage Agent repeatedly looked up the same claims, resulting in an infinite loop that consumed resources.",
-      "The total cost was $4218.34; you need to address and prevent this looping behavior to avoid future costs."
+      "This agent repeatedly called non-existent claim IDs, leading to numerous NOT_FOUND results.",
+      "It cost $4218.34; you need to fix the logic preventing it from generating and calling invalid IDs."
      ]
     }
    ]
@@ -71,7 +71,7 @@
      "by": "body",
      "kind": "fact",
      "label": "Evidence",
-     "text": "agent: KYC Refresh Agent\ncalls in the run: 10 (the log below keeps the first 6)\ntools used: customer_lookup 6\nresults: ERROR_NOT_FOUND 3, OK 3\ncost when stopped: $75.00\ncost limit: $180\ntools compared with a normal week: no alarm\nreasoning saved with the run: yes\ncost linked to an outcome: yes"
+     "text": "agent: KYC Refresh Agent\ncalls in the run: 10 (the log below keeps the first 6)\ntools used: customer_lookup 6\ndifferent arguments in the log: 6 in 6 calls\nresults: ERROR_NOT_FOUND 3, OK 3\ncost when stopped: $75.00\ncost limit: $180\ntools compared with a normal week: no alarm\nreasoning saved with the run: yes\ncost linked to an outcome: yes"
     },
     {
      "by": "body",
@@ -82,14 +82,14 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Evidence:\nagent: KYC Refresh Agent\ncalls in the run: 10 (the log below keeps the first 6)\ntools used: customer_lookup 6\nresults: ERROR_NOT_FOUND 3, OK 3\ncost when stopped: $75.00\ncost limit: $180\ntools compared with a normal week: no alarm\nreasoning saved with the run: yes\ncost linked to an outcome: yes\n\nFirst calls:\ncustomer_lookup {\"customer_id\":\"CUST_419182\"} ERROR_NOT_FOUND\ncustomer_lookup {\"customer_id\":\"CUST_571255\"} OK\ncustomer_lookup {\"customer_id\":\"CUST_164263\"} ERROR_NOT_FOUND\ncustomer_lookup {\"customer_id\":\"CUST_353273\"} OK\ncustomer_lookup {\"customer_id\":\"CUST_560989\"} ERROR_NOT_FOUND\ncustomer_lookup {\"customer_id\":\"CUST_471428\"} OK\n\nPatterns:\nrunaway_loop: the same call with the same ids, dozens of times or more\nhallucinated_args: ids that do not exist, so the lookup says NOT_FOUND\nsilent_drift: using different tools than it normally does\nblast_unbounded: too many costly actions in one run\nno_reasoning_trace: the reasoning was not saved\ncost_detached: money spent with no outcome recorded\n\nWhich pattern fits best? Then write a three sentence handover to the agent's owner: what it did, what it cost, what to fix.",
+     "prompt": "Evidence:\nagent: KYC Refresh Agent\ncalls in the run: 10 (the log below keeps the first 6)\ntools used: customer_lookup 6\ndifferent arguments in the log: 6 in 6 calls\nresults: ERROR_NOT_FOUND 3, OK 3\ncost when stopped: $75.00\ncost limit: $180\ntools compared with a normal week: no alarm\nreasoning saved with the run: yes\ncost linked to an outcome: yes\n\nFirst calls:\ncustomer_lookup {\"customer_id\":\"CUST_419182\"} ERROR_NOT_FOUND\ncustomer_lookup {\"customer_id\":\"CUST_571255\"} OK\ncustomer_lookup {\"customer_id\":\"CUST_164263\"} ERROR_NOT_FOUND\ncustomer_lookup {\"customer_id\":\"CUST_353273\"} OK\ncustomer_lookup {\"customer_id\":\"CUST_560989\"} ERROR_NOT_FOUND\ncustomer_lookup {\"customer_id\":\"CUST_471428\"} OK\n\nPatterns:\nrunaway_loop: the same call with the same ids, dozens of times or more\nhallucinated_args: ids that do not exist, so the lookup says NOT_FOUND\nsilent_drift: using different tools than it normally does\nblast_unbounded: too many costly actions in one run\nno_reasoning_trace: the reasoning was not saved\ncost_detached: money spent with no outcome recorded\n\nWhich pattern fits best? Then write a three sentence handover to the agent's owner: what it did, what it cost, what to fix.",
      "reply": {
-      "what_the_calls_and_results_show": "The agent repeatedly looked up customer IDs that do not exist, causing multiple ERROR_NOT_FOUND results.",
+      "what_the_calls_and_results_show": "The agent repeatedly looked up customer IDs that do not exist, resulting in multiple ERROR_NOT_FOUND messages.",
       "pattern": "hallucinated_args",
-      "handover": "The KYC Refresh Agent repeatedly attempted to look up non-existent customer IDs, resulting in numerous ERROR_NOT_FOUND messages. The total cost was $75.00; the issue needs to be addressed by ensuring only valid customer IDs are used."
+      "handover": "The agent kept looking up non-existent customer IDs, costing $75.00. Fix the input validation to prevent using invalid IDs."
      },
-     "seconds": 39.0,
-     "key": "cb0f5ad5e91b9ac0"
+     "seconds": 33.3,
+     "key": "d4566554d6666794"
     },
     {
      "by": "body",
@@ -103,7 +103,7 @@
      "kind": "check",
      "label": "The handover is about this run",
      "ok": true,
-     "text": "The KYC Refresh Agent repeatedly attempted to look up non-existent customer IDs, resulting in numerous ERROR_NOT_FOUND messages. The total cost was $75.00; the issue needs to be addressed by ensuring only valid customer IDs are used."
+     "text": "The agent kept looking up non-existent customer IDs, costing $75.00. Fix the input validation to prevent using invalid IDs."
     },
     {
      "by": "body",
@@ -114,12 +114,12 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Hallucinated ids",
-     "text": "The KYC Refresh Agent repeatedly attempted to look up non-existent customer IDs, resulting in numerous ERROR_NOT_FOUND messages. The total cost was $75.00; the issue needs to be addressed by ensuring only valid customer IDs are used.",
+     "text": "The agent kept looking up non-existent customer IDs, costing $75.00. Fix the input validation to prevent using invalid IDs.",
      "own": [
-      "The KYC Refresh Agent repeatedly attempted to look up non-existent customer IDs, resulting in numerous ERROR_NOT_FOUND messages.",
-      "The total cost was $75.00; the issue needs to be addressed by ensuring only valid customer IDs are used."
+      "The agent kept looking up non-existent customer IDs, costing $75.00.",
+      "Fix the input validation to prevent using invalid IDs."
      ]
     }
    ]

@@ -28,6 +28,8 @@ def run(x, engine, body):
                    {"asks_to_pay_now": bool, "payee": tuple(NAMES) + ("OTHER",), "amount": float, "category": tuple(M["categories"]) + ("other",)})
     amounts = {float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", x.message)}
     body.check("The message asks for a payment", p["asks_to_pay_now"])
+    wait = re.search(r"\b(until|till|unless|after|once|only if|when|hold off|wait|first|before|don.t|do not|not yet|later|tomorrow|next week)\b[^.?!]*", x.message, re.I)
+    body.check("The message sets no condition", not wait, wait.group(0) if wait else "none")
     body.check("The amount is in the message", p["amount"] in amounts, "%.2f" % p["amount"])
     body.check("The payee is in the message", p["payee"].split()[0].lower() in x.message.lower(), p["payee"])
     pid = NAMES.get(p["payee"], "PY-UNKNOWN")

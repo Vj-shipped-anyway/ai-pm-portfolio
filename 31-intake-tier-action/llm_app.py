@@ -35,6 +35,9 @@ def run(x, engine, body):
         hint = "self_hosted" if re.search(r"host(ed)? (it )?ourselves|self.hosted|in.house", x.email, re.I) else "vendor_api" if re.search(r"\bvendor|\bAPI\b", x.email) else a["vendor_model"]
         body.check("Who runs the model matches the email", a["vendor_model"] == hint, "%s, the email points to %s" % (a["vendor_model"], hint))
 
+        lending = re.search(r"\bloans?\b|credit (decision|line|limit)|lend", x.email, re.I)
+        body.check("Lending falls under fair lending rules", not lending or a["regulatory_scope"] == "fair_lending", "%s, the email says %s" % (a["regulatory_scope"], lending.group(0) if lending else "nothing about lending"))
+
     a = engine.until("Email:\n" + x.email, dict(shape, dataset_name=named, sentence_that_shows_who_decides=said), test)
     form = "\n\n".join("### %s\n\n%s" % (k, a[k.lower().replace(" ", "_").replace("-", "_")]) for k, _ in ORDER) + "\n"
     report = printed(intake.main, ["check", as_file(form, "issue.md"), "--catalog", str(DATA / "catalog.csv")])

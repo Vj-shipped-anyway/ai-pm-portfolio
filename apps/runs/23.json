@@ -63,7 +63,7 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Granted, but smaller than the request",
      "text": "Grant:\ncases:read, because It looks up the case.\npayments:read_status, because It looks up the payment and needs to read its status.\nmessages:draft_email, because It writes a draft email that a person sends.",
      "own": [

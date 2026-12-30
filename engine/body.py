@@ -61,7 +61,12 @@ class App:
         if sum(len(str(values[k])) for k in self.inputs) > MAX_INPUT:
             raise ValueError("this input is longer than the %d characters the app reads" % MAX_INPUT)
         body = Body(emit, [str(values[k]) for k in self.inputs])
-        self.run(SimpleNamespace(**{k: str(values[k]) for k in self.inputs}), Driver(engine, self.system, body), body)
+        try:
+            self.run(SimpleNamespace(**{k: str(values[k]) for k in self.inputs}), Driver(engine, self.system, body), body)
+        except (KeyError, IndexError, TypeError, AttributeError, StopIteration) as e:
+            if body._asked:   # after the engine spoke, a crash is a bug and must be seen
+                raise
+            raise ValueError("this input does not have the layout the app expects. Compare it with a sample") from e
         if body.outcome is None:
             raise RuntimeError("%s finished without a decision" % self.name)
         return body.outcome
@@ -79,7 +84,7 @@ def app(folder, **about):
 class Body:
     def __init__(self, emit, given=()):
         self._emit, self.outcome, self.failed = emit, None, []
-        self._given, self._engine_said = list(given), []
+        self._given, self._engine_said, self._asked = list(given), [], []
 
     def fact(self, label, value):
         """Something the code worked out before the engine was asked."""
@@ -112,11 +117,14 @@ class Body:
             self.release(title, text, rules)
 
     def _end(self, kind, title, text):
-        """Every sentence in the result is accounted for: code wrote it, it is copied from the input or a looked-up fact,
+        """Every piece of the result is accounted for: code wrote it, it is copied from the input or a looked-up fact,
         or it is the engine's own wording. The last kind is listed in "own" and marked on the page, because code can test
-        its figures and quotes but not its meaning. "Pay it, but only after they call back" has no wrong figure in it."""
+        its figures and quotes but not its meaning. "Pay it, but only after they call back" has no wrong figure in it.
+        So a result that holds any of it is never a plain "release". It becomes "read": the checks passed, a person reads the marked words."""
         text, given = as_text(text), flat("\n".join(self._given))
-        own = [s for s in dict.fromkeys(self._engine_said) if s in text and flat(s) not in given]
+        own = [s for s in dict.fromkeys(self._engine_said) if re.search(r"(?<!\w)%s(?!\w)" % re.escape(s), text) and flat(s) not in given]
+        if own and kind == "release":
+            kind = "read"
         self.outcome = {"by": "body", "kind": kind, "label": title, "text": text}
         if own:
             self.outcome["own"] = own
@@ -134,15 +142,15 @@ class Body:
             self._end("release", title, text)
 
     def _conditions(self, text):
-        given = flat("\n".join(self._given))
-        own = [s for s in dict.fromkeys(self._engine_said) if s in text and not s.endswith("?") and flat(s) not in given]
-        return [s for s in own if any(flat(m.group(0)) not in given for m in CONDITION.finditer(s))]
+        given = flat("\n".join(self._given + self._asked))   # a condition the app itself asked for is fine
+        own = [s for s in dict.fromkeys(self._engine_said) if s in text and flat(s) not in given]
+        return [s for s in own if any(flat(m.group(0)) not in given for m in CONDITION.finditer(flat(s)))]
 
     def hold(self, title, text=""):
         self._end("hold", title, text or self.failed)
 
 
-CONDITION = re.compile(r"\b(until|unless|only (?:after|if|when|once)|as long as|provided that|on condition|before you|do not|don.t|never|must not|wait for|hold off)\b(?:\s+\w+)?", re.I)   # a word list, so it catches the usual ones and no more
+CONDITION = re.compile(r"\b(until|unless|only (?:after|if|when|once)|as long as|provided that|on condition|before you|do not|don.t|never|must not|wait for|hold off|hold the|hold this|till|pending|subject to|contingent|refrain|avoid|await|not yet)\b(?:\s+\w+)?", re.I)   # a word list, so it catches the usual ones and no more
 
 MANNERS = "\n\nWhen a field asks for a quote, copy it word for word from the text you were given, as one unbroken piece. Write every other field in your own words, with numbers exactly as printed."
 
@@ -159,6 +167,7 @@ class Driver:
             self._messages = []
         self._shape = shape
         self._messages.append({"role": "user", "content": question})
+        self._body._asked.append(question)
         value, seconds = self._engine.reply(self._system, self._messages, shape)
         self._messages.append({"role": "assistant", "content": json.dumps(value)})
         self._body._engine_said += list(sentences(value, shape))
@@ -173,11 +182,13 @@ class Driver:
 
     def until(self, question, shape, test):
         """Ask, let test(answer) run its body.check() calls, and if any fail send the failures back for one more try."""
+        earlier = self._body.retry()   # what failed before the engine was asked still counts, and asking again cannot mend it
         answer = self.ask(question, shape)
         test(answer)
         if self._body.failed:
             answer = self.fix(self._body.retry())
             test(answer)
+        self._body.failed = earlier + self._body.failed
         return answer
 
     def act(self, goal, tools, steps=6):
@@ -215,7 +226,7 @@ def flat(s):
 def sentences(value, shape):
     """Each sentence the engine wrote freely. Choices from a list are left out: the body offered those words."""
     if shape is str:
-        yield from (s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", value) if len(s.split()) >= 4)
+        yield from (s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", value) if re.search(r"\w", s))
     elif isinstance(shape, dict):
         for k in shape:
             yield from sentences(value[k], shape[k])
@@ -269,7 +280,7 @@ def load(folder, name):
 
 def rows(text):
     """CSV text to a list of dicts."""
-    return list(csv.DictReader(text.strip().splitlines()))
+    return list(csv.DictReader(io.StringIO(text.strip())))   # not splitlines(): a quoted field may hold line breaks
 
 
 def as_file(text, name="input.csv"):
@@ -316,7 +327,7 @@ def cite(quote, source):
 
     A scrap proves nothing, so it takes whole words and at least three of them, or the whole of a shorter line."""
     q = flat(quote)
-    if len(q.split()) < 3 and len(q) < 15 and q not in {flat(line) for line in source.splitlines()}:
+    if len(q.split()) < 3 and len(q) < 15 and not re.fullmatch(r"\$?\d[\d,]*\.\d\d", q) and q not in {flat(line) for line in source.splitlines()}:
         return False
     return bool(q) and re.search(r"(?<!\w)%s(?!\w)" % re.escape(q), flat(source)) is not None
 

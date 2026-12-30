@@ -1,4 +1,5 @@
 """Decline Letter Writer. The engine writes the letter; the body stops it when the real reason is one the bank may not use."""
+import re
 import sys
 from pathlib import Path
 
@@ -10,6 +11,11 @@ SCORES = {r["applicant_id"]: r for r in rows(load(__file__, "example_scores.csv"
 CUTOFF, AVERAGE = 126, sum(float(r["postcode_points"]) for r in SCORES.values()) / len(SCORES)
 REASONS = {"R01": "income is low for the credit requested", "R02": "debt payments are high compared with income", "R03": "length of credit history is short",
            "R04": "balances are high compared with credit limits", "R05": "home postcode"}
+
+
+
+def stems(s):
+    return {w[:5] for w in re.findall(r"[a-z]{4,}", s.lower())} - {"with", "your", "that", "this", "have"}
 
 
 @app(__file__, emoji="✉️", name="Decline Letter Writer", group="Lending",
@@ -38,6 +44,11 @@ def run(x, engine, body):
         body.check("Both reasons are there, once each", sorted(p["code"] for p in a["reasons"]) == sorted(codes), ", ".join(p["code"] for p in a["reasons"]))
         text = a["opening"] + " ".join(p["in_plain_words"] for p in a["reasons"]) + a["what_would_help"]
         body.check("No figures the bank did not give", not strays(text, x.product), strays(text, x.product))
+        allowed = " ".join(REASONS[c] for c in codes)
+        for p in a["reasons"]:
+            body.check("%s says what the bank decided on" % p["code"], len(stems(p["in_plain_words"]) & stems(REASONS[p["code"]])) >= 2, p["in_plain_words"])
+        extra = re.search(r"postcode|zip|neighbo|\barea\b|where you live|address|race|ethnic|religio|gender|\bage\b|marri|national|bankrupt|criminal|job|employ", text, re.I)
+        body.check("No reason the bank did not give", not extra or extra.group(0).lower() in allowed.lower(), extra.group(0) if extra else "none")
         body.check("No promise of approval", not any(w in text.lower() for w in ("will be approved", "guarantee", "you will qualify")))
 
     a = engine.until("They asked for %s. The reasons, most important first:\n%s\n\nWrite the letter: an opening sentence with the decision, each reason in one plain sentence, "

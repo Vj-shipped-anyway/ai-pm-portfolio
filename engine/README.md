@@ -43,7 +43,7 @@ def run(x, engine, body):
 | A condition the engine slipped in | Also automatic: if one of those sentences says "until", "unless", "do not" and the like, and that phrase is nowhere in the input or the facts, `release` turns into a hold. It is a word list, so treat it as a net with holes. An app that writes rules for a living passes `rules=True`. |
 | `about(text, facts)` | True when the text is a real sentence about these facts. Stops an empty or lazy answer; it does not prove the answer right. |
 | `body.check(label, ok, detail)` | Tests the answer. A failed check is remembered. |
-| `body.finish(title, text, held=...)` | Releases the answer if every check passed. Otherwise holds it for a person. |
+| `body.finish(title, text, held=...)` | Releases the answer if every check passed, or marks it "read first" when it carries sentences in the engine's own words. Otherwise holds it for a person. |
 | `body.release(...)`, `body.hold(...)` | Decide directly. |
 | `cite(quote, source)` | True when the quote is really in the source. |
 | `strays(text, source)` | The numbers in the text that are not in the source. Rounding is allowed, and a bare single digit is ignored, so check small counts yourself. |

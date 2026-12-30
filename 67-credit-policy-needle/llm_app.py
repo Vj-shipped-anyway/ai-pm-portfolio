@@ -67,5 +67,5 @@ def run(x, engine, body):
     a = engine.until("Policy clauses:\n%s\n\nQuestion: %s\n\nFirst copy the applicant's dollar figure from the question and compare it with the condition of the exception. "
                      "Then give the limit that applies, only the figure and its unit such as 12 months, and the clause number it comes from."
                      % ("\n\n".join(found.values()), x.question),
-                     {"applicant_figure": str, "comparison": str, "meets_the_exception": bool, "limit": str, "clause": str}, test)
-    body.finish("%s applies (clause %s)" % (a["limit"], a["clause"]), a["comparison"], held="Ask the policy desk")
+                     {"applicant_figure": str, "meets_the_exception": bool, "limit": str, "clause": str}, test)
+    body.finish("%s applies (clause %s)" % (a["limit"], a["clause"]), ("The applicant's %s is %s. Clause %s asks for at least $%s, so the exception %s." % (measure, a["applicant_figure"], where, format(least, ",.0f"), "applies" if a["meets_the_exception"] else "does not apply")) if where else CLAUSES[a["clause"]], held="Ask the policy desk")

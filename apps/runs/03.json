@@ -2,7 +2,7 @@
  "id": "03",
  "engine": "qwen2.5-7b-instruct-q4_k_m",
  "provider": "llamacpp",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "runs": [
   {
    "sample": "Office lease with a side letter",
@@ -39,7 +39,7 @@
        }
       ]
      },
-     "seconds": 87.4,
+     "seconds": 90.0,
      "key": "e17c17af297e32a6"
     },
     {
@@ -74,6 +74,34 @@
      "by": "body",
      "kind": "check",
      "label": "First offer right",
+     "ok": true,
+     "text": "During the Term, before Landlord markets to a third party any rentable space on Floor 13 of the Building (the \"ROFO Space\"), Landlord shall first deliver to Tenant a written notice ("
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Escalation: the quote is about it",
+     "ok": true,
+     "text": "Base Rent shall increase by two and one-half percent (2.5%) per annum on each anniversary of the Commencement Date."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Expense cap: the quote is about it",
+     "ok": true,
+     "text": "Controllable Operating Expenses shall not increase by more than five percent (5%) per annum on a cumulative, compounding basis."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Renewal option: the quote is about it",
+     "ok": true,
+     "text": "One (1) renewal option of five (5) years at then-fair-market rent, with twelve (12) months' prior written notice."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "First offer right: the quote is about it",
      "ok": true,
      "text": "During the Term, before Landlord markets to a third party any rentable space on Floor 13 of the Building (the \"ROFO Space\"), Landlord shall first deliver to Tenant a written notice ("
     },
@@ -127,7 +155,7 @@
        }
       ]
      },
-     "seconds": 55.0,
+     "seconds": 60.8,
      "key": "a7006553553fbee7"
     },
     {
@@ -162,6 +190,34 @@
      "by": "body",
      "kind": "check",
      "label": "First offer right",
+     "ok": true,
+     "text": "None."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Escalation: the quote is about it",
+     "ok": true,
+     "text": "Base Rent shall increase by three percent (3.0%) per annum on each anniversary of the Commencement Date, compounding annually."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Expense cap: the quote is about it",
+     "ok": true,
+     "text": "CAM cap of twelve dollars ($12.00) per rentable square foot per annum on controllable CAM, with a base year of 2025."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Renewal option: the quote is about it",
+     "ok": true,
+     "text": "None. No renewal options."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "First offer right: the quote is about it",
      "ok": true,
      "text": "None."
     },

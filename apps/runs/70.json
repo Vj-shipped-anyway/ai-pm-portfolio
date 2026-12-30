@@ -65,13 +65,34 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "R03 says what the bank decided on",
+     "ok": true,
+     "text": "Your length of credit history is short."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "R02 says what the bank decided on",
+     "ok": true,
+     "text": "Your debt payments are high compared with your income."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No reason the bank did not give",
+     "ok": true,
+     "text": "none"
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "No promise of approval",
      "ok": true,
      "text": ""
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Letter ready",
      "text": "We regret to inform you that we are declining your application for a $6,000 personal loan.\n\n1. Your length of credit history is short.\n2. Your debt payments are high compared with your income.\n\nTo improve your application next time, consider increasing your income or reducing your existing debts.",
      "own": [

@@ -25,7 +25,7 @@ def dates(text):
 @app(__file__, emoji="🪪", name="Name Screening Analyst", group="Fraud and disputes",
      line="Works a watchlist hit: is this customer the listed person, or someone with a similar name?",
      engine_does="Finds the birth date, work and place in each record, however they are written",
-     body_does="Scores the names, and clears a hit only when both records give a full birth date and the years are at least two apart",
+     body_does="Scores the names, and calls it another person only when both records give a full birth date and the years are at least two apart",
      system="You read records for sanctions screening. Copy what each record says. Never carry a detail from one record to the other.",
      inputs={"customer": "Customer name", "customer_details": "What the bank knows about them", "listed_details": "What the list says"},
      samples={"Same name, 31 years apart": {"customer": "Yousef Belkor", "customer_details": "Born 1994-05-02. Nurse. Lives in Ohio.",
@@ -45,7 +45,7 @@ def run(x, engine, body):
             for k, v in a[who].items():
                 body.check("%s record: the %s was copied from it" % (who.capitalize(), k.replace("_", " ")), v.strip().lower() in ("", "not given") or v.strip(" .").lower() in words.lower(), v)
             v = a[who]["birth_date"]
-            body.check("%s record: that date is a birth date" % who.capitalize(), v == "not given" or re.search("born|birth|dob", words, re.I), v)
+            body.check("%s record: that date is a birth date" % who.capitalize(), v == "not given" or any(v.lower() in s.lower() and re.search("born|birth|dob", s, re.I) for s in re.split(r"(?<=[.;])\s+", words)), v)
 
     a = engine.until("Customer record: %s\nListed record: %s\n\nFor each record copy the birth date, the work and the place exactly as that record writes them. Write not given when that record does not say."
                      % (x.customer_details, x.listed_details), {who: {"birth_date": str, "work": str, "place": str} for who in records}, test)
@@ -54,7 +54,7 @@ def run(x, engine, body):
     if len(ours) != 1 or len(theirs) != 1:
         return body.hold("Sent to a sanctions officer: cannot tell", ["A full birth date is missing from one record."] + note)
     apart = abs(min(ours)[0] - min(theirs)[0])
-    body.fact("Birth years", "%d apart. Two or more clears a hit. Less could be a typing mistake" % apart)
+    body.fact("Birth years", "%d apart. Two or more points to another person. Less could be a typing mistake" % apart)
     if apart < 2:
         return body.hold("Sent to a sanctions officer: birth dates match or nearly match", note)
-    body.finish("Hit cleared: born %d years apart" % apart, note, held="Sent to a sanctions officer")
+    body.hold("Sent to a sanctions officer" if body.failed else "Probably another person, born %d years apart. An officer closes it" % apart, note)

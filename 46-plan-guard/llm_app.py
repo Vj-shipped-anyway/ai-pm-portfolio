@@ -11,7 +11,37 @@ guard = project(__file__, "plan_guard")
 PLAN = json.loads(load(__file__, "example_plan.json"))
 
 
-OPEN = re.compile(r"0\.0\.0\.0/0|::/0|public-read|protocol\s*=\s*\"HTTP\"|publicly_accessible\s*=\s*true|(encrypted|block_\w+|restrict_\w+)\s*=\s*false", re.I)
+FOUND = re.compile(r"^\s*\[(\w+)\s*\] (PG\d+) \S+\s+(\S+): (.+)$", re.M)
+
+
+def review(plan):
+    return printed(guard.main, ["check", as_file(json.dumps(plan), "plan.json"), "--fail-on", "never"])
+
+
+def settings(value, path=""):
+    """Every setting of a resource as a dotted path, such as ingress.0.cidr_blocks."""
+    if isinstance(value, dict) or (isinstance(value, list) and any(isinstance(v, dict) for v in value)):
+        out = {}
+        for k, v in value.items() if isinstance(value, dict) else enumerate(value):
+            out.update(settings(v, "%s.%s" % (path, k) if path else str(k)))
+        return out
+    return {path: value}
+
+
+def patched(plan, address, path, value):
+    """The same plan with one setting changed."""
+    plan = json.loads(json.dumps(plan))
+    change = next(r for r in plan["resource_changes"] if r["address"] == address)["change"]
+    old = settings(change["after"]).get(path)
+    text = value.strip().strip("\"'[]")
+    new = [v.strip(" \"'") for v in text.split(",")] if isinstance(old, list) else {"true": True, "false": False}.get(text.lower(), int(text) if text.isdigit() else text)
+    at, keys = change["after"], path.split(".")
+    for k in keys[:-1]:
+        at = at[int(k)] if isinstance(at, list) else at[k]
+    at[keys[-1]] = new
+    if len(keys) == 1:
+        change.get("after_unknown", {}).pop(path, None)
+    return plan, old, new
 
 
 def keep(*types):
@@ -20,28 +50,36 @@ def keep(*types):
 
 @app(__file__, emoji="🪟", name="Terraform Plan Reviewer", group="AI cost and cloud",
      line="Reads a Terraform plan before you apply it and explains what a stranger could reach afterwards",
-     engine_does="Explains each risk as a consequence and writes the corrected setting",
-     body_does="Finds the risks with fixed rules, and checks each fix names the right resource and does not repeat the open setting",
-     system="You review cloud changes. For each finding say what someone on the internet could do, in one sentence that starts with 'A stranger could' and names the harm, not the fix. Then give the whole corrected resource block, starting with its resource line. Do not mention resources without a finding.",
+     engine_does="Explains each risk as a consequence and picks the setting that closes it",
+     body_does="Finds the risks with fixed rules, applies each fix to a copy of the plan and runs the rules again",
+     system="You review cloud changes. For each finding say what someone on the internet could do, in one sentence that starts with 'A stranger could' and names the harm, not the fix. Missing disk encryption matters when a disk or a backup is copied. Do not mention resources without a finding.",
      inputs={"plan": "terraform show -json output"},
      samples={"An open door and a public bucket": {"plan": keep("aws_security_group", "aws_s3_bucket")}, "Plain HTTP and an unknown database": {"plan": keep("aws_lb_listener", "aws_db_instance")}})
 def run(x, engine, body):
-    report = printed(guard.main, ["check", as_file(x.plan, "plan.json"), "--fail-on", "never"])
-    found = re.findall(r"^\s*\[(\w+)\s*\] (PG\d+) \S+\s+(\S+): (.+)$", report, re.M)
+    plan = json.loads(x.plan)
+    report = review(plan)
+    found = FOUND.findall(report)
     body.fact("Rules that fired", report)
     if not found:
         return body.release("Nothing to stop this plan", "No rule fired. The rules cover access, encryption and public exposure.")
     where = tuple(dict.fromkeys(f[2] for f in found))
+    change = {r["address"]: r["change"] for r in plan["resource_changes"]}
+    now = {w: dict({k: "not known yet" for k, v in change[w].get("after_unknown", {}).items() if v is True and k not in ("id", "arn")}, **settings(change[w]["after"])) for w in where}
 
     def test(a):
         for name, r in a.items():
-            r["corrected_terraform"] = re.sub(r"```\w*\n?", "", r["corrected_terraform"]).strip()
-            body.check("The risk in %s is explained" % name, re.match(r"(A stranger|Anyone|Someone)\b.*\b(could|can)\b", r["what_a_stranger_could_do"]) and len(r["what_a_stranger_could_do"].split()) >= 7, r["what_a_stranger_could_do"])
-            fix = r["corrected_terraform"]
-            still = None if re.search(r'type\s*=\s*"redirect"', fix) and "HTTPS" in fix else OPEN.search(fix)   # port 80 is fine when all it does is send people to HTTPS
-            body.check("The fix for %s does not repeat an open setting" % name, not still, still.group(0) if still else fix)
-            kind, label = name.split(".", 1)
-            body.check("The fix is for %s" % name, re.search(r'resource\s+"%s"\s+"%s"' % (re.escape(kind), re.escape(label)), fix), fix)
-    a = engine.until("Findings:\n" + "\n".join("%s: %s" % (f[2], f[3]) for f in found), {w: {"what_a_stranger_could_do": str, "corrected_terraform": str} for w in where}, test)
-    text = ["%s: %s\n%s" % (name, r["what_a_stranger_could_do"], r["corrected_terraform"]) for name, r in a.items()]
-    (body.hold if "BLOCK" in report or body.failed else body.release)("Do not apply. %d things to fix" % len(found) if "BLOCK" in report else "Review before you apply", "\n\n".join(text))
+            harm = re.sub(r"^(a stranger|anyone|someone)\b.*?\b(could|can)\s+", "", r["what_a_stranger_could_do"].strip(), flags=re.I)
+            r["risk"] = "A stranger could " + harm.rstrip(".") + "."
+            body.check("The risk in %s is explained" % name, len(harm.split()) >= 4, r["risk"])
+            fixed, old, new = patched(plan, name, r["setting"], r["new_value"])
+            left = [f for f in FOUND.findall(review(fixed)) if f[2] == name]
+            r["change"] = "%s: change %s from %s to %s" % (name, r["setting"], json.dumps(old) if old is not None else "not known yet", json.dumps(new))
+            body.check("With %s changed, the rules pass %s" % (r["setting"], name), not left, ["%s: %s" % (f[1], f[3]) for f in left] or r["change"])
+
+    a = engine.until("Findings:\n%s\n\nSettings today:\n%s\n\nFor each resource say what a stranger could do. Then pick the one setting to change and its new value. For an open address range use 10.0.0.0/8, for a web listener use HTTPS."
+                     % ("\n".join("%s: %s" % (f[2], f[3]) for f in found), "\n".join("%s: %s" % (w, json.dumps(now[w])) for w in where)),
+                     {w: {"what_a_stranger_could_do": str, "setting": tuple(now[w]), "new_value": str} for w in where}, test)
+    text = "\n\n".join("%s\n%s" % (r["change"], r["risk"]) for r in a.values())
+    if "BLOCK" in report or body.failed:
+        return body.hold("Do not apply. %d things to fix" % len(found), text)
+    body.release("Two small changes and the plan passes" if len(a) == 2 else "Change this and the plan passes", text)

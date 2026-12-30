@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine import app, cite, strays
 
 SHAPE = {"people": int, "minutes_saved_per_use": float, "uses_per_person_per_day": float, "hourly_cost_usd": float, "licence_per_person_per_month_usd": float, "claimed_yearly_usd": float,
-         "has_comparison_group": bool, "weakest_sentence": str, "question_to_ask": str}
+         "sentence_that_compares_with_and_without": str, "weakest_sentence": str, "question_to_ask": str}
 
 
 @app(__file__, emoji="💸", name="AI Benefit Claim Checker", group="AI cost and cloud",
@@ -30,6 +30,7 @@ def run(x, engine, body):
     gross, fees = hours * a["hourly_cost_usd"], a["people"] * a["licence_per_person_per_month_usd"] * 12
     body.fact("Recomputed over 260 working days", ["{:,.0f} hours".format(hours), "time worth ${:,.0f}".format(gross), "licences ${:,.0f}".format(fees), "left over ${:,.0f}".format(gross - fees)])
     body.check("The claim matches its own numbers", a["claimed_yearly_usd"] and abs(gross - a["claimed_yearly_usd"]) <= 0.05 * gross, "claimed ${:,.0f}, recomputed ${:,.0f}".format(a["claimed_yearly_usd"], gross))
-    body.check("People with and without the tool were compared", a["has_comparison_group"])
-    body.check("Time spent fixing its output is counted", re.search(r"rework|correcting|fixing|cleaning up", x.claim, re.I), "the claim does not mention rework")
+    body.check("People with and without the tool were compared", cite(a["sentence_that_compares_with_and_without"], x.claim) and re.search(r"compar|control|versus|without (it|the)|baseline", a["sentence_that_compares_with_and_without"], re.I), a["sentence_that_compares_with_and_without"] or "no sentence says so")
+    rework = re.search(r"[^.]*\b(rework|correcting|fixing|cleaning up)\b[^.]*", x.claim, re.I)
+    body.check("Time spent fixing its output is counted", rework, rework.group(0).strip() if rework else "the claim does not mention rework")
     body.finish("The time saving holds: ${:,.0f} after licences".format(gross - fees), "This is time, not cash. " + a["question_to_ask"], held="Do not book this as savings. Ask: " + a["question_to_ask"])

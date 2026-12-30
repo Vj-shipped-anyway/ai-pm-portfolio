@@ -41,8 +41,8 @@ def run(x, engine, body):
         body.check("The cited document was one of those shown", a["doc_id"] in shown, a["doc_id"])
         body.check("The quote is in it", cite(a["quote"], shown.get(a["doc_id"], "")), a["quote"])
 
-    a = engine.until("Documents:\n%s\n\nQuestion: %s\n\nAnswer in one sentence and copy the sentence that proves it. If no sentence answers exactly this question, found is false and the rest is empty."
-                     % ("\n\n".join("[%s] %s" % kv for kv in shown.items()), x.question), {"found": bool, "doc_id": str, "quote": str, "answer": str}, test)
+    a = engine.until("Documents:\n%s\n\nQuestion: %s\n\nCopy the one sentence that answers it. If no sentence answers exactly this question, found is false and the rest is empty."
+                     % ("\n\n".join("[%s] %s" % kv for kv in shown.items()), x.question), {"found": bool, "doc_id": str, "quote": str}, test)
     if not a["found"]:
         return body.hold("The documents this person may open do not answer it", "The search does not reveal what it left out. Ask the topic's owner.")
-    body.finish("Answer", "%s\n\nSource %s: %s" % (a["answer"], a["doc_id"], a["quote"]), held="No answer it can prove")
+    body.finish("Answer", "\"%s\"\n\nSource: %s" % (a["quote"], a["doc_id"]), held="No answer it can prove")

@@ -28,7 +28,7 @@ def run(x, engine, body):
     calls = [c for c in CORPUS["tool_calls"] if c["run_id"] == inc["run_id"]]
     tools, status = collections.Counter(c["tool_name"] for c in calls), collections.Counter(c["status"] for c in calls)
     facts = {"agent": rec["agent"]["name"], "calls in the run": "%d (the log below keeps the first %d)" % (rec["runaway_check"]["tool_call_count"], len(calls)), "tools used": ", ".join("%s %d" % t for t in tools.most_common(6)),
-             "results": ", ".join("%s %d" % s for s in status.most_common(4)), "cost when stopped": "$%.2f" % rec["blast_radius_check"]["cost_at_cutoff_usd"],
+             "different arguments in the log": "%d in %d calls" % (len({c["args_json"] for c in calls}), len(calls)), "results": ", ".join("%s %d" % s for s in status.most_common(4)), "cost when stopped": "$%.2f" % rec["blast_radius_check"]["cost_at_cutoff_usd"],
              "cost limit": "$%.0f" % rec["blast_radius_check"]["cap_usd"], "tools compared with a normal week": "%d%% of calls moved to a different tool, alarm raised" % round(100 * rec["drift_signal"]["tool_mix_diff_baseline"]["max_delta_pct"]) if rec["drift_signal"]["drift_detected"] else "no alarm",
              "reasoning saved with the run": "no" if rec["reasoning_trace"]["synthesized_for_incident"] else "yes", "cost linked to an outcome": "yes" if rec["cost_attribution"]["attributed"] else "no"}
     body.fact("Evidence", facts)

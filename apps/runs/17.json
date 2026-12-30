@@ -2,7 +2,7 @@
  "id": "17",
  "engine": "qwen2.5-7b-instruct-q4_k_m",
  "provider": "llamacpp",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "runs": [
   {
    "sample": "Today's cutoff",
@@ -19,10 +19,10 @@
      "prompt": "T1 Group approval gap: FAIL. approval 83.5% / 64.3% / 62.7%, spread 20.9 points\nT2 AIR by group: FAIL. lowest AIR 0.750 (Group C); 2 of 2 non-reference groups below 0.80\nT3 Cutoff sweep: FAIL. screen holds up to cutoff 185; cutoff 190 is 5 points above; passing costs approval 75.7% -> 79.8% and approved-book default rate 8.2% -> 10.1%\nT4 Proxy ablation: FAIL. lowest AIR 0.750 -> 0.871, accuracy 87.1% -> 89.2%, 295 decisions turn to approve and 200 to decline\nT5 Reason-code consistency: PASS. 578 of 735 matched pairs differ (78.6%) against 75.4% within Group A (+3.3 points); 18 of 295 proxy-caused declines omit R06 (6.1%)\nT6 Small-group stability: REVIEW. Group C (n 450) AIR 0.750, interval 0.698 to 0.808, straddles 0.80\n\nAIR is a group's approval rate divided by the highest group's rate. Below 0.80 is a common warning line.\n\nWrite a briefing of three short sentences for people who have not seen these tests. The overall result is the worst single result.",
      "reply": {
       "overall": "FAIL",
-      "briefing": "The fairness tests failed on multiple criteria, with the worst result being in T1. The approval gap between groups was too large.",
-      "fix_first": "T2"
+      "fix_first": "T1",
+      "briefing": "The fairness tests failed on multiple criteria, with the worst result being T1. The approval gap between groups was too large."
      },
-     "seconds": 32.1,
+     "seconds": 25.6,
      "key": "b0fd840126d31380"
     },
     {
@@ -37,7 +37,14 @@
      "kind": "check",
      "label": "The first fix is one of the worst results",
      "ok": true,
-     "text": "T2"
+     "text": "T1"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The briefing and the first fix agree",
+     "ok": true,
+     "text": "- T1"
     },
     {
      "by": "body",
@@ -55,11 +62,11 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Briefing: FAIL",
-     "text": "The worst of six tests is FAIL: T1, T2, T3, T4.\n\nThe fairness tests failed on multiple criteria, with the worst result being in T1. The approval gap between groups was too large.\n\nFix first: T2",
+     "text": "The worst of six tests is FAIL: T1, T2, T3, T4.\n\nThe fairness tests failed on multiple criteria, with the worst result being T1. The approval gap between groups was too large.\n\nFix first: T1",
      "own": [
-      "The fairness tests failed on multiple criteria, with the worst result being in T1.",
+      "The fairness tests failed on multiple criteria, with the worst result being T1.",
       "The approval gap between groups was too large."
      ]
     }
@@ -80,10 +87,10 @@
      "prompt": "T1 Group approval gap: REVIEW. approval 97.3% / 90.6% / 90.7%, spread 6.8 points\nT2 AIR by group: PASS. lowest AIR 0.930 (Group B); 0 of 2 non-reference groups below 0.80\nT3 Cutoff sweep: PASS. screen holds up to cutoff 185; cutoff 150 has 35 points of headroom below it; approved-book default rate 19.6% at 150\nT4 Proxy ablation: PASS. lowest AIR 0.930 -> 0.954, accuracy 81.3% -> 80.3%, 103 decisions turn to approve and 34 to decline\nT5 Reason-code consistency: REVIEW. 111 of 133 matched pairs differ (83.5%) against 90.0% within Group A (-6.5 points); 26 of 103 proxy-caused declines omit R06 (25.2%)\nT6 Small-group stability: PASS. Group C (n 450) AIR 0.932, interval 0.901 to 0.959, entirely at or above 0.80\n\nAIR is a group's approval rate divided by the highest group's rate. Below 0.80 is a common warning line.\n\nWrite a briefing of three short sentences for people who have not seen these tests. The overall result is the worst single result.",
      "reply": {
       "overall": "PASS",
-      "briefing": "The fairness tests overall passed, but the reason-code consistency test had the worst result with 83.5% mismatched pairs.",
-      "fix_first": "T1"
+      "fix_first": "T1",
+      "briefing": "The overall result is a pass, but T1 shows a significant gap in group approvals. The approval rates are 97.3%, 90.6%, and 90.7%, with a spread of 6.8 points."
      },
-     "seconds": 29.9,
+     "seconds": 31.3,
      "key": "9240e5b594913917"
     },
     {
@@ -99,6 +106,13 @@
      "label": "The first fix is one of the worst results",
      "ok": true,
      "text": "T1"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The briefing and the first fix agree",
+     "ok": true,
+     "text": "- T1"
     },
     {
      "by": "body",
@@ -120,11 +134,11 @@
      "prompt": "Your answer failed these checks:\n- The overall view matches the worst test: tests say REVIEW, briefing says PASS\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
      "reply": {
       "overall": "REVIEW",
-      "briefing": "The fairness tests overall need review, specifically the reason-code consistency test which had the worst result with 83.5% mismatched pairs.",
-      "fix_first": "T1"
+      "fix_first": "T1",
+      "briefing": "The overall result is a review, as T1 shows a significant gap in group approvals. The approval rates are 97.3%, 90.6%, and 90.7%, with a spread of 6.8 points."
      },
-     "seconds": 20.7,
-     "key": "c3cd5b2784f5cc3f"
+     "seconds": 27.6,
+     "key": "2eec083ace9c5032"
     },
     {
      "by": "body",
@@ -143,6 +157,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The briefing and the first fix agree",
+     "ok": true,
+     "text": "- T1"
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "The briefing does not sound better than the tests",
      "ok": true,
      "text": ""
@@ -156,11 +177,12 @@
     },
     {
      "by": "body",
-     "kind": "release",
+     "kind": "read",
      "label": "Briefing: REVIEW",
-     "text": "The worst of six tests is REVIEW: T1, T5.\n\nThe fairness tests overall need review, specifically the reason-code consistency test which had the worst result with 83.5% mismatched pairs.\n\nFix first: T1",
+     "text": "The worst of six tests is REVIEW: T1, T5.\n\nThe overall result is a review, as T1 shows a significant gap in group approvals. The approval rates are 97.3%, 90.6%, and 90.7%, with a spread of 6.8 points.\n\nFix first: T1",
      "own": [
-      "The fairness tests overall need review, specifically the reason-code consistency test which had the worst result with 83.5% mismatched pairs."
+      "The approval rates are 97.3%, 90.6%, and 90.7%, with a spread of 6.8 points.",
+      "The overall result is a review, as T1 shows a significant gap in group approvals."
      ]
     }
    ]

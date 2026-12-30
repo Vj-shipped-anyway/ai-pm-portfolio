@@ -41,4 +41,4 @@ def run(x, engine, body):
     a = engine.until("Reader: %s\n\nProgram output:\n%s\n\nPick the three lines this reader must see and turn each into one plain sentence with its number. %s"
                      % (x.reader, x.output, "A target is stated. In worst_news give the number reached, the target and whether it was missed, all in one sentence." if targets else "No target is stated, so do not say one was met or missed."),
                      {"worst_news": pick, "second": pick, "third": pick}, test)
-    body.finish("Safe to publish", ["Worst news: " + a["worst_news"]["sentence"], a["second"]["sentence"], a["third"]["sentence"]], held="Rewrite this before you publish it")
+    body.finish("Figures match. A target was missed" if targets and re.search(r"miss|short|below", a["worst_news"]["sentence"], re.I) else "Every figure matches the output", ["Worst news: " + a["worst_news"]["sentence"], a["second"]["sentence"], a["third"]["sentence"]], held="Rewrite this before you publish it")

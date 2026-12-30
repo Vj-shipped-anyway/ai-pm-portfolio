@@ -121,6 +121,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The clause does not say the opposite: You may audit or see independent test reports",
+     "ok": true,
+     "text": "11.1 Supplier will provide its latest independent control report on request."
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "The clause is about it: You may audit or see independent test reports",
      "ok": true,
      "text": "11.1 Supplier will provide its latest independent control report on request."
@@ -199,6 +206,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The clause does not say the opposite: The vendor must tell you before it changes the AI model",
+     "ok": true,
+     "text": "4.1 Supplier shall give Customer at least 60 days written notice before replacing or upgrading any machine learning model used in the Service."
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "The clause is about it: The vendor must tell you before it changes the AI model",
      "ok": true,
      "text": "4.1 Supplier shall give Customer at least 60 days written notice before replacing or upgrading any machine learning model used in the Service."
@@ -213,6 +227,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The clause does not say the opposite: The vendor may not train its models on your data",
+     "ok": true,
+     "text": "4.2 Supplier shall not use Customer Data to train or improve any model."
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "The clause is about it: The vendor may not train its models on your data",
      "ok": true,
      "text": "4.2 Supplier shall not use Customer Data to train or improve any model."
@@ -223,6 +244,13 @@
      "label": "The clause exists: The vendor deletes your data after a stated time",
      "ok": true,
      "text": "[3] 4.3 Customer Data is deleted within 30 days of the end of this Agreement."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause does not say the opposite: The vendor deletes your data after a stated time",
+     "ok": true,
+     "text": "4.3 Customer Data is deleted within 30 days of the end of this Agreement."
     },
     {
      "by": "body",
@@ -258,6 +286,13 @@
      "label": "The clause exists: You may audit or see independent test reports",
      "ok": true,
      "text": "[5] 11.1 Customer may audit Supplier's controls once a year on 20 days notice."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause does not say the opposite: You may audit or see independent test reports",
+     "ok": true,
+     "text": "11.1 Customer may audit Supplier's controls once a year on 20 days notice."
     },
     {
      "by": "body",
@@ -317,6 +352,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The clause does not say the opposite: The vendor must tell you before it changes the AI model",
+     "ok": true,
+     "text": "4.1 Supplier shall give Customer at least 60 days written notice before replacing or upgrading any machine learning model used in the Service."
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "The clause is about it: The vendor must tell you before it changes the AI model",
      "ok": true,
      "text": "4.1 Supplier shall give Customer at least 60 days written notice before replacing or upgrading any machine learning model used in the Service."
@@ -327,6 +369,13 @@
      "label": "The clause exists: The vendor may not train its models on your data",
      "ok": true,
      "text": "[2] 4.2 Supplier shall not use Customer Data to train or improve any model."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause does not say the opposite: The vendor may not train its models on your data",
+     "ok": true,
+     "text": "4.2 Supplier shall not use Customer Data to train or improve any model."
     },
     {
      "by": "body",
@@ -345,6 +394,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The clause does not say the opposite: The vendor deletes your data after a stated time",
+     "ok": true,
+     "text": "4.3 Customer Data is deleted within 30 days of the end of this Agreement."
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "The clause is about it: The vendor deletes your data after a stated time",
      "ok": true,
      "text": "4.3 Customer Data is deleted within 30 days of the end of this Agreement."
@@ -359,6 +415,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The clause does not say the opposite: The vendor names the company whose AI model it uses",
+     "ok": true,
+     "text": "7.2 The Service uses models supplied by Northlake AI Inc. Supplier shall list any other subprocessor in Schedule C."
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "The clause is about it: The vendor names the company whose AI model it uses",
      "ok": true,
      "text": "7.2 The Service uses models supplied by Northlake AI Inc. Supplier shall list any other subprocessor in Schedule C."
@@ -369,6 +432,13 @@
      "label": "The clause exists: You may audit or see independent test reports",
      "ok": true,
      "text": "[5] 11.1 Customer may audit Supplier's controls once a year on 20 days notice."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The clause does not say the opposite: You may audit or see independent test reports",
+     "ok": true,
+     "text": "11.1 Customer may audit Supplier's controls once a year on 20 days notice."
     },
     {
      "by": "body",
