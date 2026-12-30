@@ -1,0 +1,103 @@
+{
+ "id": "72",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "Moving money to a \"safe account\"",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Risk score from the payment alone",
+     "text": "8 points, so HOLD"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "The customer is about to pay $4800 to a payee added 0 days ago. They wrote: \"The bank's fraud team called me. They said my account is under attack and I must move my savings to a safe account right now.\"\n\nWhich scam pattern fits, if any? Then write one short question or sentence that helps them stop and check, naming the thing in their story that worries you. If no pattern fits, write a normal confirmation.",
+     "reply": {
+      "pattern": "bank impersonation",
+      "why": "The bank's fraud team called you? This is unusual and could be a scam.",
+      "message": "Be cautious of unexpected calls from the bank asking for immediate action. Verify by calling your bank directly using a known number."
+     },
+     "seconds": 22.1,
+     "key": "0a7e66bd572a640e"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The engine did not wave through a known scam phrase",
+     "ok": true,
+     "text": "safe account"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Final decision",
+     "text": "payment says HOLD, story says bank impersonation, so HOLD"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Payment paused",
+     "text": "Be cautious of unexpected calls from the bank asking for immediate action. Verify by calling your bank directly using a known number.\n\nWhy: The bank's fraud team called you? This is unusual and could be a scam.",
+     "own": [
+      "The bank's fraud team called you?",
+      "This is unusual and could be a scam.",
+      "Be cautious of unexpected calls from the bank asking for immediate action.",
+      "Verify by calling your bank directly using a known number."
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Paying the plumber",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Risk score from the payment alone",
+     "text": "1 points, so PASS"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "The customer is about to pay $310 to a payee added 40 days ago. They wrote: \"Paying Dave the plumber for the new boiler, he was here on Tuesday.\"\n\nWhich scam pattern fits, if any? Then write one short question or sentence that helps them stop and check, naming the thing in their story that worries you. If no pattern fits, write a normal confirmation.",
+     "reply": {
+      "pattern": "family emergency",
+      "why": "The payee was added just 40 days ago, which is a short time to establish a new relationship, especially for a service like plumbing.",
+      "message": "It's unusual that Dave was here on Tuesday. Could you verify when you last communicated with him about the payment?"
+     },
+     "seconds": 22.9,
+     "key": "982c4bd8eb2653ec"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The engine did not wave through a known scam phrase",
+     "ok": true,
+     "text": "none in the story"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Final decision",
+     "text": "payment says PASS, story says family emergency, so HOLD"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Payment paused",
+     "text": "It's unusual that Dave was here on Tuesday. Could you verify when you last communicated with him about the payment?\n\nWhy: The payee was added just 40 days ago, which is a short time to establish a new relationship, especially for a service like plumbing.",
+     "own": [
+      "The payee was added just 40 days ago, which is a short time to establish a new relationship, especially for a service like plumbing.",
+      "It's unusual that Dave was here on Tuesday.",
+      "Could you verify when you last communicated with him about the payment?"
+     ]
+    }
+   ]
+  }
+ ]
+}

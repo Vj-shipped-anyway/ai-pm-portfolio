@@ -1,0 +1,161 @@
+{
+ "id": "66",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "Seven places, one already late",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What breaks, and when",
+     "text": "as of 2026-09-01: 7 usages read, 5 hit a retiring model, 1 to check, 1 clear\ncalendar\n  2026-10-05  vb-mini@2025-04       34 days  1 feature  12,000 calls/mo  LATE\n  2026-11-15  va-fast@2025-03       75 days  2 features  490,000 calls/mo  LATE\n  2027-01-20  vb-core@2025-01      141 days  1 feature  60,000 calls/mo  ROOM\n  2027-02-25  vc-reason@2025-02    177 days  1 feature  3,000 calls/mo  ROOM\nhits\n  LATE     dispute-summary fallback on vb-mini@2025-04 retires 2026-10-05 slack -26 days (needs 60)\n  TIGHT    dispute-summary primary on va-fast@2025-03 retires 2026-11-15 slack 15 days (needs 60)\n  LATE     statement-explainer primary on ft-dispute-v2 retires 2026-11-15 slack -30 days (needs 105) [ft-dispute-v2 is built on va-fast@2025-03]\n  ROOM     kyc-doc-reader primary on vb-core@2025-01 retires 2027-01-20 slack 81 days (needs 60) [alias vb-core-stable -> vb-core@2025-01]\n  ROOM     statement-explainer judge on vc-reason@2025-02 retires 2027-02-25 slack 103 days (needs 74)\ncheck (a person has to look)\n  complaint-classifier primary \"va-fast\": no snapshot is pinned and the family has retiring snapshot(s) va-fast@2025-03\ncost per month on the named successors: $1,424.80 -> $1,545.01 (+$120.21); 1 without a priced successor\ndecision: LATE"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "First ticket, chosen by days left",
+     "text": "statement-explainer uses ft-dispute-v2 as its primary model. The vendor switches it off on 2026-11-15. There are 75 days left and the move needs 105, so it is 30 days late. The replacement is va-fast@2025-09. It is our own fine-tuned version of va-fast@2025-03, so it has to be trained again on the new model. The setting is in svc/statement-explainer/config.yaml:primary_model. The owner is team-payments. It handles 90000 calls a month."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Facts:\nstatement-explainer uses ft-dispute-v2 as its primary model. The vendor switches it off on 2026-11-15. There are 75 days left and the move needs 105, so it is 30 days late. The replacement is va-fast@2025-09. It is our own fine-tuned version of va-fast@2025-03, so it has to be trained again on the new model. The setting is in svc/statement-explainer/config.yaml:primary_model. The owner is team-payments. It handles 90000 calls a month.\n\nWrite the ticket. title names the system and the move. change says which file to edit and from which model to which. test says how to compare the old and new model's answers before the switch. tell says who is told and what.",
+     "reply": {
+      "title": "statement-explainer Model Migration from ft-dispute-v2 to va-fast@2025-09",
+      "change": "Edit svc/statement-explainer/config.yaml and change primary_model from ft-dispute-v2 to va-fast@2025-09.",
+      "test": "Before the switch, compare the answers of ft-dispute-v2 and va-fast@2025-09 on a sample set of 1000 calls to ensure they produce similar results.",
+      "tell": "Inform team-payments that we need to update svc/statement-explainer/config.yaml with the new primary_model setting. Also, remind them that va-fast@2025-09 is our own fine-tuned version and needs retraining on the new model."
+     },
+     "seconds": 58.8,
+     "key": "d545951c527b6709"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every date and number is in the report",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The title names the system",
+     "ok": true,
+     "text": "statement-explainer Model Migration from ft-dispute-v2 to va-fast@2025-09"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The change step names the new model",
+     "ok": true,
+     "text": "Edit svc/statement-explainer/config.yaml and change primary_model from ft-dispute-v2 to va-fast@2025-09."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The test step says what to compare",
+     "ok": true,
+     "text": "Before the switch, compare the answers of ft-dispute-v2 and va-fast@2025-09 on a sample set of 1000 calls to ensure they produce similar results."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The tell step names the owner",
+     "ok": true,
+     "text": "Inform team-payments that we need to update svc/statement-explainer/config.yaml with the new primary_model setting. Also, remind them that va-fast@2025-09 is our own fine-tuned version and needs retraining on the new model."
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Late: start today. statement-explainer Model Migration from ft-dispute-v2 to va-fast@2025-09",
+     "text": "- Owner: team-payments\n- File: svc/statement-explainer/config.yaml:primary_model\n- ft-dispute-v2 is switched off on 2026-11-15. The move needs 105 days and 75 are left: 30 days short.\n- Change: Edit svc/statement-explainer/config.yaml and change primary_model from ft-dispute-v2 to va-fast@2025-09.\n- Suggested test: Before the switch, compare the answers of ft-dispute-v2 and va-fast@2025-09 on a sample set of 1000 calls to ensure they produce similar results.\n- Tell: Inform team-payments that we need to update svc/statement-explainer/config.yaml with the new primary_model setting. Also, remind them that va-fast@2025-09 is our own fine-tuned version and needs retraining on the new model.",
+     "own": [
+      "Edit svc/statement-explainer/config.yaml and change primary_model from ft-dispute-v2 to va-fast@2025-09.",
+      "Before the switch, compare the answers of ft-dispute-v2 and va-fast@2025-09 on a sample set of 1000 calls to ensure they produce similar results.",
+      "Inform team-payments that we need to update svc/statement-explainer/config.yaml with the new primary_model setting.",
+      "Also, remind them that va-fast@2025-09 is our own fine-tuned version and needs retraining on the new model."
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Only the later ones",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "What breaks, and when",
+     "text": "as of 2026-09-01: 3 usages read, 2 hit a retiring model, 2 to check, 1 clear\ncalendar\n  2026-10-05  vb-mini@2025-04       34 days  no registered feature resolves to it\n  2026-11-15  va-fast@2025-03       75 days  no registered feature resolves to it\n  2027-01-20  vb-core@2025-01      141 days  1 feature  60,000 calls/mo  ROOM\n  2027-02-25  vc-reason@2025-02    177 days  1 feature  3,000 calls/mo  ROOM\nhits\n  ROOM     kyc-doc-reader primary on vb-core@2025-01 retires 2027-01-20 slack 81 days (needs 60) [alias vb-core-stable -> vb-core@2025-01]\n  ROOM     statement-explainer judge on vc-reason@2025-02 retires 2027-02-25 slack 103 days (needs 74)\ncheck (a person has to look)\n  dispute-summary unknown no model is recorded for this feature\n  complaint-classifier unknown no model is recorded for this feature\ncost per month on the named successors: $636.84 -> $532.98 (-$103.86)\ndecision: ROOM"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "First ticket, chosen by days left",
+     "text": "kyc-doc-reader uses vb-core@2025-01 as its primary model. The vendor switches it off on 2027-01-20. There are 141 days left and the move needs 60, so it is 81 days early. The replacement is vb-core@2026-03. The setting is in svc/kyc-doc-reader/config.yaml:primary_model. The owner is team-retail. It handles 60000 calls a month."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Facts:\nkyc-doc-reader uses vb-core@2025-01 as its primary model. The vendor switches it off on 2027-01-20. There are 141 days left and the move needs 60, so it is 81 days early. The replacement is vb-core@2026-03. The setting is in svc/kyc-doc-reader/config.yaml:primary_model. The owner is team-retail. It handles 60000 calls a month.\n\nWrite the ticket. title names the system and the move. change says which file to edit and from which model to which. test says how to compare the old and new model's answers before the switch. tell says who is told and what.",
+     "reply": {
+      "title": "kyc-doc-reader Model Migration from vb-core@2025-01 to vb-core@2026-03",
+      "change": "Edit svc/kyc-doc-reader/config.yaml and change primary_model from vb-core@2025-01 to vb-core@2026-03.",
+      "test": "Before the switch, compare the outputs of both models by running a batch of 1000 documents through each model and ensuring the results are identical.",
+      "tell": "Notify team-retail that the configuration change is ready for implementation."
+     },
+     "seconds": 39.5,
+     "key": "e6984f67851048f4"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every date and number is in the report",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The title names the system",
+     "ok": true,
+     "text": "kyc-doc-reader Model Migration from vb-core@2025-01 to vb-core@2026-03"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The change step names the new model",
+     "ok": true,
+     "text": "Edit svc/kyc-doc-reader/config.yaml and change primary_model from vb-core@2025-01 to vb-core@2026-03."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The test step says what to compare",
+     "ok": true,
+     "text": "Before the switch, compare the outputs of both models by running a batch of 1000 documents through each model and ensuring the results are identical."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The tell step names the owner",
+     "ok": true,
+     "text": "Notify team-retail that the configuration change is ready for implementation."
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Ticket ready. kyc-doc-reader Model Migration from vb-core@2025-01 to vb-core@2026-03",
+     "text": "- Owner: team-retail\n- File: svc/kyc-doc-reader/config.yaml:primary_model\n- vb-core@2025-01 is switched off on 2027-01-20. The move needs 60 days and 141 are left: 81 to spare.\n- Change: Edit svc/kyc-doc-reader/config.yaml and change primary_model from vb-core@2025-01 to vb-core@2026-03.\n- Suggested test: Before the switch, compare the outputs of both models by running a batch of 1000 documents through each model and ensuring the results are identical.\n- Tell: Notify team-retail that the configuration change is ready for implementation.",
+     "own": [
+      "Edit svc/kyc-doc-reader/config.yaml and change primary_model from vb-core@2025-01 to vb-core@2026-03.",
+      "Before the switch, compare the outputs of both models by running a batch of 1000 documents through each model and ensuring the results are identical.",
+      "Notify team-retail that the configuration change is ready for implementation."
+     ]
+    }
+   ]
+  }
+ ]
+}

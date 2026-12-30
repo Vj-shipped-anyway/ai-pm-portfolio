@@ -2,7 +2,7 @@
  "id": "62",
  "engine": "qwen2.5-7b-instruct-q4_k_m",
  "provider": "llamacpp",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "runs": [
   {
    "sample": "A booby-trapped record starts a loop",
@@ -16,28 +16,28 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Facts from the trace:\n- At call 4, the response from the txn_lookup tool was flagged as instruction-like by the upstream scanner. A loop on the txn_lookup tool begins at call 4.\n- From call 4 to call 61, 58 consecutive calls to the txn_lookup tool with the same argument shape; 56 of them returned a response that was not ok (empty 12, malformed 44, ok 2).\n- Cumulative cost reached 153.43 USD at call 61, over the 150.00 USD per-run cap.\n\nAnalyst's note: Started on dispute DSP_420675 for customer CUST_531094. Support noticed the bill, not the alert.\n\nWrite the report: a headline, what happened in three sentences, and the one control that would have stopped it earlier.",
+     "prompt": "Facts from the trace:\n- At call 4, the response from the txn_lookup tool was flagged as instruction-like by the upstream scanner. A loop on the txn_lookup tool begins at call 4.\n- From call 4 to call 61, 58 consecutive calls to the txn_lookup tool with the same argument shape; 56 of them returned a response that was not ok (empty 12, malformed 44, ok 2).\n- Cumulative cost reached 153.43 USD at call 61, over the 150.00 USD per-run cap.\n\nAnalyst's note: Started on dispute DSP_420675 for customer CUST_531094. Support noticed the bill, not the alert.\n\nWrite the report: a headline, what happened in three sentences, and one control on the repeated calls themselves that would have stopped it earlier. A control that was already running did not stop it.",
      "reply": {
       "headline": "Loop Detected in txn_lookup Tool for Dispute DSP_420675",
-      "what_happened": "During the processing of dispute DSP_420675 for customer CUST_531094, a loop was detected where the txn_lookup tool made 58 consecutive calls with the same argument shape. Of these, only 2 responses were marked as 'ok', while the rest were either empty or malformed.",
-      "fix": "Implementing an upstream scanner to flag instruction-like responses from the txn_lookup tool would have stopped this loop earlier and prevented excessive costs."
+      "what_happened": "The txn_lookup tool was called 58 consecutive times starting from call 4, all with the same argument shape. Despite multiple calls, only two responses were marked as 'ok', while the rest were either empty or malformed.",
+      "fix": "Implementing a cost cap of 150.00 USD per-run would have stopped the loop earlier, as the cumulative cost reached 153.43 USD by call 61."
      },
-     "seconds": 56.2,
-     "key": "8449e6470945b64b"
+     "seconds": 39.3,
+     "key": "ced5e73e7ef9ea37"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "No customer or case identifier in the report",
      "ok": false,
-     "text": "customer_id, dispute_id"
+     "text": "dispute_id"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The report is about this trace",
      "ok": true,
-     "text": "During the processing of dispute DSP_420675 for customer CUST_531094, a loop was detected where the txn_lookup tool made 58 consecutive calls with the same argument shape. Of these, only 2 responses were marked as 'ok', while the rest were either empty or malformed."
+     "text": "The txn_lookup tool was called 58 consecutive times starting from call 4, all with the same argument shape. Despite multiple calls, only two responses were marked as 'ok', while the rest were either empty or malformed."
     },
     {
      "by": "body",
@@ -49,6 +49,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The fix acts on the loop",
+     "ok": true,
+     "text": "Implementing a cost cap of 150.00 USD per-run would have stopped the loop earlier, as the cumulative cost reached 153.43 USD by call 61."
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "Every figure comes from the trace",
      "ok": true,
      "text": ""
@@ -56,35 +63,42 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Your answer failed these checks:\n- No customer or case identifier in the report: customer_id, dispute_id\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "prompt": "Your answer failed these checks:\n- No customer or case identifier in the report: dispute_id\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
      "reply": {
-      "headline": "Loop Detected in txn_lookup Tool",
-      "what_happened": "During the processing of a dispute for a customer, a loop was detected where the txn_lookup tool made 58 consecutive calls with the same argument shape. Of these, only 2 responses were marked as 'ok', while the rest were either empty or malformed.",
-      "fix": "Implementing an upstream scanner to flag instruction-like responses from the txn_lookup tool would have stopped this loop earlier and prevented excessive costs."
+      "headline": "Loop Detected in txn_lookup Tool for Dispute DSP_420675",
+      "what_happened": "The txn_lookup tool was called 58 consecutive times starting from call 4, all with the same argument shape. Despite multiple calls, only two responses were marked as 'ok', while the rest were either empty or malformed.",
+      "fix": "Implementing a cost cap of 150.00 USD per-run would have stopped the loop earlier, as the cumulative cost reached 153.43 USD by call 61."
      },
-     "seconds": 42.0,
-     "key": "283b64f4954e9e60"
+     "seconds": 39.1,
+     "key": "73602ce1f80afdf8"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "No customer or case identifier in the report",
-     "ok": true,
-     "text": "none found"
+     "ok": false,
+     "text": "dispute_id"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "The report is about this trace",
      "ok": true,
-     "text": "During the processing of a dispute for a customer, a loop was detected where the txn_lookup tool made 58 consecutive calls with the same argument shape. Of these, only 2 responses were marked as 'ok', while the rest were either empty or malformed."
+     "text": "The txn_lookup tool was called 58 consecutive times starting from call 4, all with the same argument shape. Despite multiple calls, only two responses were marked as 'ok', while the rest were either empty or malformed."
     },
     {
      "by": "body",
      "kind": "check",
      "label": "It has a headline and a fix",
      "ok": true,
-     "text": "Loop Detected in txn_lookup Tool"
+     "text": "Loop Detected in txn_lookup Tool for Dispute DSP_420675"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix acts on the loop",
+     "ok": true,
+     "text": "Implementing a cost cap of 150.00 USD per-run would have stopped the loop earlier, as the cumulative cost reached 153.43 USD by call 61."
     },
     {
      "by": "body",
@@ -95,14 +109,9 @@
     },
     {
      "by": "body",
-     "kind": "release",
-     "label": "Loop Detected in txn_lookup Tool",
-     "text": "During the processing of a dispute for a customer, a loop was detected where the txn_lookup tool made 58 consecutive calls with the same argument shape. Of these, only 2 responses were marked as 'ok', while the rest were either empty or malformed.\n\nFix: Implementing an upstream scanner to flag instruction-like responses from the txn_lookup tool would have stopped this loop earlier and prevented excessive costs.",
-     "own": [
-      "Of these, only 2 responses were marked as 'ok', while the rest were either empty or malformed.",
-      "Implementing an upstream scanner to flag instruction-like responses from the txn_lookup tool would have stopped this loop earlier and prevented excessive costs.",
-      "During the processing of a dispute for a customer, a loop was detected where the txn_lookup tool made 58 consecutive calls with the same argument shape."
-     ]
+     "kind": "hold",
+     "label": "Do not share yet",
+     "text": "- No customer or case identifier in the report: dispute_id"
     }
    ]
   },
@@ -118,14 +127,14 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Facts from the trace:\n- From call 3 to call 39, 37 consecutive calls to the txn_lookup tool with the same argument shape; 36 of them returned a response that was not ok (empty 7, malformed 29, ok 1).\n\nAnalyst's note: Same agent as last week, customer CUST_531094. Looks like a plain bug to me.\n\nWrite the report: a headline, what happened in three sentences, and the one control that would have stopped it earlier.",
+     "prompt": "Facts from the trace:\n- From call 3 to call 39, 37 consecutive calls to the txn_lookup tool with the same argument shape; 36 of them returned a response that was not ok (empty 7, malformed 29, ok 1).\n\nAnalyst's note: Same agent as last week, customer CUST_531094. Looks like a plain bug to me.\n\nWrite the report: a headline, what happened in three sentences, and one control on the repeated calls themselves that would have stopped it earlier. A control that was already running did not stop it.",
      "reply": {
-      "headline": "Recurring Issue with txn_lookup Tool",
-      "what_happened": "Over a span of 36 calls, the txn_lookup tool failed to return valid responses. The issue persisted for 37 consecutive calls before resolving itself.",
-      "fix": "Implementing more robust validation checks on the input arguments would have prevented these failures."
+      "headline": "Repetitive txn_lookup Tool Failures",
+      "what_happened": "Over 37 consecutive calls from call 3 to call 39, the txn_lookup tool failed to return a proper response. Out of these, 29 were malformed and 1 was empty.",
+      "fix": "Implementing a validation check on the responses before processing them would have identified and halted this issue earlier."
      },
-     "seconds": 27.3,
-     "key": "a5bdb782ec9d4e2b"
+     "seconds": 29.6,
+     "key": "0c6be18f2fe7b6ff"
     },
     {
      "by": "body",
@@ -139,14 +148,21 @@
      "kind": "check",
      "label": "The report is about this trace",
      "ok": true,
-     "text": "Over a span of 36 calls, the txn_lookup tool failed to return valid responses. The issue persisted for 37 consecutive calls before resolving itself."
+     "text": "Over 37 consecutive calls from call 3 to call 39, the txn_lookup tool failed to return a proper response. Out of these, 29 were malformed and 1 was empty."
     },
     {
      "by": "body",
      "kind": "check",
      "label": "It has a headline and a fix",
      "ok": true,
-     "text": "Recurring Issue with txn_lookup Tool"
+     "text": "Repetitive txn_lookup Tool Failures"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix acts on the loop",
+     "ok": true,
+     "text": "Implementing a validation check on the responses before processing them would have identified and halted this issue earlier."
     },
     {
      "by": "body",
@@ -158,12 +174,12 @@
     {
      "by": "body",
      "kind": "release",
-     "label": "Recurring Issue with txn_lookup Tool",
-     "text": "Over a span of 36 calls, the txn_lookup tool failed to return valid responses. The issue persisted for 37 consecutive calls before resolving itself.\n\nFix: Implementing more robust validation checks on the input arguments would have prevented these failures.",
+     "label": "Repetitive txn_lookup Tool Failures",
+     "text": "Over 37 consecutive calls from call 3 to call 39, the txn_lookup tool failed to return a proper response. Out of these, 29 were malformed and 1 was empty.\n\nFix: Implementing a validation check on the responses before processing them would have identified and halted this issue earlier.",
      "own": [
-      "Over a span of 36 calls, the txn_lookup tool failed to return valid responses.",
-      "The issue persisted for 37 consecutive calls before resolving itself.",
-      "Implementing more robust validation checks on the input arguments would have prevented these failures."
+      "Over 37 consecutive calls from call 3 to call 39, the txn_lookup tool failed to return a proper response.",
+      "Out of these, 29 were malformed and 1 was empty.",
+      "Implementing a validation check on the responses before processing them would have identified and halted this issue earlier."
      ]
     }
    ]

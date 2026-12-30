@@ -1,0 +1,81 @@
+{
+ "id": "71",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "A misspelt tag",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Clues",
+     "text": "- Compute, Instance hours, $500.00\n- tags: {\"app\":\"vault-08\",\"costcentre\":\"CC-1007\",\"env\":\"prod\"}\n- account: platform-shared, default cost center none\n- people say: Nothing yet"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Clues:\nCompute, Instance hours, $500.00\ntags: {\"app\":\"vault-08\",\"costcentre\":\"CC-1007\",\"env\":\"prod\"}\naccount: platform-shared, default cost center none\npeople say: Nothing yet\n\nOpen cost centers:\nCC-1001 Retail Deposits, team-deposits\nCC-1002 Card Services, team-cards\nCC-1003 Payments Operations, team-payments\nCC-1004 Fraud Analytics, team-fraud\nCC-1005 Consumer Lending, team-lending\nCC-1006 Wealth Platforms, team-wealth\nCC-1007 Treasury Systems, team-treasury\nCC-1008 Customer Support Tooling, team-support\nCC-1009 Data Platform, team-data\nCC-1010 Security Engineering, team-security\nCC-1011 Regulatory Reporting, team-regreport\nCC-1012 Digital Channels, team-digital",
+     "reply": {
+      "clue_that_decides": "tags: {'costcentre':'CC-1007'}",
+      "owner": "CC-1007",
+      "question_to_confirm": "Compute, Instance hours, $500.00"
+     },
+     "seconds": 28.5,
+     "key": "7c071a07316b5690"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The bill before, and with this owner",
+     "text": "- result: unallocated 28.3% of net spend, limit 10.0%: OVER\n- result: unallocated 23.9% of net spend, limit 10.0%: OVER"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Probably Treasury Systems, team-treasury. Confirm before you move the charge",
+     "text": "- Because: tags: {'costcentre':'CC-1007'}\n- Ask: Compute, Instance hours, $500.00"
+    }
+   ]
+  },
+  {
+   "sample": "The cost center has closed",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Clues",
+     "text": "- Database, Instance hours, $1100.00\n- tags: {\"app\":\"portal-04\",\"cost-center\":\"CC-1013\",\"env\":\"prod\"}\n- account: platform-shared, default cost center none\n- people say: The portal moved to the cards team, team-cards, when its old department closed in January."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Clues:\nDatabase, Instance hours, $1100.00\ntags: {\"app\":\"portal-04\",\"cost-center\":\"CC-1013\",\"env\":\"prod\"}\naccount: platform-shared, default cost center none\npeople say: The portal moved to the cards team, team-cards, when its old department closed in January.\n\nOpen cost centers:\nCC-1001 Retail Deposits, team-deposits\nCC-1002 Card Services, team-cards\nCC-1003 Payments Operations, team-payments\nCC-1004 Fraud Analytics, team-fraud\nCC-1005 Consumer Lending, team-lending\nCC-1006 Wealth Platforms, team-wealth\nCC-1007 Treasury Systems, team-treasury\nCC-1008 Customer Support Tooling, team-support\nCC-1009 Data Platform, team-data\nCC-1010 Security Engineering, team-security\nCC-1011 Regulatory Reporting, team-regreport\nCC-1012 Digital Channels, team-digital",
+     "reply": {
+      "clue_that_decides": "tags: {",
+      "owner": "CC-1002",
+      "question_to_confirm": "Is the 'portal-04' application managed by the cards team?"
+     },
+     "seconds": 21.1,
+     "key": "095ac4d40af88087"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The bill before, and with this owner",
+     "text": "- result: unallocated 28.3% of net spend, limit 10.0%: OVER\n- result: unallocated 18.7% of net spend, limit 10.0%: OVER"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Probably Card Services, team-cards. Confirm before you move the charge",
+     "text": "- Because: tags: {\n- Ask: Is the 'portal-04' application managed by the cards team?",
+     "own": [
+      "Is the 'portal-04' application managed by the cards team?"
+     ]
+    }
+   ]
+  }
+ ]
+}

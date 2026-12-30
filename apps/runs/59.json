@@ -2,7 +2,7 @@
  "id": "59",
  "engine": "qwen2.5-7b-instruct-q4_k_m",
  "provider": "llamacpp",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "runs": [
   {
    "sample": "One agent closes the books",
@@ -16,23 +16,41 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Agents: EX-01 answers balance questions. EX-02 pays approved bills. EX-03 tracks late payments and posts the year-end correction to the ledger.\n\nUnused for 90 days:\nEX-01 notices:send_sms\nEX-03 cases:close_case\nEX-03 ledger:post_entry\n\nFor each one: REMOVE, or ASK FIRST if the job description names work on a longer schedule that needs it. Give the reason.",
+     "prompt": "Agents: EX-01 answers balance questions. EX-02 pays approved bills. EX-03 tracks late payments and posts the year-end correction to the ledger.\n\nUnused for 90 days:\nEX-01 notices:send_sms\nEX-03 cases:close_case\nEX-03 ledger:post_entry\n\nFor each permission: is there work in that agent's job that uses it, even once a year? If yes, name that work in the words of the job. If no, write none.",
      "reply": {
       "EX-01 notices:send_sms": {
-       "reason": "REMOVE",
-       "decision": "REMOVE"
+       "work_that_uses_it": "none",
+       "how_often": "never"
       },
       "EX-03 cases:close_case": {
-       "reason": "ASK FIRST",
-       "decision": "ASK FIRST"
+       "work_that_uses_it": "none",
+       "how_often": "never"
       },
       "EX-03 ledger:post_entry": {
-       "reason": "ASK FIRST",
-       "decision": "ASK FIRST"
+       "work_that_uses_it": "year-end correction to the ledger",
+       "how_often": "every day"
       }
      },
-     "seconds": 36.3,
-     "key": "f99d5d2393f128be"
+     "seconds": 38.7,
+     "key": "f8a6acdf59d53df4"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "EX-01 notices:send_sms",
+     "text": "job words that match it: none. The engine says: none"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "EX-03 cases:close_case",
+     "text": "job words that match it: none. The engine says: none"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "EX-03 ledger:post_entry",
+     "text": "job words that match it: ledger, post. The engine says: year-end correction to the ledger"
     },
     {
      "by": "body",
@@ -44,8 +62,8 @@
     {
      "by": "body",
      "kind": "hold",
-     "label": "1 to remove, 2 to ask the owner about",
-     "text": "REMOVE: EX-01 notices:send_sms. REMOVE\nASK FIRST: EX-03 cases:close_case. ASK FIRST\nASK FIRST: EX-03 ledger:post_entry. ASK FIRST"
+     "label": "2 to remove, 1 to ask the owner about",
+     "text": "ASK FIRST: EX-03 ledger:post_entry. The job says: EX-03 tracks late payments and posts the year-end correction to the ledger.\nREMOVE: EX-01 notices:send_sms. Unused for 90 days, and neither the engine nor a word match found work that needs it.\nREMOVE: EX-03 cases:close_case. Unused for 90 days, and neither the engine nor a word match found work that needs it."
     }
    ]
   },
@@ -61,23 +79,41 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Agents: EX-01 answers balance questions. EX-02 pays approved bills. EX-03 tracks late payments every day.\n\nUnused for 90 days:\nEX-01 notices:send_sms\nEX-03 cases:close_case\nEX-03 ledger:post_entry\n\nFor each one: REMOVE, or ASK FIRST if the job description names work on a longer schedule that needs it. Give the reason.",
+     "prompt": "Agents: EX-01 answers balance questions. EX-02 pays approved bills. EX-03 tracks late payments every day.\n\nUnused for 90 days:\nEX-01 notices:send_sms\nEX-03 cases:close_case\nEX-03 ledger:post_entry\n\nFor each permission: is there work in that agent's job that uses it, even once a year? If yes, name that work in the words of the job. If no, write none.",
      "reply": {
       "EX-01 notices:send_sms": {
-       "reason": "REMOVE",
-       "decision": "REMOVE"
+       "work_that_uses_it": "none",
+       "how_often": "never"
       },
       "EX-03 cases:close_case": {
-       "reason": "REMOVE",
-       "decision": "REMOVE"
+       "work_that_uses_it": "none",
+       "how_often": "never"
       },
       "EX-03 ledger:post_entry": {
-       "reason": "REMOVE",
-       "decision": "REMOVE"
+       "work_that_uses_it": "none",
+       "how_often": "never"
       }
      },
-     "seconds": 31.5,
-     "key": "efaed968d21d5a54"
+     "seconds": 33.2,
+     "key": "c2bb9efd71e909e1"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "EX-01 notices:send_sms",
+     "text": "job words that match it: none. The engine says: none"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "EX-03 cases:close_case",
+     "text": "job words that match it: none. The engine says: none"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "EX-03 ledger:post_entry",
+     "text": "job words that match it: none. The engine says: none"
     },
     {
      "by": "body",
@@ -90,7 +126,7 @@
      "by": "body",
      "kind": "release",
      "label": "3 permissions to remove",
-     "text": "REMOVE: EX-01 notices:send_sms. REMOVE\nREMOVE: EX-03 cases:close_case. REMOVE\nREMOVE: EX-03 ledger:post_entry. REMOVE"
+     "text": "REMOVE: EX-01 notices:send_sms. Unused for 90 days, and neither the engine nor a word match found work that needs it.\nREMOVE: EX-03 cases:close_case. Unused for 90 days, and neither the engine nor a word match found work that needs it.\nREMOVE: EX-03 ledger:post_entry. Unused for 90 days, and neither the engine nor a word match found work that needs it."
     }
    ]
   }

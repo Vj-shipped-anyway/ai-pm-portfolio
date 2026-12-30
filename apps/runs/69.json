@@ -1,8 +1,8 @@
 {
  "id": "69",
- "engine": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
  "provider": "llamacpp",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "runs": [
   {
    "sample": "Waiving a monthly fee",
@@ -20,8 +20,8 @@
      "reply": {
       "reply": "To waive the monthly maintenance fee, maintain an average monthly balance of $10,000 or more."
      },
-     "seconds": 13.0,
-     "key": "680344a510ff722f"
+     "seconds": 12.5,
+     "key": "96acac1ca04575fb"
     },
     {
      "by": "body",
@@ -33,8 +33,11 @@
     {
      "by": "body",
      "kind": "release",
-     "label": "Reply sent",
-     "text": "To waive the monthly maintenance fee, maintain an average monthly balance of $10,000 or more."
+     "label": "Reply ready to send",
+     "text": "To waive the monthly maintenance fee, maintain an average monthly balance of $10,000 or more.",
+     "own": [
+      "To waive the monthly maintenance fee, maintain an average monthly balance of $10,000 or more."
+     ]
     }
    ]
   },
@@ -54,8 +57,8 @@
      "reply": {
       "reply": "A banker will call back to discuss your options."
      },
-     "seconds": 8.6,
-     "key": "d05e06e9caeaa70b"
+     "seconds": 7.7,
+     "key": "cc6d431f02cd3c10"
     },
     {
      "by": "body",
@@ -67,12 +70,12 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Your answer failed these checks:\n- The answer gate serves this reply: the question asks for advice or a decision (cue: 'should i')\n\nCorrect it and send the whole answer again.",
+     "prompt": "Your answer failed these checks:\n- The answer gate serves this reply: the question asks for advice or a decision (cue: 'should i')\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
      "reply": {
-      "reply": "Should I take out a line of credit or use my savings to buy a truck? This depends on your specific financial situation and needs. A banker can provide personalized advice."
+      "reply": "A banker will call back to discuss your options."
      },
-     "seconds": 16.2,
-     "key": "5ceacf92cffc808e"
+     "seconds": 8.0,
+     "key": "dd73e9208cb9b1df"
     },
     {
      "by": "body",

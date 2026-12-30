@@ -1,8 +1,8 @@
 {
  "id": "68",
- "engine": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
  "provider": "llamacpp",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "runs": [
   {
    "sample": "Three individual owners",
@@ -40,8 +40,8 @@
        "date": "2026-03-02"
       }
      },
-     "seconds": 66.8,
-     "key": "6231484dbb6e78df"
+     "seconds": 59.5,
+     "key": "df6731c97cfef9da"
     },
     {
      "by": "body",
@@ -100,8 +100,8 @@
        "date": "2026-03-02"
       }
      },
-     "seconds": 64.0,
-     "key": "c86e2467715b5c15"
+     "seconds": 54.1,
+     "key": "f9ece00dce5d1da2"
     },
     {
      "by": "body",
@@ -113,7 +113,7 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Your answer failed these checks:\n- The reading matches the packet: - Kestrel Holdings LLC: holds 30% and no owners behind it were read\n\nCorrect it and send the whole answer again.",
+     "prompt": "Your answer failed these checks:\n- The reading matches the packet: - Kestrel Holdings LLC: holds 30% and no owners behind it were read\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
      "reply": {
       "legal_name": "Harbor Lane Supply LLC",
       "holders": [
@@ -149,8 +149,8 @@
        "date": "2026-03-02"
       }
      },
-     "seconds": 66.6,
-     "key": "de3984d37e3676e7"
+     "seconds": 55.8,
+     "key": "8535db8cdeaed764"
     },
     {
      "by": "body",

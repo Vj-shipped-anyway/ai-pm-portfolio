@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app, cite, load, number
+from engine import app, load, number
 
 PRICE = json.loads(load(__file__, "budget.json"))["prices_usd_per_1k_tokens"]["model-a"]["input"]
 LONG = """You are a helpful, friendly, professional and courteous assistant that works for our bank and helps our valued customers with their many questions about cards. Please always remember that it is really very important to be polite at all times.
@@ -19,31 +19,37 @@ NO = r"\b(never|not|don't|no)\b"
 
 @app(__file__, emoji="🗜️", name="Prompt Shrinker", group="AI cost and cloud",
      line="Cuts the words you pay for on every call, and shows where each rule went",
-     engine_does="Rewrites the prompt shorter and lists each rule it kept",
-     body_does="Checks that every number survived and every must and never still says so, then prices the saving over a year",
-     system="You shorten prompts for language models. Keep every rule, number, limit and prohibition. Cut politeness, repetition and filler. Do not add rules. Every number in the old prompt must appear in the short one. Write plain commands.",
+     engine_does="Rewrites the prompt sentence by sentence, in fewer words",
+     body_does="Compares each sentence with its old version, puts back any that lost a number or a rule, then prices the saving over a year",
+     system="You shorten prompts for language models. Keep every rule, number, limit and prohibition. Cut politeness, repetition and filler. Do not add rules. Write plain commands.",
      inputs={"prompt": "Prompt to shorten", "calls": "Calls per month"},
      samples={"Card support assistant": {"prompt": LONG, "calls": "400000"},
               "Already short": {"prompt": "Classify the complaint as card, loan or account. Reply with one word. Never guess: reply unsure.", "calls": "50000"}})
 def run(x, engine, body):
     calls = number(x.calls)
     old = len(x.prompt.split())
-    firm = {"R%d" % i: s for i, s in enumerate((s.strip() for s in re.split(r"(?<=[.!?])\s+", x.prompt) if re.search(r"\bmust\b|" + NO, s, re.I)), 1)}
+    parts = {"S%d" % i: t.strip() for i, t in enumerate((t for t in re.split(r"(?<=[.!?])\s+", x.prompt) if t.strip()), 1)}
+    if not parts:
+        return body.hold("Nothing to shorten", "The prompt is empty.")
+    stems = lambda t: {w[:6] for w in re.findall(r"[a-z]{4,}", t.lower())}
+    digits = lambda t: set(re.findall(r"\d+(?:\.\d+)?", t))
 
-    def test(a):
-        new = a["short_prompt"]
-        before, after = (set(re.findall(r"\d+(?:\.\d+)?", p)) for p in (x.prompt, new))
-        body.check("Every number survived", before <= after, ", ".join(sorted(before - after)))
-        body.check("No new number appeared", after <= before, ", ".join(sorted(after - before)))
-        now = a["firm_rules"]
-        for name, rule in firm.items():
-            words = now.get(name, "")
-            same = {w for w in re.findall(r"[a-z]{5,}", rule.lower())} & set(re.findall(r"[a-z]{5,}", words.lower()))
-            strict = re.search(NO + r"|\b(under|at most|up to|max\w*|within|limit)\b", words, re.I) or not re.search(NO, rule, re.I)
-            body.check("Rule kept: " + rule, cite(words, new) and strict and same, words or "missing")
-        body.check("It is shorter", len(new.split()) < old, "%d words, was %d" % (len(new.split()), old))
-    a = engine.until("Shorten this prompt:\n%s\n\nThese rules are firm. After you write the short prompt, copy the words in it that keep each one:\n%s" % (x.prompt, "\n".join("%s %s" % r for r in firm.items())),
-                     {"short_prompt": str, "firm_rules": {r: str for r in firm} or {"none": str}}, test)
-    saved = old - len(a["short_prompt"].split())
+    a = engine.ask("Shorten each sentence of this prompt. Leave a sentence empty when it only asks for politeness or repeats another one:\n" + "\n".join("%s. %s" % r for r in parts.items()), {name: str for name in parts})
+    out = []
+    for name, rule in parts.items():
+        new = a[name].strip()
+        lost = digits(rule) ^ digits(new)
+        firm = re.search(r"\bmust\b|" + NO, rule, re.I)
+        strict = re.search(NO + r"|\b(under|at most|up to|max\w*|within|limit)\b", new, re.I) or not re.search(NO, rule, re.I)
+        if lost or (firm and not (strict and stems(new) & stems(rule))):
+            body.finding("Put back word for word, because the short version lost a rule or a number", rule)
+            new = rule
+        elif not new:
+            body.finding("Dropped as filler. Check you agree", rule)
+        out.append(new)
+    short = " ".join(t for t in out if t)
+    body.check("Every number is still there", digits(short) == digits(x.prompt), ", ".join(sorted(digits(short) ^ digits(x.prompt))) or "same numbers")
+    body.check("It is shorter", len(short.split()) < old, "%d words, was %d" % (len(short.split()), old))
+    saved = old - len(short.split())
     body.fact("Saving", "about %d words a call, near $%s a year at $%s per 1,000 tokens (4 tokens for 3 words)" % (saved, "{:,.0f}".format(saved * 4 / 3 / 1000 * PRICE * calls * 12), PRICE))
-    body.finish("%d%% shorter" % round(100 * saved / old), a["short_prompt"], held="Keep the old prompt")
+    body.finish("%d%% shorter" % round(100 * saved / old), short, held="Keep the old prompt")

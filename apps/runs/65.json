@@ -1,0 +1,173 @@
+{
+ "id": "65",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "It was only a meeting",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "onboarding-identity-check before this drill",
+     "text": "[UNTESTED  ] tier 1  S05  onboarding-identity-check: no live region_failover drill (on record, not counted: 1 tabletop)"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Service: onboarding-identity-check, recovery limit 60 minutes, second region region-c.\n\nWrite-up:\nOn 2026-10-12 the onboarding team walked through the region failover for identity checks. Everyone knew their role and we agreed recovery would take about 20 minutes. A very successful session.",
+     "reply": {
+      "date": "2026-10-12",
+      "type": "tabletop",
+      "outcome": "pass",
+      "minutes_to_recover": 20,
+      "deciding_sentence": "Everyone knew their role and we agreed recovery would take about 20 minutes."
+     },
+     "seconds": 21.1,
+     "key": "9f105a3d2fb6db43"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The sentence is in the write-up",
+     "ok": true,
+     "text": "Everyone knew their role and we agreed recovery would take about 20 minutes."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The date is in the write-up",
+     "ok": true,
+     "text": "2026-10-12"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "A live drill rests on a sentence about live traffic",
+     "ok": true,
+     "text": "tabletop"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "After this drill",
+     "text": "[UNTESTED  ] tier 1  S05  onboarding-identity-check: no live region_failover drill (on record, not counted: 2 tabletop)"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "This drill proves the service can recover",
+     "ok": false,
+     "text": "[UNTESTED  ] tier 1  S05  onboarding-identity-check: no live region_failover drill (on record, not counted: 2 tabletop)"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Still not proved. Run a live drill",
+     "text": "- This drill proves the service can recover: [UNTESTED  ] tier 1  S05  onboarding-identity-check: no live region_failover drill (on record, not counted: 2 tabletop)"
+    }
+   ]
+  },
+  {
+   "sample": "It really moved",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "cards-auth-gateway before this drill",
+     "text": "[FAILED    ] tier 1  S03  cards-auth-gateway: latest live region_failover drill on 2026-08-11 was fail: traffic switch not applied in the secondary region"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Service: cards-auth-gateway, recovery limit 30 minutes, second region region-b.\n\nWrite-up:\nOn 2026-10-15 we moved live card authorisation traffic to region-b. The switch was applied this time. All authorisations were served from region-b after 24 minutes and nothing was done by hand.",
+     "reply": {
+      "date": "2026-10-15",
+      "type": "live",
+      "outcome": "pass",
+      "minutes_to_recover": 24,
+      "deciding_sentence": "All authorisations were served from region-b after 24 minutes and nothing was done by hand."
+     },
+     "seconds": 19.5,
+     "key": "019883d11da528b4"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The sentence is in the write-up",
+     "ok": true,
+     "text": "All authorisations were served from region-b after 24 minutes and nothing was done by hand."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The date is in the write-up",
+     "ok": true,
+     "text": "2026-10-15"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "A live drill rests on a sentence about live traffic",
+     "ok": false,
+     "text": "live"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- A live drill rests on a sentence about live traffic: live\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "reply": {
+      "date": "2026-10-15",
+      "type": "live",
+      "outcome": "pass",
+      "minutes_to_recover": 24,
+      "deciding_sentence": "On 2026-10-15 we moved live card authorisation traffic to region-b."
+     },
+     "seconds": 23.3,
+     "key": "4a8fa3d672660ee3"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The sentence is in the write-up",
+     "ok": true,
+     "text": "On 2026-10-15 we moved live card authorisation traffic to region-b."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The date is in the write-up",
+     "ok": true,
+     "text": "2026-10-15"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "A live drill rests on a sentence about live traffic",
+     "ok": true,
+     "text": "live"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "After this drill",
+     "text": "ready"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "This drill proves the service can recover",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "cards-auth-gateway is ready",
+     "text": "On 2026-10-15 we moved live card authorisation traffic to region-b."
+    }
+   ]
+  }
+ ]
+}
