@@ -40,6 +40,7 @@ def run(x, engine, body):
 | `body.fact(label, value)` | Shows something the code worked out. |
 | `body.finding(label, detail)` | Shows a problem in the input itself, such as a comp that is not in the records. It does not count against the engine. |
 | `event["own"]` | Added for you to the result: each sentence that is only the engine's wording, neither written by code nor copied from the input. The page marks it. Prefer results that code writes, and keep these few. |
+| A condition the engine slipped in | Also automatic: if one of those sentences says "until", "unless", "do not" and the like, and that phrase is nowhere in the input or the facts, `release` turns into a hold. It is a word list, so treat it as a net with holes. An app that writes rules for a living passes `rules=True`. |
 | `about(text, facts)` | True when the text is a real sentence about these facts. Stops an empty or lazy answer; it does not prove the answer right. |
 | `body.check(label, ok, detail)` | Tests the answer. A failed check is remembered. |
 | `body.finish(title, text, held=...)` | Releases the answer if every check passed. Otherwise holds it for a person. |

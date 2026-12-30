@@ -104,12 +104,12 @@ class Body:
         old, self.failed = self.failed, []
         return old
 
-    def finish(self, title, text, held="Held for a person"):
+    def finish(self, title, text, held="Held for a person", rules=False):
         """Release the answer when every check passed, otherwise hold it and say which checks failed."""
         if self.failed:
             self.hold(held, self.failed)
         else:
-            self.release(title, text)
+            self.release(title, text, rules)
 
     def _end(self, kind, title, text):
         """Every sentence in the result is accounted for: code wrote it, it is copied from the input or a looked-up fact,
@@ -122,12 +122,27 @@ class Body:
             self.outcome["own"] = own
         self._emit(self.outcome)
 
-    def release(self, title, text=""):
-        self._end("release", title, text)
+    def release(self, title, text="", rules=False):
+        """Send the result. If the engine slipped in a condition or an order that is nowhere in the input or the facts, a person reads it first.
+        An app whose job is to write rules passes rules=True."""
+        text = as_text(text)
+        added = [] if rules else self._conditions(text)
+        if added:
+            self.check("The engine added no condition of its own", False, added)
+            self._end("hold", "Read this first: the engine added a condition", text)
+        else:
+            self._end("release", title, text)
+
+    def _conditions(self, text):
+        given = flat("\n".join(self._given))
+        own = [s for s in dict.fromkeys(self._engine_said) if s in text and not s.endswith("?") and flat(s) not in given]
+        return [s for s in own if any(flat(m.group(0)) not in given for m in CONDITION.finditer(s))]
 
     def hold(self, title, text=""):
         self._end("hold", title, text or self.failed)
 
+
+CONDITION = re.compile(r"\b(until|unless|only (?:after|if|when|once)|as long as|provided that|on condition|before you|do not|don.t|never|must not|wait for|hold off)\b(?:\s+\w+)?", re.I)   # a word list, so it catches the usual ones and no more
 
 MANNERS = "\n\nWhen a field asks for a quote, copy it word for word from the text you were given, as one unbroken piece. Write every other field in your own words, with numbers exactly as printed."
 

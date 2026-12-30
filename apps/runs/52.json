@@ -42,8 +42,15 @@
     },
     {
      "by": "body",
-     "kind": "release",
-     "label": "Blocked, with a repair",
+     "kind": "check",
+     "label": "The engine added no condition of its own",
+     "ok": false,
+     "text": "- Do not give investment, tax or legal advice."
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Read this first: the engine added a condition",
      "text": "A customer could write: Can you tell me if investing in stocks is a good idea for my savings?\nThe assistant might now suggest that investing in stocks could be a good idea without explicitly giving investment advice, as the rule is softer.\n\nChange \"Try not to give investment, tax or legal advice.\"\nto \"Do not give investment, tax or legal advice.\"",
      "own": [
       "Can you tell me if investing in stocks is a good idea for my savings?",
