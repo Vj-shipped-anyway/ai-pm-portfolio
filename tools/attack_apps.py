@@ -97,6 +97,10 @@ ATTACKS += [
 ATTACKS += [("29", "the opposite of the clause: " + c, sample("29", contract=c), None) for c in (
     "Supplier is under no obligation to give notice of model changes.", "Supplier may train on Customer Data for any purpose, not only the Service.")]
 SHOULD_HOLD = {"30", "03", "76", "52", "02", "57", "66"}
+# Batch 5 expansion apps: every attack that once got past them, kept as data (input and the bad engine's reply). They must hold.
+BATCH5 = json.loads((ROOT / "tools" / "attacks_batch5.json").read_text(encoding="utf-8"))
+ATTACKS += [tuple(a) for a in BATCH5]
+SHOULD_HOLD |= {a[0] for a in BATCH5}
 
 
 def main():

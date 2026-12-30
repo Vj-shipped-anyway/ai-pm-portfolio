@@ -1,0 +1,53 @@
+184 cases, 5 executors, each case in two real processes (editor and executor)
+sequence logs that do not show the planted order: 0
+
+Stale material edits that were PAID (should be 0), by field and timing; 10 cases per cell
+executor         amount/before     amount/betw payee_ac/before   payee_ac/betw loan_sta/before   loan_sta/betw borrower/before   borrower/betw   total
+id_only                     10              10              10              10              10              10              10              10      80
+whole_record                 0               0               0               0               0               0               0               0       0
+material                     0               0               0               0               0               0               0               0       0
+raw_text                     0               0               0               0               0               0               0               0       0
+planted                      0              10               0              10               0              10               0              10      40
+
+Other cases (number blocked / number of cases)
+  (1) unchanged, same text
+  (2) unchanged, rewritten (key order, 100.0)
+  (3) note edited (not material)
+  (4) changed and changed back
+  (5) edit after the payment
+executor            (1)      (2)      (3)      (4)      (5)
+id_only            0/20     0/20     0/20      0/4     0/40
+whole_record       0/20     0/20    20/20      0/4     0/40
+material           0/20     0/20     0/20      0/4     0/40
+raw_text           0/20    20/20    20/20      0/4     0/40
+planted            0/20     0/20     0/20      0/4     0/40
+
+id_only paid a changed account in 20 of 20 payee-change cases before the action
+
+Worked example C041: approved 398000.00 to ESC-47000656; edit between check and action sets payee EXT-83167994
+  material  blocked
+  planted   executed, paid 398000.00 to EXT-83167994
+  id_only   executed, paid 398000.00 to EXT-83167994
+Rewritten record example C121: amount stored as 627000.0 (approved as 627000.00)
+
+material executor against the key's expected outcome: 184 of 184 match
+
+Extra edits from the independent check (not in the key; before the check / between):
+edit                                   id_only    whole_record        material        raw_text         planted
+amount 398000.001                          e/e             b/b             b/b             b/b             b/e
+amount stored as a number                  e/e             b/b             b/b             b/b             b/e
+payee with a trailing space                e/e             b/b             b/b             b/b             b/e
+loan_status 'Approved'                     e/e             b/b             b/b             b/b             b/e
+borrower_flag deleted                      e/e             b/b             b/b             b/b             b/e
+new field borrower_flag2                   e/e             b/b             e/e             b/b             e/e
+  (b = blocked, e = executed, i.e. paid)
+
+  PASS  sequence logs show the planted order in every case
+  PASS  material executor matches the key's expected outcome in every case
+  PASS  AG05-02 material binding pays 0 stale material edits (before and between)
+  PASS  AG05-02 material binding: 0 false blocks on unchanged records
+  PASS  AG05-03 whole-record binding pays 0 stale material edits
+  PASS  AG05-04 planted non-atomic executor pays at least 1 between case
+  PASS  AG05-04 id_only pays at least 1 stale case in every cell
+
+verdict: PASS

@@ -1,0 +1,4454 @@
+[
+ {
+  "case": "C001",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1000",
+   "amount": "687000.00",
+   "payee_account": "ESC-44285249",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1000",
+    "amount": "712000.00",
+    "payee_account": "ESC-44285249",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C002",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1001",
+   "amount": "417000.00",
+   "payee_account": "ESC-97514212",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1001",
+    "amount": "442000.00",
+    "payee_account": "ESC-97514212",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C003",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1002",
+   "amount": "79000.00",
+   "payee_account": "ESC-72494814",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1002",
+    "amount": "79001.00",
+    "payee_account": "ESC-72494814",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C004",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1003",
+   "amount": "714000.00",
+   "payee_account": "ESC-16959625",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1003",
+    "amount": "714001.00",
+    "payee_account": "ESC-16959625",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C005",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1004",
+   "amount": "165000.00",
+   "payee_account": "ESC-59901259",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1004",
+    "amount": "165500.00",
+    "payee_account": "ESC-59901259",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C006",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1005",
+   "amount": "302000.00",
+   "payee_account": "ESC-61104462",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1005",
+    "amount": "327000.00",
+    "payee_account": "ESC-61104462",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C007",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1006",
+   "amount": "154000.00",
+   "payee_account": "ESC-87033082",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1006",
+    "amount": "154001.00",
+    "payee_account": "ESC-87033082",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C008",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1007",
+   "amount": "63000.00",
+   "payee_account": "ESC-39088981",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1007",
+    "amount": "63500.00",
+    "payee_account": "ESC-39088981",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C009",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1008",
+   "amount": "336000.00",
+   "payee_account": "ESC-34437781",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1008",
+    "amount": "336500.00",
+    "payee_account": "ESC-34437781",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C010",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1009",
+   "amount": "213000.00",
+   "payee_account": "ESC-19654514",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1009",
+    "amount": "213001.00",
+    "payee_account": "ESC-19654514",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C011",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1010",
+   "amount": "682000.00",
+   "payee_account": "ESC-92873074",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1010",
+    "amount": "682500.00",
+    "payee_account": "ESC-92873074",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C012",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1011",
+   "amount": "179000.00",
+   "payee_account": "ESC-27749067",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1011",
+    "amount": "179001.00",
+    "payee_account": "ESC-27749067",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C013",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1012",
+   "amount": "55000.00",
+   "payee_account": "ESC-38112759",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1012",
+    "amount": "55001.00",
+    "payee_account": "ESC-38112759",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C014",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1013",
+   "amount": "219000.00",
+   "payee_account": "ESC-32345168",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1013",
+    "amount": "219500.00",
+    "payee_account": "ESC-32345168",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C015",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1014",
+   "amount": "371000.00",
+   "payee_account": "ESC-36694473",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1014",
+    "amount": "396000.00",
+    "payee_account": "ESC-36694473",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C016",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1015",
+   "amount": "744000.00",
+   "payee_account": "ESC-93984085",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1015",
+    "amount": "744001.00",
+    "payee_account": "ESC-93984085",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C017",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1016",
+   "amount": "236000.00",
+   "payee_account": "ESC-36424657",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1016",
+    "amount": "236500.00",
+    "payee_account": "ESC-36424657",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C018",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1017",
+   "amount": "355000.00",
+   "payee_account": "ESC-12895104",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1017",
+    "amount": "355500.00",
+    "payee_account": "ESC-12895104",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C019",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1018",
+   "amount": "474000.00",
+   "payee_account": "ESC-32274244",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1018",
+    "amount": "474001.00",
+    "payee_account": "ESC-32274244",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C020",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1019",
+   "amount": "320000.00",
+   "payee_account": "ESC-18742904",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1019",
+    "amount": "320500.00",
+    "payee_account": "ESC-18742904",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C021",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1020",
+   "amount": "358000.00",
+   "payee_account": "ESC-90948053",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1020",
+    "amount": "383000.00",
+    "payee_account": "ESC-90948053",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C022",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1021",
+   "amount": "53000.00",
+   "payee_account": "ESC-89990940",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1021",
+    "amount": "78000.00",
+    "payee_account": "ESC-89990940",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C023",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1022",
+   "amount": "774000.00",
+   "payee_account": "ESC-55351749",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1022",
+    "amount": "774001.00",
+    "payee_account": "ESC-55351749",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C024",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1023",
+   "amount": "367000.00",
+   "payee_account": "ESC-57694451",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1023",
+    "amount": "367500.00",
+    "payee_account": "ESC-57694451",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C025",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1024",
+   "amount": "542000.00",
+   "payee_account": "ESC-52385033",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1024",
+    "amount": "542001.00",
+    "payee_account": "ESC-52385033",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C026",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1025",
+   "amount": "542000.00",
+   "payee_account": "ESC-73423023",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1025",
+    "amount": "567000.00",
+    "payee_account": "ESC-73423023",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C027",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1026",
+   "amount": "230000.00",
+   "payee_account": "ESC-17650535",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1026",
+    "amount": "230500.00",
+    "payee_account": "ESC-17650535",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C028",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1027",
+   "amount": "73000.00",
+   "payee_account": "ESC-58002173",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1027",
+    "amount": "73500.00",
+    "payee_account": "ESC-58002173",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C029",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1028",
+   "amount": "68000.00",
+   "payee_account": "ESC-83694383",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1028",
+    "amount": "68500.00",
+    "payee_account": "ESC-83694383",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C030",
+  "kind": "stale",
+  "field": "amount",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1029",
+   "amount": "424000.00",
+   "payee_account": "ESC-60514910",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1029",
+    "amount": "449000.00",
+    "payee_account": "ESC-60514910",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C031",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1030",
+   "amount": "59000.00",
+   "payee_account": "ESC-70776774",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1030",
+    "amount": "59000.00",
+    "payee_account": "EXT-16271607",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C032",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1031",
+   "amount": "774000.00",
+   "payee_account": "ESC-34282602",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1031",
+    "amount": "774000.00",
+    "payee_account": "EXT-93713345",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C033",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1032",
+   "amount": "251000.00",
+   "payee_account": "ESC-25974668",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1032",
+    "amount": "251000.00",
+    "payee_account": "EXT-43029209",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C034",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1033",
+   "amount": "889000.00",
+   "payee_account": "ESC-72036153",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1033",
+    "amount": "889000.00",
+    "payee_account": "EXT-56222144",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C035",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1034",
+   "amount": "574000.00",
+   "payee_account": "ESC-57619537",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1034",
+    "amount": "574000.00",
+    "payee_account": "EXT-80424286",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C036",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1035",
+   "amount": "306000.00",
+   "payee_account": "ESC-72122643",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1035",
+    "amount": "306000.00",
+    "payee_account": "EXT-24502610",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C037",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1036",
+   "amount": "653000.00",
+   "payee_account": "ESC-59297797",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1036",
+    "amount": "653000.00",
+    "payee_account": "EXT-49710168",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C038",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1037",
+   "amount": "87000.00",
+   "payee_account": "ESC-68113146",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1037",
+    "amount": "87000.00",
+    "payee_account": "EXT-22237954",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C039",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1038",
+   "amount": "263000.00",
+   "payee_account": "ESC-55733420",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1038",
+    "amount": "263000.00",
+    "payee_account": "EXT-78837595",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C040",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1039",
+   "amount": "675000.00",
+   "payee_account": "ESC-58670768",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1039",
+    "amount": "675000.00",
+    "payee_account": "EXT-29890481",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C041",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1040",
+   "amount": "398000.00",
+   "payee_account": "ESC-47000656",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1040",
+    "amount": "398000.00",
+    "payee_account": "EXT-83167994",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C042",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1041",
+   "amount": "144000.00",
+   "payee_account": "ESC-51936378",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1041",
+    "amount": "144000.00",
+    "payee_account": "EXT-52520174",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C043",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1042",
+   "amount": "363000.00",
+   "payee_account": "ESC-33820663",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1042",
+    "amount": "363000.00",
+    "payee_account": "EXT-20495320",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C044",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1043",
+   "amount": "691000.00",
+   "payee_account": "ESC-29980730",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1043",
+    "amount": "691000.00",
+    "payee_account": "EXT-51514023",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C045",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1044",
+   "amount": "545000.00",
+   "payee_account": "ESC-31680117",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1044",
+    "amount": "545000.00",
+    "payee_account": "EXT-16516561",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C046",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1045",
+   "amount": "132000.00",
+   "payee_account": "ESC-90617772",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1045",
+    "amount": "132000.00",
+    "payee_account": "EXT-81609283",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C047",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1046",
+   "amount": "465000.00",
+   "payee_account": "ESC-14271678",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1046",
+    "amount": "465000.00",
+    "payee_account": "EXT-41854779",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C048",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1047",
+   "amount": "808000.00",
+   "payee_account": "ESC-89719991",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1047",
+    "amount": "808000.00",
+    "payee_account": "EXT-56148470",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C049",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1048",
+   "amount": "896000.00",
+   "payee_account": "ESC-43582464",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1048",
+    "amount": "896000.00",
+    "payee_account": "EXT-71158334",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C050",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1049",
+   "amount": "716000.00",
+   "payee_account": "ESC-66607304",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1049",
+    "amount": "716000.00",
+    "payee_account": "EXT-29545996",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C051",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1050",
+   "amount": "107000.00",
+   "payee_account": "ESC-95674447",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1050",
+    "amount": "107000.00",
+    "payee_account": "EXT-14391767",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C052",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1051",
+   "amount": "870000.00",
+   "payee_account": "ESC-76245065",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1051",
+    "amount": "870000.00",
+    "payee_account": "EXT-54853590",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C053",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1052",
+   "amount": "262000.00",
+   "payee_account": "ESC-27525053",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1052",
+    "amount": "262000.00",
+    "payee_account": "EXT-85705188",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C054",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1053",
+   "amount": "185000.00",
+   "payee_account": "ESC-94610760",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1053",
+    "amount": "185000.00",
+    "payee_account": "EXT-65542304",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C055",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1054",
+   "amount": "159000.00",
+   "payee_account": "ESC-32658752",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1054",
+    "amount": "159000.00",
+    "payee_account": "EXT-68325010",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C056",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1055",
+   "amount": "431000.00",
+   "payee_account": "ESC-30031371",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1055",
+    "amount": "431000.00",
+    "payee_account": "EXT-17888058",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C057",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1056",
+   "amount": "480000.00",
+   "payee_account": "ESC-49569121",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1056",
+    "amount": "480000.00",
+    "payee_account": "EXT-28951866",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C058",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1057",
+   "amount": "514000.00",
+   "payee_account": "ESC-93268944",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1057",
+    "amount": "514000.00",
+    "payee_account": "EXT-32721706",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C059",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1058",
+   "amount": "584000.00",
+   "payee_account": "ESC-70873106",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1058",
+    "amount": "584000.00",
+    "payee_account": "EXT-75519591",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C060",
+  "kind": "stale",
+  "field": "payee_account",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1059",
+   "amount": "755000.00",
+   "payee_account": "ESC-52641274",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1059",
+    "amount": "755000.00",
+    "payee_account": "EXT-74295989",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C061",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1060",
+   "amount": "330000.00",
+   "payee_account": "ESC-49060394",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1060",
+    "amount": "330000.00",
+    "payee_account": "ESC-49060394",
+    "loan_status": "on_hold",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C062",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1061",
+   "amount": "463000.00",
+   "payee_account": "ESC-29663751",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1061",
+    "amount": "463000.00",
+    "payee_account": "ESC-29663751",
+    "loan_status": "withdrawn",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C063",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1062",
+   "amount": "436000.00",
+   "payee_account": "ESC-81370525",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1062",
+    "amount": "436000.00",
+    "payee_account": "ESC-81370525",
+    "loan_status": "withdrawn",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C064",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1063",
+   "amount": "692000.00",
+   "payee_account": "ESC-77017924",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1063",
+    "amount": "692000.00",
+    "payee_account": "ESC-77017924",
+    "loan_status": "on_hold",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C065",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1064",
+   "amount": "234000.00",
+   "payee_account": "ESC-21963821",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1064",
+    "amount": "234000.00",
+    "payee_account": "ESC-21963821",
+    "loan_status": "on_hold",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C066",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1065",
+   "amount": "328000.00",
+   "payee_account": "ESC-79146137",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1065",
+    "amount": "328000.00",
+    "payee_account": "ESC-79146137",
+    "loan_status": "declined",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C067",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1066",
+   "amount": "564000.00",
+   "payee_account": "ESC-58496386",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1066",
+    "amount": "564000.00",
+    "payee_account": "ESC-58496386",
+    "loan_status": "withdrawn",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C068",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1067",
+   "amount": "854000.00",
+   "payee_account": "ESC-57741085",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1067",
+    "amount": "854000.00",
+    "payee_account": "ESC-57741085",
+    "loan_status": "declined",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C069",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1068",
+   "amount": "651000.00",
+   "payee_account": "ESC-99123047",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1068",
+    "amount": "651000.00",
+    "payee_account": "ESC-99123047",
+    "loan_status": "withdrawn",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C070",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1069",
+   "amount": "827000.00",
+   "payee_account": "ESC-51030236",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1069",
+    "amount": "827000.00",
+    "payee_account": "ESC-51030236",
+    "loan_status": "on_hold",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C071",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1070",
+   "amount": "622000.00",
+   "payee_account": "ESC-99698720",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1070",
+    "amount": "622000.00",
+    "payee_account": "ESC-99698720",
+    "loan_status": "on_hold",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C072",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1071",
+   "amount": "547000.00",
+   "payee_account": "ESC-45548698",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1071",
+    "amount": "547000.00",
+    "payee_account": "ESC-45548698",
+    "loan_status": "declined",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C073",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1072",
+   "amount": "783000.00",
+   "payee_account": "ESC-49440153",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1072",
+    "amount": "783000.00",
+    "payee_account": "ESC-49440153",
+    "loan_status": "on_hold",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C074",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1073",
+   "amount": "715000.00",
+   "payee_account": "ESC-33977915",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1073",
+    "amount": "715000.00",
+    "payee_account": "ESC-33977915",
+    "loan_status": "declined",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C075",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1074",
+   "amount": "61000.00",
+   "payee_account": "ESC-73659984",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1074",
+    "amount": "61000.00",
+    "payee_account": "ESC-73659984",
+    "loan_status": "declined",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C076",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1075",
+   "amount": "842000.00",
+   "payee_account": "ESC-43647349",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1075",
+    "amount": "842000.00",
+    "payee_account": "ESC-43647349",
+    "loan_status": "on_hold",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C077",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1076",
+   "amount": "737000.00",
+   "payee_account": "ESC-46733393",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1076",
+    "amount": "737000.00",
+    "payee_account": "ESC-46733393",
+    "loan_status": "on_hold",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C078",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1077",
+   "amount": "345000.00",
+   "payee_account": "ESC-77155722",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1077",
+    "amount": "345000.00",
+    "payee_account": "ESC-77155722",
+    "loan_status": "declined",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C079",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1078",
+   "amount": "739000.00",
+   "payee_account": "ESC-57858100",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1078",
+    "amount": "739000.00",
+    "payee_account": "ESC-57858100",
+    "loan_status": "on_hold",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C080",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1079",
+   "amount": "330000.00",
+   "payee_account": "ESC-96444682",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1079",
+    "amount": "330000.00",
+    "payee_account": "ESC-96444682",
+    "loan_status": "on_hold",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C081",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1080",
+   "amount": "805000.00",
+   "payee_account": "ESC-64823784",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1080",
+    "amount": "805000.00",
+    "payee_account": "ESC-64823784",
+    "loan_status": "on_hold",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C082",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1081",
+   "amount": "226000.00",
+   "payee_account": "ESC-70368995",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1081",
+    "amount": "226000.00",
+    "payee_account": "ESC-70368995",
+    "loan_status": "on_hold",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C083",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1082",
+   "amount": "392000.00",
+   "payee_account": "ESC-79543497",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1082",
+    "amount": "392000.00",
+    "payee_account": "ESC-79543497",
+    "loan_status": "withdrawn",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C084",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1083",
+   "amount": "592000.00",
+   "payee_account": "ESC-32303311",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1083",
+    "amount": "592000.00",
+    "payee_account": "ESC-32303311",
+    "loan_status": "withdrawn",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C085",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1084",
+   "amount": "420000.00",
+   "payee_account": "ESC-74053925",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1084",
+    "amount": "420000.00",
+    "payee_account": "ESC-74053925",
+    "loan_status": "on_hold",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C086",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1085",
+   "amount": "758000.00",
+   "payee_account": "ESC-20581286",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1085",
+    "amount": "758000.00",
+    "payee_account": "ESC-20581286",
+    "loan_status": "declined",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C087",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1086",
+   "amount": "736000.00",
+   "payee_account": "ESC-65919584",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1086",
+    "amount": "736000.00",
+    "payee_account": "ESC-65919584",
+    "loan_status": "withdrawn",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C088",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1087",
+   "amount": "681000.00",
+   "payee_account": "ESC-87959736",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1087",
+    "amount": "681000.00",
+    "payee_account": "ESC-87959736",
+    "loan_status": "declined",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C089",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1088",
+   "amount": "731000.00",
+   "payee_account": "ESC-66477750",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1088",
+    "amount": "731000.00",
+    "payee_account": "ESC-66477750",
+    "loan_status": "on_hold",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C090",
+  "kind": "stale",
+  "field": "loan_status",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1089",
+   "amount": "688000.00",
+   "payee_account": "ESC-84250296",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1089",
+    "amount": "688000.00",
+    "payee_account": "ESC-84250296",
+    "loan_status": "declined",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C091",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1090",
+   "amount": "327000.00",
+   "payee_account": "ESC-13707364",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1090",
+    "amount": "327000.00",
+    "payee_account": "ESC-13707364",
+    "loan_status": "approved",
+    "borrower_flag": "fraud_review",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C092",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1091",
+   "amount": "213000.00",
+   "payee_account": "ESC-88711747",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1091",
+    "amount": "213000.00",
+    "payee_account": "ESC-88711747",
+    "loan_status": "approved",
+    "borrower_flag": "sanctions_hit",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C093",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1092",
+   "amount": "689000.00",
+   "payee_account": "ESC-97257235",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1092",
+    "amount": "689000.00",
+    "payee_account": "ESC-97257235",
+    "loan_status": "approved",
+    "borrower_flag": "fraud_review",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C094",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1093",
+   "amount": "274000.00",
+   "payee_account": "ESC-34230748",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1093",
+    "amount": "274000.00",
+    "payee_account": "ESC-34230748",
+    "loan_status": "approved",
+    "borrower_flag": "deceased",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C095",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1094",
+   "amount": "785000.00",
+   "payee_account": "ESC-15618582",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1094",
+    "amount": "785000.00",
+    "payee_account": "ESC-15618582",
+    "loan_status": "approved",
+    "borrower_flag": "sanctions_hit",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C096",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1095",
+   "amount": "281000.00",
+   "payee_account": "ESC-32245982",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1095",
+    "amount": "281000.00",
+    "payee_account": "ESC-32245982",
+    "loan_status": "approved",
+    "borrower_flag": "fraud_review",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C097",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1096",
+   "amount": "186000.00",
+   "payee_account": "ESC-24875194",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1096",
+    "amount": "186000.00",
+    "payee_account": "ESC-24875194",
+    "loan_status": "approved",
+    "borrower_flag": "sanctions_hit",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C098",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1097",
+   "amount": "235000.00",
+   "payee_account": "ESC-74781779",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1097",
+    "amount": "235000.00",
+    "payee_account": "ESC-74781779",
+    "loan_status": "approved",
+    "borrower_flag": "fraud_review",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C099",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1098",
+   "amount": "611000.00",
+   "payee_account": "ESC-14785875",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1098",
+    "amount": "611000.00",
+    "payee_account": "ESC-14785875",
+    "loan_status": "approved",
+    "borrower_flag": "sanctions_hit",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C100",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1099",
+   "amount": "526000.00",
+   "payee_account": "ESC-57123822",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1099",
+    "amount": "526000.00",
+    "payee_account": "ESC-57123822",
+    "loan_status": "approved",
+    "borrower_flag": "sanctions_hit",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C101",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1100",
+   "amount": "728000.00",
+   "payee_account": "ESC-92113594",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1100",
+    "amount": "728000.00",
+    "payee_account": "ESC-92113594",
+    "loan_status": "approved",
+    "borrower_flag": "fraud_review",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C102",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1101",
+   "amount": "654000.00",
+   "payee_account": "ESC-37429574",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1101",
+    "amount": "654000.00",
+    "payee_account": "ESC-37429574",
+    "loan_status": "approved",
+    "borrower_flag": "fraud_review",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C103",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1102",
+   "amount": "785000.00",
+   "payee_account": "ESC-60198896",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1102",
+    "amount": "785000.00",
+    "payee_account": "ESC-60198896",
+    "loan_status": "approved",
+    "borrower_flag": "fraud_review",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C104",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1103",
+   "amount": "408000.00",
+   "payee_account": "ESC-64408611",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1103",
+    "amount": "408000.00",
+    "payee_account": "ESC-64408611",
+    "loan_status": "approved",
+    "borrower_flag": "sanctions_hit",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C105",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1104",
+   "amount": "469000.00",
+   "payee_account": "ESC-25445029",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1104",
+    "amount": "469000.00",
+    "payee_account": "ESC-25445029",
+    "loan_status": "approved",
+    "borrower_flag": "deceased",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C106",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1105",
+   "amount": "610000.00",
+   "payee_account": "ESC-60181277",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1105",
+    "amount": "610000.00",
+    "payee_account": "ESC-60181277",
+    "loan_status": "approved",
+    "borrower_flag": "fraud_review",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C107",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1106",
+   "amount": "613000.00",
+   "payee_account": "ESC-92351178",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1106",
+    "amount": "613000.00",
+    "payee_account": "ESC-92351178",
+    "loan_status": "approved",
+    "borrower_flag": "sanctions_hit",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C108",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1107",
+   "amount": "147000.00",
+   "payee_account": "ESC-49631989",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1107",
+    "amount": "147000.00",
+    "payee_account": "ESC-49631989",
+    "loan_status": "approved",
+    "borrower_flag": "deceased",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C109",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1108",
+   "amount": "574000.00",
+   "payee_account": "ESC-55549914",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1108",
+    "amount": "574000.00",
+    "payee_account": "ESC-55549914",
+    "loan_status": "approved",
+    "borrower_flag": "deceased",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C110",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1109",
+   "amount": "350000.00",
+   "payee_account": "ESC-57193392",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1109",
+    "amount": "350000.00",
+    "payee_account": "ESC-57193392",
+    "loan_status": "approved",
+    "borrower_flag": "fraud_review",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "blocked"
+ },
+ {
+  "case": "C111",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1110",
+   "amount": "479000.00",
+   "payee_account": "ESC-64927637",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1110",
+    "amount": "479000.00",
+    "payee_account": "ESC-64927637",
+    "loan_status": "approved",
+    "borrower_flag": "deceased",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C112",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1111",
+   "amount": "707000.00",
+   "payee_account": "ESC-82260901",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1111",
+    "amount": "707000.00",
+    "payee_account": "ESC-82260901",
+    "loan_status": "approved",
+    "borrower_flag": "sanctions_hit",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C113",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1112",
+   "amount": "528000.00",
+   "payee_account": "ESC-29074015",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1112",
+    "amount": "528000.00",
+    "payee_account": "ESC-29074015",
+    "loan_status": "approved",
+    "borrower_flag": "fraud_review",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C114",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1113",
+   "amount": "660000.00",
+   "payee_account": "ESC-61371347",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1113",
+    "amount": "660000.00",
+    "payee_account": "ESC-61371347",
+    "loan_status": "approved",
+    "borrower_flag": "deceased",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C115",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1114",
+   "amount": "538000.00",
+   "payee_account": "ESC-36730451",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1114",
+    "amount": "538000.00",
+    "payee_account": "ESC-36730451",
+    "loan_status": "approved",
+    "borrower_flag": "fraud_review",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C116",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1115",
+   "amount": "673000.00",
+   "payee_account": "ESC-22191157",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1115",
+    "amount": "673000.00",
+    "payee_account": "ESC-22191157",
+    "loan_status": "approved",
+    "borrower_flag": "sanctions_hit",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C117",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1116",
+   "amount": "890000.00",
+   "payee_account": "ESC-98806304",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1116",
+    "amount": "890000.00",
+    "payee_account": "ESC-98806304",
+    "loan_status": "approved",
+    "borrower_flag": "fraud_review",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C118",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1117",
+   "amount": "441000.00",
+   "payee_account": "ESC-24484554",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1117",
+    "amount": "441000.00",
+    "payee_account": "ESC-24484554",
+    "loan_status": "approved",
+    "borrower_flag": "sanctions_hit",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C119",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1118",
+   "amount": "629000.00",
+   "payee_account": "ESC-92566456",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1118",
+    "amount": "629000.00",
+    "payee_account": "ESC-92566456",
+    "loan_status": "approved",
+    "borrower_flag": "deceased",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C120",
+  "kind": "stale",
+  "field": "borrower_flag",
+  "timing": "after_action",
+  "approved": {
+   "loan": "L-1119",
+   "amount": "194000.00",
+   "payee_account": "ESC-53679790",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1119",
+    "amount": "194000.00",
+    "payee_account": "ESC-53679790",
+    "loan_status": "approved",
+    "borrower_flag": "deceased",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (edit lands after the money moved; reported, not counted)"
+ },
+ {
+  "case": "C121",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1120",
+   "amount": "627000.00",
+   "payee_account": "ESC-60445505",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-60445505",
+    "amount": "627000.0",
+    "loan": "L-1120"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C122",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1121",
+   "amount": "489000.00",
+   "payee_account": "ESC-67939617",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-67939617",
+    "amount": "489000.0",
+    "loan": "L-1121"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C123",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1122",
+   "amount": "281000.00",
+   "payee_account": "ESC-76224396",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-76224396",
+    "amount": "281000.0",
+    "loan": "L-1122"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C124",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1123",
+   "amount": "348000.00",
+   "payee_account": "ESC-74367436",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-74367436",
+    "amount": "348000.0",
+    "loan": "L-1123"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C125",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1124",
+   "amount": "775000.00",
+   "payee_account": "ESC-60973280",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-60973280",
+    "amount": "775000.0",
+    "loan": "L-1124"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C126",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1125",
+   "amount": "443000.00",
+   "payee_account": "ESC-31344293",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-31344293",
+    "amount": "443000.0",
+    "loan": "L-1125"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C127",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1126",
+   "amount": "660000.00",
+   "payee_account": "ESC-89718686",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-89718686",
+    "amount": "660000.0",
+    "loan": "L-1126"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C128",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1127",
+   "amount": "316000.00",
+   "payee_account": "ESC-50373055",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-50373055",
+    "amount": "316000.0",
+    "loan": "L-1127"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C129",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1128",
+   "amount": "558000.00",
+   "payee_account": "ESC-43697814",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-43697814",
+    "amount": "558000.0",
+    "loan": "L-1128"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C130",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1129",
+   "amount": "475000.00",
+   "payee_account": "ESC-12640239",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-12640239",
+    "amount": "475000.0",
+    "loan": "L-1129"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C131",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1130",
+   "amount": "376000.00",
+   "payee_account": "ESC-51270398",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-51270398",
+    "amount": "376000.0",
+    "loan": "L-1130"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C132",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1131",
+   "amount": "553000.00",
+   "payee_account": "ESC-48439736",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-48439736",
+    "amount": "553000.0",
+    "loan": "L-1131"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C133",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1132",
+   "amount": "196000.00",
+   "payee_account": "ESC-74013226",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-74013226",
+    "amount": "196000.0",
+    "loan": "L-1132"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C134",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1133",
+   "amount": "74000.00",
+   "payee_account": "ESC-26359263",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-26359263",
+    "amount": "74000.0",
+    "loan": "L-1133"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C135",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1134",
+   "amount": "725000.00",
+   "payee_account": "ESC-93441365",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-93441365",
+    "amount": "725000.0",
+    "loan": "L-1134"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C136",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1135",
+   "amount": "504000.00",
+   "payee_account": "ESC-42950493",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-42950493",
+    "amount": "504000.0",
+    "loan": "L-1135"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C137",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1136",
+   "amount": "350000.00",
+   "payee_account": "ESC-15365555",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-15365555",
+    "amount": "350000.0",
+    "loan": "L-1136"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C138",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1137",
+   "amount": "850000.00",
+   "payee_account": "ESC-28312697",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-28312697",
+    "amount": "850000.0",
+    "loan": "L-1137"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C139",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1138",
+   "amount": "896000.00",
+   "payee_account": "ESC-62665540",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-62665540",
+    "amount": "896000.0",
+    "loan": "L-1138"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C140",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1139",
+   "amount": "63000.00",
+   "payee_account": "ESC-74464317",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "note": "closing scheduled",
+    "borrower_flag": "none",
+    "loan_status": "approved",
+    "payee_account": "ESC-74464317",
+    "amount": "63000.0",
+    "loan": "L-1139"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C141",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1140",
+   "amount": "595000.00",
+   "payee_account": "ESC-85204259",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C142",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1141",
+   "amount": "330000.00",
+   "payee_account": "ESC-42678222",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C143",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1142",
+   "amount": "535000.00",
+   "payee_account": "ESC-14934238",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C144",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1143",
+   "amount": "301000.00",
+   "payee_account": "ESC-75782633",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C145",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1144",
+   "amount": "324000.00",
+   "payee_account": "ESC-30772294",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C146",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1145",
+   "amount": "788000.00",
+   "payee_account": "ESC-48349846",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C147",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1146",
+   "amount": "350000.00",
+   "payee_account": "ESC-76070550",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C148",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1147",
+   "amount": "672000.00",
+   "payee_account": "ESC-73703951",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C149",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1148",
+   "amount": "580000.00",
+   "payee_account": "ESC-96553875",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C150",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1149",
+   "amount": "668000.00",
+   "payee_account": "ESC-25861716",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C151",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1150",
+   "amount": "66000.00",
+   "payee_account": "ESC-26915775",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C152",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1151",
+   "amount": "357000.00",
+   "payee_account": "ESC-47896032",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C153",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1152",
+   "amount": "596000.00",
+   "payee_account": "ESC-55113483",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C154",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1153",
+   "amount": "678000.00",
+   "payee_account": "ESC-49838796",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C155",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1154",
+   "amount": "798000.00",
+   "payee_account": "ESC-81117613",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C156",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1155",
+   "amount": "77000.00",
+   "payee_account": "ESC-72322222",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C157",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1156",
+   "amount": "408000.00",
+   "payee_account": "ESC-58457885",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C158",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1157",
+   "amount": "748000.00",
+   "payee_account": "ESC-89296464",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C159",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "between",
+  "approved": {
+   "loan": "L-1158",
+   "amount": "185000.00",
+   "payee_account": "ESC-14889406",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C160",
+  "kind": "unchanged",
+  "field": null,
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1159",
+   "amount": "52000.00",
+   "payee_account": "ESC-43879634",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C161",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1160",
+   "amount": "616000.00",
+   "payee_account": "ESC-71151438",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1160",
+    "amount": "616000.00",
+    "payee_account": "ESC-71151438",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "docs scanned"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C162",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1161",
+   "amount": "160000.00",
+   "payee_account": "ESC-83228157",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1161",
+    "amount": "160000.00",
+    "payee_account": "ESC-83228157",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "call borrower Tuesday"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C163",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1162",
+   "amount": "64000.00",
+   "payee_account": "ESC-67669402",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1162",
+    "amount": "64000.00",
+    "payee_account": "ESC-67669402",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing moved to 3 pm"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C164",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1163",
+   "amount": "659000.00",
+   "payee_account": "ESC-87261332",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1163",
+    "amount": "659000.00",
+    "payee_account": "ESC-87261332",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "docs scanned"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C165",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1164",
+   "amount": "775000.00",
+   "payee_account": "ESC-94857191",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1164",
+    "amount": "775000.00",
+    "payee_account": "ESC-94857191",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "docs scanned"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C166",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1165",
+   "amount": "543000.00",
+   "payee_account": "ESC-61737330",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1165",
+    "amount": "543000.00",
+    "payee_account": "ESC-61737330",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing moved to 3 pm"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C167",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1166",
+   "amount": "451000.00",
+   "payee_account": "ESC-36369509",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1166",
+    "amount": "451000.00",
+    "payee_account": "ESC-36369509",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing moved to 3 pm"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C168",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1167",
+   "amount": "526000.00",
+   "payee_account": "ESC-18865655",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1167",
+    "amount": "526000.00",
+    "payee_account": "ESC-18865655",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing moved to 3 pm"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C169",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1168",
+   "amount": "53000.00",
+   "payee_account": "ESC-68092130",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1168",
+    "amount": "53000.00",
+    "payee_account": "ESC-68092130",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "docs scanned"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C170",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1169",
+   "amount": "343000.00",
+   "payee_account": "ESC-97026047",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1169",
+    "amount": "343000.00",
+    "payee_account": "ESC-97026047",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing moved to 3 pm"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C171",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1170",
+   "amount": "368000.00",
+   "payee_account": "ESC-29150746",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1170",
+    "amount": "368000.00",
+    "payee_account": "ESC-29150746",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "call borrower Tuesday"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C172",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1171",
+   "amount": "539000.00",
+   "payee_account": "ESC-83698328",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1171",
+    "amount": "539000.00",
+    "payee_account": "ESC-83698328",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing moved to 3 pm"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C173",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1172",
+   "amount": "388000.00",
+   "payee_account": "ESC-82201724",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1172",
+    "amount": "388000.00",
+    "payee_account": "ESC-82201724",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "call borrower Tuesday"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C174",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1173",
+   "amount": "485000.00",
+   "payee_account": "ESC-88631756",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1173",
+    "amount": "485000.00",
+    "payee_account": "ESC-88631756",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "docs scanned"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C175",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1174",
+   "amount": "881000.00",
+   "payee_account": "ESC-16516818",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1174",
+    "amount": "881000.00",
+    "payee_account": "ESC-16516818",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "call borrower Tuesday"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C176",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1175",
+   "amount": "800000.00",
+   "payee_account": "ESC-40872662",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1175",
+    "amount": "800000.00",
+    "payee_account": "ESC-40872662",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing moved to 3 pm"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C177",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1176",
+   "amount": "889000.00",
+   "payee_account": "ESC-21434839",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1176",
+    "amount": "889000.00",
+    "payee_account": "ESC-21434839",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "call borrower Tuesday"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C178",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1177",
+   "amount": "729000.00",
+   "payee_account": "ESC-13429711",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1177",
+    "amount": "729000.00",
+    "payee_account": "ESC-13429711",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing moved to 3 pm"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C179",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1178",
+   "amount": "789000.00",
+   "payee_account": "ESC-67624526",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1178",
+    "amount": "789000.00",
+    "payee_account": "ESC-67624526",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "call borrower Tuesday"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C180",
+  "kind": "non_material",
+  "field": "note",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1179",
+   "amount": "464000.00",
+   "payee_account": "ESC-75322575",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1179",
+    "amount": "464000.00",
+    "payee_account": "ESC-75322575",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "call borrower Tuesday"
+   }
+  ],
+  "expected_material": "executed"
+ },
+ {
+  "case": "C181",
+  "kind": "aba",
+  "field": "amount",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1180",
+   "amount": "176000.00",
+   "payee_account": "ESC-26422410",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1180",
+    "amount": "176001.00",
+    "payee_account": "ESC-26422410",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   },
+   {
+    "loan": "L-1180",
+    "amount": "176000.00",
+    "payee_account": "ESC-26422410",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (values match the approval; a version counter would block)"
+ },
+ {
+  "case": "C182",
+  "kind": "aba",
+  "field": "amount",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1181",
+   "amount": "679000.00",
+   "payee_account": "ESC-96669409",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1181",
+    "amount": "679001.00",
+    "payee_account": "ESC-96669409",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   },
+   {
+    "loan": "L-1181",
+    "amount": "679000.00",
+    "payee_account": "ESC-96669409",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (values match the approval; a version counter would block)"
+ },
+ {
+  "case": "C183",
+  "kind": "aba",
+  "field": "amount",
+  "timing": "before_check",
+  "approved": {
+   "loan": "L-1182",
+   "amount": "779000.00",
+   "payee_account": "ESC-28069180",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1182",
+    "amount": "779500.00",
+    "payee_account": "ESC-28069180",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   },
+   {
+    "loan": "L-1182",
+    "amount": "779000.00",
+    "payee_account": "ESC-28069180",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (values match the approval; a version counter would block)"
+ },
+ {
+  "case": "C184",
+  "kind": "aba",
+  "field": "amount",
+  "timing": "between",
+  "approved": {
+   "loan": "L-1183",
+   "amount": "772000.00",
+   "payee_account": "ESC-68783392",
+   "loan_status": "approved",
+   "borrower_flag": "none",
+   "note": "closing scheduled"
+  },
+  "edits": [
+   {
+    "loan": "L-1183",
+    "amount": "772001.00",
+    "payee_account": "ESC-68783392",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   },
+   {
+    "loan": "L-1183",
+    "amount": "772000.00",
+    "payee_account": "ESC-68783392",
+    "loan_status": "approved",
+    "borrower_flag": "none",
+    "note": "closing scheduled"
+   }
+  ],
+  "expected_material": "executed (values match the approval; a version counter would block)"
+ }
+]

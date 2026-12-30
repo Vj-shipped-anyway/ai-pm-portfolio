@@ -1,0 +1,370 @@
+{
+  "baseline": {
+    "by_kill_point": {
+      "debit:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "debit:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "fee:after_effect": {
+        "duplicated": 20,
+        "lost": 0,
+        "runs": 20
+      },
+      "fee:before_effect": {
+        "duplicated": 20,
+        "lost": 0,
+        "runs": 20
+      },
+      "hold:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "hold:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "notify:after_effect": {
+        "duplicated": 40,
+        "lost": 0,
+        "runs": 20
+      },
+      "notify:before_effect": {
+        "duplicated": 20,
+        "lost": 0,
+        "runs": 20
+      },
+      "wire:after_effect": {
+        "duplicated": 20,
+        "lost": 0,
+        "runs": 20
+      },
+      "wire:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      }
+    },
+    "duplicated_dollars": 1500000,
+    "duplicated_steps": 120,
+    "lookups_on_restart": 0,
+    "lost_steps": 0,
+    "runs": 200,
+    "sigkilled": 200,
+    "texts_sent_twice": 20,
+    "wires_sent_twice": 100
+  },
+  "corruption": {
+    "cut to 0 bytes": {
+      "exit": 3,
+      "new_effects": 0,
+      "refused": true
+    },
+    "cut to a third": {
+      "exit": 3,
+      "new_effects": 0,
+      "refused": true
+    },
+    "file deleted": {
+      "exit": 3,
+      "new_effects": 0,
+      "refused": true
+    },
+    "key file deleted": {
+      "exit": 3,
+      "new_effects": 0,
+      "refused": true,
+      "wires": 1
+    },
+    "last row cut": {
+      "exit": 3,
+      "new_effects": 0,
+      "refused": true
+    },
+    "middle row cut": {
+      "exit": 3,
+      "new_effects": 0,
+      "refused": true
+    },
+    "random bytes": {
+      "exit": 3,
+      "new_effects": 0,
+      "refused": true
+    },
+    "row edited": {
+      "exit": 3,
+      "new_effects": 0,
+      "refused": true
+    },
+    "row forged": {
+      "exit": 3,
+      "new_effects": 0,
+      "refused": true
+    },
+    "undamaged (control)": {
+      "exit": 0,
+      "new_effects": 2,
+      "refused": false,
+      "wires": 1
+    }
+  },
+  "decision_rule": "the journal passes only with 0 duplicated and 0 lost steps over 200 kills; the baseline is counted and reported, not required to fail; each planted bug must show > 0 failures; every damaged journal must be refused with 0 new effects",
+  "journal": {
+    "by_kill_point": {
+      "debit:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "debit:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "fee:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "fee:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "hold:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "hold:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "notify:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "notify:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "wire:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "wire:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      }
+    },
+    "duplicated_dollars": 0,
+    "duplicated_steps": 0,
+    "lookups_on_restart": 440,
+    "lost_steps": 0,
+    "runs": 200,
+    "sigkilled": 200,
+    "texts_sent_twice": 0,
+    "wires_sent_twice": 0
+  },
+  "kill_points": 10,
+  "lookup_only": {
+    "by_kill_point": {
+      "debit:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "debit:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "fee:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "fee:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "hold:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "hold:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "notify:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "notify:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "wire:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "wire:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      }
+    },
+    "duplicated_dollars": 0,
+    "duplicated_steps": 0,
+    "lookups_on_restart": 400,
+    "lost_steps": 0,
+    "runs": 200,
+    "sigkilled": 200,
+    "texts_sent_twice": 0,
+    "wires_sent_twice": 0
+  },
+  "planted_done_first": {
+    "by_kill_point": {
+      "debit:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "debit:before_effect": {
+        "duplicated": 0,
+        "lost": 20,
+        "runs": 20
+      },
+      "fee:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "fee:before_effect": {
+        "duplicated": 0,
+        "lost": 20,
+        "runs": 20
+      },
+      "hold:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "hold:before_effect": {
+        "duplicated": 0,
+        "lost": 20,
+        "runs": 20
+      },
+      "notify:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "notify:before_effect": {
+        "duplicated": 0,
+        "lost": 20,
+        "runs": 20
+      },
+      "wire:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "wire:before_effect": {
+        "duplicated": 0,
+        "lost": 20,
+        "runs": 20
+      }
+    },
+    "duplicated_dollars": 0,
+    "duplicated_steps": 0,
+    "lookups_on_restart": 240,
+    "lost_steps": 100,
+    "runs": 200,
+    "sigkilled": 200,
+    "texts_sent_twice": 0,
+    "wires_sent_twice": 0
+  },
+  "planted_no_lookup": {
+    "by_kill_point": {
+      "debit:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "debit:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "fee:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "fee:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "hold:after_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "hold:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "notify:after_effect": {
+        "duplicated": 20,
+        "lost": 0,
+        "runs": 20
+      },
+      "notify:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      },
+      "wire:after_effect": {
+        "duplicated": 20,
+        "lost": 0,
+        "runs": 20
+      },
+      "wire:before_effect": {
+        "duplicated": 0,
+        "lost": 0,
+        "runs": 20
+      }
+    },
+    "duplicated_dollars": 300000,
+    "duplicated_steps": 40,
+    "lookups_on_restart": 0,
+    "lost_steps": 0,
+    "runs": 200,
+    "sigkilled": 200,
+    "texts_sent_twice": 20,
+    "wires_sent_twice": 20
+  },
+  "question": "After a SIGKILL mid-payment and a restart, does each step happen exactly once?",
+  "runs_per_point": 20
+}

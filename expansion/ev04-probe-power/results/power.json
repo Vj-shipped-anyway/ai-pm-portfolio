@@ -1,0 +1,111 @@
+{
+  "decision_rule": "A gate can detect a 3-point regression only if its minimum detectable effect is <= 3.0 points.",
+  "gate_04": {
+    "base_rate": 0.94,
+    "file": "04-evalforge-llm-eval-platform/data/eval_runs.csv",
+    "gate": "04 EvalForge",
+    "mde_pp": 17.6,
+    "mde_pp_one_sided": 15.0,
+    "n": 60,
+    "power_at_3pp": 0.092,
+    "power_at_3pp_normal_approx": 0.095,
+    "probe_set_version": "probes-v1.3",
+    "probes_needed_for_3pp_normal_approx": 1209,
+    "readme_states": {
+      "50-run": true
+    },
+    "review_line_fires_on_true_3pp_drop": 0.539,
+    "review_line_fires_when_nothing_changed": 0.279,
+    "rows": 50,
+    "rule": "REVIEW if new run's pass rate is > 3 points under the last green run",
+    "sha256": "102f5c0a1372073c2e1d1b2038af4c4b33fb5ae423cc5ae2dfe30487e9a5c14f",
+    "verdict": "cannot detect"
+  },
+  "gate_40": {
+    "clean_drops_pp": [
+      0.33,
+      0.33,
+      0.0,
+      1.0,
+      2.0,
+      -1.0,
+      -0.33,
+      1.33,
+      0.67,
+      0.67,
+      1.0,
+      -0.67,
+      -1.33,
+      1.0,
+      -2.67,
+      -0.67,
+      -0.67,
+      -1.33,
+      -0.67,
+      -3.33,
+      0.33,
+      1.67,
+      -1.67,
+      -1.33,
+      0.67
+    ],
+    "clean_runs": 25,
+    "clean_runs_over_3pp_observed": 1,
+    "design_effect": 1.0,
+    "design_effect_at_null_upper": 1.12,
+    "effective_trials": 300,
+    "file": [
+      "40-eval-gate/data/probes.csv",
+      "40-eval-gate/data/runs.csv",
+      "40-eval-gate/data/run_truth.csv"
+    ],
+    "gate": "40 Eval Gate",
+    "intra_probe_correlation": -0.0133,
+    "mde_pp": 4.4,
+    "mde_pp_at_null_upper": 4.9,
+    "mde_pp_by_trials_per_probe": {
+      "20": 3.2,
+      "30": 2.5
+    },
+    "mde_pp_with_design_effect": 4.4,
+    "mean_baseline": 0.9267,
+    "n_trials": 300,
+    "null_95_range_no_extra_spread": [
+      -0.0125,
+      0.0136
+    ],
+    "observed_mean_clean_pp": -0.19,
+    "observed_sd_clean_pp": 1.32,
+    "power_at_3pp": 0.53,
+    "predicted_sd_clean_pp": 1.46,
+    "probes": 30,
+    "readme_states": {
+      "30 probes": true,
+      "64 candidate deploys": true,
+      "clean 25": true
+    },
+    "review_line_fires_on_true_3pp_drop": 0.452,
+    "review_line_fires_when_nothing_changed": 0.018,
+    "row_counts": {
+      "probes.csv": 30,
+      "run_truth.csv": 64,
+      "runs": 64,
+      "runs.csv": 1908
+    },
+    "rule": "REVIEW if mean pass rate is > 3 points under the mean stored baseline",
+    "sha256": [
+      "b1444b6b24012ff062c56f629846f036965acb7677f6d4ef69188a5c94775ba2",
+      "2317b3ca8cbc0691f30b0d2f974fd2299e1ad11c36a30e69acb923f1928d349c",
+      "e231d49f5664611c9210972085c61dd05a187e06e22f01995527d83f0e7ebe5e"
+    ],
+    "share_of_null_draws_at_or_below_observed": 0.017,
+    "trials_per_probe": 10,
+    "verdict": "cannot detect"
+  },
+  "method": "exact binomial enumeration of the stated test; Monte Carlo cross-check in test_probe_power.py",
+  "not_applicable": {
+    "38 Injection Pack": "gates on any single flipped case, not on a rate",
+    "42 Trajectory Eval": "grades 240 runs one by one; no pass-rate regression gate"
+  },
+  "question": "Can each gate detect a 3-point regression at alpha 0.05 (two-sided) and 80% power?"
+}

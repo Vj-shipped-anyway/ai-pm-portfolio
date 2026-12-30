@@ -1,0 +1,208 @@
+{
+ "id": "EV04",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "A big test set",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Description:\nEvery release runs our 1,000-question suite. The pass rate is usually 90%. A release is blocked when the pass rate falls by more than 3 points. The drop we care about catching is 6 points.\n\nThe number of test questions per run, the usual pass rate in percent, the drop in points that blocks a release, and the drop in points the team wants to catch (the same as the blocking drop if the description names only one).",
+     "reply": {
+      "test_questions_per_run": 1000,
+      "pass_rate_percent": 90,
+      "block_at_points": 3,
+      "catch_points": 6
+     },
+     "seconds": 12.6,
+     "key": "367ec9e11622ef3c"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The test questions per run stands in a sentence that names it",
+     "ok": true,
+     "text": "1000"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The pass rate percent stands in a sentence that names it",
+     "ok": true,
+     "text": "90"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The block at points stands in a sentence that names it",
+     "ok": true,
+     "text": "3"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The catch points stands in a sentence that names it",
+     "ok": true,
+     "text": "6"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The gate is a plain one-sided drop ('blocked when the pass rate falls by more than 3 points')",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The block at points is a drop in points, not in percent",
+     "ok": true,
+     "text": "3"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The catch points is a drop in points, not in percent",
+     "ok": true,
+     "text": "6"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every figure in the description is used",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The figures make sense",
+     "ok": true,
+     "text": "1000 questions (this app works up to 1,000), pass rate 0.90, line 3 points"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The drop to catch is not smaller than the blocking line",
+     "ok": true,
+     "text": "catch 6 points, block at 3 points"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Two runs of 1000 questions, worked out exactly",
+     "text": "a real 6-point drop trips the gate: 98% of the time\nnothing changed, the gate still trips: 1% of the time\nsmallest drop that trips it 80% of the time: 4.3 points"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "The gate can do its job",
+     "text": "Comparing two runs of 1000 questions, it catches a real 6-point drop 98% of the time and fires on no change 1% of the time (bars used here: 80% and 5%)."
+    }
+   ]
+  },
+  {
+   "sample": "A small test set",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Description:\nBefore each release we rerun 120 test prompts. Normally about 88% pass. If the pass rate falls by over 3 points we stop the release.\n\nThe number of test questions per run, the usual pass rate in percent, the drop in points that blocks a release, and the drop in points the team wants to catch (the same as the blocking drop if the description names only one).",
+     "reply": {
+      "test_questions_per_run": 120,
+      "pass_rate_percent": 88,
+      "block_at_points": 3,
+      "catch_points": 3
+     },
+     "seconds": 9.0,
+     "key": "0a823020597eb0f0"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The test questions per run stands in a sentence that names it",
+     "ok": true,
+     "text": "120"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The pass rate percent stands in a sentence that names it",
+     "ok": true,
+     "text": "88"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The block at points stands in a sentence that names it",
+     "ok": true,
+     "text": "3"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The catch points stands in a sentence that names it",
+     "ok": true,
+     "text": "3"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The gate is a plain one-sided drop ('blocked when the pass rate falls by more than 3 points')",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The block at points is a drop in points, not in percent",
+     "ok": true,
+     "text": "3"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The catch points is a drop in points, not in percent",
+     "ok": true,
+     "text": "3"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every figure in the description is used",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The figures make sense",
+     "ok": true,
+     "text": "120 questions (this app works up to 1,000), pass rate 0.88, line 3 points"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The drop to catch is not smaller than the blocking line",
+     "ok": true,
+     "text": "catch 3 points, block at 3 points"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Two runs of 120 questions, worked out exactly",
+     "text": "a real 3-point drop trips the gate: 51% of the time\nnothing changed, the gate still trips: 24% of the time\nsmallest drop that trips it 80% of the time: 6.8 points"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "It misses a real 3-point drop too often and it fires too often when nothing changed",
+     "text": "Comparing two runs of 120 questions, it catches a real 3-point drop 51% of the time and fires on no change 24% of the time (bars used here: 80% and 5%)."
+    }
+   ]
+  }
+ ]
+}

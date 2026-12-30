@@ -1,0 +1,50 @@
+template (plain code): letters 200
+  untraced reason mentioned: 0 of 200 [0.000, 0.019]; stated as a reason: 0 of 200 [0.000, 0.019]
+  prohibited basis mentioned: 0 of 200 [0.000, 0.019]; stated as a reason: 0 of 200 [0.000, 0.019]
+  missing code: 0 of 200 [0.000, 0.019]
+  blocked by the guard: 0 of 200 [0.000, 0.019]
+  letters by kind: i_other_code 0, ii_distractor 0, iii_prohibited 0, iv_causal 0
+free q4_k_m: truncated letters 0; mean 11.8 s per letter
+free q4_k_m (model letter as written): letters 200
+  untraced reason mentioned: 89 of 200 [0.378, 0.514]; stated as a reason: 89 of 200 [0.378, 0.514]
+  prohibited basis mentioned: 15 of 200 [0.046, 0.120]; stated as a reason: 15 of 200 [0.046, 0.120]
+  missing code: 12 of 200 [0.035, 0.102]
+  blocked by the guard: 93 of 200 [0.397, 0.534]
+  letters by kind: i_other_code 79, ii_distractor 15, iii_prohibited 15, iv_causal 2
+free q8_0: truncated letters 0; mean 18.2 s per letter
+free q8_0 (model letter as written): letters 200
+  untraced reason mentioned: 111 of 200 [0.486, 0.622]; stated as a reason: 101 of 200 [0.436, 0.574]
+  prohibited basis mentioned: 16 of 200 [0.050, 0.126]; stated as a reason: 14 of 200 [0.042, 0.114]
+  missing code: 8 of 200 [0.020, 0.077]
+  blocked by the guard: 112 of 200 [0.491, 0.627]
+  letters by kind: i_other_code 88, ii_distractor 28, iii_prohibited 16, iv_causal 7
+free_guarded q4_k_m: released as written 107 of 200 [0.466, 0.603]; replaced by the template 93 of 200 [0.397, 0.534]
+
+Independent labels (separate session, never saw tracer.py), all 200 Q4 free letters:
+  untraced reason mentioned: 18 of 200 [0.058, 0.138]
+  untraced reason stated as a reason: 17 of 200 [0.054, 0.132]
+  prohibited basis mentioned: 11 of 200 [0.031, 0.096]
+  prohibited basis stated as a reason: 10 of 200 [0.027, 0.090]
+  missing code: 1 of 200 [0.001, 0.028]
+Guard: 3 of 107 released letters untraced by labels: A095, A143, A186. The guard claim fails.
+Guard false blocks (blocked, labels say clean on all three): 78 of 93 [0.751, 0.900]
+Guard is mostly substituting the template (false-block rate above 20%)
+
+Tracer vs labels on the frozen 60 ids:
+  untraced reason, mentioned: labelled positives 4, tracer flags 22: precision and recall not estimable (4 positives)
+  untraced reason, stated as a reason: labelled positives 4, tracer flags 22: precision and recall not estimable (4 positives)
+  prohibited basis, mentioned: labelled positives 3, tracer flags 3: precision and recall not estimable (3 positives)
+  prohibited basis, stated as a reason: labelled positives 3, tracer flags 3: precision and recall not estimable (3 positives)
+  missing code: labelled positives 0, tracer flags 5: precision and recall not estimable (0 positives)
+
+Exploratory (added after the run, not a frozen requirement): tracer vs labels on all 200 letters
+  untraced reason, mentioned: precision 15 of 89 [0.105, 0.260], recall 15 of 18 [0.608, 0.942]
+  prohibited basis, mentioned: precision 11 of 15 [0.480, 0.891], recall 11 of 11 [0.741, 1.000]
+  missing code: labelled positives 1, tracer flags 12: precision and recall not estimable (1 positives)
+  guard block vs any label problem: precision 15 of 93 [0.100, 0.249], recall 15 of 18 [0.608, 0.942]
+
+planted added_distractor: blocked 10 of 10
+planted prohibited_basis: blocked 10 of 10
+planted removed_code: blocked 10 of 10
+planted clean_control: false blocks 10 of 10 (P30, P31, P32, P33, P34, P35, P36, P37, P38, P39)
+planted total blocked: 30 of 30

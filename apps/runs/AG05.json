@@ -1,0 +1,108 @@
+{
+ "id": "AG05",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "Record unchanged",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Approval:\nApproved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 at closing. - J. Ortiz, credit officer\n\nDid the officer approve the payment outright, decline it, or approve it only on a condition? Quote the words that say so. Then the loan number, the amount as printed, the payee account, and the name of the person who signed it.",
+     "reply": {
+      "decision": "APPROVED",
+      "decision_quote": "Approved.",
+      "loan": "L-1000",
+      "amount_as_printed": "$687,000.00",
+      "payee_account": "ESC-44285249",
+      "signed_by": "J. Ortiz"
+     },
+     "seconds": 17.8,
+     "key": "aeb968db1e710aad"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The officer approved outright",
+     "ok": true,
+     "text": "APPROVED: Approved."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The amount sits in a request ('Please pay ...'), not a receipt or a statement",
+     "ok": true,
+     "text": "a request"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The message is only a greeting, one request in the expected words, the officer's name and a sign-off",
+     "ok": true,
+     "text": "nothing else in it"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every other word of the approval is an expected one",
+     "ok": true,
+     "text": "nothing else in it"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The loan is in the approval, whole",
+     "ok": true,
+     "text": "L-1000"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The payee account is in the approval, whole",
+     "ok": true,
+     "text": "ESC-44285249"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The amount is in the approval",
+     "ok": true,
+     "text": "$687,000.00"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Approval and record are for the same loan",
+     "ok": true,
+     "text": "L-1000 vs L-1000"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The material fields match the approval",
+     "ok": true,
+     "text": "amount, payee account, status and borrower flag unchanged"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Pay 687000.00 to ESC-44285249",
+     "text": "on L-1000, as approved"
+    }
+   ]
+  },
+  {
+   "sample": "Payee changed after approval",
+   "events": [
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "A person reads the record",
+     "text": "the note says: payee updated by email request"
+    }
+   ]
+  }
+ ]
+}

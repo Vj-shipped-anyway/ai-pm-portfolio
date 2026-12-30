@@ -1,0 +1,27 @@
+Is the probe set big enough to see a 3-point drop?  (5% false-alarm level, two-sided; 80% power)
+
+Files read (sha256 in results/power.json): 04 50 runs; 40 {'probes.csv': 30, 'runs.csv': 1908, 'run_truth.csv': 64, 'runs': 64}
+Counts stated in the source READMEs: 04 {'50-run': True}; 40 {'30 probes': True, '64 candidate deploys': True, 'clean 25': True}
+
+04 EvalForge   60 probes, one run vs the last green run (base 0.94)
+  smallest drop it can reliably see : 17.6 points
+  same, one-sided test of a drop    : 15.0 points
+  chance it flags a real 3-pt drop  : 9% by test, 54% by its own 3-pt line
+  3-pt line fires with no change    : 28% of runs
+  probes needed for 3 points        : about 1209 (normal approx.)
+  verdict: cannot detect a 3-point regression
+
+40 Eval Gate   30 probes x 10 trials vs a stored baseline (mean 0.93)
+  smallest drop it can reliably see : 4.4 points if trials were independent
+  clean runs: sd 1.32 pts observed vs 1.46 predicted
+  extra spread within a probe       : correlation -0.0133; plain binomial gives -0.0125 to 0.0136 (95%),
+                                      1.7% of binomial draws at or below it -> treated as noise, design effect 1.0
+  smallest drop, with that spread   : 4.4 points; 4.9 if correlation were 0.0136
+  chance it flags a real 3-pt drop  : 53% by test, 45% by its own 3-pt line
+  3-pt line fires with no change    : 2% predicted; 1 of 25 clean runs observed
+  with 20 or 30 trials per probe    : 3.2 or 2.5 points
+  verdict: cannot detect a 3-point regression
+
+Not applicable: 38 (fails on any single flipped case), 42 (no pass-rate gate).
+Data: the gates' own files, which are synthetic. The math is exact; the noise is whatever
+their generators planted. Full numbers: results/power.json

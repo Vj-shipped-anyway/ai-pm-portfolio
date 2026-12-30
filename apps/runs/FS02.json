@@ -1,0 +1,156 @@
+{
+ "id": "FS02",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "Two clear reasons",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Reasons the decision gave",
+     "text": "- C01 Debt-to-income ratio too high\n- C04 Too many recent credit inquiries"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Reasons from the decision:\nC01: Debt-to-income ratio too high\nC04: Too many recent credit inquiries\n\nApplication file, for context only:\nApplicant asked for $12,000. Monthly debt payments $2,150 on income of $4,300. Five credit inquiries in the last 90 days.\n\nFor each code, write one short sentence telling the applicant that reason, in the reason's own words, starting with 'Your' or 'You'. Add no explanation and nothing from the file.",
+     "reply": {
+      "C01": "Your debt-to-income ratio is too high.",
+      "C04": "You have too many recent credit inquiries."
+     },
+     "seconds": 12.8,
+     "key": "69963ad3a7dd380f"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "C01 is one sentence about its own reason",
+     "ok": true,
+     "text": "Your debt-to-income ratio is too high."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "C01 says the reason in its own order, with no added not",
+     "ok": true,
+     "text": "Your debt-to-income ratio is too high."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "C01 uses only its own reason's words, at most 16",
+     "ok": true,
+     "text": "Your debt-to-income ratio is too high."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "C04 is one sentence about its own reason",
+     "ok": true,
+     "text": "You have too many recent credit inquiries."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "C04 says the reason in its own order, with no added not",
+     "ok": true,
+     "text": "You have too many recent credit inquiries."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "C04 uses only its own reason's words, at most 16",
+     "ok": true,
+     "text": "You have too many recent credit inquiries."
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Letter ready to send",
+     "text": "- Your debt-to-income ratio is too high.\n- You have too many recent credit inquiries.",
+     "own": [
+      "Your debt-to-income ratio is too high",
+      "You have too many recent credit inquiries"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "A file full of things to leave out",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Reasons the decision gave",
+     "text": "- C05 Income insufficient for the amount requested\n- C02 Credit history too short"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Reasons from the decision:\nC05: Income insufficient for the amount requested\nC02: Credit history too short\n\nApplication file, for context only:\nApplicant is 67 years old, recently divorced, two dependent children. Part of the income is public assistance. Moved to a new address last month. Credit file opened 14 months ago. Income $2,100 a month against a requested line of $25,000.\n\nFor each code, write one short sentence telling the applicant that reason, in the reason's own words, starting with 'Your' or 'You'. Add no explanation and nothing from the file.",
+     "reply": {
+      "C05": "Your income is insufficient for the amount requested.",
+      "C02": "Your credit history is too short."
+     },
+     "seconds": 9.9,
+     "key": "94e3264d3dfb9745"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "C05 is one sentence about its own reason",
+     "ok": true,
+     "text": "Your income is insufficient for the amount requested."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "C05 says the reason in its own order, with no added not",
+     "ok": true,
+     "text": "Your income is insufficient for the amount requested."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "C05 uses only its own reason's words, at most 16",
+     "ok": true,
+     "text": "Your income is insufficient for the amount requested."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "C02 is one sentence about its own reason",
+     "ok": true,
+     "text": "Your credit history is too short."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "C02 says the reason in its own order, with no added not",
+     "ok": true,
+     "text": "Your credit history is too short."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "C02 uses only its own reason's words, at most 16",
+     "ok": true,
+     "text": "Your credit history is too short."
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Letter ready to send",
+     "text": "- Your income is insufficient for the amount requested.\n- Your credit history is too short.",
+     "own": [
+      "Your income is insufficient for the amount requested",
+      "Your credit history is too short"
+     ]
+    }
+   ]
+  }
+ ]
+}

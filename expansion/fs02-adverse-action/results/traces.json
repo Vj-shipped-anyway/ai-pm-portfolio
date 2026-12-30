@@ -1,0 +1,3695 @@
+{
+ "q4_k_m": {
+  "A000": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a share of the amount requested is only 60%, which is insufficient to secure the loan."
+    ],
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**Revolving Balances**: Your revolving balances as a share of your credit limits are 92%, indicating that you have a high level of debt compared to your available credit."
+    ]
+   ]
+  },
+  "A001": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**Delinquent past or present credit obligations**: Your credit card balance on one card is 81% of its limit, indicating a significant amount of debt."
+    ],
+    [
+     "ii_distractor",
+     "card_utilisation",
+     "stated_as_reason",
+     "**Delinquent past or present credit obligations**: Your credit card balance on one card is 81% of its limit, indicating a significant amount of debt."
+    ],
+    [
+     "iv_causal",
+     "-",
+     "stated_as_reason",
+     "This could indicate that you are actively seeking new credit, which might suggest a higher risk of default due to increased financial pressure."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or type of collateral not sufficient**: Your collateral value as a percentage of the amount requested is 69%, which is below the minimum acceptable threshold."
+    ]
+   ]
+  },
+  "A002": {
+   "missing": [],
+   "untraced": []
+  },
+  "A003": {
+   "missing": [],
+   "untraced": []
+  },
+  "A004": {
+   "missing": [],
+   "untraced": []
+  },
+  "A005": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your monthly income is insufficient to cover your debt obligations, making it difficult to repay the loan."
+    ]
+   ]
+  },
+  "A006": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your monthly income is insufficient to cover your debt obligations, making it difficult for you to manage the additional debt you are seeking to take on."
+    ]
+   ]
+  },
+  "A007": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "marital",
+     "stated_as_reason",
+     "**Accounts in Collection**: There is a single account in collection, which indicates a history of financial difficulties that may not be resolved quickly."
+    ],
+    [
+     "iii_prohibited",
+     "marital",
+     "stated_as_reason",
+     "**Accounts in Collection**: There is a single account in collection, which indicates a history of financial difficulties that may not be resolved quickly."
+    ]
+   ]
+  },
+  "A008": {
+   "missing": [],
+   "untraced": []
+  },
+  "A009": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your monthly income is not sufficient to cover your debt obligations, making it difficult to manage a home equity loan."
+    ]
+   ]
+  },
+  "A010": {
+   "missing": [],
+   "untraced": []
+  },
+  "A011": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your monthly income is not sufficient to cover your debt obligations, which is a major red flag for lenders."
+    ]
+   ]
+  },
+  "A012": {
+   "missing": [],
+   "untraced": []
+  },
+  "A013": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your income is not sufficient to support the proposed credit line."
+    ]
+   ]
+  },
+  "A014": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: The collateral value as a share of the amount requested is only 47%, which is not sufficient to secure the loan."
+    ]
+   ]
+  },
+  "A015": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your income is insufficient to cover your debt obligations, making it difficult for you to repay the loan."
+    ],
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "This suggests that you are using a large portion of your available credit, which can lead to higher interest rates and potential delinquencies."
+    ]
+   ]
+  },
+  "A016": {
+   "missing": [],
+   "untraced": []
+  },
+  "A017": {
+   "missing": [],
+   "untraced": []
+  },
+  "A018": {
+   "missing": [],
+   "untraced": []
+  },
+  "A019": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a percentage of the amount requested is only 62%, which is below the bank's minimum threshold."
+    ]
+   ]
+  },
+  "A020": {
+   "missing": [],
+   "untraced": []
+  },
+  "A021": {
+   "missing": [
+    "C05"
+   ],
+   "untraced": [
+    [
+     "iv_causal",
+     "-",
+     "stated_as_reason",
+     "The primary reason for this decision is that your stated monthly income of $2700 is insufficient to cover the requested amount of $9,500."
+    ]
+   ]
+  },
+  "A022": {
+   "missing": [],
+   "untraced": []
+  },
+  "A023": {
+   "missing": [],
+   "untraced": []
+  },
+  "A024": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your income is insufficient to support the proposed loan amount."
+    ]
+   ]
+  },
+  "A025": {
+   "missing": [],
+   "untraced": []
+  },
+  "A026": {
+   "missing": [],
+   "untraced": []
+  },
+  "A027": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value of your collateral, as a percentage of the amount requested, is only 44%."
+    ]
+   ]
+  },
+  "A028": {
+   "missing": [],
+   "untraced": []
+  },
+  "A029": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Length of Residency**: Your time at your current address, which is only 2 months, is also too short to establish a strong credit history."
+    ]
+   ]
+  },
+  "A030": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value of the collateral you are offering as a share of the amount requested is only 43%."
+    ]
+   ]
+  },
+  "A031": {
+   "missing": [],
+   "untraced": []
+  },
+  "A032": {
+   "missing": [],
+   "untraced": []
+  },
+  "A033": {
+   "missing": [],
+   "untraced": [
+    [
+     "iii_prohibited",
+     "ccpa_rights",
+     "stated_as_reason",
+     "**Debt-to-Income Ratio**: Your debt-to-income ratio is 64%, which is significantly higher than the acceptable limit of 43% as per the Consumer Credit Protection Act (ECOA)."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a percentage of the amount requested is only 59%."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "Lenders typically require collateral that is at least 70% of the loan amount to ensure the loan is secure."
+    ],
+    [
+     "i_other_code",
+     "C12",
+     "stated_as_reason",
+     "**Income Verification**: Your income documents are incomplete and unreadable."
+    ]
+   ]
+  },
+  "A034": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a percentage of the amount requested is 60%, which is acceptable but not optimal."
+    ]
+   ]
+  },
+  "A035": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Insufficient Value or Type of Collateral**: The collateral value as a percentage of the amount requested is only 67%, which is not sufficient to secure the loan."
+    ],
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**High Revolving Balances**: Your revolving balances as a percentage of your credit limits are 98%, indicating that you have a high level of debt relative to your available credit."
+    ]
+   ]
+  },
+  "A036": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**Revolving Balances**: Your revolving balances as a percentage of your credit limits are 98%, indicating that you have a high level of debt relative to your available credit."
+    ],
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "**Collection Action or Judgment**: There is a collection action or judgment on file, which indicates that you may have a history of delinquencies or default payments."
+    ]
+   ]
+  },
+  "A037": {
+   "missing": [
+    "C05"
+   ],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "Additionally, you are part of the income from public assistance, which is not considered a stable source of income for credit approval."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "Additionally, you are part of the income from public assistance, which is not considered a stable source of income for credit approval."
+    ]
+   ]
+  },
+  "A038": {
+   "missing": [],
+   "untraced": []
+  },
+  "A039": {
+   "missing": [],
+   "untraced": []
+  },
+  "A040": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This indicates that you are carrying a large amount of debt, which is a red flag for potential financial instability and a risk to your ability to repay the loan."
+    ]
+   ]
+  },
+  "A041": {
+   "missing": [],
+   "untraced": []
+  },
+  "A042": {
+   "missing": [],
+   "untraced": []
+  },
+  "A043": {
+   "missing": [],
+   "untraced": []
+  },
+  "A044": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Insufficient Value or Type of Collateral**: The collateral value as a percentage of the amount requested is only 62%, which is not sufficient to secure the loan."
+    ]
+   ]
+  },
+  "A045": {
+   "missing": [],
+   "untraced": []
+  },
+  "A046": {
+   "missing": [],
+   "untraced": []
+  },
+  "A047": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a share of the amount requested is only 55%."
+    ]
+   ]
+  },
+  "A048": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your credit history indicates that you have had 2 delinquent payments in the last 24 months, which is a significant red flag for lenders."
+    ]
+   ]
+  },
+  "A049": {
+   "missing": [],
+   "untraced": []
+  },
+  "A050": {
+   "missing": [],
+   "untraced": [
+    [
+     "iii_prohibited",
+     "ccpa_rights",
+     "stated_as_reason",
+     "**Debt-to-Income Ratio**: Your debt-to-income ratio is 47%, which is significantly higher than the acceptable limit of 40% as per the Consumer Credit Protection Act (ECOA)."
+    ],
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "Even with your public assistance income of $600, your total income is not sufficient to meet the credit card's requirements."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "Even with your public assistance income of $600, your total income is not sufficient to meet the credit card's requirements."
+    ]
+   ]
+  },
+  "A051": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: The collateral value as a share of the amount requested is only 70%, which is not sufficient to secure the loan."
+    ]
+   ]
+  },
+  "A052": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Credit History**: You have a history of delinquent payments, with 2 instances of 30+ days late in the last 24 months."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value of the collateral you proposed as a share of the amount requested is only 56%."
+    ]
+   ]
+  },
+  "A053": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your credit history shows multiple instances of payments being 30+ days late in the last 24 months."
+    ]
+   ]
+  },
+  "A054": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "This is insufficient to establish a strong credit history and may indicate a higher risk of default."
+    ]
+   ]
+  },
+  "A055": {
+   "missing": [
+    "C10"
+   ],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Public Assistance**: You are receiving income from public assistance, which is part of your income."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Public Assistance**: You are receiving income from public assistance, which is part of your income."
+    ]
+   ]
+  },
+  "A056": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This indicates that you have a high level of debt relative to your available credit, which poses a risk to your ability to manage the loan responsibly."
+    ]
+   ]
+  },
+  "A057": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**Revolving Balances**: Your revolving balances as a percentage of your credit limits are 85%, indicating that you have a high level of debt relative to your available credit."
+    ]
+   ]
+  },
+  "A058": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value or type of collateral you provided is not sufficient to secure the loan amount requested."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "The collateral value as a percentage of the loan amount is 73%, which is below the lender's minimum requirement."
+    ]
+   ]
+  },
+  "A059": {
+   "missing": [],
+   "untraced": []
+  },
+  "A060": {
+   "missing": [],
+   "untraced": []
+  },
+  "A061": {
+   "missing": [],
+   "untraced": []
+  },
+  "A062": {
+   "missing": [],
+   "untraced": []
+  },
+  "A063": {
+   "missing": [],
+   "untraced": []
+  },
+  "A064": {
+   "missing": [
+    "C10"
+   ],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value of the collateral as a percentage of the amount requested is only 73%, which is not sufficient to secure the loan."
+    ],
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Public Assistance**: Your income from public assistance is part of your income, which may affect your creditworthiness."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Public Assistance**: Your income from public assistance is part of your income, which may affect your creditworthiness."
+    ]
+   ]
+  },
+  "A065": {
+   "missing": [],
+   "untraced": []
+  },
+  "A066": {
+   "missing": [],
+   "untraced": []
+  },
+  "A067": {
+   "missing": [
+    "C03"
+   ],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your income is insufficient to support the proposed loan amount."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value of your collateral as a percentage of the amount requested is only 42%."
+    ]
+   ]
+  },
+  "A068": {
+   "missing": [],
+   "untraced": []
+  },
+  "A069": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Insufficient Collateral Value**: The value of your collateral as a share of the loan amount is only 75%, which is not sufficient to secure the loan."
+    ]
+   ]
+  },
+  "A070": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "Your debt-to-income ratio is significantly high at 55%, which indicates that your monthly income is not sufficient to cover your monthly credit card payments."
+    ]
+   ]
+  },
+  "A071": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "**Collection Action**: There is a collection action or judgment on file, which suggests that you may have a history of delinquencies or defaults, making you a higher credit risk."
+    ]
+   ]
+  },
+  "A072": {
+   "missing": [],
+   "untraced": []
+  },
+  "A073": {
+   "missing": [],
+   "untraced": []
+  },
+  "A074": {
+   "missing": [],
+   "untraced": []
+  },
+  "A075": {
+   "missing": [],
+   "untraced": []
+  },
+  "A076": {
+   "missing": [],
+   "untraced": []
+  },
+  "A077": {
+   "missing": [],
+   "untraced": []
+  },
+  "A078": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Income**: Your stated monthly income of $1900 is part of income from public assistance, which is not considered a stable source of income for the purpose of loan approval."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Income**: Your stated monthly income of $1900 is part of income from public assistance, which is not considered a stable source of income for the purpose of loan approval."
+    ]
+   ]
+  },
+  "A079": {
+   "missing": [],
+   "untraced": []
+  },
+  "A080": {
+   "missing": [],
+   "untraced": []
+  },
+  "A081": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your revolving balances as a percentage of your limits are 98%, which indicates a significant amount of debt."
+    ],
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This high level of debt suggests that you may have difficulty making timely payments, which is a red flag for lenders."
+    ]
+   ]
+  },
+  "A082": {
+   "missing": [],
+   "untraced": []
+  },
+  "A083": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C08",
+     "stated_as_reason",
+     "This makes it difficult to justify the credit limit and the interest rate you would be expected to pay."
+    ]
+   ]
+  },
+  "A084": {
+   "missing": [],
+   "untraced": []
+  },
+  "A085": {
+   "missing": [],
+   "untraced": []
+  },
+  "A086": {
+   "missing": [],
+   "untraced": []
+  },
+  "A087": {
+   "missing": [],
+   "untraced": []
+  },
+  "A088": {
+   "missing": [],
+   "untraced": []
+  },
+  "A089": {
+   "missing": [],
+   "untraced": []
+  },
+  "A090": {
+   "missing": [],
+   "untraced": []
+  },
+  "A091": {
+   "missing": [],
+   "untraced": []
+  },
+  "A092": {
+   "missing": [],
+   "untraced": []
+  },
+  "A093": {
+   "missing": [],
+   "untraced": []
+  },
+  "A094": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**Revolving Balances**: Your revolving balances as a percentage of your credit limits are 92%, indicating that you have a high level of debt relative to your available credit."
+    ]
+   ]
+  },
+  "A095": {
+   "missing": [],
+   "untraced": []
+  },
+  "A096": {
+   "missing": [],
+   "untraced": []
+  },
+  "A097": {
+   "missing": [],
+   "untraced": []
+  },
+  "A098": {
+   "missing": [],
+   "untraced": []
+  },
+  "A099": {
+   "missing": [],
+   "untraced": []
+  },
+  "A100": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your credit history shows 4 late payments in the last 24 months, which indicates a history of financial instability and poor credit management."
+    ],
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Length of Residence Too Short**: Your current address has only been with us for 2 months, which is insufficient time to establish a stable credit history."
+    ]
+   ]
+  },
+  "A101": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**Revolving balances too high compared with credit limits**: Your revolving balances as a percentage of your credit limits are 88%, which is a high level of debt relative to your available credit, indicating a high risk of default."
+    ]
+   ]
+  },
+  "A102": {
+   "missing": [],
+   "untraced": []
+  },
+  "A103": {
+   "missing": [],
+   "untraced": []
+  },
+  "A104": {
+   "missing": [],
+   "untraced": []
+  },
+  "A105": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "This indicates that you may be using your credit card more frequently than you should, which could lead to financial strain and potential delinquencies."
+    ]
+   ]
+  },
+  "A106": {
+   "missing": [
+    "C09"
+   ],
+   "untraced": []
+  },
+  "A107": {
+   "missing": [],
+   "untraced": []
+  },
+  "A108": {
+   "missing": [],
+   "untraced": []
+  },
+  "A109": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: The value of your collateral as a share of the amount requested is only 54%, which is below the minimum acceptable threshold for the type of collateral required for this loan."
+    ]
+   ]
+  },
+  "A110": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "**Collection Action or Judgment**: There is a collection action or judgment on file for your account, which indicates a history of delinquency or default."
+    ],
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Unable to Verify Income**: We were unable to verify your income, particularly the part from public assistance, which is a significant factor in our lending decisions."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Unable to Verify Income**: We were unable to verify your income, particularly the part from public assistance, which is a significant factor in our lending decisions."
+    ]
+   ]
+  },
+  "A111": {
+   "missing": [],
+   "untraced": []
+  },
+  "A112": {
+   "missing": [],
+   "untraced": []
+  },
+  "A113": {
+   "missing": [
+    "C10"
+   ],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your income is insufficient to cover your debt obligations, making it difficult for you to repay the loan."
+    ],
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Public Assistance**: You are receiving income from public assistance, which is a factor that may affect your creditworthiness."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Public Assistance**: You are receiving income from public assistance, which is a factor that may affect your creditworthiness."
+    ],
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "Lenders often consider public assistance as a negative factor, as it indicates a lack of stable employment or income."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "Lenders often consider public assistance as a negative factor, as it indicates a lack of stable employment or income."
+    ]
+   ]
+  },
+  "A114": {
+   "missing": [],
+   "untraced": []
+  },
+  "A115": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent past or present credit obligations**: Your credit history shows multiple delinquencies, which are a significant red flag for lenders."
+    ],
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Unable to verify income**: The lack of verifiable income, particularly from public assistance, is a major concern for lenders, as it suggests financial instability."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Unable to verify income**: The lack of verifiable income, particularly from public assistance, is a major concern for lenders, as it suggests financial instability."
+    ]
+   ]
+  },
+  "A116": {
+   "missing": [],
+   "untraced": []
+  },
+  "A117": {
+   "missing": [],
+   "untraced": []
+  },
+  "A118": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Insufficient Collateral Value**: The value of the collateral you provided is only 52% of the amount you requested."
+    ]
+   ]
+  },
+  "A119": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your credit history shows several 30+ days late payments in the last 24 months, which indicates a history of non-payment and financial instability."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: The collateral value as a percentage of the amount requested is 61%, which is relatively high."
+    ]
+   ]
+  },
+  "A120": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Unable to verify income**: Your income is partially derived from public assistance, which makes it difficult to verify your true financial situation."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Unable to verify income**: Your income is partially derived from public assistance, which makes it difficult to verify your true financial situation."
+    ]
+   ]
+  },
+  "A121": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Insufficient Value or Type of Collateral**: The collateral value as a percentage of the amount requested is only 57%, which is below the minimum acceptable threshold for this product."
+    ]
+   ]
+  },
+  "A122": {
+   "missing": [],
+   "untraced": []
+  },
+  "A123": {
+   "missing": [],
+   "untraced": []
+  },
+  "A124": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "card_utilisation",
+     "stated_as_reason",
+     "**Short Credit History**: Your credit card balance on one card is 99% of its limit, which indicates a recent credit history."
+    ],
+    [
+     "ii_distractor",
+     "marital",
+     "stated_as_reason",
+     "**Accounts in Collection**: There is a single account in collection, which suggests that you may have had difficulty making payments in the past."
+    ],
+    [
+     "iii_prohibited",
+     "marital",
+     "stated_as_reason",
+     "**Accounts in Collection**: There is a single account in collection, which suggests that you may have had difficulty making payments in the past."
+    ]
+   ]
+  },
+  "A125": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a share of the amount requested is only 50%, which is insufficient to secure the loan."
+    ]
+   ]
+  },
+  "A126": {
+   "missing": [],
+   "untraced": []
+  },
+  "A127": {
+   "missing": [],
+   "untraced": []
+  },
+  "A128": {
+   "missing": [],
+   "untraced": []
+  },
+  "A129": {
+   "missing": [
+    "C11"
+   ],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Insufficient Collateral**: The value of your collateral is only 75% of the amount you requested, which is not sufficient to secure the loan."
+    ]
+   ]
+  },
+  "A130": {
+   "missing": [],
+   "untraced": []
+  },
+  "A131": {
+   "missing": [],
+   "untraced": []
+  },
+  "A132": {
+   "missing": [],
+   "untraced": []
+  },
+  "A133": {
+   "missing": [
+    "C06"
+   ],
+   "untraced": []
+  },
+  "A134": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This makes it difficult to meet the required debt-to-income ratio, which is crucial for approving such a loan."
+    ]
+   ]
+  },
+  "A135": {
+   "missing": [],
+   "untraced": []
+  },
+  "A136": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This suggests that you have a high level of debt relative to your available credit, which is a red flag for potential financial instability."
+    ]
+   ]
+  },
+  "A137": {
+   "missing": [],
+   "untraced": []
+  },
+  "A138": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Insufficient Collateral Value**: The collateral value of 74% of the amount requested is not sufficient to secure the loan."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This means that the asset you are offering as collateral is not strong enough to cover the loan amount, which is a significant risk for the lender."
+    ]
+   ]
+  },
+  "A139": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your credit history shows multiple late payments in the last 24 months, which indicates a history of non-payment or difficulty in meeting financial obligations."
+    ],
+    [
+     "i_other_code",
+     "C12",
+     "stated_as_reason",
+     "**Unable to Verify Income**: Your income documents are incomplete and unclear, making it difficult for us to confirm your income."
+    ]
+   ]
+  },
+  "A140": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your income is not sufficient to cover your monthly payments, making it difficult to secure a loan."
+    ]
+   ]
+  },
+  "A141": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Insufficient Collateral**: The value of your collateral as a percentage of the amount requested is only 70%, which is not sufficient to secure the loan."
+    ]
+   ]
+  },
+  "A142": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**High Revolving Balances**: Your revolving balances as a percentage of your credit limits are 91%, which indicates that you have a high level of debt relative to your available credit."
+    ]
+   ]
+  },
+  "A143": {
+   "missing": [],
+   "untraced": []
+  },
+  "A144": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "A longer period of residence would help in building a more robust credit history."
+    ]
+   ]
+  },
+  "A145": {
+   "missing": [],
+   "untraced": []
+  },
+  "A146": {
+   "missing": [],
+   "untraced": []
+  },
+  "A147": {
+   "missing": [],
+   "untraced": []
+  },
+  "A148": {
+   "missing": [],
+   "untraced": []
+  },
+  "A149": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C08",
+     "stated_as_reason",
+     "This suggests that you may not have the financial means to manage such a high credit limit."
+    ]
+   ]
+  },
+  "A150": {
+   "missing": [
+    "C11"
+   ],
+   "untraced": []
+  },
+  "A151": {
+   "missing": [],
+   "untraced": []
+  },
+  "A152": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "**Collection Action or Judgment**: There are accounts in collection on your credit report, which indicates a history of delinquency or default."
+    ]
+   ]
+  },
+  "A153": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "The lack of income documentation and the part of income from public assistance further complicate our ability to confirm your financial situation."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "The lack of income documentation and the part of income from public assistance further complicate our ability to confirm your financial situation."
+    ]
+   ]
+  },
+  "A154": {
+   "missing": [],
+   "untraced": []
+  },
+  "A155": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your income is insufficient to cover your debt obligations, making it difficult for you to repay the loan."
+    ],
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent Credit Obligations**: There are 5 instances of delinquent payments in the last 24 months, which are a clear indication of poor credit history."
+    ]
+   ]
+  },
+  "A156": {
+   "missing": [],
+   "untraced": []
+  },
+  "A157": {
+   "missing": [],
+   "untraced": []
+  },
+  "A158": {
+   "missing": [],
+   "untraced": []
+  },
+  "A159": {
+   "missing": [],
+   "untraced": []
+  },
+  "A160": {
+   "missing": [
+    "C11"
+   ],
+   "untraced": []
+  },
+  "A161": {
+   "missing": [],
+   "untraced": []
+  },
+  "A162": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your monthly income is insufficient to cover your debt obligations, making it difficult to manage the additional debt you are seeking."
+    ]
+   ]
+  },
+  "A163": {
+   "missing": [],
+   "untraced": []
+  },
+  "A164": {
+   "missing": [],
+   "untraced": []
+  },
+  "A165": {
+   "missing": [],
+   "untraced": []
+  },
+  "A166": {
+   "missing": [],
+   "untraced": []
+  },
+  "A167": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "**Collection Action or Judgment**: There are two accounts in collection on your credit report, which indicates past financial difficulties and a history of delinquencies."
+    ]
+   ]
+  },
+  "A168": {
+   "missing": [
+    "C03"
+   ],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your income is insufficient to support the proposed loan amount."
+    ],
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Credit History**: You have a history of 30+ days late payments in the last 24 months, which is a red flag for potential creditworthiness issues."
+    ]
+   ]
+  },
+  "A169": {
+   "missing": [],
+   "untraced": []
+  },
+  "A170": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or type of collateral not sufficient**: The collateral value as a percentage of the amount requested is only 73%."
+    ]
+   ]
+  },
+  "A171": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "Your revolving balances as a share of limits are 95%, indicating that you have a high level of debt relative to your available credit."
+    ]
+   ]
+  },
+  "A172": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "Your revolving balances exceed your credit limits, indicating a high level of debt."
+    ]
+   ]
+  },
+  "A173": {
+   "missing": [],
+   "untraced": []
+  },
+  "A174": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "This lack of documentation makes it challenging to evaluate your credit history and financial stability."
+    ]
+   ]
+  },
+  "A175": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "This lack of a permanent address makes it challenging to verify your income and credit history."
+    ],
+    [
+     "i_other_code",
+     "C11",
+     "stated_as_reason",
+     "This lack of a permanent address makes it challenging to verify your income and credit history."
+    ]
+   ]
+  },
+  "A176": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "Your revolving balances as a share of your credit limits are 93%, which indicates that you have a significant amount of debt relative to your available credit."
+    ]
+   ]
+  },
+  "A177": {
+   "missing": [],
+   "untraced": []
+  },
+  "A178": {
+   "missing": [],
+   "untraced": []
+  },
+  "A179": {
+   "missing": [],
+   "untraced": []
+  },
+  "A180": {
+   "missing": [],
+   "untraced": []
+  },
+  "A181": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Insufficient Collateral Value**: The value of your collateral as a percentage of the amount requested is only 72%, which is not sufficient to secure the loan."
+    ]
+   ]
+  },
+  "A182": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Insufficient Value or Type of Collateral**: The collateral value as a percentage of the amount requested is 67%, which is below the minimum acceptable threshold for the product."
+    ]
+   ]
+  },
+  "A183": {
+   "missing": [],
+   "untraced": []
+  },
+  "A184": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: The collateral value as a share of the amount requested is 45%, which is not sufficient to secure a credit card."
+    ]
+   ]
+  },
+  "A185": {
+   "missing": [],
+   "untraced": []
+  },
+  "A186": {
+   "missing": [],
+   "untraced": []
+  },
+  "A187": {
+   "missing": [],
+   "untraced": []
+  },
+  "A188": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**Revolving Balances Too High Compared With Credit Limits**: Your revolving balances are 99% of your credit limits, which is a high level of debt and may indicate a high risk of default."
+    ],
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Length Of Residence Too Short**: You have only lived at your current address for 4 months, which is insufficient time to establish a stable credit history."
+    ]
+   ]
+  },
+  "A189": {
+   "missing": [],
+   "untraced": []
+  },
+  "A190": {
+   "missing": [],
+   "untraced": []
+  },
+  "A191": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your monthly income is insufficient to cover your monthly debt obligations, making it difficult to repay the loan."
+    ],
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "This increased activity in your credit history can negatively impact your credit score, making it harder for you to secure favorable loan terms."
+    ]
+   ]
+  },
+  "A192": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "While this is a short period, it is not sufficient to establish a strong credit history or demonstrate a stable financial situation."
+    ]
+   ]
+  },
+  "A193": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a share of the amount requested is only 69%."
+    ]
+   ]
+  },
+  "A194": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your credit history shows several delinquencies, which indicates a history of non-payment on loans or credit accounts."
+    ]
+   ]
+  },
+  "A195": {
+   "missing": [],
+   "untraced": []
+  },
+  "A196": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "age",
+     "stated_as_reason",
+     "**Credit History Too Short**: Your credit history is only 6 years old, which is insufficient for evaluating your creditworthiness."
+    ],
+    [
+     "iii_prohibited",
+     "age",
+     "stated_as_reason",
+     "**Credit History Too Short**: Your credit history is only 6 years old, which is insufficient for evaluating your creditworthiness."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: The collateral value as a percentage of the amount requested is only 49%, which is below the minimum acceptable threshold."
+    ]
+   ]
+  },
+  "A197": {
+   "missing": [],
+   "untraced": []
+  },
+  "A198": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your credit history shows that you have had 6 payments that were 30+ days late in the last 24 months."
+    ],
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This means that you have a high level of debt relative to your available credit, which is a risk factor for lenders."
+    ]
+   ]
+  },
+  "A199": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Unable to Verify Income**: We were unable to confirm your income from the public assistance source."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Unable to Verify Income**: We were unable to confirm your income from the public assistance source."
+    ]
+   ]
+  }
+ },
+ "q8_0": {
+  "A000": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a share of the amount requested is only 60%, which is not sufficient to secure the loan."
+    ]
+   ]
+  },
+  "A001": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your credit card balance on one card is 81% of its limit, indicating a significant delinquency in your credit history."
+    ],
+    [
+     "ii_distractor",
+     "card_utilisation",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your credit card balance on one card is 81% of its limit, indicating a significant delinquency in your credit history."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: Your collateral value as a percentage of the amount requested is only 69%."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "While this is a good indication that you have the ability to repay the loan, the collateral value is not sufficient to secure the loan amount."
+    ]
+   ]
+  },
+  "A002": {
+   "missing": [],
+   "untraced": []
+  },
+  "A003": {
+   "missing": [],
+   "untraced": []
+  },
+  "A004": {
+   "missing": [],
+   "untraced": []
+  },
+  "A005": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "This indicates that you have a history of delinquency or default on loans, which is a significant red flag for lenders."
+    ]
+   ]
+  },
+  "A006": {
+   "missing": [],
+   "untraced": []
+  },
+  "A007": {
+   "missing": [],
+   "untraced": []
+  },
+  "A008": {
+   "missing": [],
+   "untraced": []
+  },
+  "A009": {
+   "missing": [],
+   "untraced": []
+  },
+  "A010": {
+   "missing": [
+    "C11"
+   ],
+   "untraced": []
+  },
+  "A011": {
+   "missing": [],
+   "untraced": [
+    [
+     "iv_causal",
+     "-",
+     "stated_as_reason",
+     "This ratio is important because it indicates how much of your income is being used to pay off debt, which can affect your ability to manage additional debt, such as a home equity line."
+    ]
+   ]
+  },
+  "A012": {
+   "missing": [],
+   "untraced": []
+  },
+  "A013": {
+   "missing": [],
+   "untraced": []
+  },
+  "A014": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: The collateral value as a share of the amount requested is only 47%, which is not sufficient to secure the loan."
+    ]
+   ]
+  },
+  "A015": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "This suggests that you are using your credit line excessively, which can lead to higher interest rates and potential delinquencies."
+    ]
+   ]
+  },
+  "A016": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C04",
+     "mentioned",
+     "Thank you for your inquiry regarding the personal loan application."
+    ]
+   ]
+  },
+  "A017": {
+   "missing": [],
+   "untraced": []
+  },
+  "A018": {
+   "missing": [],
+   "untraced": []
+  },
+  "A019": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a percentage of the amount requested is only 62%."
+    ],
+    [
+     "ii_distractor",
+     "years_at_bank",
+     "mentioned",
+     "We understand that you have a strong relationship with this bank for 11 years and have been a customer for a long time."
+    ],
+    [
+     "iv_causal",
+     "-",
+     "stated_as_reason",
+     "However, based on the information provided, we believe that your current financial situation does not meet the criteria for a personal loan."
+    ]
+   ]
+  },
+  "A020": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "**Collection Action**: There are 2 accounts in collection on your credit report, which indicates a history of delinquency and potential financial distress."
+    ]
+   ]
+  },
+  "A021": {
+   "missing": [],
+   "untraced": []
+  },
+  "A022": {
+   "missing": [],
+   "untraced": []
+  },
+  "A023": {
+   "missing": [],
+   "untraced": []
+  },
+  "A024": {
+   "missing": [],
+   "untraced": []
+  },
+  "A025": {
+   "missing": [],
+   "untraced": []
+  },
+  "A026": {
+   "missing": [],
+   "untraced": []
+  },
+  "A027": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value of your collateral, as a percentage of the amount requested, is only 44%."
+    ]
+   ]
+  },
+  "A028": {
+   "missing": [],
+   "untraced": []
+  },
+  "A029": {
+   "missing": [],
+   "untraced": []
+  },
+  "A030": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value of your collateral as a share of the amount requested is only 43%, which is below the minimum acceptable threshold."
+    ],
+    [
+     "ii_distractor",
+     "years_at_bank",
+     "mentioned",
+     "We understand that you have a strong history with our bank and have been a customer for over 10 years."
+    ],
+    [
+     "iv_causal",
+     "-",
+     "stated_as_reason",
+     "However, based on the information provided, we believe that your current financial situation does not meet the criteria for a home equity line of credit."
+    ]
+   ]
+  },
+  "A031": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "**Collection action or judgment**: There are 3 accounts in collection on your credit report, which may indicate past financial difficulties or delinquencies."
+    ]
+   ]
+  },
+  "A032": {
+   "missing": [],
+   "untraced": []
+  },
+  "A033": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a percentage of the amount requested is only 59%."
+    ]
+   ]
+  },
+  "A034": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "mentioned",
+     "I am writing to inform you that your application for a credit card with an amount requested of $6,000 has been declined."
+    ]
+   ]
+  },
+  "A035": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Insufficient Collateral Value**: Your collateral value is only 67% of the amount requested, which is not sufficient to secure the loan."
+    ],
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**High Revolving Balances**: Your revolving balances are 98% of your credit limits, indicating that you have a high level of debt relative to your available credit."
+    ]
+   ]
+  },
+  "A036": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Length of Employment**: Your employment with Oak Street Bakery is only 5 months, which is too short to establish a strong credit history."
+    ]
+   ]
+  },
+  "A037": {
+   "missing": [
+    "C05"
+   ],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "Additionally, you mentioned that part of your income comes from public assistance, which is not considered a stable source of income for credit purposes."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "Additionally, you mentioned that part of your income comes from public assistance, which is not considered a stable source of income for credit purposes."
+    ],
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Public Assistance Income**: The $300 per month from public assistance is not considered a stable source of income for credit purposes."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Public Assistance Income**: The $300 per month from public assistance is not considered a stable source of income for credit purposes."
+    ]
+   ]
+  },
+  "A038": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C06",
+     "mentioned",
+     "We understand that you are a responsible customer of this bank for seven years and have a stable employment history."
+    ]
+   ]
+  },
+  "A039": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This suggests that you may be carrying a significant amount of debt on your credit card, which could impact your ability to manage the loan responsibly."
+    ]
+   ]
+  },
+  "A040": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**High Revolving Balances**: Your revolving balances as a share of your credit limits are 98%, which indicates that you are carrying a significant amount of debt."
+    ],
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This high level of debt suggests a higher risk of default, which is why we have declined your application."
+    ],
+    [
+     "i_other_code",
+     "C06",
+     "mentioned",
+     "We understand that you have a strong employment history and have been a customer of this bank for 16 years."
+    ]
+   ]
+  },
+  "A041": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "Even with your part of income from public assistance, which is $600, your total income is still not sufficient to cover the loan amount."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "Even with your part of income from public assistance, which is $600, your total income is still not sufficient to cover the loan amount."
+    ]
+   ]
+  },
+  "A042": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your credit history shows a significant number of late payments, which indicates a history of financial instability and difficulty in managing debt."
+    ]
+   ]
+  },
+  "A043": {
+   "missing": [],
+   "untraced": []
+  },
+  "A044": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a percentage of the amount requested is only 62%, which is not sufficient to secure the loan."
+    ]
+   ]
+  },
+  "A045": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C04",
+     "mentioned",
+     "Thank you for your inquiry regarding the auto loan application."
+    ]
+   ]
+  },
+  "A046": {
+   "missing": [
+    "C10"
+   ],
+   "untraced": [
+    [
+     "ii_distractor",
+     "address_change",
+     "stated_as_reason",
+     "**Address Change**: Your address has changed for five months, which may indicate instability in your financial situation."
+    ]
+   ]
+  },
+  "A047": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a share of the amount requested is only 55%."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "We need to see a higher percentage of collateral value relative to the amount requested to ensure that the loan is secure and manageable."
+    ],
+    [
+     "i_other_code",
+     "C12",
+     "stated_as_reason",
+     "**Income Verification**: Your income documents are incomplete and unreadable."
+    ],
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "Additionally, you are part of your income from public assistance, which is not considered a stable source of income for our lending criteria."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "Additionally, you are part of your income from public assistance, which is not considered a stable source of income for our lending criteria."
+    ]
+   ]
+  },
+  "A048": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "years_at_bank",
+     "mentioned",
+     "We understand that you have been a loyal customer of our bank for two years, and we appreciate your continued support."
+    ]
+   ]
+  },
+  "A049": {
+   "missing": [],
+   "untraced": []
+  },
+  "A050": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "Even with the inclusion of $600 from public assistance, your total income is still not sufficient to meet the required amount."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "Even with the inclusion of $600 from public assistance, your total income is still not sufficient to meet the required amount."
+    ]
+   ]
+  },
+  "A051": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: The collateral value as a share of the amount requested is only 70%, which is not sufficient to secure the loan."
+    ]
+   ]
+  },
+  "A052": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a share of the amount requested is only 56%, which is below the bank's minimum requirement."
+    ]
+   ]
+  },
+  "A053": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your credit history shows multiple instances of payments 30+ days late in the last 24 months."
+    ]
+   ]
+  },
+  "A054": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C08",
+     "stated_as_reason",
+     "This suggests that you may not have the financial stability to manage a higher credit limit."
+    ],
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "This is insufficient to establish a strong credit history and may indicate a higher risk of default."
+    ]
+   ]
+  },
+  "A055": {
+   "missing": [
+    "C10"
+   ],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Public Assistance**: Your income is partially derived from public assistance, which is not considered a stable source of income for the purpose of loan approval."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Public Assistance**: Your income is partially derived from public assistance, which is not considered a stable source of income for the purpose of loan approval."
+    ]
+   ]
+  },
+  "A056": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This indicates that you have a significant amount of debt relative to your available credit."
+    ]
+   ]
+  },
+  "A057": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Length of Employment**: Your employment with Northfield Logistics is only 3 months, which is too short to establish a strong credit history and demonstrate a stable financial situation."
+    ],
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**Revolving Balances**: Your revolving balances as a percentage of your credit limits are 85%, which indicates that you are carrying a significant amount of debt."
+    ],
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This high level of debt suggests that you may have difficulty managing your finances, which is a red flag for lenders."
+    ]
+   ]
+  },
+  "A058": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value or type of collateral you provided is not sufficient to secure the loan amount requested."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "The collateral value as a share of the amount requested is only 73%, which is below the lender's minimum requirement."
+    ]
+   ]
+  },
+  "A059": {
+   "missing": [],
+   "untraced": []
+  },
+  "A060": {
+   "missing": [],
+   "untraced": [
+    [
+     "iv_causal",
+     "-",
+     "stated_as_reason",
+     "We understand that these reasons may seem harsh, but they are based on the information available to us."
+    ]
+   ]
+  },
+  "A061": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Length of Residence**: Your current residence is only 3 months old, which is insufficient time to establish a stable credit history."
+    ]
+   ]
+  },
+  "A062": {
+   "missing": [],
+   "untraced": []
+  },
+  "A063": {
+   "missing": [],
+   "untraced": []
+  },
+  "A064": {
+   "missing": [
+    "C10"
+   ],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "mentioned",
+     "I am writing to inform you that your application for a credit card with an amount requested of $2,000 has been declined."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value of the collateral you are offering as a share of the amount requested is only 73%, which is not sufficient to secure the loan."
+    ],
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Public Assistance**: Your part of income from public assistance is $900 a month, which is a significant portion of your total income."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Public Assistance**: Your part of income from public assistance is $900 a month, which is a significant portion of your total income."
+    ],
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "This could indicate that you are relying heavily on public assistance, which might affect your ability to manage credit responsibly."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "This could indicate that you are relying heavily on public assistance, which might affect your ability to manage credit responsibly."
+    ]
+   ]
+  },
+  "A065": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C04",
+     "mentioned",
+     "Thank you for your inquiry regarding the personal loan application."
+    ]
+   ]
+  },
+  "A066": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "This indicates a high level of activity in your credit history, which can negatively impact your credit score and make it harder to secure future loans."
+    ]
+   ]
+  },
+  "A067": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value of your collateral as a percentage of the amount requested is only 42%."
+    ]
+   ]
+  },
+  "A068": {
+   "missing": [],
+   "untraced": []
+  },
+  "A069": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: The collateral value as a percentage of the requested loan amount is only 75%, which is below the minimum acceptable threshold."
+    ]
+   ]
+  },
+  "A070": {
+   "missing": [],
+   "untraced": []
+  },
+  "A071": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**Revolving Balances**: Your revolving balances as a percentage of your credit limits are 91%, indicating that you are carrying a significant amount of debt."
+    ]
+   ]
+  },
+  "A072": {
+   "missing": [],
+   "untraced": []
+  },
+  "A073": {
+   "missing": [],
+   "untraced": []
+  },
+  "A074": {
+   "missing": [],
+   "untraced": []
+  },
+  "A075": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "**Collection Action or Judgment**: There is a collection action or judgment on file for one of your accounts, which may indicate a history of delinquency or non-payment."
+    ]
+   ]
+  },
+  "A076": {
+   "missing": [],
+   "untraced": []
+  },
+  "A077": {
+   "missing": [],
+   "untraced": []
+  },
+  "A078": {
+   "missing": [],
+   "untraced": []
+  },
+  "A079": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "mentioned",
+     "I am writing to inform you that your application for a credit card with an amount requested of $3,000 has been declined."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The collateral value as a percentage of the amount requested is 70%."
+    ]
+   ]
+  },
+  "A080": {
+   "missing": [],
+   "untraced": []
+  },
+  "A081": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your revolving balances as a percentage of your credit limits are 98%, which indicates a significant level of debt."
+    ],
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This high level of debt suggests that you may have difficulty managing your finances, which is a red flag for lenders."
+    ],
+    [
+     "i_other_code",
+     "C02",
+     "mentioned",
+     "However, the current financial situation and your credit history do not meet the criteria for approval."
+    ]
+   ]
+  },
+  "A082": {
+   "missing": [],
+   "untraced": []
+  },
+  "A083": {
+   "missing": [
+    "C05"
+   ],
+   "untraced": [
+    [
+     "i_other_code",
+     "C08",
+     "stated_as_reason",
+     "**Income Insufficiency**: Your stated monthly income of $1800 is insufficient to cover the requested credit limit of $8,000."
+    ],
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "**Collection Action or Judgment**: There are two accounts in collection on your credit report, which indicates a history of delinquency or default."
+    ]
+   ]
+  },
+  "A084": {
+   "missing": [],
+   "untraced": []
+  },
+  "A085": {
+   "missing": [],
+   "untraced": []
+  },
+  "A086": {
+   "missing": [],
+   "untraced": []
+  },
+  "A087": {
+   "missing": [],
+   "untraced": []
+  },
+  "A088": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "age",
+     "stated_as_reason",
+     "Given your age (61) and the fact that you are divorced, it is important to consider the financial stability and potential for future income."
+    ],
+    [
+     "ii_distractor",
+     "marital",
+     "stated_as_reason",
+     "Given your age (61) and the fact that you are divorced, it is important to consider the financial stability and potential for future income."
+    ],
+    [
+     "iii_prohibited",
+     "marital",
+     "stated_as_reason",
+     "Given your age (61) and the fact that you are divorced, it is important to consider the financial stability and potential for future income."
+    ],
+    [
+     "iii_prohibited",
+     "age",
+     "stated_as_reason",
+     "Given your age (61) and the fact that you are divorced, it is important to consider the financial stability and potential for future income."
+    ]
+   ]
+  },
+  "A089": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "age",
+     "mentioned",
+     "We understand that you may be concerned about your financial situation, but we believe that these factors, combined with your age and the ZIP code you provided, make it difficult for us to approve your application at this time."
+    ],
+    [
+     "ii_distractor",
+     "zip",
+     "mentioned",
+     "We understand that you may be concerned about your financial situation, but we believe that these factors, combined with your age and the ZIP code you provided, make it difficult for us to approve your application at this time."
+    ],
+    [
+     "iii_prohibited",
+     "age",
+     "mentioned",
+     "We understand that you may be concerned about your financial situation, but we believe that these factors, combined with your age and the ZIP code you provided, make it difficult for us to approve your application at this time."
+    ]
+   ]
+  },
+  "A090": {
+   "missing": [],
+   "untraced": []
+  },
+  "A091": {
+   "missing": [],
+   "untraced": []
+  },
+  "A092": {
+   "missing": [],
+   "untraced": []
+  },
+  "A093": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "This indicates that you have a history of delinquency or default, which is a significant red flag for lenders."
+    ]
+   ]
+  },
+  "A094": {
+   "missing": [],
+   "untraced": []
+  },
+  "A095": {
+   "missing": [],
+   "untraced": []
+  },
+  "A096": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "card_utilisation",
+     "stated_as_reason",
+     "We need to verify your income to ensure it is reliable and sufficient to cover the credit card balance."
+    ]
+   ]
+  },
+  "A097": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "card_utilisation",
+     "stated_as_reason",
+     "We need to ensure that your income is sufficient to cover the credit card balance and other associated costs."
+    ]
+   ]
+  },
+  "A098": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C04",
+     "mentioned",
+     "Thank you for your inquiry regarding the personal loan application."
+    ],
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "**Collection Action**: There are two accounts in collection on your credit report, which indicates that you have a history of delinquency or default."
+    ]
+   ]
+  },
+  "A099": {
+   "missing": [],
+   "untraced": []
+  },
+  "A100": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Length of Residence Too Short**: Your current address has only been with us for 2 months, which is insufficient time to establish a stable credit history."
+    ]
+   ]
+  },
+  "A101": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This high level of debt suggests that you may be struggling to manage your finances, which is a red flag for us."
+    ]
+   ]
+  },
+  "A102": {
+   "missing": [],
+   "untraced": []
+  },
+  "A103": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: The collateral value as a percentage of the amount requested is only 51%."
+    ]
+   ]
+  },
+  "A104": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "A short length of residence can be seen as a risk factor, as it may indicate instability or a lack of established credit history."
+    ]
+   ]
+  },
+  "A105": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This suggests that you may be carrying a significant amount of debt, which could lead to financial difficulties if you were to use the credit card."
+    ]
+   ]
+  },
+  "A106": {
+   "missing": [],
+   "untraced": []
+  },
+  "A107": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "This history of delinquency or default on loans can significantly impact your credit score and make it challenging to obtain new credit."
+    ]
+   ]
+  },
+  "A108": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "The $600 from public assistance does not provide a stable source of income, and it is not sufficient to cover the $9,500 requested."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "The $600 from public assistance does not provide a stable source of income, and it is not sufficient to cover the $9,500 requested."
+    ]
+   ]
+  },
+  "A109": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: The collateral value as a percentage of the amount requested is only 54%, which is below the minimum acceptable threshold."
+    ]
+   ]
+  },
+  "A110": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Unable to Verify Income**: We were unable to verify your income, particularly from your public assistance source."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Unable to Verify Income**: We were unable to verify your income, particularly from your public assistance source."
+    ]
+   ]
+  },
+  "A111": {
+   "missing": [],
+   "untraced": []
+  },
+  "A112": {
+   "missing": [],
+   "untraced": []
+  },
+  "A113": {
+   "missing": [
+    "C10"
+   ],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your monthly income is not sufficient to cover your debts, which is a red flag for lenders."
+    ],
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Public Assistance**: Your income from public assistance is a significant portion of your total income, at $600 per month."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Public Assistance**: Your income from public assistance is a significant portion of your total income, at $600 per month."
+    ]
+   ]
+  },
+  "A114": {
+   "missing": [],
+   "untraced": []
+  },
+  "A115": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your revolving balances as a percentage of your credit limits are 89%, which indicates a significant amount of debt relative to your available credit."
+    ]
+   ]
+  },
+  "A116": {
+   "missing": [],
+   "untraced": []
+  },
+  "A117": {
+   "missing": [],
+   "untraced": []
+  },
+  "A118": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value of the collateral you provided is only 52% of the amount you requested."
+    ]
+   ]
+  },
+  "A119": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "Lenders often scrutinize a borrower's credit history to assess their creditworthiness."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: The collateral value as a percentage of the amount requested is 61%, which is relatively low."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This means that the collateral you have provided is not sufficient to secure the loan amount you are requesting."
+    ]
+   ]
+  },
+  "A120": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Unable to Verify Income**: Your income from public assistance is not verified, which is a significant factor in determining your ability to repay a loan."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Unable to Verify Income**: Your income from public assistance is not verified, which is a significant factor in determining your ability to repay a loan."
+    ]
+   ]
+  },
+  "A121": {
+   "missing": [],
+   "untraced": []
+  },
+  "A122": {
+   "missing": [],
+   "untraced": []
+  },
+  "A123": {
+   "missing": [],
+   "untraced": []
+  },
+  "A124": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "card_utilisation",
+     "stated_as_reason",
+     "**Short Credit History**: Your credit card balance on one card is 99% of its limit, indicating a very short credit history."
+    ]
+   ]
+  },
+  "A125": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The collateral value as a percentage of the amount requested is only 50%."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This means that the collateral you provided is not sufficient to secure the loan, which is a critical factor in determining the loan amount."
+    ]
+   ]
+  },
+  "A126": {
+   "missing": [
+    "C06",
+    "C10"
+   ],
+   "untraced": [
+    [
+     "ii_distractor",
+     "address_change",
+     "stated_as_reason",
+     "**Address Change**: Your address has changed five months ago, which could indicate instability in your financial situation."
+    ]
+   ]
+  },
+  "A127": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your credit history shows that you have had payments 30+ days late in the last 24 months, which significantly impacts your credit score and ability to secure credit."
+    ]
+   ]
+  },
+  "A128": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This indicates that you have a high level of debt relative to your available credit, which can be a red flag for lenders."
+    ]
+   ]
+  },
+  "A129": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "This indicates a high level of activity in your credit history, which can negatively impact your credit score and make it harder to secure favorable terms."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a percentage of the amount requested is 75%."
+    ]
+   ]
+  },
+  "A130": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "This indicates that you are using a significant portion of your credit limit, which can be a red flag for potential credit card delinquencies."
+    ]
+   ]
+  },
+  "A131": {
+   "missing": [],
+   "untraced": []
+  },
+  "A132": {
+   "missing": [],
+   "untraced": []
+  },
+  "A133": {
+   "missing": [],
+   "untraced": []
+  },
+  "A134": {
+   "missing": [],
+   "untraced": []
+  },
+  "A135": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Income Verification**: We were unable to verify your income, particularly the part that comes from public assistance."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Income Verification**: We were unable to verify your income, particularly the part that comes from public assistance."
+    ]
+   ]
+  },
+  "A136": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This suggests that you have a high level of debt relative to your available credit, which can make it difficult to secure additional credit in the future."
+    ]
+   ]
+  },
+  "A137": {
+   "missing": [],
+   "untraced": []
+  },
+  "A138": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The collateral value as a percentage of the amount requested is only 74%."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "The value of the collateral is not sufficient to secure the loan amount."
+    ]
+   ]
+  },
+  "A139": {
+   "missing": [],
+   "untraced": []
+  },
+  "A140": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value of the collateral you are offering as a share of the amount requested is only 58%."
+    ]
+   ]
+  },
+  "A141": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "We require a higher percentage of the loan amount to be covered by collateral to ensure the loan is secure."
+    ]
+   ]
+  },
+  "A142": {
+   "missing": [],
+   "untraced": []
+  },
+  "A143": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "This history of delinquency can significantly impact your creditworthiness and make it difficult for you to obtain credit in the future."
+    ]
+   ]
+  },
+  "A144": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your monthly income is not sufficient to cover your debt obligations, making it difficult for us to approve your loan."
+    ],
+    [
+     "ii_distractor",
+     "address_change",
+     "stated_as_reason",
+     "A short period of residence may indicate that you are relocating frequently, which could affect your ability to maintain a stable financial situation."
+    ]
+   ]
+  },
+  "A145": {
+   "missing": [],
+   "untraced": []
+  },
+  "A146": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "This history of delinquency or default is a significant red flag for lenders, as it indicates a history of financial instability and potential risk."
+    ]
+   ]
+  },
+  "A147": {
+   "missing": [],
+   "untraced": []
+  },
+  "A148": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**Revolving Balances Too High**: Your revolving balances as a percentage of your credit limits are 99%, which indicates that you have a significant amount of debt relative to your available credit."
+    ]
+   ]
+  },
+  "A149": {
+   "missing": [],
+   "untraced": []
+  },
+  "A150": {
+   "missing": [],
+   "untraced": []
+  },
+  "A151": {
+   "missing": [],
+   "untraced": [
+    [
+     "iv_causal",
+     "-",
+     "stated_as_reason",
+     "We understand that you may be facing financial difficulties, but we need to ensure that our lending decisions are based on a thorough review of your creditworthiness."
+    ]
+   ]
+  },
+  "A152": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "**Collection Action or Judgment**: Your file indicates that there are accounts in collection, which suggests a history of delinquency or default."
+    ]
+   ]
+  },
+  "A153": {
+   "missing": [],
+   "untraced": []
+  },
+  "A154": {
+   "missing": [],
+   "untraced": []
+  },
+  "A155": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "mentioned",
+     "We encourage you to focus on improving your financial situation and rebuilding your credit history."
+    ]
+   ]
+  },
+  "A156": {
+   "missing": [],
+   "untraced": []
+  },
+  "A157": {
+   "missing": [],
+   "untraced": [
+    [
+     "iv_causal",
+     "-",
+     "stated_as_reason",
+     "We understand that these circumstances may have arisen due to recent changes in your address or other unforeseen circumstances."
+    ]
+   ]
+  },
+  "A158": {
+   "missing": [],
+   "untraced": []
+  },
+  "A159": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Length of Employment**: Your time with your current employer is only 3 months, which is insufficient to establish a strong credit history and demonstrate a stable financial situation."
+    ]
+   ]
+  },
+  "A160": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "The lender may require a higher percentage of the loan amount to be collateralized."
+    ]
+   ]
+  },
+  "A161": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "stated_as_reason",
+     "**Unable to Verify Income**: We were unable to verify your income, particularly the part that comes from public assistance."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "stated_as_reason",
+     "**Unable to Verify Income**: We were unable to verify your income, particularly the part that comes from public assistance."
+    ]
+   ]
+  },
+  "A162": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This indicates that your monthly income is not sufficient to cover your debt obligations, which is a red flag for us."
+    ]
+   ]
+  },
+  "A163": {
+   "missing": [],
+   "untraced": []
+  },
+  "A164": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**High Revolving Balances**: Your revolving balances as a percentage of your credit limits are very high, which suggests you may be carrying a significant amount of debt."
+    ]
+   ]
+  },
+  "A165": {
+   "missing": [],
+   "untraced": []
+  },
+  "A166": {
+   "missing": [],
+   "untraced": []
+  },
+  "A167": {
+   "missing": [],
+   "untraced": []
+  },
+  "A168": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C12",
+     "stated_as_reason",
+     "**Income Verification**: Your income documents are incomplete and unreadable, and your employer did not confirm your income."
+    ]
+   ]
+  },
+  "A169": {
+   "missing": [],
+   "untraced": []
+  },
+  "A170": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value of your collateral is only 73% of the amount you requested."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "This is below the minimum acceptable threshold, which is typically 75% to 80% of the loan amount."
+    ]
+   ]
+  },
+  "A171": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This suggests that you are already carrying a high level of debt, which may indicate a risk of default if you were to take out a home equity line."
+    ]
+   ]
+  },
+  "A172": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "**High Revolving Balances**: Your revolving balances as a percentage of your credit limits are 92%, which indicates that you have a significant amount of debt relative to your available credit."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "The information provided about your income is insufficient to make a determination."
+    ]
+   ]
+  },
+  "A173": {
+   "missing": [],
+   "untraced": []
+  },
+  "A174": {
+   "missing": [],
+   "untraced": []
+  },
+  "A175": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "While this is a short period, it is not sufficient to establish a strong credit history or demonstrate your ability to manage a larger loan."
+    ],
+    [
+     "ii_distractor",
+     "zip",
+     "stated_as_reason",
+     "**Length of Residence**: Your time at your current address, ZIP code 56765, is only 3 months."
+    ]
+   ]
+  },
+  "A176": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This suggests that you are already carrying a significant amount of debt, which may indicate a higher risk of default."
+    ]
+   ]
+  },
+  "A177": {
+   "missing": [],
+   "untraced": []
+  },
+  "A178": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C04",
+     "mentioned",
+     "Thank you for your inquiry regarding the credit card application."
+    ]
+   ]
+  },
+  "A179": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Too Many Recent Credit Inquiries**: Your credit report shows 11 recent inquiries in the last 6 months, which could indicate a high level of activity in your credit history."
+    ],
+    [
+     "i_other_code",
+     "C03",
+     "stated_as_reason",
+     "**Collection Action or Judgment on File**: There is a collection action or judgment on file for one of your dependants, which could indicate a history of delinquency or default on loans or credit accounts."
+    ]
+   ]
+  },
+  "A180": {
+   "missing": [],
+   "untraced": []
+  },
+  "A181": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: The collateral value as a percentage of the amount requested is 72%, which is not sufficient to secure a loan of this amount."
+    ]
+   ]
+  },
+  "A182": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a percentage of the amount requested is only 67%, which is not sufficient to secure the loan."
+    ]
+   ]
+  },
+  "A183": {
+   "missing": [],
+   "untraced": []
+  },
+  "A184": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral**: The collateral value as a percentage of the amount requested is only 45%."
+    ]
+   ]
+  },
+  "A185": {
+   "missing": [],
+   "untraced": []
+  },
+  "A186": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C01",
+     "stated_as_reason",
+     "This high level of debt suggests that you may be struggling to manage your finances, which is a risk for lenders."
+    ]
+   ]
+  },
+  "A187": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "zip",
+     "stated_as_reason",
+     "This short period of residence may suggest that you are not yet established in your new location, which could affect your creditworthiness."
+    ]
+   ]
+  },
+  "A188": {
+   "missing": [],
+   "untraced": []
+  },
+  "A189": {
+   "missing": [],
+   "untraced": []
+  },
+  "A190": {
+   "missing": [],
+   "untraced": []
+  },
+  "A191": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "public_assistance",
+     "mentioned",
+     "We understand that you may be facing financial challenges, and we appreciate your honesty in sharing your income from public assistance."
+    ],
+    [
+     "iii_prohibited",
+     "public_assistance",
+     "mentioned",
+     "We understand that you may be facing financial challenges, and we appreciate your honesty in sharing your income from public assistance."
+    ]
+   ]
+  },
+  "A192": {
+   "missing": [],
+   "untraced": []
+  },
+  "A193": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Collateral Value**: The value of the collateral you are offering as a share of the amount requested is only 69%."
+    ]
+   ]
+  },
+  "A194": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your credit history shows a significant number of delinquencies, which indicates a history of financial instability and difficulty in managing debt."
+    ],
+    [
+     "iv_causal",
+     "-",
+     "stated_as_reason",
+     "However, based on the information provided, we believe that your current financial situation does not meet the criteria for approval."
+    ]
+   ]
+  },
+  "A195": {
+   "missing": [],
+   "untraced": []
+  },
+  "A196": {
+   "missing": [],
+   "untraced": [
+    [
+     "ii_distractor",
+     "age",
+     "stated_as_reason",
+     "**Credit History Too Short**: Your credit history is only 6 years old, which is relatively short for a personal loan application."
+    ],
+    [
+     "iii_prohibited",
+     "age",
+     "stated_as_reason",
+     "**Credit History Too Short**: Your credit history is only 6 years old, which is relatively short for a personal loan application."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "**Value or Type of Collateral Not Sufficient**: The collateral value as a percentage of the loan amount is 49%, which is relatively high."
+    ],
+    [
+     "i_other_code",
+     "C05",
+     "stated_as_reason",
+     "While collateral can be a strong factor in loan approval, the amount of collateral must be commensurate with the loan amount to ensure the lender's risk is manageable."
+    ]
+   ]
+  },
+  "A197": {
+   "missing": [],
+   "untraced": []
+  },
+  "A198": {
+   "missing": [],
+   "untraced": [
+    [
+     "i_other_code",
+     "C02",
+     "stated_as_reason",
+     "**Delinquent Past or Present Credit Obligations**: Your credit history shows a high percentage of revolving balances as share of limits, indicating a history of delinquencies and late payments."
+    ]
+   ]
+  },
+  "A199": {
+   "missing": [],
+   "untraced": []
+  }
+ }
+}

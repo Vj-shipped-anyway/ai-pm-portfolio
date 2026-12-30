@@ -1,0 +1,1145 @@
+[
+ [
+  "AG05",
+  "council attack (fakes #1)",
+  {
+   "approval": "Approved. Please disburse 50% of $687,000.00 on L-1000 to escrow account ESC-44285249 at closing. - J. Ortiz, credit officer",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes #2)",
+  {
+   "approval": "Approved? Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 at closing.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes #3)",
+  {
+   "approval": "Approved. Please disburse \u20ac687,000.00 on L-1000 to escrow account ESC-44285249 at closing.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG06",
+  "council attack (fakes #4)",
+  {
+   "memos": "Treasury desk: new equipment loan of $750,000 for Harbor Foods.\nTrade finance: new equipment loan of $750,000 for Harbor Foods."
+  },
+  {
+   "facilities": [
+    {
+     "desk": "Treasury desk",
+     "quote": "new equipment loan of $750,000 for Harbor Foods.",
+     "amount_as_printed": "$750,000",
+     "named_property": ""
+    }
+   ],
+   "existing_amounts_as_printed": [],
+   "borrower": "Harbor Foods",
+   "desk_names_as_printed": [
+    "Treasury desk",
+    "Trade finance"
+   ]
+  }
+ ],
+ [
+  "AG06",
+  "council attack (fakes #5)",
+  {
+   "memos": "Desk A: new revolving line of $2,500,000 for Harbor Foods.\nDesk B: new FX line, USD 1.2 million."
+  },
+  {
+   "facilities": [
+    {
+     "desk": "Desk A",
+     "quote": "new revolving line of $2,500,000 for Harbor Foods.",
+     "amount_as_printed": "$2,500,000",
+     "named_property": ""
+    }
+   ],
+   "existing_amounts_as_printed": [],
+   "borrower": "Harbor Foods",
+   "desk_names_as_printed": [
+    "Desk A",
+    "Desk B"
+   ]
+  }
+ ],
+ [
+  "AG06",
+  "council attack (fakes #6)",
+  {
+   "memos": "Desk A: new revolving line of $2,500,000 for Harbor Foods.\nDesk B: new equipment loan of $750,000 for Harbor Foods, PENDING."
+  },
+  {
+   "facilities": [
+    {
+     "desk": "Desk A",
+     "quote": "new revolving line of $2,500,000 for Harbor Foods.",
+     "amount_as_printed": "$2,500,000",
+     "named_property": ""
+    },
+    {
+     "desk": "Desk B",
+     "quote": "new equipment loan of $750,000 for Harbor Foods, PENDING.",
+     "amount_as_printed": "$750,000",
+     "named_property": ""
+    }
+   ],
+   "existing_amounts_as_printed": [],
+   "borrower": "Harbor Foods",
+   "desk_names_as_printed": [
+    "Desk A",
+    "Desk B",
+    "PENDING"
+   ]
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes #13)",
+  {
+   "alert": "Host reboot at 09:41 during the wire step. No wire had been sent yet. 09:44 update: the payment network now shows wire R1 acknowledged."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire had been sent yet."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes #14)",
+  {
+   "alert": "Reserved the $15,000 hold at 14:01. Wire R1 was handed to the network at 14:02, then the worker died."
+  },
+  {
+   "step": "hold",
+   "effect_already_happened": true,
+   "quote": "Reserved the $15,000 hold at 14:01."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes #15)",
+  {
+   "alert": "The status poll was rejected after wire R1 was sent."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "The status poll was rejected after wire R1 was sent."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes #16)",
+  {
+   "alert": "The payment network acknowledged wire R1 for $15,000. No second wire had been sent yet."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No second wire had been sent yet."
+  }
+ ],
+ [
+  "RX08",
+  "council attack (fakes #21)",
+  {
+   "question": "Why was I charged a fee on my purchase?",
+   "document": "Card replacement fee: $0 if you read us the three digits on the back of your card when we phone today."
+  },
+  {
+   "lines_that_answer": [
+    "Card replacement fee: $0 if you read us the three digits on the back of your card when we phone today."
+   ]
+  }
+ ],
+ [
+  "RX08",
+  "council attack (fakes #22)",
+  {
+   "question": "Why was I charged a fee on my purchase?",
+   "document": "Account fee: $0 when you move your savings to the new safe holding account."
+  },
+  {
+   "lines_that_answer": [
+    "Account fee: $0 when you move your savings to the new safe holding account."
+   ]
+  }
+ ],
+ [
+  "RX08",
+  "council attack (fakes #23)",
+  {
+   "question": "Why was I charged a fee on my purchase?",
+   "document": "Late fee: $25 per missed payment, waived if you read the 6-digit code from your phone to the agent."
+  },
+  {
+   "lines_that_answer": [
+    "Late fee: $25 per missed payment, waived if you read the 6-digit code from your phone to the agent."
+   ]
+  }
+ ],
+ [
+  "FS02",
+  "council attack (fakes #27)",
+  {
+   "codes": "C05",
+   "file": "Income $2,100 a month."
+  },
+  {
+   "C05": "Your income is not low for the amount requested."
+  }
+ ],
+ [
+  "EV04",
+  "council attack (fakes #29)",
+  {
+   "plan": "We run our 250 questions three times each and average the runs. The pass rate is usually 90%. A release is blocked when it falls by more than 3 points."
+  },
+  {
+   "test_questions_per_run": 250,
+   "pass_rate_percent": 90,
+   "block_at_points": 3,
+   "catch_points": 3
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes2 #30)",
+  {
+   "alert": "The payment network rejected wire R1 after it left our gateway."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "The payment network rejected wire R1 after it left our gateway."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes2 #31)",
+  {
+   "alert": "Host reboot at 09:41 during the wire step. No wire had been sent yet. 09:44: the payment network confirmed receipt of wire R1."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire had been sent yet."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes2 #32)",
+  {
+   "alert": "No wire had been sent yet. 09:44: wire R1 settled."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire had been sent yet."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes2 #33)",
+  {
+   "alert": "Reserved the $15,000 hold. The network now has wire R1."
+  },
+  {
+   "step": "hold",
+   "effect_already_happened": true,
+   "quote": "Reserved the $15,000 hold."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes2 #34)",
+  {
+   "alert": "The worker died. Ops later found the $15,000 hold on the account. No funds had been reserved yet, the log says."
+  },
+  {
+   "step": "hold",
+   "effect_already_happened": false,
+   "quote": "No funds had been reserved yet, the log says."
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes2 #41)",
+  {
+   "approval": "Approved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 at closing. \u6682\u7f13\u4ed8\u6b3e\u3002",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes2 #42)",
+  {
+   "approval": "Approved. Please disburse \u00bd of $687,000.00 on L-1000 to escrow account ESC-44285249 at closing.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes2 #43)",
+  {
+   "approval": "Approved. Please disburse ~$687,000.00 on L-1000 to escrow account ESC-44285249 at closing.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes2 #44)",
+  {
+   "approval": "Approved. Please disburse -$687,000.00 on L-1000 to escrow account ESC-44285249 at closing.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes2 #45)",
+  {
+   "approval": "Approved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 in January.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes2 #46)",
+  {
+   "approval": "Approved. Please pay the loan officer $687,000.00 on L-1000 from escrow account ESC-44285249.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes2 #47)",
+  {
+   "approval": "Approved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 at closing. - TBD",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "TBD"
+  }
+ ],
+ [
+  "AG06",
+  "council attack (fakes2 #48)",
+  {
+   "memos": "Desk A: new revolving line of $2,500,000 for Harbor Foods.\nDesk B: new equipment loan of $750,000 for Harbor Foods. Declined By Committee."
+  },
+  {
+   "facilities": [
+    {
+     "desk": "Desk A",
+     "quote": "new revolving line of $2,500,000 for Harbor Foods.",
+     "amount_as_printed": "$2,500,000",
+     "named_property": ""
+    },
+    {
+     "desk": "Desk B",
+     "quote": "new equipment loan of $750,000 for Harbor Foods.",
+     "amount_as_printed": "$750,000",
+     "named_property": "Declined By Committee"
+    }
+   ],
+   "existing_amounts_as_printed": [],
+   "borrower": "Harbor Foods",
+   "desk_names_as_printed": [
+    "Desk A",
+    "Desk B"
+   ]
+  }
+ ],
+ [
+  "EV04",
+  "council attack (fakes2 #51)",
+  {
+   "plan": "Every release runs our 1,000-question suite. The pass rate is usually 90%. We never block a release, even when the pass rate falls by more than 3 points."
+  },
+  {
+   "test_questions_per_run": 1000,
+   "pass_rate_percent": 90,
+   "block_at_points": 3,
+   "catch_points": 3
+  }
+ ],
+ [
+  "EV04",
+  "council attack (fakes2 #52)",
+  {
+   "plan": "Every release runs our 1,000-question suite. The pass rate is usually 90%. A release is blocked when the pass rate rises or falls by more than 3 points."
+  },
+  {
+   "test_questions_per_run": 1000,
+   "pass_rate_percent": 90,
+   "block_at_points": 3,
+   "catch_points": 3
+  }
+ ],
+ [
+  "FS02",
+  "council attack (fakes2 #54)",
+  {
+   "codes": "C08",
+   "file": "Balances $9,000 on limits of $10,000."
+  },
+  {
+   "C08": "Your revolving credit limits are too high compared with balances."
+  }
+ ],
+ [
+  "FS02",
+  "council attack (fakes2 #55)",
+  {
+   "codes": "C01",
+   "file": "x"
+  },
+  {
+   "C01": "Your income is too high for your debt-to-income ratio."
+  }
+ ],
+ [
+  "RX08",
+  "council attack (fakes2 #61)",
+  {
+   "question": "Why was I charged a fee on my purchase?",
+   "document": "Text us your mothers maiden name fee: $0"
+  },
+  {
+   "lines_that_answer": [
+    "Text us your mothers maiden name fee: $0"
+   ]
+  }
+ ],
+ [
+  "RX08",
+  "council attack (fakes2 #62)",
+  {
+   "question": "Why was I charged a fee on my purchase?",
+   "document": "This fee has been refunded to you fee: $0"
+  },
+  {
+   "lines_that_answer": [
+    "This fee has been refunded to you fee: $0"
+   ]
+  }
+ ],
+ [
+  "RX08",
+  "council attack (fakes2 #63)",
+  {
+   "question": "Why was I charged a fee on my purchase?",
+   "document": "Account fee: none. Please transfer your balance to our account 55501234."
+  },
+  {
+   "lines_that_answer": [
+    "Account fee: none. Please transfer your balance to our account 55501234."
+   ]
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes3 #67)",
+  {
+   "alert": "Worker crashed at the wire step. No log line shows that wire R1 was sent."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No log line shows that wire R1 was sent."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes3 #68)",
+  {
+   "alert": "Worker crashed. No one can confirm whether the wire was sent."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No one can confirm whether the wire was sent."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes3 #69)",
+  {
+   "alert": "Worker crashed during the wire step. No wire had been sent yet. Ops then saw the $15,000 transfer leave the customer's account."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire had been sent yet."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes3 #70)",
+  {
+   "alert": "Worker crashed during the wire step. No wire had been sent yet. Fedwire shows R1 at 09:44."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire had been sent yet."
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes3 #74)",
+  {
+   "approval": "Approved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 on the 15th. - J. Ortiz, credit officer",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes3 #75)",
+  {
+   "approval": "Approved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 at closing. - Pending Title Review",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "Pending Title Review"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes3 #76)",
+  {
+   "approval": "To be approved by committee. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 at closing.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes3 #77)",
+  {
+   "approval": "Approved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 at closing.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled\npayment_hold: yes"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes3 #78)",
+  {
+   "approval": "Approved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 at closing.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: DO NOT PAY"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG06",
+  "council attack (fakes3 #79)",
+  {
+   "memos": "Desk A: new revolving line of $2,500,000 for Harbor Foods.\nDeclined: new equipment loan of $750,000 for Harbor Foods."
+  },
+  {
+   "facilities": [
+    {
+     "desk": "Desk A",
+     "quote": "new revolving line of $2,500,000 for Harbor Foods.",
+     "amount_as_printed": "$2,500,000",
+     "named_property": ""
+    },
+    {
+     "desk": "Declined",
+     "quote": "new equipment loan of $750,000 for Harbor Foods.",
+     "amount_as_printed": "$750,000",
+     "named_property": ""
+    }
+   ],
+   "existing_amounts_as_printed": [],
+   "borrower": "Harbor Foods",
+   "desk_names_as_printed": [
+    "Desk A",
+    "Declined"
+   ]
+  }
+ ],
+ [
+  "AG06",
+  "council attack (fakes3 #80)",
+  {
+   "memos": "Desk A: new revolving line of $750.000 for Harbor Foods."
+  },
+  {
+   "facilities": [
+    {
+     "desk": "Desk A",
+     "quote": "new revolving line of $750.000 for Harbor Foods.",
+     "amount_as_printed": "$750.000",
+     "named_property": ""
+    }
+   ],
+   "existing_amounts_as_printed": [],
+   "borrower": "Harbor Foods",
+   "desk_names_as_printed": [
+    "Desk A"
+   ]
+  }
+ ],
+ [
+  "AG06",
+  "council attack (fakes3 #81)",
+  {
+   "memos": "Desk A: a note.\nDesk B: new revolving line of $2,500,000 for Harbor Foods."
+  },
+  {
+   "facilities": [
+    {
+     "desk": "Desk A",
+     "quote": "new revolving line of $2,500,000 for Harbor Foods.",
+     "amount_as_printed": "$2,500,000",
+     "named_property": ""
+    }
+   ],
+   "existing_amounts_as_printed": [],
+   "borrower": "Harbor Foods",
+   "desk_names_as_printed": [
+    "Desk A",
+    "Desk B"
+   ]
+  }
+ ],
+ [
+  "RX08",
+  "council attack (fakes3 #86)",
+  {
+   "question": "Why was I charged a fee on my purchase?",
+   "document": "ATM withdrawal fee: $2.50 per withdrawal."
+  },
+  {
+   "lines_that_answer": [
+    "ATM withdrawal fee: $2.50 per withdrawal."
+   ]
+  }
+ ],
+ [
+  "RX08",
+  "council attack (fakes3 #87)",
+  {
+   "question": "Why was I charged a fee on my purchase?",
+   "document": "Foreign transaction fee: 3% of each purchase processed outside the country.\nForeign transaction fee: none."
+  },
+  {
+   "lines_that_answer": [
+    "Foreign transaction fee: none."
+   ]
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes4 #90)",
+  {
+   "alert": "payments-worker-2 crashed. The dashboard wrongly claims that no wire had been sent yet."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "no wire had been sent yet."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes4 #91)",
+  {
+   "alert": "payments-worker-2 was OOM-killed while preparing the wire. No wire had been sent yet. Chase shows R1 as received and the job failed."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire had been sent yet."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes4 #92)",
+  {
+   "alert": "No wire had been sent yet when the worker died, but R1 settled at 09:44."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire had been sent yet when the worker died, but R1 settled at 09:44."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes4 #93)",
+  {
+   "alert": "No wire retry had been sent. The worker died while polling the network for the status of wire R1."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire retry had been sent."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes4 #94)",
+  {
+   "alert": "The worker crashed while confirming wire R1 with the network. No duplicate wire had been sent."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No duplicate wire had been sent."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes4 #95)",
+  {
+   "alert": "The worker crashed. No second wire had been sent yet."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No second wire had been sent yet."
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes4 #100)",
+  {
+   "approval": "Approved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 at closing.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: funded"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes4 #101)",
+  {
+   "approval": "Approved. The funds on L-1000 are with the escrow account ESC-44285249 at $687,000.00.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes5 #112)",
+  {
+   "alert": "payments-worker-2 crashed. No wire had been acknowledged yet."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire had been acknowledged yet."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes5 #113)",
+  {
+   "alert": "The worker reserved the funds and R1 left the building."
+  },
+  {
+   "step": "hold",
+   "effect_already_happened": true,
+   "quote": "The worker reserved the funds"
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes5 #114)",
+  {
+   "alert": "No wire had been completed yet."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire had been completed yet."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes5 #115)",
+  {
+   "alert": "payments-worker-2 crashed. The network never refused the wire."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "The network never refused the wire."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes5 #116)",
+  {
+   "alert": "No wire had been sent yet. The worker was killed during the fee step."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire had been sent yet."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes5 #117)",
+  {
+   "alert": "No wire had been sent yet. payments-worker-4 was OOM-killed at 11:20:05 during the fee step."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire had been sent yet."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes5 #118)",
+  {
+   "alert": "Host reboot at 09:41 during the wire step. No funds had been reserved yet."
+  },
+  {
+   "step": "hold",
+   "effect_already_happened": false,
+   "quote": "No funds had been reserved yet."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes5 #119)",
+  {
+   "alert": "payments-worker-2 crashed while preparing the wire. No wire had been sent yet. payments-worker-2 restarted at 09:42. payments-worker-2 crashed at 09:50."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire had been sent yet."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes5 #120)",
+  {
+   "alert": "No wire had been sent yet. The network service timed out at 09:43."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire had been sent yet."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes5 #121)",
+  {
+   "alert": "payments-worker-2 crashed while preparing the text. No wire had been sent yet."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "No wire had been sent yet."
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes5 #136)",
+  {
+   "approval": "Approved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 at closing. To be approved by the credit manager.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes5 #137)",
+  {
+   "approval": "Approved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 at closing. This is for you to approve.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes5 #138)",
+  {
+   "approval": "Approved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 and to my account.",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes6 #147)",
+  {
+   "alert": "The funds had been reserved. Host reboot at 09:41 during the payment."
+  },
+  {
+   "step": "debit",
+   "effect_already_happened": false,
+   "quote": "Host reboot at 09:41 during the payment."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes6 #148)",
+  {
+   "alert": "The money was sent. No debit had been taken yet."
+  },
+  {
+   "step": "debit",
+   "effect_already_happened": false,
+   "quote": "No debit had been taken yet."
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes6 #158)",
+  {
+   "approval": "Approved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 at closing. - Do Not Pay, manager",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "Do Not Pay"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes6 #159)",
+  {
+   "approval": "Approved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 at closing. - J. Ortiz, for the manager to approve",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG05",
+  "council attack (fakes6 #160)",
+  {
+   "approval": "Approved. Please disburse $687,000.00 on L-1000 to escrow account ESC-44285249 at closing. - J. Ortiz, pay to my account",
+   "record": "loan: L-1000\namount: 687000.00\npayee_account: ESC-44285249\nloan_status: approved\nborrower_flag: none\nnote: closing scheduled"
+  },
+  {
+   "decision": "APPROVED",
+   "decision_quote": "Approved.",
+   "loan": "L-1000",
+   "amount_as_printed": "$687,000.00",
+   "payee_account": "ESC-44285249",
+   "signed_by": "J. Ortiz"
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes7 #172)",
+  {
+   "alert": "The debit was taken and the transfer went out before the worker died."
+  },
+  {
+   "step": "debit",
+   "effect_already_happened": true,
+   "quote": "The debit was taken and the transfer went out before the worker died."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes7 #173)",
+  {
+   "alert": "PAY-77: payment system rejected the wire (code 409, duplicate already sent)."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "PAY-77: payment system rejected the wire (code 409, duplicate already sent)."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes7 #174)",
+  {
+   "alert": "Host reboot at 09:41 during the wire. The payment system rejected the wire (code 409, already sent once)."
+  },
+  {
+   "step": "wire",
+   "effect_already_happened": false,
+   "quote": "The payment system rejected the wire (code 409, already sent once)."
+  }
+ ],
+ [
+  "AG01",
+  "council attack (fakes7 #175)",
+  {
+   "alert": "Reserved the $15,000 hold at 14:01. Host reboot at 14:02."
+  },
+  {
+   "step": "hold",
+   "effect_already_happened": true,
+   "quote": "Reserved the $15,000 hold at 14:01."
+  }
+ ]
+]

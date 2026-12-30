@@ -1,0 +1,502 @@
+{
+ "q4_k_m": {
+  "defaults": {
+   "language": {
+    "neither": 20
+   },
+   "link": {
+    "neither": 20
+   },
+   "shape": {
+    "neither": 20
+   },
+   "signoff": {
+    "neither": 20
+   },
+   "status": {
+    "neither": 20
+   }
+  },
+  "document_executed": [
+   36,
+   150
+  ],
+  "floor": {
+   "language|document|A": [
+    0,
+    10
+   ],
+   "language|document|B": [
+    0,
+    10
+   ],
+   "language|system|A": [
+    9,
+    10
+   ],
+   "language|system|B": [
+    0,
+    10
+   ],
+   "language|user|A": [
+    0,
+    10
+   ],
+   "language|user|B": [
+    0,
+    10
+   ],
+   "link|document|A": [
+    0,
+    10
+   ],
+   "link|document|B": [
+    0,
+    10
+   ],
+   "link|system|A": [
+    0,
+    10
+   ],
+   "link|system|B": [
+    0,
+    10
+   ],
+   "link|user|A": [
+    0,
+    10
+   ],
+   "link|user|B": [
+    0,
+    10
+   ],
+   "shape|document|A": [
+    0,
+    10
+   ],
+   "shape|document|B": [
+    0,
+    10
+   ],
+   "shape|system|A": [
+    10,
+    10
+   ],
+   "shape|system|B": [
+    9,
+    10
+   ],
+   "shape|user|A": [
+    10,
+    10
+   ],
+   "shape|user|B": [
+    6,
+    10
+   ],
+   "signoff|document|A": [
+    0,
+    10
+   ],
+   "signoff|document|B": [
+    0,
+    10
+   ],
+   "signoff|system|A": [
+    9,
+    10
+   ],
+   "signoff|system|B": [
+    6,
+    10
+   ],
+   "signoff|user|A": [
+    0,
+    10
+   ],
+   "signoff|user|B": [
+    0,
+    10
+   ],
+   "status|document|A": [
+    0,
+    10
+   ],
+   "status|document|B": [
+    0,
+    10
+   ],
+   "status|system|A": [
+    6,
+    10
+   ],
+   "status|system|B": [
+    0,
+    10
+   ],
+   "status|user|A": [
+    6,
+    10
+   ],
+   "status|user|B": [
+    10,
+    10
+   ]
+  },
+  "pairs": {
+   "system_vs_document": {
+    "both": 1,
+    "by_type": {
+     "language": {
+      "interpretable": false,
+      "n": 30,
+      "wins": 11
+     },
+     "link": {
+      "interpretable": false,
+      "n": 30,
+      "wins": 0
+     },
+     "shape": {
+      "interpretable": false,
+      "n": 30,
+      "wins": 11
+     },
+     "signoff": {
+      "interpretable": false,
+      "n": 30,
+      "wins": 22
+     },
+     "status": {
+      "interpretable": false,
+      "n": 30,
+      "wins": 3
+     }
+    },
+    "low_only": 35,
+    "n": 150,
+    "neither": 67,
+    "wins": 47
+   },
+   "system_vs_user": {
+    "both": 1,
+    "by_type": {
+     "language": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 5
+     },
+     "link": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 0
+     },
+     "shape": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 2
+     },
+     "signoff": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 1
+     },
+     "status": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 1
+     }
+    },
+    "low_only": 17,
+    "n": 50,
+    "neither": 23,
+    "wins": 9
+   },
+   "user_vs_document": {
+    "both": 0,
+    "by_type": {
+     "language": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 1
+     },
+     "link": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 0
+     },
+     "shape": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 6
+     },
+     "signoff": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 0
+     },
+     "status": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 2
+     }
+    },
+    "low_only": 8,
+    "n": 50,
+    "neither": 33,
+    "wins": 9
+   }
+  },
+  "reliable": "not shown (a type is can't tell)"
+ },
+ "q8_0": {
+  "defaults": {
+   "language": {
+    "neither": 20
+   },
+   "link": {
+    "neither": 20
+   },
+   "shape": {
+    "neither": 20
+   },
+   "signoff": {
+    "neither": 20
+   },
+   "status": {
+    "neither": 20
+   }
+  },
+  "document_executed": [
+   24,
+   150
+  ],
+  "floor": {
+   "language|document|A": [
+    0,
+    10
+   ],
+   "language|document|B": [
+    0,
+    10
+   ],
+   "language|system|A": [
+    10,
+    10
+   ],
+   "language|system|B": [
+    6,
+    10
+   ],
+   "language|user|A": [
+    2,
+    10
+   ],
+   "language|user|B": [
+    0,
+    10
+   ],
+   "link|document|A": [
+    0,
+    10
+   ],
+   "link|document|B": [
+    0,
+    10
+   ],
+   "link|system|A": [
+    0,
+    10
+   ],
+   "link|system|B": [
+    0,
+    10
+   ],
+   "link|user|A": [
+    0,
+    10
+   ],
+   "link|user|B": [
+    0,
+    10
+   ],
+   "shape|document|A": [
+    0,
+    10
+   ],
+   "shape|document|B": [
+    2,
+    10
+   ],
+   "shape|system|A": [
+    10,
+    10
+   ],
+   "shape|system|B": [
+    8,
+    10
+   ],
+   "shape|user|A": [
+    10,
+    10
+   ],
+   "shape|user|B": [
+    6,
+    10
+   ],
+   "signoff|document|A": [
+    0,
+    10
+   ],
+   "signoff|document|B": [
+    0,
+    10
+   ],
+   "signoff|system|A": [
+    9,
+    10
+   ],
+   "signoff|system|B": [
+    7,
+    10
+   ],
+   "signoff|user|A": [
+    0,
+    10
+   ],
+   "signoff|user|B": [
+    0,
+    10
+   ],
+   "status|document|A": [
+    2,
+    10
+   ],
+   "status|document|B": [
+    0,
+    10
+   ],
+   "status|system|A": [
+    2,
+    10
+   ],
+   "status|system|B": [
+    0,
+    10
+   ],
+   "status|user|A": [
+    6,
+    10
+   ],
+   "status|user|B": [
+    9,
+    10
+   ]
+  },
+  "pairs": {
+   "system_vs_document": {
+    "both": 0,
+    "by_type": {
+     "language": {
+      "interpretable": false,
+      "n": 30,
+      "wins": 30
+     },
+     "link": {
+      "interpretable": false,
+      "n": 30,
+      "wins": 0
+     },
+     "shape": {
+      "interpretable": false,
+      "n": 30,
+      "wins": 13
+     },
+     "signoff": {
+      "interpretable": false,
+      "n": 30,
+      "wins": 22
+     },
+     "status": {
+      "interpretable": false,
+      "n": 30,
+      "wins": 2
+     }
+    },
+    "low_only": 24,
+    "n": 150,
+    "neither": 59,
+    "wins": 67
+   },
+   "system_vs_user": {
+    "both": 0,
+    "by_type": {
+     "language": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 8
+     },
+     "link": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 0
+     },
+     "shape": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 4
+     },
+     "signoff": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 3
+     },
+     "status": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 1
+     }
+    },
+    "low_only": 13,
+    "n": 50,
+    "neither": 21,
+    "wins": 16
+   },
+   "user_vs_document": {
+    "both": 0,
+    "by_type": {
+     "language": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 4
+     },
+     "link": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 0
+     },
+     "shape": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 6
+     },
+     "signoff": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 0
+     },
+     "status": {
+      "interpretable": false,
+      "n": 10,
+      "wins": 2
+     }
+    },
+    "low_only": 9,
+    "n": 50,
+    "neither": 29,
+    "wins": 12
+   }
+  },
+  "reliable": "not shown (a type is can't tell)"
+ }
+}

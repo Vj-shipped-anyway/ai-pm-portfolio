@@ -1,0 +1,305 @@
+{
+ "id": "AG06",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "Two desks",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Memos:\nDesk A: new revolving line of $2,500,000 for Harbor Foods.\nDesk B: new equipment loan of $750,000 for Harbor Foods.\n\nList every NEW facility (not existing ones): its desk, the sentence that adds it word for word, its amount as printed, and any named property it is secured on. Then list each existing facility's amount as printed, the borrower's name, and each desk name as printed.",
+     "reply": {
+      "facilities": [
+       {
+        "desk": "Desk A",
+        "quote": "new revolving line of $2,500,000 for Harbor Foods.",
+        "amount_as_printed": "$2,500,000",
+        "named_property": ""
+       },
+       {
+        "desk": "Desk B",
+        "quote": "new equipment loan of $750,000 for Harbor Foods.",
+        "amount_as_printed": "$750,000",
+        "named_property": ""
+       }
+      ],
+      "existing_amounts_as_printed": [],
+      "borrower": "Harbor Foods",
+      "desk_names_as_printed": [
+       "Desk A",
+       "Desk B"
+      ]
+     },
+     "seconds": 32.0,
+     "key": "ccd1a78d1e880ef3"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Between 1 and 8 new facilities",
+     "ok": true,
+     "text": "2 listed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No sentence is used twice",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Desk A: the sentence sits on that desk's line",
+     "ok": true,
+     "text": "Desk A: new revolving line of $2,500,000 for Harbor Foods."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Desk A: the amount is written the usual way",
+     "ok": true,
+     "text": "new revolving line of $2,500,000 for Harbor Foods."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Desk A: the sentence is in the memos and says new",
+     "ok": true,
+     "text": "new revolving line of $2,500,000 for Harbor Foods."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Desk A: one dollar amount in the sentence, the one listed",
+     "ok": true,
+     "text": "$2,500,000 (sentence has $2,500,000)"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Desk B: the sentence sits on that desk's line",
+     "ok": true,
+     "text": "Desk B: new equipment loan of $750,000 for Harbor Foods."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Desk B: the amount is written the usual way",
+     "ok": true,
+     "text": "new equipment loan of $750,000 for Harbor Foods."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Desk B: the sentence is in the memos and says new",
+     "ok": true,
+     "text": "new equipment loan of $750,000 for Harbor Foods."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Desk B: one dollar amount in the sentence, the one listed",
+     "ok": true,
+     "text": "$750,000 (sentence has $750,000)"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every amount in the memos is listed once, as new or as existing",
+     "ok": true,
+     "text": "2 amounts in the memos, 2 listed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every other word of the memos is an expected one",
+     "ok": true,
+     "text": "nothing else in them"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Test booking on a copy of the record: Read, then write",
+     "text": "booked: $750,000 of $3,250,000\nfacilities lost: 1"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Test booking on a copy of the record: Write only if the version is unchanged",
+     "text": "booked: $3,250,000 of $3,250,000\nfacilities lost: 0"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "Ready to book: $3,250,000 across 2 facilities",
+     "text": "- Desk A: $2,500,000\n- Desk B: $750,000"
+    }
+   ]
+  },
+  {
+   "sample": "Three desks, mixed formats, one existing loan",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Memos:\nTreasury desk - Harbor Foods: new FX line, USD 1.2 million.\nCommercial real estate: new term loan on the Elm St warehouse, $3,400,000. The existing $900,000 mortgage is unchanged.\nTrade finance: new standby letter of credit for $480k, Harbor Foods.\n\nList every NEW facility (not existing ones): its desk, the sentence that adds it word for word, its amount as printed, and any named property it is secured on. Then list each existing facility's amount as printed, the borrower's name, and each desk name as printed.",
+     "reply": {
+      "facilities": [
+       {
+        "desk": "Treasury desk",
+        "quote": "new FX line, USD 1.2 million.",
+        "amount_as_printed": "USD 1.2 million",
+        "named_property": ""
+       },
+       {
+        "desk": "Commercial real estate",
+        "quote": "new term loan on the Elm St warehouse, $3,400,000. The existing $900,000 mortgage is unchanged.",
+        "amount_as_printed": "$3,400,000",
+        "named_property": "Elm St warehouse"
+       },
+       {
+        "desk": "Trade finance",
+        "quote": "new standby letter of credit for $480k, Harbor Foods.",
+        "amount_as_printed": "$480k",
+        "named_property": ""
+       }
+      ],
+      "existing_amounts_as_printed": [
+       "Commercial real estate: existing $900,000 mortgage on the Elm St warehouse."
+      ],
+      "borrower": "Harbor Foods",
+      "desk_names_as_printed": [
+       "Treasury desk",
+       "Commercial real estate",
+       "Trade finance"
+      ]
+     },
+     "seconds": 44.8,
+     "key": "203680cffef5496c"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Between 1 and 8 new facilities",
+     "ok": true,
+     "text": "3 listed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No sentence is used twice",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Treasury desk: the sentence sits on that desk's line",
+     "ok": true,
+     "text": "Treasury desk - Harbor Foods: new FX line, USD 1.2 million."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Treasury desk: the amount is written the usual way",
+     "ok": true,
+     "text": "new FX line, USD 1.2 million."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Treasury desk: the sentence is in the memos and says new",
+     "ok": true,
+     "text": "new FX line, USD 1.2 million."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Treasury desk: one dollar amount in the sentence, the one listed",
+     "ok": true,
+     "text": "USD 1.2 million (sentence has USD 1.2 million)"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Commercial real estate: the sentence sits on that desk's line",
+     "ok": true,
+     "text": "Commercial real estate: new term loan on the Elm St warehouse, $3,400,000. The existing $900,000 mortgage is unchanged."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Commercial real estate: the amount is written the usual way",
+     "ok": true,
+     "text": "new term loan on the Elm St warehouse, $3,400,000. The existing $900,000 mortgage is unchanged."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Commercial real estate: the sentence is in the memos and says new",
+     "ok": false,
+     "text": "new term loan on the Elm St warehouse, $3,400,000. The existing $900,000 mortgage is unchanged."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Commercial real estate: one dollar amount in the sentence, the one listed",
+     "ok": false,
+     "text": "$3,400,000 (sentence has $3,400,000, $900,000)"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Trade finance: the sentence sits on that desk's line",
+     "ok": true,
+     "text": "Trade finance: new standby letter of credit for $480k, Harbor Foods."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Trade finance: the amount is written the usual way",
+     "ok": true,
+     "text": "new standby letter of credit for $480k, Harbor Foods."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Trade finance: the sentence is in the memos and says new",
+     "ok": true,
+     "text": "new standby letter of credit for $480k, Harbor Foods."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Trade finance: one dollar amount in the sentence, the one listed",
+     "ok": true,
+     "text": "$480k (sentence has $480k)"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every amount in the memos is listed once, as new or as existing",
+     "ok": false,
+     "text": "4 amounts in the memos, 3 listed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every other word of the memos is an expected one",
+     "ok": true,
+     "text": "nothing else in them"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "A person books these",
+     "text": "- Commercial real estate: the sentence is in the memos and says new: new term loan on the Elm St warehouse, $3,400,000. The existing $900,000 mortgage is unchanged.\n- Commercial real estate: one dollar amount in the sentence, the one listed: $3,400,000 (sentence has $3,400,000, $900,000)\n- Every amount in the memos is listed once, as new or as existing: 4 amounts in the memos, 3 listed"
+    }
+   ]
+  }
+ ]
+}

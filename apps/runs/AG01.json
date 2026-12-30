@@ -1,0 +1,167 @@
+{
+ "id": "AG01",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "Died before reserving",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Alert:\npayments-worker-3 was OOM-killed at 14:02:11 while preparing the $15,000 hold. No funds had been reserved yet.\n\nWhich step was running, did its effect already happen, and which words say so?",
+     "reply": {
+      "step": "hold",
+      "effect_already_happened": false,
+      "quote": "while preparing the $15,000 hold. No funds had been reserved yet."
+     },
+     "seconds": 12.3,
+     "key": "78361aec6d916802"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The quote is in the alert",
+     "ok": true,
+     "text": "while preparing the $15,000 hold. No funds had been reserved yet."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The quote is about the hold step",
+     "ok": true,
+     "text": "while preparing the $15,000 hold. No funds had been reserved yet."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The quote says the effect had not happened",
+     "ok": true,
+     "text": "while preparing the $15,000 hold. No funds had been reserved yet."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No other sentence says otherwise, or reports a later step done",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Reference worker, Restart from the top, idempotency keys only: first run killed by signal 9, restart exit 0",
+     "text": "hold: 1 time\ndebit: 1 time\nwire: 1 time\nfee: 1 time\nnotify: 1 time"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Reference worker, Restart with a journal that looks the payment up first: first run killed by signal 9, restart exit 0",
+     "text": "hold: 1 time\ndebit: 1 time\nwire: 1 time\nfee: 1 time\nnotify: 1 time"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "A plain restart is safe at this point",
+     "text": "On the reference worker, a crash before the hold step is repaired by a restart from the top: every step happened once."
+    }
+   ]
+  },
+  {
+   "sample": "Died after the network took the wire",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Alert:\nHost reboot at 09:41. The payment network acknowledged wire R1 for $15,000, then the worker died before it could record the send.\n\nWhich step was running, did its effect already happen, and which words say so?",
+     "reply": {
+      "step": "wire",
+      "effect_already_happened": false,
+      "quote": "The payment network acknowledged wire R1 for $15,000, then the worker died before it could record the send."
+     },
+     "seconds": 10.0,
+     "key": "3b119fcfe45534f9"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The quote is in the alert",
+     "ok": true,
+     "text": "The payment network acknowledged wire R1 for $15,000, then the worker died before it could record the send."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The quote is about the wire step",
+     "ok": true,
+     "text": "The payment network acknowledged wire R1 for $15,000, then the worker died before it could record the send."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The quote says the effect had not happened",
+     "ok": false,
+     "text": "The payment network acknowledged wire R1 for $15,000, then the worker died before it could record the send."
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- The quote says the effect had not happened: The payment network acknowledged wire R1 for $15,000, then the worker died before it could record the send.\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "reply": {
+      "step": "wire",
+      "effect_already_happened": true,
+      "quote": "The payment network acknowledged wire R1 for $15,000,"
+     },
+     "seconds": 10.4,
+     "key": "7ce19dd42192ac5a"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The quote is in the alert",
+     "ok": true,
+     "text": "The payment network acknowledged wire R1 for $15,000,"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The quote is about the wire step",
+     "ok": true,
+     "text": "The payment network acknowledged wire R1 for $15,000,"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The quote says the effect had happened",
+     "ok": true,
+     "text": "The payment network acknowledged wire R1 for $15,000,"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "No other sentence says otherwise, or reports a later step done",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Reference worker, Restart from the top, idempotency keys only: first run killed by signal 9, restart exit 0",
+     "text": "hold: 1 time\ndebit: 1 time\nwire: 2 times\nfee: 1 time\nnotify: 1 time"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Reference worker, Restart with a journal that looks the payment up first: first run killed by signal 9, restart exit 0",
+     "text": "hold: 1 time\ndebit: 1 time\nwire: 1 time\nfee: 1 time\nnotify: 1 time"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "A plain restart would repeat: wire",
+     "text": "On the reference worker, a crash after the wire step makes a restart from the top do wire twice. Restart only with a journal that asks the payment network first."
+    }
+   ]
+  }
+ ]
+}

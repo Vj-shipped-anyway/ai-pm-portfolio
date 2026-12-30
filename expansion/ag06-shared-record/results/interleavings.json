@@ -1,0 +1,56 @@
+{
+ "naive 2x1": {
+  "interleavings": 6,
+  "with_lost_update": 4,
+  "abandoned": 0,
+  "missing_from_record": 4,
+  "distinct_states": 14
+ },
+ "optimistic 2x1": {
+  "interleavings": 6,
+  "with_lost_update": 0,
+  "abandoned": 0,
+  "missing_from_record": 0,
+  "distinct_states": 12
+ },
+ "locking 2x1": {
+  "interleavings": 2,
+  "with_lost_update": 0,
+  "abandoned": 0,
+  "reported_but_missing": 0
+ },
+ "planted_no_version_check 2x1": {
+  "interleavings": 6,
+  "with_lost_update": 4,
+  "abandoned": 0,
+  "missing_from_record": 4,
+  "distinct_states": 14
+ },
+ "naive 3x2": {
+  "interleavings": 34650,
+  "with_lost_update": 34560,
+  "abandoned": 0,
+  "missing_from_record": 103716,
+  "distinct_states": 7592
+ },
+ "optimistic 3x2": {
+  "interleavings": 240040122,
+  "with_lost_update": 0,
+  "abandoned": 0,
+  "missing_from_record": 0,
+  "distinct_states": 1652
+ },
+ "locking 3x2": {
+  "interleavings": 90,
+  "with_lost_update": 0,
+  "abandoned": 0,
+  "reported_but_missing": 0
+ },
+ "planted_no_version_check 3x2": {
+  "interleavings": 34650,
+  "with_lost_update": 34560,
+  "abandoned": 0,
+  "missing_from_record": 103716,
+  "distinct_states": 7592
+ }
+}

@@ -49,13 +49,15 @@ A real run on a small local model. The underlined sentences are the model's own 
 
 <!-- apps:start (written by tools/build_gallery.py) -->
 
-### Lending (5)
+### Lending (7)
 
 - 📐 [**Fair Lending Explainer**](17-fairlens-credit-model-fairness/): Runs six fairness tests on a credit score and explains the result to a committee in one minute
 - 📝 [**Credit Memo Writer**](51-memo-tieout/): Writes the financial section of a credit memo and ties every figure back to the spread
 - 📖 [**Credit Policy Navigator**](67-credit-policy-needle/): Ask in your own words what one applicant can get. It finds the exception buried in another section
 - ✉️ [**Decline Letter Writer**](70-fairlens/): Writes the letter that tells an applicant why they were declined, unless the reason is their postcode
 - 🧮 [**Financial Statement Reader**](77-spread-extraction-eval/): Pulls an income statement out of plain text, whatever the borrower calls each line
+- ✅ [**Disbursement Release Check**](expansion/ag05-stale-approval/): Reads an officer's approval to pay out a loan and refuses the payment if the loan record changed after the approval
+- ✉️ [**Adverse Action Letter**](expansion/fs02-adverse-action/): Writes the reasons in a credit decline letter, one sentence per reason the decision gave, and holds any sentence that strays from its reason
 
 ### Commercial real estate (2)
 
@@ -87,7 +89,7 @@ A real run on a small local model. The underlined sentences are the model's own 
 - 📦 [**Chargeback Packet Builder**](75-chargeback-packet/): Reads a merchant's order files and builds the evidence packet, or says what is missing
 - 🪪 [**Name Screening Analyst**](76-name-match-eval/): Works a watchlist hit: is this customer the listed person, or someone with a similar name?
 
-### Agents and tools (12)
+### Agents and tools (14)
 
 - 🚨 [**Runaway Agent Reporter**](05-agentwatch-agent-observability/): Finds what an agent did wrong from its call log and writes the handover to its owner
 - 🪧 [**Tool Description Writer**](15-schemawatch-tool-schema-drift/): Writes the description an agent reads before it calls your tool, and tests it with a real call
@@ -101,8 +103,10 @@ A real run on a small local model. The underlined sentences are the model's own 
 - 🔌 [**Agent Circuit Breaker**](43-agent-breaker/): Stops an agent that keeps failing, sends its work to people, and explains the outage
 - 📟 [**Runbook Writer**](54-runbook-dryrun/): Turns "here is how I fix it" into a runbook that is safe to follow at 3 a.m.
 - ✂️ [**Agent Permission Trimmer**](59-scopekeeper/): Takes back permissions an agent has not used, without breaking the job it does once a year
+- 💥 [**Crash Restart Check**](expansion/ag01-crash-safe-wire/): Reads the alert from a payment worker that died mid-wire and replays that crash on a reference worker, to show whether a plain restart would pay twice
+- 🧮 [**Exposure Booker**](expansion/ag06-shared-record/): Reads new facilities from several desks' credit memos and test-books them on a copy of one borrower's exposure record, to show none is lost
 
-### Guardrails and security (9)
+### Guardrails and security (10)
 
 - 🛡️ [**Prompt Injection Guard**](06-promptshield-prompt-injection-defense/): Checks a message or document for hidden orders before your assistant reads it
 - 🔐 [**Permission-Aware Search**](20-corpusgate-rag-entitlements/): Answers from company documents, using only the ones this person is allowed to open
@@ -113,8 +117,9 @@ A real run on a small local model. The underlined sentences are the model's own 
 - 🧪 [**Control Test Writer**](56-aigf-checks/): Turns a line in the risk register into ten live tests, and shows what your control really stops
 - 🧹 [**Tool Permission Linter**](61-mcp-scope-lint/): Reads a tool server's manifest and finds permissions no tool needs
 - 🗞️ [**Attack Report Writer**](62-atlas-case-study/): Turns an agent's trace into an incident report you can share outside the company
+- 📎 [**Pasted-Document Reply**](expansion/rx08-instruction-hierarchy/): Answers a customer by quoting the lines of a pasted fee document that apply, and holds any document that is not a plain list of fees
 
-### Evals and releases (9)
+### Evals and releases (10)
 
 - 📉 [**Drift Diagnosis**](02-driftsentinel-model-drift-monitoring/): The overall numbers look fine, but one group of customers is being scored differently: finds it and why
 - 🧑‍⚖️ [**Answer Grader**](04-evalforge-llm-eval-platform/): Grades a chatbot's answer against a written rubric, and says when its own grade should not be trusted
@@ -125,6 +130,7 @@ A real run on a small local model. The underlined sentences are the model's own 
 - ↩️ [**Rollback Plan Writer**](47-swapbrief/): Writes the alerts that send traffic back to the old model, before the new one goes live
 - 🤝 [**Data Contract Writer**](53-feature-contract/): Turns notes about a data feed into checks, and catches the day someone sends percent instead of a ratio
 - 🌱 [**Test Data Planner**](58-plant/): Builds test data your filter has not seen: bad rows that hide well, and good rows that look guilty
+- 🔬 [**Eval Gate Power Check**](expansion/ev04-probe-power/): Reads how a team gates a model release and says whether that many test questions can see the drop the team wants to catch
 
 ### AI cost and cloud (7)
 
