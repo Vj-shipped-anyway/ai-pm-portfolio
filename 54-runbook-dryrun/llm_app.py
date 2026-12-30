@@ -9,6 +9,7 @@ from engine import app, as_file, printed, project
 
 dry = project(__file__, "runbook_dryrun")
 STEP = {"title": str, "effect": ("read", "write", "notify"), "risk": ("low", "medium", "high"), "command": str, "undo_command": str}
+GONE = re.compile(r"\b(purge|delete|drop|truncate|destroy|wipe|rm)\b", re.I)   # nothing brings these back
 
 
 def as_yaml(title, steps):
@@ -34,11 +35,18 @@ def run(x, engine, body):
     a = engine.ask("Runbook: %s\nThe engineer's note:\n%s" % (x.title, x.note), {"steps": [STEP]})
     if not a["steps"]:
         return body.hold("No steps found in this note")
+    for s in a["steps"]:   # the rule, not the engine, decides what is dangerous
+        if GONE.search(s["command"]):
+            s["effect"], s["risk"] = "write", "high"
     text = as_yaml(x.title, a["steps"])
     body.fact("The runbook as a file", text)
-    invented = [c for s in a["steps"] for c in (s["command"].strip(), s["undo_command"].strip()) if c and c not in x.note]
+    def noted(c, s):   # a message to people may add its own text after the command from the note
+        return c in x.note or (s["effect"] == "notify" and len(c.split()) > 3 and " ".join(c.split()[:4]) in x.note)
+
+    invented = [c for s in a["steps"] for c in (s["command"].strip(), s["undo_command"].strip()) if c and not noted(c, s)]
     body.check("Every command comes from the note", not invented, "; ".join(invented))
-    bare = [s["title"] for s in a["steps"] if s["effect"] == "write" and not s["undo_command"].strip()]
+    reads = {s["command"].strip() for s in a["steps"] if s["effect"] == "read"} | {""}
+    bare = [s["title"] for s in a["steps"] if s["effect"] == "write" and (s["undo_command"].strip() in reads | {s["command"].strip()} or GONE.search(s["command"]))]
     body.check("Every change can be undone", not bare, "; ".join(bare))
     report = printed(dry.main, ["check", as_file(text, "runbook.yml")])
     body.check("The dry run finds nothing", not re.search(r"[1-9]\d* errors?\b|\bBLOCK", report), report)

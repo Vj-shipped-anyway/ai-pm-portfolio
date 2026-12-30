@@ -44,8 +44,6 @@
       "The model's performance has significantly dropped, particularly on high-severity probes P005 and P009.",
       "The overall pass rate is 3.7 points below the baseline, and specific probes have collapsed from perfect scores to much lower ones.",
       "Model change or degradation",
-      "Experiment to prove wrong: Serve the model with the pinned version (vendor-balanced-4-20260214) instead of the current one and re-run the probes.",
-      "If the performance improves, it confirms that the current model has degraded.",
       "Serve the model with the pinned version (vendor-balanced-4-20260214) and run the probes again to see if the performance improves."
      ]
     }

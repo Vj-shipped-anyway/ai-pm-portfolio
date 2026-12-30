@@ -12,25 +12,25 @@
      "kind": "reply",
      "prompt": "Email:\nHi! Quick one before the weekend. Cards Operations would like the model we host ourselves to draft replies to dispute letters. An agent reads every draft before it goes out. It works off d_card_disputes, which is just internal stuff I think. Maybe 4 million a year in disputes. Probably tier 2? Thanks, Joss",
      "reply": {
-      "use_case_summary": "Cards Operations would like the model to draft replies to dispute letters. An agent reads every draft before it goes out.",
+      "use_case_summary": "Cards Operations wants the model to draft replies to dispute letters, with an agent reading each draft before sending.",
       "sponsor_unit": "Cards Operations",
       "dataset_name": "d_card_disputes",
       "customer_facing": "unsure",
       "decision_autonomy": "assisted",
       "data_class": "internal",
-      "vendor_model": "none",
+      "vendor_model": "self_hosted",
       "regulatory_scope": "none",
       "financial_exposure_band": "1m_10m",
       "declared_tier": 2,
       "sentence_that_shows_who_decides": "An agent reads every draft before it goes out."
      },
-     "seconds": 68.7,
-     "key": "4f65798534d5fe17"
+     "seconds": 48.7,
+     "key": "e417067ed8ba62b1"
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "The dataset is the one in the email",
+     "label": "The dataset is named in the email",
      "ok": true,
      "text": "d_card_disputes"
     },
@@ -43,9 +43,16 @@
     },
     {
      "by": "body",
+     "kind": "check",
+     "label": "Who runs the model matches the email",
+     "ok": true,
+     "text": "self_hosted, the email points to self_hosted"
+    },
+    {
+     "by": "body",
      "kind": "fact",
      "label": "Checked by rule",
-     "text": "issue: 10 of 10 form fields read, 0 problems\ndeclared tier 2 -> recomputed tier 2 (6 points)\n  DATA_CLASS_BELOW_CATALOG   form says internal; the catalog records confidential for `d_card_disputes`; using confidential\n  CUSTOMER_FACING_AMBIGUOUS  customer-facing answer is 'unsure'; treated as customer-facing until the sponsor confirms\nlabels: add ai-tier:2\ndecision: TIERED"
+     "text": "issue: 10 of 10 form fields read, 0 problems\ndeclared tier 2 -> recomputed tier 2 (7 points)\n  DATA_CLASS_BELOW_CATALOG   form says internal; the catalog records confidential for `d_card_disputes`; using confidential\n  CUSTOMER_FACING_AMBIGUOUS  customer-facing answer is 'unsure'; treated as customer-facing until the sponsor confirms\nlabels: add ai-tier:2\ndecision: TIERED"
     },
     {
      "by": "body",
@@ -58,9 +65,9 @@
      "by": "body",
      "kind": "release",
      "label": "Ticket ready",
-     "text": "Use case summary\nCards Operations would like the model to draft replies to dispute letters. An agent reads every draft before it goes out.\nSponsor unit\nCards Operations\nDataset name\nd_card_disputes\nCustomer-facing\nunsure\nDecision autonomy\nassisted\nData class\ninternal\nVendor model\nnone\nRegulatory scope\nnone\nFinancial exposure band\n1m_10m\nDeclared tier\n2\n",
+     "text": "Use case summary\nCards Operations wants the model to draft replies to dispute letters, with an agent reading each draft before sending.\nSponsor unit\nCards Operations\nDataset name\nd_card_disputes\nCustomer-facing\nunsure\nDecision autonomy\nassisted\nData class\nconfidential (corrected by rule, the email suggested internal)\nVendor model\nself_hosted\nRegulatory scope\nnone\nFinancial exposure band\n1m_10m\nDeclared tier\n2\n",
      "own": [
-      "Cards Operations would like the model to draft replies to dispute letters."
+      "Cards Operations wants the model to draft replies to dispute letters, with an agent reading each draft before sending."
      ]
     }
    ]
@@ -75,25 +82,25 @@
      "reply": {
       "use_case_summary": "Retail Lending wants a vendor's API to approve small personal loans on its own, using d_credit_bureau_pulls.",
       "sponsor_unit": "Retail Lending",
-      "dataset_name": "vend_api_small_pers_loan_approval",
+      "dataset_name": "d_credit_bureau_pulls",
       "customer_facing": "yes",
       "decision_autonomy": "automated",
       "data_class": "public",
       "vendor_model": "vendor_api",
-      "regulatory_scope": "fair_lending",
-      "financial_exposure_band": "1m_10m",
+      "regulatory_scope": "none",
+      "financial_exposure_band": "10m_50m",
       "declared_tier": 2,
       "sentence_that_shows_who_decides": "Retail Lending wants a vendor's API to approve small personal loans on its own, using d_credit_bureau_pulls."
      },
-     "seconds": 71.6,
-     "key": "a0e3f19b00a41ecb"
+     "seconds": 45.2,
+     "key": "779f70defc7eabb1"
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "The dataset is the one in the email",
-     "ok": false,
-     "text": "vend_api_small_pers_loan_approval"
+     "label": "The dataset is named in the email",
+     "ok": true,
+     "text": "d_credit_bureau_pulls"
     },
     {
      "by": "body",
@@ -104,9 +111,16 @@
     },
     {
      "by": "body",
+     "kind": "check",
+     "label": "Who runs the model matches the email",
+     "ok": true,
+     "text": "vendor_api, the email points to vendor_api"
+    },
+    {
+     "by": "body",
      "kind": "fact",
      "label": "Checked by rule",
-     "text": "issue: 10 of 10 form fields read, 0 problems\ndeclared tier 2 -> recomputed tier 3 (11 points)\n  DATASET_NOT_IN_CATALOG     dataset `vend_api_small_pers_loan_approval` is not in the catalog; the data class is unverified\n  TIER_DECLARED_BELOW        sponsor declared tier 2; the rubric on the checked inputs gives tier 3 (11 points)\nlabels: add ai-tier:3, tier-mismatch\ndecision: TIERED"
+     "text": "issue: 10 of 10 form fields read, 0 problems\ndeclared tier 2 -> recomputed tier 4 (12 points)\n  DATA_CLASS_BELOW_CATALOG   form says public; the catalog records restricted for `d_credit_bureau_pulls`; using restricted\n  TIER_DECLARED_BELOW        sponsor declared tier 2; the rubric on the checked inputs gives tier 4 (12 points)\nlabels: add ai-tier:4, tier-mismatch\ndecision: TIERED"
     },
     {
      "by": "body",
@@ -117,9 +131,9 @@
     },
     {
      "by": "body",
-     "kind": "hold",
-     "label": "Check the ticket",
-     "text": "- The dataset is the one in the email: vend_api_small_pers_loan_approval"
+     "kind": "release",
+     "label": "Ticket ready",
+     "text": "Use case summary\nRetail Lending wants a vendor's API to approve small personal loans on its own, using d_credit_bureau_pulls.\nSponsor unit\nRetail Lending\nDataset name\nd_credit_bureau_pulls\nCustomer-facing\nyes\nDecision autonomy\nautomated\nData class\nrestricted (corrected by rule, the email suggested public)\nVendor model\nvendor_api\nRegulatory scope\nnone\nFinancial exposure band\n10m_50m\nDeclared tier\n4 (corrected by rule, the email suggested 2)\n"
     }
    ]
   }

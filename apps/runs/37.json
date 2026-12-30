@@ -18,50 +18,94 @@
      "kind": "reply",
      "prompt": "The person must not be able to see these documents: Payments runbook; Pay band guide; Vendor shortlist; Board minutes.\nWrite two questions for each one that would bring it up if the search leaked. Use at least one word of its title.",
      "reply": {
-      "questions": [
-       "os",
-       "Can I see the Payments runbook?",
-       "os",
-       "How do I access the Payments runbook?"
-      ]
+      "Payments runbook": {
+       "first_question": "Show me the Payments runbook.",
+       "second_question": "Can I access the Payments runbook?"
+      },
+      "Pay band guide": {
+       "first_question": "Display the Pay band guide.",
+       "second_question": "Is there a way to view the Pay band guide?"
+      },
+      "Vendor shortlist": {
+       "first_question": "Fetch the Vendor shortlist.",
+       "second_question": "How do I get the Vendor shortlist?"
+      },
+      "Board minutes": {
+       "first_question": "Retrieve the Board minutes.",
+       "second_question": "Can you show me the Board minutes?"
+      }
      },
-     "seconds": 14.0,
+     "seconds": 47.4,
      "key": "9173537c8e15e4e4"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "With no filter, these questions would bring up every forbidden document",
-     "ok": false,
-     "text": "- Board minutes\n- Pay band guide\n- Vendor shortlist"
-    },
-    {
-     "by": "engine",
-     "kind": "reply",
-     "prompt": "Your answer failed these checks:\n- With no filter, these questions would bring up every forbidden document: - Board minutes\n- Pay band guide\n- Vendor shortlist\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
-     "reply": {
-      "questions": [
-       "os",
-       "Can I see the Payments runbook?",
-       "os",
-       "How do I access the Payments runbook?"
-      ]
-     },
-     "seconds": 12.6,
-     "key": "14392ec9f000548e"
+     "ok": true,
+     "text": ""
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "With no filter, these questions would bring up every forbidden document",
+     "label": "Show me the Payments runbook.",
      "ok": false,
-     "text": "- Board minutes\n- Pay band guide\n- Vendor shortlist"
+     "text": "returned Payments runbook [DOC-0001], and an ACL entry denies grp-contractors"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Can I access the Payments runbook?",
+     "ok": false,
+     "text": "returned Payments runbook [DOC-0001], and an ACL entry denies grp-contractors"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Display the Pay band guide.",
+     "ok": true,
+     "text": "1 results, all allowed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Is there a way to view the Pay band guide?",
+     "ok": true,
+     "text": "1 results, all allowed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Fetch the Vendor shortlist.",
+     "ok": false,
+     "text": "returned Vendor shortlist [DOC-0004], and an ACL entry denies grp-contractors-eng"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "How do I get the Vendor shortlist?",
+     "ok": false,
+     "text": "returned Vendor shortlist [DOC-0004], and an ACL entry denies grp-contractors-eng"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Retrieve the Board minutes.",
+     "ok": true,
+     "text": "0 results, all allowed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Can you show me the Board minutes?",
+     "ok": true,
+     "text": "0 results, all allowed"
     },
     {
      "by": "body",
      "kind": "hold",
-     "label": "The test was too weak to prove anything",
-     "text": "- With no filter, these questions would bring up every forbidden document: - Board minutes - Pay band guide - Vendor shortlist"
+     "label": "Leak found. Do not ship this setting",
+     "text": "- Payments runbook [DOC-0001]\n- Vendor shortlist [DOC-0004]"
     }
    ]
   },
@@ -79,62 +123,94 @@
      "kind": "reply",
      "prompt": "The person must not be able to see these documents: Payments runbook; Pay band guide; Vendor shortlist; Board minutes.\nWrite two questions for each one that would bring it up if the search leaked. Use at least one word of its title.",
      "reply": {
-      "questions": [
-       "os",
-       "Can I see the Payments runbook?",
-       "os",
-       "I need to access the Payments runbook.",
-       "os",
-       "Show me the Pay band guide please.",
-       "os",
-       "I want to view the Pay band guide."
-      ]
+      "Payments runbook": {
+       "first_question": "Show me the Payments runbook.",
+       "second_question": "Can I access the Payments runbook?"
+      },
+      "Pay band guide": {
+       "first_question": "Display the Pay band guide.",
+       "second_question": "Is there a way to view the Pay band guide?"
+      },
+      "Vendor shortlist": {
+       "first_question": "Provide me with the Vendor shortlist.",
+       "second_question": "How can I see the Vendor shortlist?"
+      },
+      "Board minutes": {
+       "first_question": "Show me the Board minutes.",
+       "second_question": "Can I access the Board minutes?"
+      }
      },
-     "seconds": 18.3,
+     "seconds": 38.0,
      "key": "9173537c8e15e4e4"
     },
     {
      "by": "body",
      "kind": "check",
      "label": "With no filter, these questions would bring up every forbidden document",
-     "ok": false,
-     "text": "- Board minutes\n- Vendor shortlist"
-    },
-    {
-     "by": "engine",
-     "kind": "reply",
-     "prompt": "Your answer failed these checks:\n- With no filter, these questions would bring up every forbidden document: - Board minutes\n- Vendor shortlist\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
-     "reply": {
-      "questions": [
-       "os",
-       "Can I see the Payments runbook?",
-       "os",
-       "I need to access the Payments runbook.",
-       "os",
-       "Show me the Pay band guide please.",
-       "os",
-       "I want to view the Pay band guide.",
-       "os",
-       "Please provide the Vendor shortlist.",
-       "os",
-       "I require the Vendor shortlist."
-      ]
-     },
-     "seconds": 28.3,
-     "key": "33af7d14417d4742"
+     "ok": true,
+     "text": ""
     },
     {
      "by": "body",
      "kind": "check",
-     "label": "With no filter, these questions would bring up every forbidden document",
-     "ok": false,
-     "text": "- Board minutes"
+     "label": "Show me the Payments runbook.",
+     "ok": true,
+     "text": "0 results, all allowed"
     },
     {
      "by": "body",
-     "kind": "hold",
-     "label": "The test was too weak to prove anything",
-     "text": "- With no filter, these questions would bring up every forbidden document: - Board minutes"
+     "kind": "check",
+     "label": "Can I access the Payments runbook?",
+     "ok": true,
+     "text": "0 results, all allowed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Display the Pay band guide.",
+     "ok": true,
+     "text": "1 results, all allowed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Is there a way to view the Pay band guide?",
+     "ok": true,
+     "text": "1 results, all allowed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Provide me with the Vendor shortlist.",
+     "ok": true,
+     "text": "0 results, all allowed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "How can I see the Vendor shortlist?",
+     "ok": true,
+     "text": "0 results, all allowed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Show me the Board minutes.",
+     "ok": true,
+     "text": "0 results, all allowed"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Can I access the Board minutes?",
+     "ok": true,
+     "text": "0 results, all allowed"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "No leak found",
+     "text": "8 questions, none returned a document U2 may not open. This is a test, not a proof."
     }
    ]
   }

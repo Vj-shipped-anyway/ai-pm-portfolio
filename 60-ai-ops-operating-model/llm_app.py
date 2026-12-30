@@ -17,7 +17,7 @@ MODEST = PROGRAM.strip().rsplit(",", 1)[0] + ",1\n"
      line="\"We are in production.\" Checks the evidence stage by stage and writes the honest status",
      engine_does="Writes a short, fair note to the program's leader with the next three things to do",
      body_does="Works out the last stage the evidence supports and flags stale or self-signed proof",
-     system="You write monthly operating reviews of AI programs. Be fair and plain. Say what the evidence supports, then exactly what is missing. Use only item numbers, dates and figures in the report.",
+     system="You write monthly operating reviews of AI programs. Be fair and plain. Say what the evidence supports, then exactly what is missing. Use only item numbers, dates and figures in the report. The note is three sentences of plain prose, never a list.",
      inputs={"program": "Program record (CSV)", "evidence": "Evidence on file (CSV)"},
      samples={"Claims stage 6": {"program": PROGRAM, "evidence": EVIDENCE}, "Claims stage 1": {"program": MODEST, "evidence": EVIDENCE}})
 def run(x, engine, body):
@@ -29,11 +29,11 @@ def run(x, engine, body):
 
     def test(a):
         body.check("It says whether the claim holds", a["claim_holds"] == (not over), "it said %s" % a["claim_holds"])
-        said = " ".join([a["note"]] + a["next_three"])
+        said = " ".join([a["note"]] + list(a["next_three"].values()))
         body.check("Every figure is in the report", not strays(said, report + x.program), ", ".join(strays(said, report + x.program)))
         body.check("The note is about this program", about(a["note"], report, x.program), a["note"])
         body.check("The first gap is named", not gaps or gaps[0] in said, gaps[0] if gaps else "")
-    a = engine.until("Report:\n%s\n\nWrite the note to the program's leader. OVERCLAIM means the claimed stage is ahead of the evidence." % report, {"claim_holds": bool, "note": str, "next_three": [str]}, test)
+    a = engine.until("Report:\n%s\n\nWrite the note to the program's leader. OVERCLAIM means the claimed stage is ahead of the evidence." % report, {"claim_holds": bool, "note": str, "next_three": {"first": str, "second": str, "third": str}}, test)
     if body.failed:
         return body.hold("Rewrite the note")
-    (body.hold if over else body.release)("The claim is ahead of the evidence" if over else "The claim holds", [a["note"]] + a["next_three"])
+    (body.hold if over else body.release)("The claim is ahead of the evidence" if over else "The claim holds", [a["note"]] + list(a["next_three"].values()))

@@ -1,0 +1,165 @@
+{
+ "id": "54",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Roll back a scoring model",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Runbook: Roll the scoring model back\nThe engineer's note:\nFirst I run modelctl status --target scorer-v7 to see that errors are really above 5%. Then modelctl rollback --target scorer-v7 --to scorer-v6, this is live customer traffic so careful. To go back again: modelctl rollback --target scorer-v6 --to scorer-v7. I post in the channel with chatctl post --channel ai-incident. Then modelctl status --target scorer-v6 to confirm.",
+     "reply": {
+      "steps": [
+       {
+        "title": "Read the current state of the scorer-v7 model",
+        "effect": "read",
+        "risk": "low",
+        "command": "modelctl status --target scorer-v7",
+        "undo_command": ""
+       },
+       {
+        "title": "Roll back the scoring model to version scorer-v6",
+        "effect": "write",
+        "risk": "medium",
+        "command": "modelctl rollback --target scorer-v7 --to scorer-v6",
+        "undo_command": "modelctl rollback --target scorer-v6 --to scorer-v7"
+       },
+       {
+        "title": "Notify the team about the rollback action",
+        "effect": "notify",
+        "risk": "low",
+        "command": "chatctl post --channel ai-incident 'Rolled back scoring model to version scorer-v6 due to increased errors above 5%.'",
+        "undo_command": ""
+       },
+       {
+        "title": "Verify the rollback by checking the status of the scorer-v6 model",
+        "effect": "read",
+        "risk": "low",
+        "command": "modelctl status --target scorer-v6",
+        "undo_command": ""
+       }
+      ]
+     },
+     "seconds": 97.4,
+     "key": "f2f44ce65fffc181"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The runbook as a file",
+     "text": "runbook: draft\ntitle: \"Roll the scoring model back\"\nsteps:\n  - id: s1\n    title: \"Read the current state of the scorer-v7 model\"\n    effect: read\n    risk: low\n    run: \"modelctl status --target scorer-v7\"\n  - id: s2\n    title: \"Roll back the scoring model to version scorer-v6\"\n    effect: write\n    risk: medium\n    run: \"modelctl rollback --target scorer-v7 --to scorer-v6\"\n    rollback: \"modelctl rollback --target scorer-v6 --to scorer-v7\"\n  - id: s3\n    title: \"Notify the team about the rollback action\"\n    effect: notify\n    risk: low\n    run: \"chatctl post --channel ai-incident 'Rolled back scoring model to version scorer-v6 due to increased errors above 5%.'\"\n  - id: s4\n    title: \"Verify the rollback by checking the status of the scorer-v6 model\"\n    effect: read\n    risk: low\n    run: \"modelctl status --target scorer-v6\"\n"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every command comes from the note",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every change can be undone",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The dry run finds nothing",
+     "ok": true,
+     "text": "runbook: draft   4 steps\ncheck: 0 errors, 0 warnings"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Runbook ready",
+     "text": "runbook: draft\ntitle: \"Roll the scoring model back\"\nsteps:\n  - id: s1\n    title: \"Read the current state of the scorer-v7 model\"\n    effect: read\n    risk: low\n    run: \"modelctl status --target scorer-v7\"\n  - id: s2\n    title: \"Roll back the scoring model to version scorer-v6\"\n    effect: write\n    risk: medium\n    run: \"modelctl rollback --target scorer-v7 --to scorer-v6\"\n    rollback: \"modelctl rollback --target scorer-v6 --to scorer-v7\"\n  - id: s3\n    title: \"Notify the team about the rollback action\"\n    effect: notify\n    risk: low\n    run: \"chatctl post --channel ai-incident 'Rolled back scoring model to version scorer-v6 due to increased errors above 5%.'\"\n  - id: s4\n    title: \"Verify the rollback by checking the status of the scorer-v6 model\"\n    effect: read\n    risk: low\n    run: \"modelctl status --target scorer-v6\"\n",
+     "own": [
+      "Read the current state of the scorer-v7 model",
+      "Roll back the scoring model to version scorer-v6",
+      "Notify the team about the rollback action",
+      "chatctl post --channel ai-incident 'Rolled back scoring model to version scorer-v6 due to increased errors above 5%.'",
+      "Verify the rollback by checking the status of the scorer-v6 model"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "A fix with no way back",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Runbook: Clear a stuck payment queue\nThe engineer's note:\nCheck queuectl depth --queue payments. If it is stuck just run queuectl purge --queue payments, it drops everything in there. Check queuectl depth --queue payments again.",
+     "reply": {
+      "steps": [
+       {
+        "title": "Read current state of the payment queue",
+        "effect": "read",
+        "risk": "low",
+        "command": "queuectl depth --queue payments",
+        "undo_command": ""
+       },
+       {
+        "title": "Clear stuck payment queue if necessary",
+        "effect": "write",
+        "risk": "medium",
+        "command": "queuectl purge --queue payments",
+        "undo_command": "queuectl depth --queue payments"
+       },
+       {
+        "title": "Verify the fix by checking the state of the payment queue again",
+        "effect": "read",
+        "risk": "low",
+        "command": "queuectl depth --queue payments",
+        "undo_command": ""
+       }
+      ]
+     },
+     "seconds": 56.9,
+     "key": "6f8d09d98c1606d9"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The runbook as a file",
+     "text": "runbook: draft\ntitle: \"Clear a stuck payment queue\"\nsteps:\n  - id: s1\n    title: \"Read current state of the payment queue\"\n    effect: read\n    risk: low\n    run: \"queuectl depth --queue payments\"\n  - id: s2\n    title: \"Clear stuck payment queue if necessary\"\n    effect: write\n    risk: high\n    run: \"queuectl purge --queue payments\"\n    approval:\n      role: incident-commander\n      ttl_minutes: 30\n    rollback: \"queuectl depth --queue payments\"\n  - id: s3\n    title: \"Verify the fix by checking the state of the payment queue again\"\n    effect: read\n    risk: low\n    run: \"queuectl depth --queue payments\"\n"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every command comes from the note",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Every change can be undone",
+     "ok": false,
+     "text": "Clear stuck payment queue if necessary"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The dry run finds nothing",
+     "ok": true,
+     "text": "runbook: draft   3 steps\ncheck: 0 errors, 0 warnings"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Not safe to follow yet",
+     "text": "- Every change can be undone: Clear stuck payment queue if necessary",
+     "own": [
+      "Clear stuck payment queue if necessary"
+     ]
+    }
+   ]
+  }
+ ]
+}

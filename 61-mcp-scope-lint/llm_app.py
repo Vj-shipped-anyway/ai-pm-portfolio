@@ -25,9 +25,9 @@ def run(x, engine, body):
     unknown = [t for t in raw["tools"] if t["name"] in first["unjudged"]]
     if unknown:
         a = engine.ask("Tools:\n%s" % "\n".join("%s: %s" % (t["name"], t.get("description", "")) for t in unknown),
-                       {"tools": [{"name": tuple(t["name"] for t in unknown), "effect": ("read", "write", "delete"), "why": str}]})
-        effect = {t["name"]: t["effect"] for t in a["tools"]}
-        body.check("Every unlabelled tool was judged", set(effect) == {t["name"] for t in unknown}, ", ".join("%s: %s" % kv for kv in effect.items()))
+                       {t["name"]: {"why": str, "effect": ("read", "write", "delete")} for t in unknown})
+        effect = {name: v["effect"] for name, v in a.items()}
+        body.fact("The engine's reading of the unlabelled tools", ", ".join("%s: %s" % kv for kv in effect.items()))
         for t in unknown:
             if effect.get(t["name"]) == "read" and re.search(r"\b(creat|updat|chang|writ|send|sent|delet|remov|cancel|clos|approv|post|add)", t["name"].replace("_", " ") + " " + t.get("description", ""), re.I):
                 body.check("%s only reads" % t["name"], False, "its description says it changes something")

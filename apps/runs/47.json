@@ -1,0 +1,222 @@
+{
+ "id": "47",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "A model that got slower and dearer",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Limits that need an alert",
+     "text": "- cost per correct answer >= 1.25x baseline over 24 hours: send traffic back to the baseline\n- p95 latency >= 1.50x baseline over 1 hour, 3 windows in a row: send traffic back to the baseline"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Brief:\nswapbrief: incumbent -> successor   600 paired items, 6 slices\n  accuracy          81.8% -> 85.3%   +3.5 pp   interval +0.2 to +7.2 pp   the average says GO\n  cost per correct  $0.00572 -> $0.00780   1.36x   interval 1.31x to 1.41x   BLOCK\n  p95 latency       4889 ms -> 8853 ms   1.81x   interval 1.51x to 2.56x   BLOCK   (p50 0.96x)\n  slices            1 inconclusive, 4 ok, 1 improved\n    account_closure (40 items): +5.0 pp, interval -10.0 to +17.5 pp   INCONCLUSIVE\ndecision: NO-GO\n  because: cost per correct answer is at least 1.25x the baseline at the interval's lower bound (1.31x)\n  because: p95 latency is at least 1.50x the baseline at the interval's lower bound (1.51x)\nrollback triggers (write these down before launch):\n  - cost per correct answer >= 1.25x baseline over 24 hours: send traffic back to the baseline\n  - p95 latency >= 1.50x baseline over 1 hour, 3 windows in a row: send traffic back to the baseline\n\nOn call: Dana in the day, the payments desk at night",
+     "reply": {
+      "alerts": [
+       {
+        "metric": "cost per correct answer",
+        "threshold": 1.25,
+        "window": "24 hours",
+        "owner": "Dana",
+        "first_action": "Send traffic back to the baseline."
+       },
+       {
+        "metric": "p95 latency",
+        "threshold": 1.5,
+        "window": "1 hour, 3 windows in a row",
+        "owner": "Dana",
+        "first_action": "Send traffic back to the baseline."
+       }
+      ]
+     },
+     "seconds": 54.3,
+     "key": "3e661bd98932bbea"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "One alert per limit",
+     "ok": true,
+     "text": "2 alerts, 2 limits"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Threshold copied: 1.25",
+     "ok": true,
+     "text": "1.25"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The alert is complete",
+     "ok": true,
+     "text": "cost per correct answer"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It watches what the limit is about",
+     "ok": true,
+     "text": "cost per correct answer"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Someone on call owns it",
+     "ok": true,
+     "text": "Dana"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Threshold copied: 1.50",
+     "ok": true,
+     "text": "1.5"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The alert is complete",
+     "ok": true,
+     "text": "p95 latency"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It watches what the limit is about",
+     "ok": true,
+     "text": "p95 latency"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Someone on call owns it",
+     "ok": true,
+     "text": "Dana"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "2 alerts ready",
+     "text": "- cost per correct answer at 1.25x over 24 hours: Send traffic back to the baseline. Owner: Dana\n- p95 latency at 1.5x over 1 hour, 3 windows in a row: Send traffic back to the baseline. Owner: Dana"
+    }
+   ]
+  },
+  {
+   "sample": "Two triggers written by hand",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Limits that need an alert",
+     "text": "- accuracy on kyc_refresh <= 0.92x baseline over 7 days: send traffic back to the baseline\n- cost per correct answer >= 1.25x baseline over 24 hours: send traffic back to the baseline"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Brief:\ndecision: GO WITH GUARDRAILS\nrollback triggers (write these down before launch):\n  - accuracy on kyc_refresh <= 0.92x baseline over 7 days: send traffic back to the baseline\n  - cost per correct answer >= 1.25x baseline over 24 hours: send traffic back to the baseline\n\nOn call: Sam",
+     "reply": {
+      "alerts": [
+       {
+        "metric": "accuracy on kyc_refresh",
+        "threshold": 0.92,
+        "window": "7 days",
+        "owner": "Sam",
+        "first_action": "Check the model's performance and review recent changes made to the kyc_refresh dataset."
+       },
+       {
+        "metric": "cost per correct answer",
+        "threshold": 1.25,
+        "window": "24 hours",
+        "owner": "Sam",
+        "first_action": "Review cost metrics and identify any anomalies or inefficiencies in the model's operations."
+       }
+      ]
+     },
+     "seconds": 45.8,
+     "key": "d9736f18f0ea0f59"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "One alert per limit",
+     "ok": true,
+     "text": "2 alerts, 2 limits"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Threshold copied: 0.92",
+     "ok": true,
+     "text": "0.92"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The alert is complete",
+     "ok": true,
+     "text": "accuracy on kyc_refresh"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It watches what the limit is about",
+     "ok": true,
+     "text": "accuracy on kyc_refresh"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Someone on call owns it",
+     "ok": true,
+     "text": "Sam"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Threshold copied: 1.25",
+     "ok": true,
+     "text": "1.25"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The alert is complete",
+     "ok": true,
+     "text": "cost per correct answer"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "It watches what the limit is about",
+     "ok": true,
+     "text": "cost per correct answer"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "Someone on call owns it",
+     "ok": true,
+     "text": "Sam"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "2 alerts ready",
+     "text": "- accuracy on kyc_refresh at 0.92x over 7 days: Check the model's performance and review recent changes made to the kyc_refresh dataset. Owner: Sam\n- cost per correct answer at 1.25x over 24 hours: Review cost metrics and identify any anomalies or inefficiencies in the model's operations. Owner: Sam",
+     "own": [
+      "Check the model's performance and review recent changes made to the kyc_refresh dataset.",
+      "Review cost metrics and identify any anomalies or inefficiencies in the model's operations."
+     ]
+    }
+   ]
+  }
+ ]
+}

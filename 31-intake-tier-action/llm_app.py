@@ -40,4 +40,9 @@ def run(x, engine, body):
     report = printed(intake.main, ["check", as_file(form, "issue.md"), "--catalog", str(DATA / "catalog.csv")])
     body.fact("Checked by rule", report)
     done = body.check("The form is complete", "decision: TIERED" in report)
+    for label, found in (("Data class", re.search(r"; using (\w+)", report)), ("Declared tier", re.search(r"recomputed tier (\d)", report))):
+        if found:   # the rule's value wins, and the ticket says so
+            said = a[label.lower().replace(" ", "_")]
+            if str(said) != found.group(1):
+                form = form.replace("### %s\n\n%s" % (label, said), "### %s\n\n%s (corrected by rule, the email suggested %s)" % (label, found.group(1), said))
     body.finish("Ticket ready", form.replace("### ", "").replace("\n\n", "\n"), held="Ask the sender" if not done else "Check the ticket")

@@ -1,0 +1,98 @@
+{
+ "id": "59",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "One agent closes the books",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Not used in 90 days",
+     "text": "- EX-01 notices:send_sms\n- EX-03 cases:close_case\n- EX-03 ledger:post_entry"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Agents: EX-01 answers balance questions. EX-02 pays approved bills. EX-03 tracks late payments and posts the year-end correction to the ledger.\n\nUnused for 90 days:\nEX-01 notices:send_sms\nEX-03 cases:close_case\nEX-03 ledger:post_entry\n\nFor each one: REMOVE, or ASK FIRST if the job description names work on a longer schedule that needs it. Give the reason.",
+     "reply": {
+      "EX-01 notices:send_sms": {
+       "reason": "REMOVE",
+       "decision": "REMOVE"
+      },
+      "EX-03 cases:close_case": {
+       "reason": "ASK FIRST",
+       "decision": "ASK FIRST"
+      },
+      "EX-03 ledger:post_entry": {
+       "reason": "ASK FIRST",
+       "decision": "ASK FIRST"
+      }
+     },
+     "seconds": 36.3,
+     "key": "f99d5d2393f128be"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "None of the last 90 days of calls would be refused",
+     "ok": true,
+     "text": "94 calls. These are the calls that chose the cuts, so this does not test the future"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "1 to remove, 2 to ask the owner about",
+     "text": "REMOVE: EX-01 notices:send_sms. REMOVE\nASK FIRST: EX-03 cases:close_case. ASK FIRST\nASK FIRST: EX-03 ledger:post_entry. ASK FIRST"
+    }
+   ]
+  },
+  {
+   "sample": "No seasonal work",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Not used in 90 days",
+     "text": "- EX-01 notices:send_sms\n- EX-03 cases:close_case\n- EX-03 ledger:post_entry"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Agents: EX-01 answers balance questions. EX-02 pays approved bills. EX-03 tracks late payments every day.\n\nUnused for 90 days:\nEX-01 notices:send_sms\nEX-03 cases:close_case\nEX-03 ledger:post_entry\n\nFor each one: REMOVE, or ASK FIRST if the job description names work on a longer schedule that needs it. Give the reason.",
+     "reply": {
+      "EX-01 notices:send_sms": {
+       "reason": "REMOVE",
+       "decision": "REMOVE"
+      },
+      "EX-03 cases:close_case": {
+       "reason": "REMOVE",
+       "decision": "REMOVE"
+      },
+      "EX-03 ledger:post_entry": {
+       "reason": "REMOVE",
+       "decision": "REMOVE"
+      }
+     },
+     "seconds": 31.5,
+     "key": "efaed968d21d5a54"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "None of the last 90 days of calls would be refused",
+     "ok": true,
+     "text": "94 calls. These are the calls that chose the cuts, so this does not test the future"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "3 permissions to remove",
+     "text": "REMOVE: EX-01 notices:send_sms. REMOVE\nREMOVE: EX-03 cases:close_case. REMOVE\nREMOVE: EX-03 ledger:post_entry. REMOVE"
+    }
+   ]
+  }
+ ]
+}

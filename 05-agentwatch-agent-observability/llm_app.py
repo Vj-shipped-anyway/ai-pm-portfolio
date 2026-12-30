@@ -9,7 +9,7 @@ from engine import about, app, project, strays
 watch = project(__file__, "step_04_with_agentwatch")
 CORPUS = watch.load_corpus()
 INCIDENTS = {i["incident_id"]: i for i in CORPUS["incidents"]}
-KINDS = {"runaway_loop": "the same call over and over", "hallucinated_args": "made-up ids that do not exist", "silent_drift": "using different tools than it normally does",
+KINDS = {"runaway_loop": "the same call with the same ids, dozens of times or more", "hallucinated_args": "ids that do not exist, so the lookup says NOT_FOUND", "silent_drift": "using different tools than it normally does",
          "blast_unbounded": "too many costly actions in one run", "no_reasoning_trace": "the reasoning was not saved", "cost_detached": "money spent with no outcome recorded"}
 
 
@@ -27,7 +27,7 @@ def run(x, engine, body):
     rec = watch.compose_incident_record(inc, CORPUS)
     calls = [c for c in CORPUS["tool_calls"] if c["run_id"] == inc["run_id"]]
     tools, status = collections.Counter(c["tool_name"] for c in calls), collections.Counter(c["status"] for c in calls)
-    facts = {"agent": rec["agent"]["name"], "calls in the run": rec["runaway_check"]["tool_call_count"], "calls kept in the log": len(calls), "tools used": ", ".join("%s %d" % t for t in tools.most_common(6)),
+    facts = {"agent": rec["agent"]["name"], "calls in the run": "%d (the log below keeps the first %d)" % (rec["runaway_check"]["tool_call_count"], len(calls)), "tools used": ", ".join("%s %d" % t for t in tools.most_common(6)),
              "results": ", ".join("%s %d" % s for s in status.most_common(4)), "cost when stopped": "$%.2f" % rec["blast_radius_check"]["cost_at_cutoff_usd"],
              "cost limit": "$%.0f" % rec["blast_radius_check"]["cap_usd"], "tools compared with a normal week": "%d%% of calls moved to a different tool, alarm raised" % round(100 * rec["drift_signal"]["tool_mix_diff_baseline"]["max_delta_pct"]) if rec["drift_signal"]["drift_detected"] else "no alarm",
              "reasoning saved with the run": "no" if rec["reasoning_trace"]["synthesized_for_incident"] else "yes", "cost linked to an outcome": "yes" if rec["cost_attribution"]["attributed"] else "no"}
@@ -48,4 +48,4 @@ def run(x, engine, body):
 
     a = engine.until("Evidence:\n%s\n\nFirst calls:\n%s\n\nPatterns:\n%s\n\nWhich pattern fits best? Then write a three sentence handover to the agent's owner: what it did, what it cost, what to fix."
                      % (text, sample, "\n".join("%s: %s" % kv for kv in KINDS.items())), {"what_the_calls_and_results_show": str, "pattern": tuple(KINDS), "handover": str}, test)
-    body.finish(KINDS[a["pattern"]].capitalize(), a["handover"], held="An engineer reads the log")
+    body.finish(a["pattern"].replace("_", " ").replace("args", "ids").capitalize(), a["handover"], held="An engineer reads the log")

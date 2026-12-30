@@ -76,14 +76,17 @@ def run(x, engine, body):
 
     def test(n):
         body.check("No \"pursue\" on a memo with failed or unchecked facts", n["call"] != "PURSUE" or found == "none", n["call"])
+        only_price = len(problems) == 1 and problems[0].startswith("Asking price") and not unchecked
+        body.check("When price is the only problem, the call is about price", not only_price or n["call"] == "REPRICE", n["call"])
+        body.check("The broker gets a question", n["question_for_the_broker"].strip().endswith("?"), n["question_for_the_broker"])
         body.check("The note is about this property", about(n["note"], x.memo), n["note"])
-        new = strays(n["note"] + n["ask_the_broker"], x.memo + found)
+        new = strays(" ".join(v for v in n.values()), x.memo + found)
         body.check("The note uses only figures from the memo or the checks", not new, new or "all traced")
         if "Asking price is near the comps" in found:
             soft = re.search(r"\b(near|in line|close to|below|under|fair|reasonable)\b[^.]*\b(comp|average|market)", n["note"], re.I)
             body.check("The note does not call a high price normal", not soft, soft.group(0) if soft else "it is above the comps")
 
-    n = engine.until("Memo:\n%s\n\nProblems our checks found in it:\n%s\n\nWrite the screening note in three sentences: what the property is, the biggest reason "
-                     "for your call with its figures, and what would change your mind. Describe the change in words: do not calculate or suggest a new price. The note must argue for the same call you give. PURSUE means bid, REPRICE means bid only at a lower price, PASS means do not buy."
-                     % (x.memo, found), {"note": str, "call": ("PURSUE", "REPRICE", "PASS"), "ask_the_broker": str}, test)
-    body.finish({"PURSUE": "Pursue it", "REPRICE": "Rework the price before bidding", "PASS": "Pass on this deal"}[n["call"]], n["note"] + "\n\nAsk the broker: " + n["ask_the_broker"], held="An analyst reads the memo")
+    n = engine.until("Memo:\n%s\n\nProblems our checks found in it:\n%s\n\nWrite the screening note in two sentences: what the property is, and the biggest reason "
+                     "for your call with its figures. Then say in words what would change your mind, without suggesting a price, and ask the broker the one question that matters most. The note must argue for the same call you give. PURSUE means bid, REPRICE means the property may be fine but the price is too high, PASS means do not buy at any price."
+                     % (x.memo, found), {"note": str, "call": ("PURSUE", "REPRICE", "PASS"), "what_would_change_my_mind": str, "question_for_the_broker": str}, test)
+    body.finish({"PURSUE": "Pursue it", "REPRICE": "Rework the price before bidding", "PASS": "Pass on this deal"}[n["call"]], "%s\n\nWhat would change this: %s\n\nAsk the broker: %s" % (n["note"], n["what_would_change_my_mind"], n["question_for_the_broker"]), held="An analyst reads the memo")

@@ -25,13 +25,13 @@ def run(x, engine, body):
     cuts = [p for p in res["grants"] if p["action"] == "remove"]
     body.fact("Not used in 90 days", ["%s %s" % (p["agent_id"], p["scope"]) for p in cuts])
     ids = tuple("%s %s" % (p["agent_id"], p["scope"]) for p in cuts)
-    a = engine.ask("Agents: %s\n\nUnused for 90 days:\n%s\n\nFor each one: REMOVE, or ASK FIRST if the job description names work on a longer schedule that needs it. Give the reason."
-                   % (x.jobs, "\n".join(ids)), {"decisions": [{"permission": ids, "decision": ("REMOVE", "ASK FIRST"), "reason": str}]})
-    seen = {d["permission"]: d for d in a["decisions"]}
-    body.check("Every unused permission got a decision", set(seen) == set(ids), sorted(set(ids) - set(seen)))
+    a = engine.until("Agents: %s\n\nUnused for 90 days:\n%s\n\nFor each one: REMOVE, or ASK FIRST if the job description names work on a longer schedule that needs it. Then say in one full sentence what in the job needs it, or that nothing in the job does."
+                   % (x.jobs, "\n".join(ids)), {i: {"decision": ("REMOVE", "ASK FIRST"), "why": str} for i in ids},
+                     lambda a: [body.check("There is a reason for " + i, len(d["why"].split()) >= 5, d["why"]) for i, d in a.items()])
+    seen = {i: dict(d, permission=i) for i, d in a.items()}
     body.check("None of the last 90 days of calls would be refused", not res["denied_after"], "%d calls. These are the calls that chose the cuts, so this does not test the future" % len(calls))
     wait = [d for d in seen.values() if d["decision"] == "ASK FIRST"]
-    text = "\n".join("%s: %s. %s" % (d["decision"], d["permission"], d["reason"]) for d in seen.values())
+    text = "\n".join("%s: %s. %s" % (d["decision"], d["permission"], d["why"]) for d in seen.values())
     if wait and not body.failed:
         return body.hold("%d to remove, %d to ask the owner about" % (len(seen) - len(wait), len(wait)), text)
     body.finish("%d permissions to remove" % len(seen), text, held="The access team decides")

@@ -1,0 +1,101 @@
+{
+ "id": "61",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "A server that asks for too much",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "5 tools, 9 permissions reachable",
+     "text": "No label says what these do: get_payment_status, post_ledger_entry"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Tools:\nget_payment_status: Return where one payment is.\npost_ledger_entry: Post one ledger entry.",
+     "reply": {
+      "get_payment_status": {
+       "why": "Return where one payment is.",
+       "effect": "read"
+      },
+      "post_ledger_entry": {
+       "why": "Post one ledger entry.",
+       "effect": "write"
+      }
+     },
+     "seconds": 20.7,
+     "key": "b217556f56c26e4a"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "The engine's reading of the unlabelled tools",
+     "text": "get_payment_status: read, post_ledger_entry: write"
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "list_transactions accounts:write",
+     "text": "requires `accounts:write` (access write) but its hints limit it to read"
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "post_ledger_entry ledger:*",
+     "text": "requires `ledger:*` (access any) but its hints limit it to write"
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "reports:read",
+     "text": "no tool requires any of the 1 scope(s) it reaches"
+    },
+    {
+     "by": "body",
+     "kind": "finding",
+     "label": "payments:*",
+     "text": "reaches 3 scopes and tools require 2: payments:read, payments:write"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Smaller set: 4 permissions reachable, down from 9",
+     "text": "- keep accounts:read\n- remove accounts:write\n- narrow ledger:* to ledger:write\n- narrow payments:* to payments:read, payments:write\n- remove reports:read"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "4 problems. Apply the smaller set first",
+     "text": "- keep accounts:read\n- remove accounts:write\n- narrow ledger:* to ledger:write\n- narrow payments:* to payments:read, payments:write\n- remove reports:read"
+    }
+   ]
+  },
+  {
+   "sample": "A tidy server",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "3 tools, 3 permissions reachable",
+     "text": "No label says what these do: none"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Smaller set: 3 permissions reachable, down from 3",
+     "text": "- keep cases:read\n- keep cases:write\n- keep documents:read"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Clean",
+     "text": "Every permission is used by a tool."
+    }
+   ]
+  }
+ ]
+}

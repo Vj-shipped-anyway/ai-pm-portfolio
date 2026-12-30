@@ -37,5 +37,5 @@ def run(x, engine, body):
             body.check("Someone on call owns it", any(w in x.on_call for w in re.findall(r"[A-Z][a-z]+|payments desk", alert["owner"])) or (alert["owner"].strip() and alert["owner"] in x.on_call), alert["owner"])
     a = engine.until("Brief:\n%s\n\nOn call: %s" % (x.brief, x.on_call),
                      {"alerts": [{"metric": str, "threshold": float, "window": str, "owner": str, "first_action": str}]}, test)
-    body.finish("%d alerts ready" % len(a["alerts"]), ["%s at %sx over %s: %s. Owner: %s" % (i["metric"], i["threshold"], i["window"], i["first_action"], i["owner"]) for i in a["alerts"]],
+    body.finish("%d alerts ready" % len(a["alerts"]), ["%s at %sx over %s: %s. Owner: %s" % (i["metric"], i["threshold"], i["window"], i["first_action"].rstrip("."), i["owner"]) for i in a["alerts"]],
                 held="Do not launch yet")

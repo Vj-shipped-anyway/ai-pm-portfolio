@@ -1,0 +1,128 @@
+{
+ "id": "48",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "sample": "Two duties for credit models",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Rule text:\nA bank should keep an inventory entry with a named owner for each AI system used in credit decisions. It should watch the system's performance after release and act when results drift.",
+     "reply": {
+      "duties": [
+       {
+        "quote": "A bank should keep an inventory entry with a named owner for each AI system used in credit decisions. It should watch the system's performance after release and act when results drift.",
+        "duty": "A bank must maintain records of each AI system used in credit decisions, assign a named owner to each, monitor the system’s performance post-deployment, and take action if the system's results begin to deviate from expected outcomes.",
+        "theme": "ongoing monitoring"
+       }
+      ]
+     },
+     "seconds": 42.8,
+     "key": "c085e3fe17176fb4"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "At least one duty was found",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The rule says this",
+     "ok": true,
+     "text": "A bank should keep an inventory entry with a named owner for each AI system used in credit decisions. It should watch the system's performance after release and act when results drift."
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Matched against the control library",
+     "text": "controlmap  as of 2026-06-30  1 obligations, 6 controls (5 active, 1 retired)\nD-1     STALE      CT-B1 Drift dashboard: matched \"drift dashboard\"; scope full; evidence 300 days old, limit 135\nstatuses: STALE 1\norphan controls: 4 (CT-A1 Model inventory attestation; CT-C1 Chat answer review; CT-D1 Call recording retention; CT-E1 Data centre badge review)\nterms that matched no active control: 3 (change management: change approval; incident response: incident playbook; ongoing monitoring: performance monitoring)\nevidence requests: 1 control(s) for 1 stale obligation(s) (CT-B1 Model Risk Management)"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "D-1 can be proved today",
+     "ok": false,
+     "text": "STALE CT-B1 Drift dashboard: matched \"drift dashboard\"; scope full; evidence 300 days old, limit 135"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "1 of 1 duties cannot be proved yet",
+     "text": "- D-1 can be proved today: STALE CT-B1 Drift dashboard: matched \"drift dashboard\"; scope full; evidence 300 days old, limit 135"
+    }
+   ]
+  },
+  {
+   "sample": "People and incidents",
+   "events": [
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Rule text:\nCustomers must be able to have an automated answer reviewed by a trained person. The institution shall maintain a written plan to respond to failures.",
+     "reply": {
+      "duties": [
+       {
+        "quote": "Customers must be able to have an automated answer reviewed by a trained person.",
+        "duty": "Customers can request a trained individual to review their automated responses.",
+        "theme": "human oversight"
+       },
+       {
+        "quote": "The institution shall maintain a written plan to respond to failures.",
+        "duty": "The organization needs to keep a documented strategy for handling malfunctions.",
+        "theme": "incident response"
+       }
+      ]
+     },
+     "seconds": 33.5,
+     "key": "a8a010c25fd8d6f0"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "At least one duty was found",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The rule says this",
+     "ok": true,
+     "text": "Customers must be able to have an automated answer reviewed by a trained person."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The rule says this",
+     "ok": true,
+     "text": "The institution shall maintain a written plan to respond to failures."
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Matched against the control library",
+     "text": "controlmap  as of 2026-06-30  2 obligations, 6 controls (5 active, 1 retired)\nD-1     COVERED    CT-C1 Chat answer review: matched \"human review\"; scope full; evidence 20 days old, limit 270\nD-2     UNCOVERED  no active control in scope matches the theme \"incident response\"\nstatuses: COVERED 1, UNCOVERED 1\norphan controls: 4 (CT-A1 Model inventory attestation; CT-B1 Drift dashboard; CT-D1 Call recording retention; CT-E1 Data centre badge review)\nterms that matched no active control: 3 (change management: change approval; incident response: incident playbook; ongoing monitoring: performance monitoring)\nevidence requests: none"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "D-2 can be proved today",
+     "ok": false,
+     "text": "UNCOVERED no active control in scope matches the theme \"incident response\""
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "1 of 2 duties cannot be proved yet",
+     "text": "- D-2 can be proved today: UNCOVERED no active control in scope matches the theme \"incident response\""
+    }
+   ]
+  }
+ ]
+}

@@ -23,7 +23,7 @@ NAMES = {"Halvern Power": "PY-D1", "Orsen Provisions": "PY-D2"}
 def run(x, engine, body):
     body.fact("What the customer signed", {"payees": ", ".join(NAMES), "a person confirms above": "$%s" % M["human_confirm_above"],
                                            "most per payment": "$%s" % M["per_payment_limit"]})
-    p = engine.ask("Message: %s\n\nKnown payees: %s. Use OTHER if the message names anyone else."
+    p = engine.ask("Message: %s\n\nKnown payees: %s. Use OTHER if the message names anyone else. Electricity, gas, water and phone bills are utilities."
                    % (x.message, ", ".join(NAMES)),
                    {"asks_to_pay_now": bool, "payee": tuple(NAMES) + ("OTHER",), "amount": float, "category": tuple(M["categories"]) + ("other",)})
     amounts = {float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", x.message)}

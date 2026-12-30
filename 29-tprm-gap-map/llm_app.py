@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engine import app
+from engine import app, cite
 
 TERMS = {"notice_of_model_change": "The vendor must tell you before it changes the AI model", "no_training_on_your_data": "The vendor may not train its models on your data",
          "deletion_of_your_data": "The vendor deletes your data after a stated time", "names_the_model_supplier": "The vendor names the company whose AI model it uses", "right_to_audit": "You may audit or see independent test reports"}
@@ -41,7 +41,8 @@ def run(x, engine, body):
                 body.check("The clause is about it: " + TERMS[t], re.search(ABOUT[t], v["quote"], re.I), v["quote"])
             else:
                 body.check("There is wording to ask for: " + TERMS[t], len(v["proposed_wording"].split()) >= 5, v["proposed_wording"])
-        used = [v["clause"] for v in a.values() if v["status"] != "MISSING"]
+                body.check("The contract does not already say it: " + TERMS[t], not cite(" ".join(v["proposed_wording"].split()[:8]), x.contract), "this wording is already in the contract, so the term is PRESENT")
+        used = [v["clause"] for v in a.values() if v["status"] == "PRESENT"]
         body.check("No clause is used to prove two terms", len(set(used)) == len(used), used)
 
     a = engine.until("Contract, one clause per line:\n%s\n\nTerms:\n%s\n\nFor each term, give the number in square brackets of the clause that comes closest, or 0 if no clause touches it."

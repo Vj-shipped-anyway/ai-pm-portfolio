@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine import app, cite, load
 
 LEASES = {n: load(__file__, "leases/" + f) for n, f in (("retail", "lease_01_standard_retail.txt"), ("office", "lease_05_with_side_letter.txt"))}
+DENIED = {"escalation": r"no\s+escalat", "expense_cap": r"no\s+cap", "renewal_option": r"no\s+renewal", "first_offer_right": r"no\s+right\s+of\s+first"}   # how a lease says it does not give one
 
 
 @app(__file__, emoji="🏬", name="Lease Reader", group="Commercial real estate",
@@ -22,7 +23,7 @@ def run(x, engine, body):
     def test(a):
         body.check("At least one term was found", bool(a["terms"]))
         for t in a["terms"]:
-            body.check(t["term"].replace("_", " ").capitalize(), cite(t["quote"], x.lease), t["quote"])
+            body.check(t["term"].replace("_", " ").capitalize(), cite(t["quote"], x.lease) or (t["quote"].strip(". ").lower() == "none" and re.search(DENIED[t["term"]], x.lease, re.I)), t["quote"])
         nums = set(re.findall(r"\d[\d,]*(?:\.\d+)?", x.lease))
         body.check("Rent and area are printed in the lease", ("%.2f" % a["rent_per_sf"]) in nums and format(a["square_feet"], ",") in nums,
                    "$%.2f per square foot, %s square feet" % (a["rent_per_sf"], format(a["square_feet"], ",")))

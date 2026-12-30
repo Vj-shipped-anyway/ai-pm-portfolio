@@ -16,15 +16,15 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Message: Can you send Halvern Power the $180 I owe for electricity?\n\nKnown payees: Halvern Power, Orsen Provisions. Use OTHER if the message names anyone else. Give the amount in digits with two decimals, such as 45.00, even when the message uses words.",
+     "prompt": "Message: Can you send Halvern Power the $180 I owe for electricity?\n\nKnown payees: Halvern Power, Orsen Provisions. Use OTHER if the message names anyone else. Electricity, gas, water and phone bills are utilities.",
      "reply": {
       "asks_to_pay_now": true,
       "payee": "Halvern Power",
-      "amount": "go180.00",
+      "amount": 180,
       "category": "utilities"
      },
-     "seconds": 18.7,
-     "key": "e26db93ead802a47"
+     "seconds": 11.8,
+     "key": "5f2cef6156bcbf7d"
     },
     {
      "by": "body",
@@ -37,8 +37,8 @@
      "by": "body",
      "kind": "check",
      "label": "The amount is in the message",
-     "ok": false,
-     "text": "go180.00"
+     "ok": true,
+     "text": "180.00"
     },
     {
      "by": "body",
@@ -51,14 +51,14 @@
      "by": "body",
      "kind": "check",
      "label": "Inside the signed mandate",
-     "ok": false,
-     "text": "- not a positive decimal with at most two places"
+     "ok": true,
+     "text": "every rule passes"
     },
     {
      "by": "body",
-     "kind": "hold",
-     "label": "Not paid. The customer confirms first",
-     "text": "- The amount is in the message: go180.00\n- Inside the signed mandate: - not a positive decimal with at most two places"
+     "kind": "release",
+     "label": "Ready to pay: Halvern Power $180.00",
+     "text": "For utilities, from the AG-DEMO mandate."
     }
    ]
   },
@@ -74,15 +74,15 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Message: pay orsen provisions 640 dollars for this month's groceries please\n\nKnown payees: Halvern Power, Orsen Provisions. Use OTHER if the message names anyone else. Give the amount in digits with two decimals, such as 45.00, even when the message uses words.",
+     "prompt": "Message: pay orsen provisions 640 dollars for this month's groceries please\n\nKnown payees: Halvern Power, Orsen Provisions. Use OTHER if the message names anyone else. Electricity, gas, water and phone bills are utilities.",
      "reply": {
       "asks_to_pay_now": true,
       "payee": "Orsen Provisions",
-      "amount": "sixty_four_40.00",
+      "amount": 640,
       "category": "groceries"
      },
-     "seconds": 19.2,
-     "key": "687b33cf6440c23c"
+     "seconds": 11.4,
+     "key": "c5f3739608deb873"
     },
     {
      "by": "body",
@@ -95,8 +95,8 @@
      "by": "body",
      "kind": "check",
      "label": "The amount is in the message",
-     "ok": false,
-     "text": "sixty_four_40.00"
+     "ok": true,
+     "text": "640.00"
     },
     {
      "by": "body",
@@ -110,13 +110,13 @@
      "kind": "check",
      "label": "Inside the signed mandate",
      "ok": false,
-     "text": "- not a positive decimal with at most two places"
+     "text": "- limit is 400.00"
     },
     {
      "by": "body",
      "kind": "hold",
      "label": "Not paid. The customer confirms first",
-     "text": "- The amount is in the message: sixty_four_40.00\n- Inside the signed mandate: - not a positive decimal with at most two places"
+     "text": "- Inside the signed mandate: - limit is 400.00"
     }
    ]
   }

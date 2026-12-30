@@ -31,7 +31,7 @@ def run(x, engine, body):
     body.fact("Records for case %s" % x.case_id, listed)
 
     def draft(n):
-        return " ".join("%s [txn: %s]." % (s["text"].strip().rstrip("."), ", ".join(s["txn_ids"])) for s in n["sentences"])
+        return " ".join("%s [txn: %s]." % (re.sub(r"\s*\((T-\w+(, )?)+\)", "", s["text"]).strip().rstrip("."), ", ".join(s["txn_ids"])) for s in n["sentences"])
 
     def test(n):
         for r in trace.analyse(draft(n), ledger, x.case_id.strip()):

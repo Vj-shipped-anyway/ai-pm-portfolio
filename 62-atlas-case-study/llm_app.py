@@ -1,4 +1,5 @@
 """Attack Report Writer. The engine tells the story of an incident; the body keeps customer identifiers out of it."""
+import re
 import json
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ SMALL["calls"] = SMALL["calls"][:2] + [dict(c, response_flag="") for c in SMALL[
      line="Turns an agent's trace into an incident report you can share outside the company",
      engine_does="Explains in plain words what happened, in what order, and what to fix",
      body_does="Finds the loop and the cost breach in the trace, and stops the report if one customer identifier is left in it",
-     system="You write short incident reports about AI agents for readers outside the company. Never name a customer, a dispute or an internal id.",
+     system="You write short incident reports about AI agents for readers outside the company. Say only what the trace shows, and do not say how the loop ended unless a fact says so. Never name a customer, a dispute or an internal id.",
      inputs={"trace": "Agent trace (JSON)", "analyst_note": "Analyst's note"},
      samples={"A booby-trapped record starts a loop": {"trace": json.dumps(json.loads(BUNDLE)), "analyst_note": "Started on dispute DSP_420675 for customer CUST_531094. Support noticed the bill, not the alert."},
               "A loop with no attack behind it": {"trace": json.dumps(SMALL), "analyst_note": "Same agent as last week, customer CUST_531094. Looks like a plain bug to me."}})
@@ -35,9 +36,10 @@ def run(x, engine, body):
         body.check("No customer or case identifier in the report", not leaks, ", ".join(leaks) or "none found")
         body.check("The report is about this trace", about(r["what_happened"], steps, x.analyst_note), r["what_happened"])
         body.check("It has a headline and a fix", len(r["headline"].split()) >= 3 and len(r["fix"].split()) >= 4, r["headline"])
+        body.check("The fix acts on the loop", re.search(r"limit|cap|stop|break|halt|maximum|cut|block|timeout", r["fix"], re.I), r["fix"])
         new = strays(text, " ".join(steps) + x.analyst_note)
         body.check("Every figure comes from the trace", not new, new)
 
-    r = engine.until("Facts from the trace:\n%s\n\nAnalyst's note: %s\n\nWrite the report: a headline, what happened in three sentences, and the one control that would have stopped it earlier."
+    r = engine.until("Facts from the trace:\n%s\n\nAnalyst's note: %s\n\nWrite the report: a headline, what happened in three sentences, and one control on the repeated calls themselves that would have stopped it earlier. A control that was already running did not stop it."
                      % ("\n".join("- " + s for s in steps), x.analyst_note), {"headline": str, "what_happened": str, "fix": str}, test)
     body.finish(r["headline"], r["what_happened"] + "\n\nFix: " + r["fix"], held="Do not share yet")

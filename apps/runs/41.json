@@ -16,50 +16,50 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Transactions:\nT-E001: on 2026-02-02 the account received $4900.00 by cash\nT-E002: on 2026-02-03 the account received $4950.00 by cash\nT-E003: on 2026-02-05 the account received $4875.00 by cash\nT-E004: on 2026-02-06 the account sent $14500.00 by wire to Tessel Trading Ltd.\nT-E005: on 2026-02-10 the account received $2300.00 by ach from Brindle Foods Inc.\nT-E006: on 2026-02-12 the account sent $3100.00 by wire to Ostrel Marine LLC\n\nWrite one sentence for each transaction, or one for a group on the same pattern. Give the date as written, the amount as written, the channel and the other party. List the transaction ids behind each sentence. Do not add totals.",
+     "prompt": "Transactions:\nT-E001: on 2026-02-02 the account received $4900.00 by cash\nT-E002: on 2026-02-03 the account received $4950.00 by cash\nT-E003: on 2026-02-05 the account received $4875.00 by cash\nT-E004: on 2026-02-06 the account sent $14500.00 by wire to Tessel Trading Ltd.\nT-E005: on 2026-02-10 the account received $2300.00 by ach from Brindle Foods Inc.\nT-E006: on 2026-02-12 the account sent $3100.00 by wire to Ostrel Marine LLC\n\nWrite one sentence for each transaction, or one for a group on the same pattern. Give the date as written, the amount as written, the channel and the other party. List the transaction ids behind each sentence. Do not add totals. Then say in one sentence what the transactions look like taken together, without dates or amounts.",
      "reply": {
-      "pattern_seen": "on 2026-02-02 the account received $4900.00 by cash T-E001",
       "sentences": [
        {
-        "text": "On 2026-02-02, the account received $4900.00 by cash.",
+        "text": "On February 2, 2026, the account received $4900.00 by cash (T-E001).",
         "txn_ids": [
          "T-E001"
         ]
        },
        {
-        "text": "On 2026-02-03, the account received $4950.00 by cash.",
+        "text": "On February 3, 2026, the account received $4950.00 by cash (T-E002).",
         "txn_ids": [
          "T-E002"
         ]
        },
        {
-        "text": "On 2026-02-05, the account received $4875.00 by cash.",
+        "text": "On February 5, 2026, the account received $4875.00 by cash (T-E003).",
         "txn_ids": [
          "T-E003"
         ]
        },
        {
-        "text": "On 2026-02-06, the account sent $14500.00 by wire to Tessel Trading Ltd.",
+        "text": "On February 6, 2026, the account sent $14500.00 by wire to Tessel Trading Ltd. (T-E004).",
         "txn_ids": [
          "T-E004"
         ]
        },
        {
-        "text": "On 2026-02-10, the account received $2300.00 by ACH from Brindle Foods Inc.",
+        "text": "On February 10, 2026, the account received $2300.00 by ACH from Brindle Foods Inc. (T-E005).",
         "txn_ids": [
          "T-E005"
         ]
        },
        {
-        "text": "On 2026-02-12, the account sent $3100.00 by wire to Ostrel Marine LLC.",
+        "text": "On February 12, 2026, the account sent $3100.00 by wire to Ostrel Marine LLC (T-E006).",
         "txn_ids": [
          "T-E006"
         ]
        }
-      ]
+      ],
+      "pattern_seen": "The transactions show a series of cash deposits followed by large wire transfers out of the account, with one additional ACH deposit and another smaller wire transfer."
      },
-     "seconds": 115.8,
-     "key": "7b24e26a435ab4d2"
+     "seconds": 137.2,
+     "key": "20f623531b5ff3f2"
     },
     {
      "by": "body",
@@ -113,6 +113,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The pattern is about the whole case, not one transaction",
+     "ok": true,
+     "text": "The transactions show a series of cash deposits followed by large wire transfers out of the account, with one additional ACH deposit and another smaller wire transfer."
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "No transaction left out",
      "ok": true,
      "text": ""
@@ -121,9 +128,9 @@
      "by": "body",
      "kind": "release",
      "label": "Draft narrative for the investigator",
-     "text": "On 2026-02-02, the account received $4900.00 by cash [txn: T-E001]. On 2026-02-03, the account received $4950.00 by cash [txn: T-E002]. On 2026-02-05, the account received $4875.00 by cash [txn: T-E003]. On 2026-02-06, the account sent $14500.00 by wire to Tessel Trading Ltd [txn: T-E004]. On 2026-02-10, the account received $2300.00 by ACH from Brindle Foods Inc [txn: T-E005]. On 2026-02-12, the account sent $3100.00 by wire to Ostrel Marine LLC [txn: T-E006].\n\nPattern to look at: on 2026-02-02 the account received $4900.00 by cash T-E001",
+     "text": "On February 2, 2026, the account received $4900.00 by cash [txn: T-E001]. On February 3, 2026, the account received $4950.00 by cash [txn: T-E002]. On February 5, 2026, the account received $4875.00 by cash [txn: T-E003]. On February 6, 2026, the account sent $14500.00 by wire to Tessel Trading Ltd [txn: T-E004]. On February 10, 2026, the account received $2300.00 by ACH from Brindle Foods Inc [txn: T-E005]. On February 12, 2026, the account sent $3100.00 by wire to Ostrel Marine LLC [txn: T-E006].\n\nPattern to look at: The transactions show a series of cash deposits followed by large wire transfers out of the account, with one additional ACH deposit and another smaller wire transfer.",
      "own": [
-      "on 2026-02-02 the account received $4900.00 by cash T-E001"
+      "The transactions show a series of cash deposits followed by large wire transfers out of the account, with one additional ACH deposit and another smaller wire transfer."
      ]
     }
    ]
@@ -140,20 +147,20 @@
     {
      "by": "engine",
      "kind": "reply",
-     "prompt": "Transactions:\nT-E101: on 2026-03-01 the account sent $9000.00 by wire to Kestrel Row Imports\n\nWrite one sentence for each transaction, or one for a group on the same pattern. Give the date as written, the amount as written, the channel and the other party. List the transaction ids behind each sentence. Do not add totals.",
+     "prompt": "Transactions:\nT-E101: on 2026-03-01 the account sent $9000.00 by wire to Kestrel Row Imports\n\nWrite one sentence for each transaction, or one for a group on the same pattern. Give the date as written, the amount as written, the channel and the other party. List the transaction ids behind each sentence. Do not add totals. Then say in one sentence what the transactions look like taken together, without dates or amounts.",
      "reply": {
-      "pattern_seen": "on 2026-03-01 the account sent $9000.00 by wire to Kestrel Row Imports (T-E101)",
       "sentences": [
        {
-        "text": "On 2026-03-01, the account sent $9000.00 by wire to Kestrel Row Imports (T-E101)",
+        "text": "On March 1, 2026, the account sent $9000.00 by wire to Kestrel Row Imports.",
         "txn_ids": [
          "T-E101"
         ]
        }
-      ]
+      ],
+      "pattern_seen": "The transactions appear to involve multiple large wire transfers to a single business entity."
      },
-     "seconds": 43.3,
-     "key": "0fddf29560e8030c"
+     "seconds": 29.4,
+     "key": "a223be8795651969"
     },
     {
      "by": "body",
@@ -172,6 +179,13 @@
     {
      "by": "body",
      "kind": "check",
+     "label": "The pattern is about the whole case, not one transaction",
+     "ok": true,
+     "text": "The transactions appear to involve multiple large wire transfers to a single business entity."
+    },
+    {
+     "by": "body",
+     "kind": "check",
      "label": "No transaction left out",
      "ok": true,
      "text": ""
@@ -180,11 +194,7 @@
      "by": "body",
      "kind": "release",
      "label": "Draft narrative for the investigator",
-     "text": "On 2026-03-01, the account sent $9000.00 by wire to Kestrel Row Imports (T-E101) [txn: T-E101].\n\nPattern to look at: on 2026-03-01 the account sent $9000.00 by wire to Kestrel Row Imports (T-E101)",
-     "own": [
-      "on 2026-03-01 the account sent $9000.00 by wire to Kestrel Row Imports (T-E101)",
-      "On 2026-03-01, the account sent $9000.00 by wire to Kestrel Row Imports (T-E101)"
-     ]
+     "text": "On March 1, 2026, the account sent $9000.00 by wire to Kestrel Row Imports [txn: T-E101].\n\nPattern to look at: none, there is only one transaction"
     }
    ]
   }

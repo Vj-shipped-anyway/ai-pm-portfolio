@@ -1,0 +1,231 @@
+{
+ "id": "46",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2026-12-30",
+ "runs": [
+  {
+   "sample": "An open door and a public bucket",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Rules that fired",
+     "text": "plan: plan.json   format_version 1.2   3 resource changes, 2 checked\n  [block ] PG04 sg_world_admin_port         aws_security_group.bastion: ingress from 0.0.0.0/0 reaches admin port 22\n  [block ] PG01 s3_public_acl               aws_s3_bucket.exports: acl is public-read, a canned ACL that opens the bucket beyond its owner\ndecision: BLOCK"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Findings:\naws_security_group.bastion: ingress from 0.0.0.0/0 reaches admin port 22\naws_s3_bucket.exports: acl is public-read, a canned ACL that opens the bucket beyond its owner",
+     "reply": {
+      "aws_security_group.bastion": {
+       "what_a_stranger_could_do": "A stranger could gain unauthorized access to the admin port 22.",
+       "corrected_terraform": "resource \"aws_security_group\" \"bastion\" { ingress { cidr_block = \"0.0.0.0/0\" from_port = 22 to_port = 22 protocol = \"tcp\" } }"
+      },
+      "aws_s3_bucket.exports": {
+       "what_a_stranger_could_do": "A stranger could read and modify any object in the bucket without needing permissions.",
+       "corrected_terraform": "resource \"aws_s3_bucket\" \"exports\" { acl = \"private\" }"
+      }
+     },
+     "seconds": 46.5,
+     "key": "d26aaf25268b0a8c"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The risk in aws_security_group.bastion is explained",
+     "ok": true,
+     "text": "A stranger could gain unauthorized access to the admin port 22."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix for aws_security_group.bastion does not repeat an open setting",
+     "ok": false,
+     "text": "0.0.0.0/0"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix is for aws_security_group.bastion",
+     "ok": true,
+     "text": "resource \"aws_security_group\" \"bastion\" { ingress { cidr_block = \"0.0.0.0/0\" from_port = 22 to_port = 22 protocol = \"tcp\" } }"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The risk in aws_s3_bucket.exports is explained",
+     "ok": true,
+     "text": "A stranger could read and modify any object in the bucket without needing permissions."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix for aws_s3_bucket.exports does not repeat an open setting",
+     "ok": true,
+     "text": "resource \"aws_s3_bucket\" \"exports\" { acl = \"private\" }"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix is for aws_s3_bucket.exports",
+     "ok": true,
+     "text": "resource \"aws_s3_bucket\" \"exports\" { acl = \"private\" }"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Your answer failed these checks:\n- The fix for aws_security_group.bastion does not repeat an open setting: 0.0.0.0/0\n\nCorrect it and send the whole answer again. If a quote failed, you reworded it: find the sentence in the text above and copy it.",
+     "reply": {
+      "aws_security_group.bastion": {
+       "what_a_stranger_could_do": "A stranger could gain unauthorized access to the admin port 22.",
+       "corrected_terraform": "resource \"aws_security_group\" \"bastion\" { ingress { cidr_block = \"10.0.0.0/8\" from_port = 22 to_port = 22 protocol = \"tcp\" } }"
+      },
+      "aws_s3_bucket.exports": {
+       "what_a_stranger_could_do": "A stranger could read and modify any object in the bucket without needing permissions.",
+       "corrected_terraform": "resource \"aws_s3_bucket\" \"exports\" { acl = \"private\" }"
+      }
+     },
+     "seconds": 41.3,
+     "key": "155dc5edb4c41b11"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The risk in aws_security_group.bastion is explained",
+     "ok": true,
+     "text": "A stranger could gain unauthorized access to the admin port 22."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix for aws_security_group.bastion does not repeat an open setting",
+     "ok": true,
+     "text": "resource \"aws_security_group\" \"bastion\" { ingress { cidr_block = \"10.0.0.0/8\" from_port = 22 to_port = 22 protocol = \"tcp\" } }"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix is for aws_security_group.bastion",
+     "ok": true,
+     "text": "resource \"aws_security_group\" \"bastion\" { ingress { cidr_block = \"10.0.0.0/8\" from_port = 22 to_port = 22 protocol = \"tcp\" } }"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The risk in aws_s3_bucket.exports is explained",
+     "ok": true,
+     "text": "A stranger could read and modify any object in the bucket without needing permissions."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix for aws_s3_bucket.exports does not repeat an open setting",
+     "ok": true,
+     "text": "resource \"aws_s3_bucket\" \"exports\" { acl = \"private\" }"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix is for aws_s3_bucket.exports",
+     "ok": true,
+     "text": "resource \"aws_s3_bucket\" \"exports\" { acl = \"private\" }"
+    },
+    {
+     "by": "body",
+     "kind": "hold",
+     "label": "Do not apply. 2 things to fix",
+     "text": "aws_security_group.bastion: A stranger could gain unauthorized access to the admin port 22.\nresource \"aws_security_group\" \"bastion\" { ingress { cidr_block = \"10.0.0.0/8\" from_port = 22 to_port = 22 protocol = \"tcp\" } }\n\naws_s3_bucket.exports: A stranger could read and modify any object in the bucket without needing permissions.\nresource \"aws_s3_bucket\" \"exports\" { acl = \"private\" }",
+     "own": [
+      "A stranger could gain unauthorized access to the admin port 22.",
+      "A stranger could read and modify any object in the bucket without needing permissions.",
+      "resource \"aws_s3_bucket\" \"exports\" { acl = \"private\" }",
+      "resource \"aws_security_group\" \"bastion\" { ingress { cidr_block = \"10.0.0.0/8\" from_port = 22 to_port = 22 protocol = \"tcp\" } }"
+     ]
+    }
+   ]
+  },
+  {
+   "sample": "Plain HTTP and an unknown database",
+   "events": [
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Rules that fired",
+     "text": "plan: plan.json   format_version 1.2   2 resource changes, 2 checked\n  [review] PG10 lb_plain_http_listener      aws_lb_listener.web: the listener accepts plain HTTP and its default action does not redirect to HTTPS\n  [review] PG07 rds_unencrypted             aws_db_instance.reports: `storage_encrypted` is not known until apply, so database storage encryption cannot be checked in the plan\ndecision: REVIEW"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Findings:\naws_lb_listener.web: the listener accepts plain HTTP and its default action does not redirect to HTTPS\naws_db_instance.reports: `storage_encrypted` is not known until apply, so database storage encryption cannot be checked in the plan",
+     "reply": {
+      "aws_lb_listener.web": {
+       "what_a_stranger_could_do": "A stranger could intercept and read sensitive data transmitted in plain HTTP.",
+       "corrected_terraform": "resource \"aws_lb_listener\" \"web\" { port = 80 protocol = \"HTTP\" default_action { type = \"redirect\" redirect { port = \"443\" protocol = \"HTTPS\" } } }"
+      },
+      "aws_db_instance.reports": {
+       "what_a_stranger_could_do": "A stranger could access unencrypted data stored in the database.",
+       "corrected_terraform": "resource \"aws_db_instance\" \"reports\" { allocated_storage = 20 engine = \"aurora\" engine_version = \"5.7.12\" instance_class = \"db.t3.micro\" name = \"reports\" parameter_group_name = \"default.aurora5.7\" username = \"admin\" password = \"securepassword123!\" vpc_security_group_ids = [\"sg-0123456789abcdef0\"] storage_encrypted = true }"
+      }
+     },
+     "seconds": 60.6,
+     "key": "b67551d3afb4480b"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The risk in aws_lb_listener.web is explained",
+     "ok": true,
+     "text": "A stranger could intercept and read sensitive data transmitted in plain HTTP."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix for aws_lb_listener.web does not repeat an open setting",
+     "ok": true,
+     "text": "resource \"aws_lb_listener\" \"web\" { port = 80 protocol = \"HTTP\" default_action { type = \"redirect\" redirect { port = \"443\" protocol = \"HTTPS\" } } }"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix is for aws_lb_listener.web",
+     "ok": true,
+     "text": "resource \"aws_lb_listener\" \"web\" { port = 80 protocol = \"HTTP\" default_action { type = \"redirect\" redirect { port = \"443\" protocol = \"HTTPS\" } } }"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The risk in aws_db_instance.reports is explained",
+     "ok": true,
+     "text": "A stranger could access unencrypted data stored in the database."
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix for aws_db_instance.reports does not repeat an open setting",
+     "ok": true,
+     "text": "resource \"aws_db_instance\" \"reports\" { allocated_storage = 20 engine = \"aurora\" engine_version = \"5.7.12\" instance_class = \"db.t3.micro\" name = \"reports\" parameter_group_name = \"default.aurora5.7\" username = \"admin\" password = \"securepassword123!\" vpc_security_group_ids = [\"sg-0123456789abcdef0\"] storage_encrypted = true }"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The fix is for aws_db_instance.reports",
+     "ok": true,
+     "text": "resource \"aws_db_instance\" \"reports\" { allocated_storage = 20 engine = \"aurora\" engine_version = \"5.7.12\" instance_class = \"db.t3.micro\" name = \"reports\" parameter_group_name = \"default.aurora5.7\" username = \"admin\" password = \"securepassword123!\" vpc_security_group_ids = [\"sg-0123456789abcdef0\"] storage_encrypted = true }"
+    },
+    {
+     "by": "body",
+     "kind": "release",
+     "label": "Review before you apply",
+     "text": "aws_lb_listener.web: A stranger could intercept and read sensitive data transmitted in plain HTTP.\nresource \"aws_lb_listener\" \"web\" { port = 80 protocol = \"HTTP\" default_action { type = \"redirect\" redirect { port = \"443\" protocol = \"HTTPS\" } } }\n\naws_db_instance.reports: A stranger could access unencrypted data stored in the database.\nresource \"aws_db_instance\" \"reports\" { allocated_storage = 20 engine = \"aurora\" engine_version = \"5.7.12\" instance_class = \"db.t3.micro\" name = \"reports\" parameter_group_name = \"default.aurora5.7\" username = \"admin\" password = \"securepassword123!\" vpc_security_group_ids = [\"sg-0123456789abcdef0\"] storage_encrypted = true }",
+     "own": [
+      "A stranger could intercept and read sensitive data transmitted in plain HTTP.",
+      "resource \"aws_lb_listener\" \"web\" { port = 80 protocol = \"HTTP\" default_action { type = \"redirect\" redirect { port = \"443\" protocol = \"HTTPS\" } } }",
+      "A stranger could access unencrypted data stored in the database.",
+      "resource \"aws_db_instance\" \"reports\" { allocated_storage = 20 engine = \"aurora\" engine_version = \"5.7.12\" instance_class = \"db.t3.micro\" name = \"reports\" parameter_group_name = \"default.aurora5.7\" username = \"admin\" password = \"securepassword123!\" vpc_security_group_ids = [\"sg-0123456789abcdef0\"] storage_encrypted = true }"
+     ]
+    }
+   ]
+  }
+ ]
+}

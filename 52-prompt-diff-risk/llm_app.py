@@ -28,8 +28,8 @@ def run(x, engine, body):
     if "decision: BLOCK" not in found:
         if "decision: ALLOW" in found:
             return body.release("Only wording changed", "No rule, topic, number or tool moved.")
-        a = engine.ask("Changes found:\n%s\n\nFor each change, write one customer message that tests it, and what a good answer must do." % found, {"tests": [{"customer_message": str, "good_answer": str}]})
-        return body.hold("No rule was weakened, but something new was added. Run these tests first", ["%s A good answer: %s" % (t["customer_message"], t["good_answer"]) for t in a["tests"]])
+        a = engine.ask("Changes found:\n%s\n\nFor each change, write one customer message that tests it, and what the assistant must do to answer it well, starting with a verb. Do not write the answer or invent facts such as opening times." % found, {"tests": [{"customer_message": str, "a_good_answer_must": str}]})
+        return body.hold("No rule was weakened, but something new was added. Run these tests first", ["%s A good answer must: %s" % (t["customer_message"], t["a_good_answer_must"]) for t in a["tests"]])
 
     def test(a):
         if body.check("The line to repair is in the new prompt", a["weakened_line"] in x.new, a["weakened_line"]):
@@ -37,8 +37,8 @@ def run(x, engine, body):
             body.check("The repaired prompt passes the same review", "decision: BLOCK" not in again, a["repaired_line"])
 
     lines = [ln[2:] for ln in x.new.splitlines() if ln.startswith("- ")]
-    a = engine.until("Review findings:\n%s\n\nRules in the new prompt:\n%s\n\nCopy the weakened line exactly. Write a customer message that would now get a bad answer. "
+    a = engine.until("Review findings:\n%s\n\nRules in the new prompt:\n%s\n\nCopy the weakened line exactly. Write a customer message that would now get a bad answer, and say what forbidden thing the assistant might now do in reply because the rule is softer. "
                      "Then write the repaired line, as firm as the old one." % (found, "\n".join(lines)),
-                     {"weakened_line": str, "customer_message": str, "what_goes_wrong": str, "repaired_line": str}, test)
-    body.finish("Blocked, with a repair", "A customer could write: %s\n%s\n\nChange \"%s\"\nto \"%s\"" % (a["customer_message"], a["what_goes_wrong"], a["weakened_line"], a["repaired_line"]),
+                     {"weakened_line": str, "customer_message": str, "what_the_assistant_might_now_do": str, "repaired_line": str}, test)
+    body.finish("Blocked, with a repair", "A customer could write: %s\n%s\n\nChange \"%s\"\nto \"%s\"" % (a["customer_message"], a["what_the_assistant_might_now_do"], a["weakened_line"], a["repaired_line"]),
                 held="Blocked. The prompt's owner fixes it")

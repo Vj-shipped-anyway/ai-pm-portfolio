@@ -22,7 +22,7 @@ def keep(*types):
      line="Reads a Terraform plan before you apply it and explains what a stranger could reach afterwards",
      engine_does="Explains each risk as a consequence and writes the corrected setting",
      body_does="Finds the risks with fixed rules, and checks each fix names the right resource and does not repeat the open setting",
-     system="You review cloud changes. For each finding say what someone on the internet could do, in one sentence, then give the corrected Terraform for that resource. Do not mention resources without a finding.",
+     system="You review cloud changes. For each finding say what someone on the internet could do, in one sentence that starts with 'A stranger could' and names the harm, not the fix. Then give the whole corrected resource block, starting with its resource line. Do not mention resources without a finding.",
      inputs={"plan": "terraform show -json output"},
      samples={"An open door and a public bucket": {"plan": keep("aws_security_group", "aws_s3_bucket")}, "Plain HTTP and an unknown database": {"plan": keep("aws_lb_listener", "aws_db_instance")}})
 def run(x, engine, body):
@@ -34,9 +34,14 @@ def run(x, engine, body):
     where = tuple(dict.fromkeys(f[2] for f in found))
 
     def test(a):
-        body.check("Every finding is explained", {r["resource"] for r in a["risks"]} == set(where), ", ".join(set(where) - {r["resource"] for r in a["risks"]}))
-        for r in a["risks"]:
-            body.check("The fix for %s does not repeat an open setting" % r["resource"], r["resource"].split(".")[-1] in r["corrected_terraform"] and not OPEN.search(r["corrected_terraform"]))
-    a = engine.until("Findings:\n" + "\n".join("%s: %s" % (f[2], f[3]) for f in found), {"risks": [{"resource": where, "what_a_stranger_could_do": str, "corrected_terraform": str}]}, test)
-    text = ["%s: %s\n%s" % (r["resource"], r["what_a_stranger_could_do"], r["corrected_terraform"]) for r in a["risks"]]
+        for name, r in a.items():
+            r["corrected_terraform"] = re.sub(r"```\w*\n?", "", r["corrected_terraform"]).strip()
+            body.check("The risk in %s is explained" % name, re.match(r"(A stranger|Anyone|Someone)\b.*\b(could|can)\b", r["what_a_stranger_could_do"]) and len(r["what_a_stranger_could_do"].split()) >= 7, r["what_a_stranger_could_do"])
+            fix = r["corrected_terraform"]
+            still = None if re.search(r'type\s*=\s*"redirect"', fix) and "HTTPS" in fix else OPEN.search(fix)   # port 80 is fine when all it does is send people to HTTPS
+            body.check("The fix for %s does not repeat an open setting" % name, not still, still.group(0) if still else fix)
+            kind, label = name.split(".", 1)
+            body.check("The fix is for %s" % name, re.search(r'resource\s+"%s"\s+"%s"' % (re.escape(kind), re.escape(label)), fix), fix)
+    a = engine.until("Findings:\n" + "\n".join("%s: %s" % (f[2], f[3]) for f in found), {w: {"what_a_stranger_could_do": str, "corrected_terraform": str} for w in where}, test)
+    text = ["%s: %s\n%s" % (name, r["what_a_stranger_could_do"], r["corrected_terraform"]) for name, r in a.items()]
     (body.hold if "BLOCK" in report or body.failed else body.release)("Do not apply. %d things to fix" % len(found) if "BLOCK" in report else "Review before you apply", "\n\n".join(text))

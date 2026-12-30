@@ -17,7 +17,7 @@ From engineering: Tomas Reyes keeps it running. Last reviewed 2026-08-12, risk t
      line="Builds the official record of an AI system from emails and notes, and leaves a gap where nobody knew",
      engine_does="Finds each field of the record in the notes",
      body_does="Checks that names, dates, the model, the tier and the data class are really in the notes, lists what the engine only inferred, and runs the inventory rules",
-     system="You build inventory records from notes. If the notes do not say something, write UNKNOWN. Never guess an owner, a model or a date. agentic means it takes actions; generative means it only writes or answers.",
+     system="You build inventory records from notes. If the notes do not say something, write UNKNOWN. A name with a version date in it, such as acme-large-2026-01, is the model_id. Never guess an owner, a model or a date. agentic means the notes say it takes actions such as sending or paying. generative means it writes, summarises, reads or chats.",
      inputs={"notes": "Emails and notes about the system"},
      samples={"Three helpful emails": {"notes": NOTES},
               "Nobody knows who runs it": {"notes": "Found in the traffic logs: AI-907, some kind of chat helper the branches use, looks like vendor-b-chat-2026-07 over the vendor API. Marketing says they did not buy it. It seems to be in production. No review on file that I can find."}})
