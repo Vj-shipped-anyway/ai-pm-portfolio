@@ -131,7 +131,7 @@ A real run on a small local model. The underlined sentences are the model's own 
 - 🤝 [**Data Contract Writer**](53-feature-contract/): Turns notes about a data feed into checks, and catches the day someone sends percent instead of a ratio
 - 🌱 [**Test Data Planner**](58-plant/): Builds test data your filter has not seen: bad rows that hide well, and good rows that look guilty
 - 🔬 [**Eval Gate Power Check**](expansion/ev04-probe-power/): Reads how a team gates a model release and says whether that many test questions can see the drop the team wants to catch
-- 🔀 [**Metamorphic Answer Check**](expansion/ev13-metamorphic-rag/): Changes the passages in a way that must not change the answer, and shows by code whether the answer held
+- 🔀 [**Metamorphic Answer Check**](expansion/ev13-metamorphic-rag/): Changes the passages in a way that must not change the answer, and shows by code whether the answer held (not whether it is right)
 
 ### AI cost and cloud (7)
 

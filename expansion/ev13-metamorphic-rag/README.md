@@ -34,9 +34,11 @@ Each of these is a *metamorphic relation*: a change to the input whose effect on
 
 ## Limits
 
+- **It shows whether an answer held, not whether it is right.** If the model gives the same wrong figure both times, the app says UNCHANGED.
+- **The test was easy:** the model read 69 of 70 made-up items right (98.6%), so there was little room to see a break.
+- Reviewed by three Claude models (Opus, Sonnet, Haiku), which can share blind spots. Two minor items are open: one planted-bug check is reported but not enforced, and reruns do not check the limit on model calls (the run stayed within it).
 - This model, these five relations, hand-built five-passage sets standing in for retrieval, and made-up items only.
 - The normaliser treats "5%" and "$5" as equal (a frozen rule).
-- The source accuracy was near the ceiling, so the test had little room to see a difference.
 
 ## Run it
 

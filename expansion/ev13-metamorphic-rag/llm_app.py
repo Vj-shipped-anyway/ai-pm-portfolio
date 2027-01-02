@@ -18,7 +18,7 @@ NAMES = {"R1": "two unrelated passages added", "R2": "the answering passage repe
 
 
 @app(__file__, emoji="🔀", name="Metamorphic Answer Check", group="Evals and releases",
-     line="Changes the passages in a way that must not change the answer, and shows by code whether the answer held",
+     line="Changes the passages in a way that must not change the answer, and shows by code whether the answer held (not whether it is right)",
      engine_does="Reads one value with its line number, once from the original passages and once from the changed ones",
      body_does="Builds the change by code, checks each value is printed on its cited line, and compares the two",
      system=ev13.SYSTEM,
