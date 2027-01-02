@@ -88,10 +88,15 @@ Ranking power on 203 loans (62 not repaid on time). 0.50 is a coin toss.
 
 - Right calls out of 203: Opus 146 and 142, always answering "repaid" 141, refinance coverage 140, Sonnet 139, Haiku 138.
 - New loans alone (41): Opus 0.78 in both runs, debt yield 0.68. Ahead, but far too few to prove anything.
+- Older loans alone (162): Opus 0.70 then 0.65, debt yield 0.59. Right calls 113 then 109, against 114 for refinance coverage and 110 for always "repaid".
+- Loans held by one trust (152), where the full debt is filed and not inferred: Opus 0.85 then 0.84, debt yield 0.70. A cut reported as planned, not a claim.
 - Everyone scores lower than on the first 64. Four in five of these loans are the older group, where the ratios were already known to be weak.
 - The two Opus runs agree on 365 of 376 calls. Small shifts in the chances are enough to move the result across the line.
-- With the first 64 added (267 loans, old and new evidence mixed): Opus run 1 0.72, debt yield 0.62. The repeat did not read the first 64.
+- With the first 64 added (267 loans, old and new evidence mixed): Opus run 1 0.72, debt yield 0.62. The repeat did not read the first 64. See
+  `result-with-first-64.json`.
 
 `result.json` is run 1, `result-repeat.json` is run 2 (only its Opus rows are new).
 
-**Added for the waiting loans, before any of their endings was opened:** both Opus runs must meet the rules, not just one. This only makes the bar higher.
+**What this means for the waiting loans.** Step two needs step one, and we treat step one as not met because the repeat failed. So the waiting loans will be scored
+for both Opus runs and reported, but they cannot support the claim on their own, even if both runs pass. A claim would need a new plan, written in advance, on
+loans not used here. About 1,100 loans due in 2027 could supply it.
