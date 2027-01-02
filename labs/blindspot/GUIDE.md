@@ -25,6 +25,7 @@ At 5.5% the same income supports about $10.6M and the gap is gone. That is what 
 ## What the evidence says
 
 - On 64 real loans, Claude Opus ranked repaid above unpaid loans 81% of the time. A simple ratio, income divided by debt, managed 75%. The set is too small to call that a win.
+- On 203 more loans, Opus managed 70% in one run and 66% in an identical repeat, against 60% for the ratio. The first run cleared the bar set beforehand and the repeat did not, so it is still not a win.
 - Asking three models did not beat asking one.
 - On earlier loans, the arithmetic was close to a coin toss.
 

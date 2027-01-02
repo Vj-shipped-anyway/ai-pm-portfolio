@@ -68,3 +68,30 @@ most waiting loans had already ended, two waiting loans gone before their own fi
 - `batch3.md` 75 loans c26dd207314e296b881172a01ac06290ca3fe3b9b139cc2246b7637ac26ada5b
 - `batch4.md` 75 loans 990514a0bbb0a79f07d046ed60591ea6272f79c597a7fc32938863ec63c1486c
 - `batch5.md` 75 loans c06b973f9ee82e8d2b4806a3d74c2f293f1f2d253119975d1cdea75194f49331
+
+## Result, 2 January 2027
+
+**Not proven. We do not say Claude beats the simple ratio.** The first Opus run met all four rules. An identical second run, added because rule 4 had passed by only
+0.007, failed rules 1 and 4. A result that changes between two identical runs is not one to claim, so the wording stays "not proven".
+
+Ranking power on 203 loans (62 not repaid on time). 0.50 is a coin toss.
+
+| | Before: first 64 | Now: 203 | Difference from debt yield, 95% range |
+|---|---|---|---|
+| Opus, run 1 | 0.81 | 0.70 | +0.03 to +0.19 |
+| Opus, run 2 (repeat) | | 0.66 | -0.02 to +0.16 |
+| Haiku | 0.71 | 0.61 | -0.07 to +0.09 |
+| Sonnet | 0.80 | 0.60 | -0.08 to +0.10 |
+| Debt yield | 0.75 | 0.60 | |
+| Debt yield, loans in trouble last | | 0.63 | |
+| Refinance coverage | | 0.57 | |
+
+- Right calls out of 203: Opus 146 and 142, always answering "repaid" 141, refinance coverage 140, Sonnet 139, Haiku 138.
+- New loans alone (41): Opus 0.78 in both runs, debt yield 0.68. Ahead, but far too few to prove anything.
+- Everyone scores lower than on the first 64. Four in five of these loans are the older group, where the ratios were already known to be weak.
+- The two Opus runs agree on 365 of 376 calls. Small shifts in the chances are enough to move the result across the line.
+- With the first 64 added (267 loans, old and new evidence mixed): Opus run 1 0.72, debt yield 0.62. The repeat did not read the first 64.
+
+`result.json` is run 1, `result-repeat.json` is run 2 (only its Opus rows are new).
+
+**Added for the waiting loans, before any of their endings was opened:** both Opus runs must meet the rules, not just one. This only makes the bar higher.
