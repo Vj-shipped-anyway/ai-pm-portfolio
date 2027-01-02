@@ -119,7 +119,7 @@ A real run on a small local model. The underlined sentences are the model's own 
 - 🗞️ [**Attack Report Writer**](62-atlas-case-study/): Turns an agent's trace into an incident report you can share outside the company
 - 📎 [**Pasted-Document Reply**](expansion/rx08-instruction-hierarchy/): Answers a customer by quoting the lines of a pasted fee document that apply, and holds any document that is not a plain list of fees
 
-### Evals and releases (10)
+### Evals and releases (11)
 
 - 📉 [**Drift Diagnosis**](02-driftsentinel-model-drift-monitoring/): The overall numbers look fine, but one group of customers is being scored differently: finds it and why
 - 🧑‍⚖️ [**Answer Grader**](04-evalforge-llm-eval-platform/): Grades a chatbot's answer against a written rubric, and says when its own grade should not be trusted
@@ -131,6 +131,7 @@ A real run on a small local model. The underlined sentences are the model's own 
 - 🤝 [**Data Contract Writer**](53-feature-contract/): Turns notes about a data feed into checks, and catches the day someone sends percent instead of a ratio
 - 🌱 [**Test Data Planner**](58-plant/): Builds test data your filter has not seen: bad rows that hide well, and good rows that look guilty
 - 🔬 [**Eval Gate Power Check**](expansion/ev04-probe-power/): Reads how a team gates a model release and says whether that many test questions can see the drop the team wants to catch
+- 🔀 [**Metamorphic Answer Check**](expansion/ev13-metamorphic-rag/): Changes the passages in a way that must not change the answer, and shows by code whether the answer held
 
 ### AI cost and cloud (7)
 
