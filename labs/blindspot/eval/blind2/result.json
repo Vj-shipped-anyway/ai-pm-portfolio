@@ -1,0 +1,477 @@
+{
+ "main": {
+  "loans": 203,
+  "not_repaid": 62,
+  "groups": 174,
+  "right": {
+   "opus": 146,
+   "sonnet": 139,
+   "haiku": 138,
+   "refinance coverage": 140,
+   "always repaid": 141
+  },
+  "rank": {
+   "opus": [
+    0.702,
+    0.601,
+    0.816
+   ],
+   "sonnet": [
+    0.599,
+    0.489,
+    0.728
+   ],
+   "haiku": [
+    0.605,
+    0.502,
+    0.721
+   ],
+   "average": [
+    0.647,
+    0.543,
+    0.767
+   ],
+   "debt yield": [
+    0.598,
+    0.51,
+    0.695
+   ],
+   "refinance coverage": [
+    0.569,
+    0.463,
+    0.69
+   ],
+   "debt yield, trouble last": [
+    0.627,
+    0.537,
+    0.728
+   ]
+  },
+  "minus": {
+   "debt yield": {
+    "opus": [
+     0.104,
+     0.027,
+     0.193
+    ],
+    "sonnet": [
+     0.001,
+     -0.08,
+     0.095
+    ],
+    "haiku": [
+     0.007,
+     -0.069,
+     0.091
+    ],
+    "average": [
+     0.049,
+     -0.029,
+     0.137
+    ]
+   },
+   "refinance coverage": {
+    "opus": [
+     0.133,
+     0.066,
+     0.211
+    ],
+    "sonnet": [
+     0.03,
+     -0.031,
+     0.101
+    ],
+    "haiku": [
+     0.035,
+     -0.032,
+     0.108
+    ],
+    "average": [
+     0.077,
+     0.015,
+     0.152
+    ]
+   },
+   "debt yield, trouble last": {
+    "opus": [
+     0.075,
+     0.007,
+     0.155
+    ],
+    "sonnet": [
+     -0.028,
+     -0.098,
+     0.056
+    ],
+    "haiku": [
+     -0.023,
+     -0.089,
+     0.05
+    ],
+    "average": [
+     0.019,
+     -0.048,
+     0.099
+    ]
+   }
+  }
+ },
+ "older": {
+  "loans": 162,
+  "not_repaid": 52,
+  "groups": 137,
+  "right": {
+   "opus": 113,
+   "sonnet": 107,
+   "haiku": 105,
+   "refinance coverage": 114,
+   "always repaid": 110
+  },
+  "rank": {
+   "opus": [
+    0.698,
+    0.595,
+    0.821
+   ],
+   "sonnet": [
+    0.589,
+    0.477,
+    0.728
+   ],
+   "haiku": [
+    0.597,
+    0.49,
+    0.72
+   ],
+   "average": [
+    0.639,
+    0.532,
+    0.768
+   ],
+   "debt yield": [
+    0.593,
+    0.502,
+    0.692
+   ],
+   "refinance coverage": [
+    0.561,
+    0.452,
+    0.688
+   ],
+   "debt yield, trouble last": [
+    0.624,
+    0.53,
+    0.73
+   ]
+  },
+  "minus": {
+   "debt yield": {
+    "opus": [
+     0.105,
+     0.025,
+     0.197
+    ],
+    "sonnet": [
+     -0.004,
+     -0.087,
+     0.094
+    ],
+    "haiku": [
+     0.003,
+     -0.078,
+     0.091
+    ],
+    "average": [
+     0.046,
+     -0.032,
+     0.138
+    ]
+   },
+   "refinance coverage": {
+    "opus": [
+     0.137,
+     0.065,
+     0.22
+    ],
+    "sonnet": [
+     0.028,
+     -0.033,
+     0.105
+    ],
+    "haiku": [
+     0.036,
+     -0.035,
+     0.11
+    ],
+    "average": [
+     0.078,
+     0.015,
+     0.154
+    ]
+   },
+   "debt yield, trouble last": {
+    "opus": [
+     0.074,
+     0.003,
+     0.161
+    ],
+    "sonnet": [
+     -0.035,
+     -0.108,
+     0.05
+    ],
+    "haiku": [
+     -0.028,
+     -0.099,
+     0.049
+    ],
+    "average": [
+     0.015,
+     -0.053,
+     0.096
+    ]
+   }
+  }
+ },
+ "new": {
+  "loans": 41,
+  "not_repaid": 10,
+  "groups": 37,
+  "right": {
+   "opus": 33,
+   "sonnet": 32,
+   "haiku": 33,
+   "refinance coverage": 26,
+   "always repaid": 31
+  },
+  "rank": {
+   "opus": [
+    0.777,
+    0.588,
+    0.931
+   ],
+   "sonnet": [
+    0.782,
+    0.596,
+    0.93
+   ],
+   "haiku": [
+    0.75,
+    0.558,
+    0.908
+   ],
+   "average": [
+    0.785,
+    0.6,
+    0.933
+   ],
+   "debt yield": [
+    0.681,
+    0.455,
+    0.883
+   ],
+   "refinance coverage": [
+    0.723,
+    0.529,
+    0.891
+   ],
+   "debt yield, trouble last": [
+    0.681,
+    0.455,
+    0.883
+   ]
+  },
+  "minus": {
+   "debt yield": {
+    "opus": [
+     0.097,
+     -0.071,
+     0.263
+    ],
+    "sonnet": [
+     0.102,
+     -0.093,
+     0.297
+    ],
+    "haiku": [
+     0.069,
+     -0.109,
+     0.262
+    ],
+    "average": [
+     0.105,
+     -0.054,
+     0.27
+    ]
+   },
+   "refinance coverage": {
+    "opus": [
+     0.055,
+     -0.096,
+     0.211
+    ],
+    "sonnet": [
+     0.06,
+     -0.123,
+     0.252
+    ],
+    "haiku": [
+     0.027,
+     -0.135,
+     0.2
+    ],
+    "average": [
+     0.063,
+     -0.082,
+     0.222
+    ]
+   },
+   "debt yield, trouble last": {
+    "opus": [
+     0.097,
+     -0.071,
+     0.263
+    ],
+    "sonnet": [
+     0.102,
+     -0.093,
+     0.297
+    ],
+    "haiku": [
+     0.069,
+     -0.109,
+     0.262
+    ],
+    "average": [
+     0.105,
+     -0.054,
+     0.27
+    ]
+   }
+  }
+ },
+ "one_trust": {
+  "loans": 152,
+  "not_repaid": 32,
+  "groups": 139,
+  "right": {
+   "opus": 124,
+   "sonnet": 118,
+   "haiku": 117,
+   "refinance coverage": 117,
+   "always repaid": 120
+  },
+  "rank": {
+   "opus": [
+    0.854,
+    0.768,
+    0.921
+   ],
+   "sonnet": [
+    0.764,
+    0.653,
+    0.857
+   ],
+   "haiku": [
+    0.777,
+    0.659,
+    0.872
+   ],
+   "average": [
+    0.802,
+    0.695,
+    0.887
+   ],
+   "debt yield": [
+    0.699,
+    0.578,
+    0.809
+   ],
+   "refinance coverage": [
+    0.731,
+    0.606,
+    0.839
+   ],
+   "debt yield, trouble last": [
+    0.765,
+    0.638,
+    0.871
+   ]
+  },
+  "minus": {
+   "debt yield": {
+    "opus": [
+     0.155,
+     0.067,
+     0.251
+    ],
+    "sonnet": [
+     0.065,
+     -0.021,
+     0.155
+    ],
+    "haiku": [
+     0.077,
+     -0.01,
+     0.167
+    ],
+    "average": [
+     0.102,
+     0.017,
+     0.195
+    ]
+   },
+   "refinance coverage": {
+    "opus": [
+     0.123,
+     0.043,
+     0.211
+    ],
+    "sonnet": [
+     0.033,
+     -0.043,
+     0.117
+    ],
+    "haiku": [
+     0.045,
+     -0.036,
+     0.135
+    ],
+    "average": [
+     0.07,
+     -0.004,
+     0.154
+    ]
+   },
+   "debt yield, trouble last": {
+    "opus": [
+     0.09,
+     0.015,
+     0.179
+    ],
+    "sonnet": [
+     -0.0,
+     -0.067,
+     0.076
+    ],
+    "haiku": [
+     0.012,
+     -0.057,
+     0.088
+    ],
+    "average": [
+     0.037,
+     -0.032,
+     0.117
+    ]
+   }
+  }
+ },
+ "rules": {
+  "1 range above zero against debt yield": true,
+  "2 range above zero against refinance coverage": true,
+  "3 ahead of debt yield on the new loans": true,
+  "4 range above zero against debt yield with trouble last": true
+ },
+ "claim_allowed": true
+}

@@ -21,7 +21,7 @@ npm test && node test/browser.cjs                    # the browser check needs P
 
 **No real loan is in this repository or in the edition to share.** A real loan can be traced to its building from its debt and value alone, even rounded. The story loan in `desk/example.js` is made up.
 
-Claude runs only when `desk/` is opened as a Claude artifact, on the viewer's own plan. **Result so far:** neither the refinance test nor Claude clearly beats a simple ratio. To explain it to someone, start with `GUIDE.md`. For the evidence, see `loans/PROTOCOL.md` and `eval/blind/PLAN.md`.
+Claude runs only when `desk/` is opened as a Claude artifact, on the viewer's own plan. **Result so far:** neither the refinance test nor Claude clearly beats a simple ratio. On 203 more loans, one Claude Opus run did and an identical repeat did not. To explain it to someone, start with `GUIDE.md`. For the evidence, see `loans/PROTOCOL.md`, `eval/blind/PLAN.md` and the larger `eval/blind2/PLAN.md`.
 
 # Answer checker
 

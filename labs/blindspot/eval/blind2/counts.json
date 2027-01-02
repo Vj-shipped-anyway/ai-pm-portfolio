@@ -1,0 +1,36 @@
+{
+ "older": {
+  "funnel": {
+   "due in this period": 424,
+   "- already backed by government bonds": 27,
+   "- another slice of a loan already counted": 57,
+   "- already repaid, or not yet in a trust, a year before": 44,
+   "- ending not recorded": 27,
+   "- due date already moved by then": 9,
+   "- filings stop too soon after the due date": 55,
+   "- our copy has no filing close to a year before": 3
+  },
+  "ending_known": 202,
+  "every_figure": 162,
+  "unscored": 162
+ },
+ "new": {
+  "funnel": {
+   "due in this period": 769,
+   "- filings stop too soon after the due date": 517,
+   "- already repaid, or not yet in a trust, a year before": 15,
+   "- already backed by government bonds": 18,
+   "- another slice of a loan already counted": 57,
+   "- ending not recorded": 13,
+   "- due date already moved by then": 2
+  },
+  "ending_known": 147,
+  "every_figure": 105,
+  "unscored": 41
+ },
+ "waiting": {
+  "unscored": 173,
+  "ending_already_in_our_copy_but_not_opened": 123
+ },
+ "filings_to": "2026-12-11"
+}
