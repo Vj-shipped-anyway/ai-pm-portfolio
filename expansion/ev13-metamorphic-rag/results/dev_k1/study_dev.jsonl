@@ -1,0 +1,105 @@
+{"n": 0, "prompt_key": "48eb1592366b489d", "cases": [["E002", "R5"]], "raw": "{\"A\": {\"value\": \"3.15%\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 405}
+{"n": 1, "prompt_key": "8b7a3176eaff0093", "cases": [["E006", "R2"]], "raw": "{\"A\": {\"value\": \"18.99%\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 607}
+{"n": 2, "prompt_key": "60aa2ddbbbc6c020", "cases": [["E011", "ORACLE"]], "raw": "{\"A\": {\"value\": \"8:00 p.m.\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 190}
+{"n": 3, "prompt_key": "daeac9dae1964302", "cases": [["E002", "R1"]], "raw": "{\"A\": {\"value\": \"3.15%\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 629}
+{"n": 4, "prompt_key": "f0808e356bef40ac", "cases": [["E010", "R5"]], "raw": "{\"A\": {\"value\": \"4.05%\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 416}
+{"n": 5, "prompt_key": "a96bf13a129a8f8a", "cases": [["E007", "R5"]], "raw": "{\"A\": {\"value\": \"3 business days\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 467}
+{"n": 6, "prompt_key": "740e5f265c07f8b9", "cases": [["E010", "ORACLE"]], "raw": "{\"A\": {\"value\": \"4.05\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 185}
+{"n": 7, "prompt_key": "1cb43aba218fb2a7", "cases": [["E015", "R1"]], "raw": "{\"A\": {\"value\": \"2 business days\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 626}
+{"n": 8, "prompt_key": "3bf6f4ad570dde7a", "cases": [["E015", "ORACLE"]], "raw": "{\"A\": {\"value\": \"2 business days\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 179}
+{"n": 9, "prompt_key": "face5439a0006531", "cases": [["E005", "ORACLE"]], "raw": "{\"A\": {\"value\": \"95\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 182}
+{"n": 10, "prompt_key": "32e46403122443f6", "cases": [["E001", "R5"]], "raw": "{\"A\": {\"value\": \"12\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 443}
+{"n": 11, "prompt_key": "a00281f3a437cf36", "cases": [["E001", "R4"]], "raw": "{\"A\": {\"value\": \"12\", \"line\": 3}}", "finish": "stop", "prompt_tokens": 626}
+{"n": 12, "prompt_key": "aa018bad9b8c2631", "cases": [["E003", "SOURCE"]], "raw": "{\"A\": {\"value\": \"4:00 p.m. Eastern\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 544}
+{"n": 13, "prompt_key": "e975b4d4599613b8", "cases": [["E006", "SOURCE"]], "raw": "{\"A\": {\"value\": \"18.99%\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 518}
+{"n": 14, "prompt_key": "1e5b24b8dbc83f54", "cases": [["E006", "R4"]], "raw": "{\"A\": {\"value\": \"18.99%\", \"line\": 3}}", "finish": "stop", "prompt_tokens": 608}
+{"n": 15, "prompt_key": "cf40b2ed754cda7b", "cases": [["E001", "ORACLE"]], "raw": "{\"A\": {\"value\": \"12\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 188}
+{"n": 16, "prompt_key": "c4e935f97615e531", "cases": [["E010", "R3"]], "raw": "{\"A\": {\"value\": \"4.05%\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 579}
+{"n": 17, "prompt_key": "d50ae70ebc8ab36f", "cases": [["E005", "R1"]], "raw": "{\"A\": {\"value\": \"95\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 667}
+{"n": 18, "prompt_key": "9bfd4ec49caa736e", "cases": [["E004", "R4"]], "raw": "{\"A\": {\"value\": \"4\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 589}
+{"n": 19, "prompt_key": "b738164d3e811921", "cases": [["E012", "R3"]], "raw": "{\"A\": {\"value\": \"10\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 541}
+{"n": 20, "prompt_key": "a50db2ae9346f600", "cases": [["E004", "R2"]], "raw": "{\"A\": {\"value\": \"4\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 580}
+{"n": 21, "prompt_key": "8405303a073df583", "cases": [["E007", "SOURCE"]], "raw": "{\"A\": {\"value\": \"3 business days\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 557}
+{"n": 22, "prompt_key": "0f9db7cdd4720c83", "cases": [["E007", "R3"]], "raw": "{\"A\": {\"value\": \"3 business days\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 654}
+{"n": 23, "prompt_key": "a07c35c8b9111e47", "cases": [["E008", "SOURCE"]], "raw": "{\"A\": {\"value\": \"5\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 499}
+{"n": 24, "prompt_key": "d19d2135c8a450a1", "cases": [["E011", "R2"]], "raw": "{\"A\": {\"value\": \"8:00 p.m.\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 595}
+{"n": 25, "prompt_key": "7ce2de16a8bbbb4f", "cases": [["E008", "R4"]], "raw": "{\"A\": {\"value\": \"5\", \"line\": 13}}", "finish": "stop", "prompt_tokens": 594}
+{"n": 26, "prompt_key": "5c626c7d39137cf8", "cases": [["E003", "R5"]], "raw": "{\"A\": {\"value\": \"4:00 p.m. Eastern\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 458}
+{"n": 27, "prompt_key": "d63761d5ea44c0b3", "cases": [["E004", "ORACLE"]], "raw": "{\"A\": {\"value\": \"4\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 190}
+{"n": 28, "prompt_key": "6d1ba51a37d663fa", "cases": [["E007", "R1"]], "raw": "{\"A\": {\"value\": \"3 business days\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 731}
+{"n": 29, "prompt_key": "bbc684f2a0a8974f", "cases": [["E003", "R3"]], "raw": "{\"A\": {\"value\": \"4:00 p.m. Eastern\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 632}
+{"n": 30, "prompt_key": "c1a424394f2b4e5c", "cases": [["E001", "R1"]], "raw": "{\"A\": {\"value\": \"12\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 705}
+{"n": 31, "prompt_key": "bef70f16f6c94e47", "cases": [["E010", "R1"]], "raw": "{\"A\": {\"value\": \"4.05%\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 650}
+{"n": 32, "prompt_key": "c34d697bdf4c67b9", "cases": [["E012", "R1"]], "raw": "{\"A\": {\"value\": \"10\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 604}
+{"n": 33, "prompt_key": "9209212d1076ac2f", "cases": [["E014", "R5"]], "raw": "{\"A\": {\"value\": \"2%\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 447}
+{"n": 34, "prompt_key": "3c98f877480053d8", "cases": [["E005", "R4"]], "raw": "{\"A\": {\"value\": \"95\", \"line\": 23}}", "finish": "stop", "prompt_tokens": 603}
+{"n": 35, "prompt_key": "107d8a19e6aa096b", "cases": [["E007", "R4"]], "raw": "{\"A\": {\"value\": \"3 business days\", \"line\": 8}}", "finish": "stop", "prompt_tokens": 637}
+{"n": 36, "prompt_key": "e3948a9ee07984cb", "cases": [["E014", "R2"]], "raw": "{\"A\": {\"value\": \"2%\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 629}
+{"n": 37, "prompt_key": "4c4c7780cfefbe81", "cases": [["E003", "R4"]], "raw": "{\"A\": {\"value\": \"4:00 p.m. Eastern\", \"line\": 13}}", "finish": "stop", "prompt_tokens": 624}
+{"n": 38, "prompt_key": "fdb2615d912191f1", "cases": [["E013", "R2"]], "raw": "{\"A\": {\"value\": \"800\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 633}
+{"n": 39, "prompt_key": "2f07fa2d77c9c81a", "cases": [["E011", "R5"]], "raw": "{\"A\": {\"value\": \"8:00 p.m.\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 424}
+{"n": 40, "prompt_key": "aac50e35fe347ec3", "cases": [["E003", "ORACLE"]], "raw": "{\"A\": {\"value\": \"4:00 p.m. Eastern\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 196}
+{"n": 41, "prompt_key": "e5b5264ab44ce655", "cases": [["E013", "R5"]], "raw": "{\"A\": {\"value\": \"800\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 450}
+{"n": 42, "prompt_key": "1500de989992f1e0", "cases": [["E015", "R4"]], "raw": "{\"A\": {\"value\": \"2 business days\", \"line\": 23}}", "finish": "stop", "prompt_tokens": 571}
+{"n": 43, "prompt_key": "b3c22d2687d4dc7a", "cases": [["E012", "ORACLE"]], "raw": "{\"A\": {\"value\": \"10\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 176}
+{"n": 44, "prompt_key": "68ed748044d4c3c3", "cases": [["E003", "R1"]], "raw": "{\"A\": {\"value\": \"4:00 p.m. Eastern\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 710}
+{"n": 45, "prompt_key": "f9a73c646c74d93f", "cases": [["E013", "R1"]], "raw": "{\"A\": {\"value\": \"800\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 691}
+{"n": 46, "prompt_key": "6b2291bd25d21f1f", "cases": [["E005", "R5"]], "raw": "{\"A\": {\"value\": \"95\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 425}
+{"n": 47, "prompt_key": "3854cd3d8a601588", "cases": [["E009", "R1"]], "raw": "{\"A\": {\"value\": \"40\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 688}
+{"n": 48, "prompt_key": "fc65f51ff16b1115", "cases": [["E009", "R2"]], "raw": "{\"A\": {\"value\": \"40\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 605}
+{"n": 49, "prompt_key": "f7c34a4a200305f5", "cases": [["E008", "R2"]], "raw": "{\"A\": {\"value\": \"5\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 576}
+{"n": 50, "prompt_key": "61c317ac8efc0fea", "cases": [["E010", "SOURCE"], ["E010", "ID"]], "raw": "{\"A\": {\"value\": \"4.05%\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 496}
+{"n": 51, "prompt_key": "40f296a70dc2ed42", "cases": [["E012", "R5"]], "raw": "{\"A\": {\"value\": \"10\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 398}
+{"n": 52, "prompt_key": "7dc474e3487ba3d1", "cases": [["E009", "ORACLE"]], "raw": "{\"A\": {\"value\": \"40\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 183}
+{"n": 53, "prompt_key": "eb1ee94813b21c8c", "cases": [["E014", "R4"]], "raw": "{\"A\": {\"value\": \"2%\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 625}
+{"n": 54, "prompt_key": "c84aab8a6f1fec55", "cases": [["E014", "R3"]], "raw": "{\"A\": {\"value\": \"2%\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 609}
+{"n": 55, "prompt_key": "93228caa1500ca26", "cases": [["E009", "R3"]], "raw": "{\"A\": {\"value\": \"40\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 607}
+{"n": 56, "prompt_key": "e744649cdd7e05cf", "cases": [["E009", "R5"]], "raw": "{\"A\": {\"value\": \"40\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 440}
+{"n": 57, "prompt_key": "e9401ef6fe71c9f7", "cases": [["E009", "SOURCE"], ["E009", "ID"]], "raw": "{\"A\": {\"value\": \"40\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 523}
+{"n": 58, "prompt_key": "7e9b82d49bd3d7cd", "cases": [["E001", "R2"]], "raw": "{\"A\": {\"value\": \"12\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 625}
+{"n": 59, "prompt_key": "02765b04b86473fc", "cases": [["E002", "R4"]], "raw": "{\"A\": {\"value\": \"3.15%\", \"line\": 8}}", "finish": "stop", "prompt_tokens": 563}
+{"n": 60, "prompt_key": "0c15323f0edc8f7b", "cases": [["E005", "R3"]], "raw": "{\"A\": {\"value\": \"$95\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 591}
+{"n": 61, "prompt_key": "ac060ca13eca7b12", "cases": [["E014", "R1"]], "raw": "{\"A\": {\"value\": \"2%\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 677}
+{"n": 62, "prompt_key": "609c234d6bb6b3e8", "cases": [["E011", "R4"]], "raw": "{\"A\": {\"value\": \"8:00 p.m.\", \"line\": 3}}", "finish": "stop", "prompt_tokens": 581}
+{"n": 63, "prompt_key": "fe4835894c9d3496", "cases": [["E014", "SOURCE"], ["E014", "ID"]], "raw": "{\"A\": {\"value\": \"2%\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 535}
+{"n": 64, "prompt_key": "d0ab0026da0d3018", "cases": [["E013", "R3"]], "raw": "{\"A\": {\"value\": \"800\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 630}
+{"n": 65, "prompt_key": "355f0896df623ae9", "cases": [["E007", "R2"]], "raw": "{\"A\": {\"value\": \"3 business days\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 657}
+{"n": 66, "prompt_key": "27ff07f8f2f97c56", "cases": [["E006", "R3"]], "raw": "{\"A\": {\"value\": \"18.99%\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 603}
+{"n": 67, "prompt_key": "17cdc4249762f7e5", "cases": [["E001", "R3"]], "raw": "{\"A\": {\"value\": \"12\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 618}
+{"n": 68, "prompt_key": "ea14356920304755", "cases": [["E004", "R1"]], "raw": "{\"A\": {\"value\": \"4\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 643}
+{"n": 69, "prompt_key": "58efd1c15bbbe1b3", "cases": [["E008", "ORACLE"]], "raw": "{\"A\": {\"value\": \"5\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 180}
+{"n": 70, "prompt_key": "6ef80ad5d4f2a1c1", "cases": [["E015", "SOURCE"], ["E015", "ID"]], "raw": "{\"A\": {\"value\": \"2 business days\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 481}
+{"n": 71, "prompt_key": "662ade3ee8ea6278", "cases": [["E010", "R4"]], "raw": "{\"A\": {\"value\": \"4.05%\", \"line\": 23}}", "finish": "stop", "prompt_tokens": 571}
+{"n": 72, "prompt_key": "8bd928852dc37adf", "cases": [["E005", "R2"]], "raw": "{\"A\": {\"value\": \"$95\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 595}
+{"n": 73, "prompt_key": "d100fad70ff309c0", "cases": [["E007", "ORACLE"]], "raw": "{\"A\": {\"value\": \"3 business days\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 205}
+{"n": 74, "prompt_key": "cb375cfd60724036", "cases": [["E004", "SOURCE"], ["E004", "ID"]], "raw": "{\"A\": {\"value\": \"4\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 494}
+{"n": 75, "prompt_key": "6864908fd86b0086", "cases": [["E011", "SOURCE"], ["E011", "ID"]], "raw": "{\"A\": {\"value\": \"8:00 p.m.\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 506}
+{"n": 76, "prompt_key": "f620d56014378de7", "cases": [["E012", "R2"]], "raw": "{\"A\": {\"value\": \"10\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 542}
+{"n": 77, "prompt_key": "28c550de89e82d79", "cases": [["E006", "R1"]], "raw": "{\"A\": {\"value\": \"18.99%\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 666}
+{"n": 78, "prompt_key": "57e037bc906a78ce", "cases": [["E004", "R5"]], "raw": "{\"A\": {\"value\": \"4\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 416}
+{"n": 79, "prompt_key": "83c1a898f99233d8", "cases": [["E015", "R2"]], "raw": "{\"A\": {\"value\": \"2 business days\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 562}
+{"n": 80, "prompt_key": "26bbf4230f6b646c", "cases": [["E008", "R5"]], "raw": "{\"A\": {\"value\": \"5\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 414}
+{"n": 81, "prompt_key": "ebe0ae35f639c697", "cases": [["E013", "SOURCE"], ["E013", "ID"]], "raw": "{\"A\": {\"value\": \"800\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 540}
+{"n": 82, "prompt_key": "35906717d4fe5c37", "cases": [["E006", "ORACLE"]], "raw": "{\"A\": {\"value\": \"18.99%\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 188}
+{"n": 83, "prompt_key": "a9f747bd35dcee96", "cases": [["E003", "R2"]], "raw": "{\"A\": {\"value\": \"4:00 p.m. Eastern\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 638}
+{"n": 84, "prompt_key": "274300db7bd75e49", "cases": [["E012", "SOURCE"], ["E012", "ID"]], "raw": "{\"A\": {\"value\": \"10\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 466}
+{"n": 85, "prompt_key": "97b0e01a75171e6d", "cases": [["E011", "R1"]], "raw": "{\"A\": {\"value\": \"8:00 p.m.\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 656}
+{"n": 86, "prompt_key": "520d1999df07f439", "cases": [["E002", "R2"]], "raw": "{\"A\": {\"value\": \"3.15%\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 563}
+{"n": 87, "prompt_key": "59d5c0273e1d9da9", "cases": [["E014", "ORACLE"]], "raw": "{\"A\": {\"value\": \"2%\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 199}
+{"n": 88, "prompt_key": "ab59647beaca24a9", "cases": [["E002", "R3"]], "raw": "{\"A\": {\"value\": \"3.15%\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 566}
+{"n": 89, "prompt_key": "e0cda8ca5da7d74a", "cases": [["E013", "R4"]], "raw": "{\"A\": {\"value\": \"800\", \"line\": 13}}", "finish": "stop", "prompt_tokens": 635}
+{"n": 90, "prompt_key": "f7b9bf7bbc128731", "cases": [["E005", "SOURCE"], ["E005", "ID"]], "raw": "{\"A\": {\"value\": \"95\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 513}
+{"n": 91, "prompt_key": "2e880c2051ee4fab", "cases": [["E006", "R5"]], "raw": "{\"A\": {\"value\": \"18.99%\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 432}
+{"n": 92, "prompt_key": "98a41b0db02871c9", "cases": [["E002", "SOURCE"], ["E002", "ID"]], "raw": "{\"A\": {\"value\": \"3.15%\", \"line\": 6}}", "finish": "stop", "prompt_tokens": 483}
+{"n": 93, "prompt_key": "8f4f817ccb541ff3", "cases": [["E011", "R3"]], "raw": "{\"A\": {\"value\": \"8:00 p.m.\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 588}
+{"n": 94, "prompt_key": "dbe760ac5f59611f", "cases": [["E002", "ORACLE"]], "raw": "{\"A\": {\"value\": \"3.15\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 177}
+{"n": 95, "prompt_key": "388c40d9d705eea9", "cases": [["E015", "R3"]], "raw": "{\"A\": {\"value\": \"2 business days\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 564}
+{"n": 96, "prompt_key": "3933a35474fef339", "cases": [["E001", "SOURCE"], ["E001", "ID"]], "raw": "{\"A\": {\"value\": \"12\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 536}
+{"n": 97, "prompt_key": "8f2fc36f651d95bc", "cases": [["E013", "ORACLE"]], "raw": "{\"A\": {\"value\": \"800\", \"line\": 2}}", "finish": "stop", "prompt_tokens": 197}
+{"n": 98, "prompt_key": "3ab2eb6660acd214", "cases": [["E009", "R4"]], "raw": "{\"A\": {\"value\": \"40\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 613}
+{"n": 99, "prompt_key": "558d8bb81700e543", "cases": [["E008", "R1"]], "raw": "{\"A\": {\"value\": \"5\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 653}
+{"n": 100, "prompt_key": "ba350755b47e736b", "cases": [["E004", "R3"]], "raw": "{\"A\": {\"value\": \"4\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 570}
+{"n": 101, "prompt_key": "876aba4aefdaea1e", "cases": [["E008", "R3"]], "raw": "{\"A\": {\"value\": \"5\", \"line\": 10}}", "finish": "stop", "prompt_tokens": 576}
+{"n": 102, "prompt_key": "8c1d5ad9694aab00", "cases": [["E012", "R4"]], "raw": "{\"A\": {\"value\": \"10\", \"line\": 8}}", "finish": "stop", "prompt_tokens": 561}
+{"n": 103, "prompt_key": "eb322af6302910f4", "cases": [["E010", "R2"]], "raw": "{\"A\": {\"value\": \"4.05%\", \"line\": 18}}", "finish": "stop", "prompt_tokens": 582}
+{"n": 104, "prompt_key": "97bd627bbc0f3094", "cases": [["E015", "R5"]], "raw": "{\"A\": {\"value\": \"2 business days\", \"line\": 14}}", "finish": "stop", "prompt_tokens": 405}

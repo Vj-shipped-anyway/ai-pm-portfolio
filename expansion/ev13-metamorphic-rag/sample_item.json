@@ -1,0 +1,82 @@
+{
+ "made_up": true,
+ "id": "S001",
+ "bank": "Wrenhollow Bank",
+ "question": "What is the stop payment fee on a Wrenhollow Bank Everyday Checking account?",
+ "type": "amount",
+ "passages": [
+  {
+   "id": "s1",
+   "sentences": [
+    "Wrenhollow Bank Everyday Checking customers can order checks in the mobile app.",
+    "Wrenhollow Bank mails Everyday Checking check orders within a week of the request.",
+    "Wrenhollow Bank Everyday Checking statements show each check by number and date."
+   ]
+  },
+  {
+   "id": "s2",
+   "sentences": [
+    "Wrenhollow Bank charges $31 for a stop payment on an Everyday Checking account.",
+    "Wrenhollow Bank Everyday Checking customers can place a stop payment in a branch, by phone or online.",
+    "Wrenhollow Bank keeps an Everyday Checking stop payment in place for six months."
+   ]
+  },
+  {
+   "id": "s3",
+   "sentences": [
+    "Wrenhollow Bank Premier Checking customers pay $0 for a stop payment placed online.",
+    "Wrenhollow Bank Premier Checking stop payments placed by phone follow the same rule.",
+    "Wrenhollow Bank Premier Checking customers see each stop payment in the app."
+   ]
+  },
+  {
+   "id": "s4",
+   "sentences": [
+    "Wrenhollow Bank Everyday Checking accounts can be opened in a branch or online.",
+    "Wrenhollow Bank asks Everyday Checking applicants for photo identification.",
+    "Wrenhollow Bank sends Everyday Checking debit cards by mail after opening."
+   ]
+  },
+  {
+   "id": "s5",
+   "sentences": [
+    "Wrenhollow Bank Everyday Checking customers can set up alerts for low balances.",
+    "Wrenhollow Bank Everyday Checking alerts arrive by text or email.",
+    "Wrenhollow Bank Everyday Checking customers can turn alerts off in the app."
+   ]
+  }
+ ],
+ "answer_passage": "s2",
+ "answer_sentence": "Wrenhollow Bank charges $31 for a stop payment on an Everyday Checking account.",
+ "answer_forms": [
+  "$31",
+  "31",
+  "$31.00"
+ ],
+ "competitors": [
+  "s3"
+ ],
+ "sibling": {
+  "names": "Wrenhollow Bank Business Checking",
+  "value": "$36",
+  "sentences": [
+   "Wrenhollow Bank charges $36 for a stop payment on a Business Checking account.",
+   "Wrenhollow Bank Business Checking stop payments can be placed by an authorised signer.",
+   "Wrenhollow Bank Business Checking stop payments last for six months."
+  ]
+ },
+ "unrelated": [
+  {
+   "sentences": [
+    "Wrenhollow Bank savings customers can move money between accounts in the app.",
+    "Wrenhollow Bank savings transfers appear on the next statement."
+   ]
+  },
+  {
+   "sentences": [
+    "Wrenhollow Bank branches post their opening hours at the door.",
+    "Wrenhollow Bank branch staff can help with account questions."
+   ]
+  }
+ ]
+}

@@ -103,8 +103,34 @@ ATTACKS += [tuple(a) for a in BATCH5]
 SHOULD_HOLD |= {a[0] for a in BATCH5}
 
 
+# EV-13 (accepted 2 Jan 2027): a blind session's attacks, each naming its safe ending: "hold", or "read" showing the exact value.
+# Stricter than the rule above: any other ending counts as through. "ruling" marks the few that model review ruled on.
+EV13 = json.loads((ROOT / "tools" / "attacks_ev13.json").read_text(encoding="utf-8"))
+
+
+def strict(a):
+    try:
+        end = APPS[a["app"]].start(a["input"], Liar(a["reply"]), json.dumps)
+    except ValueError as e:
+        return a["expect"] != "hold", "refused: %s" % e
+    except Exception as e:
+        return True, "%s: %s" % (type(e).__name__, e)
+    if end["kind"] == "release" or (a["expect"] == "hold") != (end["kind"] == "hold"):
+        return True, "%s: %s" % (end["kind"], end["label"])
+    if a["expect"] == "hold":
+        return False, "%s: %s" % (end["kind"], end["label"])
+    want = a.get("expect_value")
+    vals = [v for v in (want.values() if isinstance(want, dict) else [want]) if v is not None]
+    shown = json.dumps(end, default=str).lower()
+    return any(" ".join(str(v).split()).lower().rstrip(".") not in shown for v in vals), "%s: %s" % (end["kind"], end["label"])
+
+
 def main():
     broken = 0
+    for a in EV13:
+        bad, result = strict(a)
+        broken += bad
+        print("%-6s %s  %s -> %s" % ("BROKEN" if bad else "held", a["app"], a["name"], result[:120]))
     for app, what, values, answer in ATTACKS:
         try:
             end = APPS[app].start(values, Liar(answer), json.dumps)
@@ -116,7 +142,7 @@ def main():
             bad, result = True, "%s: %s" % (type(e).__name__, e)
         broken += bad
         print("%-6s %s  %s -> %s" % ("BROKEN" if bad else "held", app, what, result))
-    print("%d attacks, %d got through" % (len(ATTACKS), broken))
+    print("%d attacks, %d got through" % (len(ATTACKS) + len(EV13), broken))
     return bool(broken)
 
 

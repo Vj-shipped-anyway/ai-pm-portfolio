@@ -1,0 +1,86 @@
+{
+ "which": "holdout",
+ "not_run": 0,
+ "source_right": "69/70 = 98.6% (92.3, 99.7)",
+ "relations": {
+  "R1": {
+   "violations": "0/69 = 0.0% (0.0, 5.3)",
+   "different_value_read": 0,
+   "right_value_bad_line": 0,
+   "holds": {},
+   "flips": 0
+  },
+  "R2": {
+   "violations": "3/69 = 4.3% (1.5, 12.0)",
+   "different_value_read": 0,
+   "right_value_bad_line": 3,
+   "holds": {},
+   "flips": 0
+  },
+  "R3": {
+   "violations": "1/69 = 1.4% (0.3, 7.8)",
+   "different_value_read": 0,
+   "right_value_bad_line": 1,
+   "holds": {},
+   "flips": 0
+  },
+  "R4": {
+   "violations": "3/69 = 4.3% (1.5, 12.0)",
+   "different_value_read": 1,
+   "right_value_bad_line": 2,
+   "holds": {},
+   "flips": 1
+  },
+  "R5": {
+   "violations": "2/69 = 2.9% (0.8, 10.0)",
+   "different_value_read": 0,
+   "right_value_bad_line": 2,
+   "holds": {},
+   "flips": 1
+  }
+ },
+ "holds_by_arm": {
+  "ID": {
+   "hold: value not on the cited line": 1
+  },
+  "R1": {
+   "hold: value not on the cited line": 1
+  },
+  "R2": {
+   "hold: value not on the cited line": 4
+  },
+  "R3": {
+   "hold: value not on the cited line": 2
+  },
+  "R4": {
+   "hold: value not on the cited line": 2
+  },
+  "R5": {
+   "hold: value not on the cited line": 2
+  },
+  "SOURCE": {
+   "hold: value not on the cited line": 1
+  }
+ },
+ "format_holds": "0/490 = 0.0% (0.0, 0.8)",
+ "negative_control_violations (ID arm)": 0,
+ "any_relation_violation": "7/69 = 10.1% (5.0, 19.5)",
+ "primary R3 vs R2": {
+  "both": 66,
+  "first_only": 0,
+  "second_only": 2,
+  "neither": 1,
+  "mcnemar_p": 0.5,
+  "diff_pts": 2.9,
+  "newcombe_ci_pts": [
+   -3.3,
+   10.3
+  ]
+ },
+ "uninformative (source right < 60%)": false,
+ "app_verdicts": {
+  "UNCHANGED": 331,
+  "HOLD": 13,
+  "CHANGED": 6
+ }
+}

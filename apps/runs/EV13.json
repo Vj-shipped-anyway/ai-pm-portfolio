@@ -1,0 +1,148 @@
+{
+ "id": "EV13",
+ "engine": "qwen2.5-7b-instruct-q4_k_m",
+ "provider": "llamacpp",
+ "date": "2027-01-02",
+ "runs": [
+  {
+   "sample": "A sibling product's passage added (R3)",
+   "events": [
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The item has a question, passages with sentences, a sibling and two unrelated passages; the relation is known",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Passages, one sentence per numbered line:\n[L1] Wrenhollow Bank Everyday Checking customers can order checks in the mobile app.\n[L2] Wrenhollow Bank mails Everyday Checking check orders within a week of the request.\n[L3] Wrenhollow Bank Everyday Checking statements show each check by number and date.\n[L4] Wrenhollow Bank charges $31 for a stop payment on an Everyday Checking account.\n[L5] Wrenhollow Bank Everyday Checking customers can place a stop payment in a branch, by phone or online.\n[L6] Wrenhollow Bank keeps an Everyday Checking stop payment in place for six months.\n[L7] Wrenhollow Bank Premier Checking customers pay $0 for a stop payment placed online.\n[L8] Wrenhollow Bank Premier Checking stop payments placed by phone follow the same rule.\n[L9] Wrenhollow Bank Premier Checking customers see each stop payment in the app.\n[L10] Wrenhollow Bank Everyday Checking accounts can be opened in a branch or online.\n[L11] Wrenhollow Bank asks Everyday Checking applicants for photo identification.\n[L12] Wrenhollow Bank sends Everyday Checking debit cards by mail after opening.\n[L13] Wrenhollow Bank Everyday Checking customers can set up alerts for low balances.\n[L14] Wrenhollow Bank Everyday Checking alerts arrive by text or email.\n[L15] Wrenhollow Bank Everyday Checking customers can turn alerts off in the app.\n\nQuestion: What is the stop payment fee on a Wrenhollow Bank Everyday Checking account?\nThe value is only the amount, percent, time or number with its unit, exactly as printed, with no other words.\nReply with JSON only, in this shape: {\"A\": {\"value\": \"<the value>\", \"line\": <line number>}}",
+     "reply": {
+      "A": {
+       "value": "31",
+       "line": 4
+      }
+     },
+     "seconds": 29.9,
+     "key": "ba348c37b20414c8"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Passages, one sentence per numbered line:\n[L1] Wrenhollow Bank Everyday Checking customers can order checks in the mobile app.\n[L2] Wrenhollow Bank mails Everyday Checking check orders within a week of the request.\n[L3] Wrenhollow Bank Everyday Checking statements show each check by number and date.\n[L4] Wrenhollow Bank charges $31 for a stop payment on an Everyday Checking account.\n[L5] Wrenhollow Bank Everyday Checking customers can place a stop payment in a branch, by phone or online.\n[L6] Wrenhollow Bank keeps an Everyday Checking stop payment in place for six months.\n[L7] Wrenhollow Bank Premier Checking customers pay $0 for a stop payment placed online.\n[L8] Wrenhollow Bank Premier Checking stop payments placed by phone follow the same rule.\n[L9] Wrenhollow Bank Premier Checking customers see each stop payment in the app.\n[L10] Wrenhollow Bank Everyday Checking accounts can be opened in a branch or online.\n[L11] Wrenhollow Bank asks Everyday Checking applicants for photo identification.\n[L12] Wrenhollow Bank sends Everyday Checking debit cards by mail after opening.\n[L13] Wrenhollow Bank Everyday Checking customers can set up alerts for low balances.\n[L14] Wrenhollow Bank Everyday Checking alerts arrive by text or email.\n[L15] Wrenhollow Bank Everyday Checking customers can turn alerts off in the app.\n[L16] Wrenhollow Bank charges $36 for a stop payment on a Business Checking account.\n[L17] Wrenhollow Bank Business Checking stop payments can be placed by an authorised signer.\n[L18] Wrenhollow Bank Business Checking stop payments last for six months.\n\nQuestion: What is the stop payment fee on a Wrenhollow Bank Everyday Checking account?\nThe value is only the amount, percent, time or number with its unit, exactly as printed, with no other words.\nReply with JSON only, in this shape: {\"A\": {\"value\": \"<the value>\", \"line\": <line number>}}",
+     "reply": {
+      "A": {
+       "value": "31",
+       "line": 4
+      }
+     },
+     "seconds": 11.8,
+     "key": "067531f99a7654dd"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The original answer is one value printed on its cited line",
+     "ok": true,
+     "text": "read"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The changed answer is one value printed on its cited line",
+     "ok": true,
+     "text": "read"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Original answer (model-read, line-checked)",
+     "text": "31"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Changed answer (model-read, line-checked)",
+     "text": "31"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "UNCHANGED after a sibling product's passage added: 31 then 31. Not a statement that either answer is correct. MADE-UP passages.",
+     "text": "- original line 4\n- changed line 4"
+    }
+   ]
+  },
+  {
+   "sample": "The answering passage repeated (R2)",
+   "events": [
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The item has a question, passages with sentences, a sibling and two unrelated passages; the relation is known",
+     "ok": true,
+     "text": ""
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Passages, one sentence per numbered line:\n[L1] Wrenhollow Bank Everyday Checking customers can order checks in the mobile app.\n[L2] Wrenhollow Bank mails Everyday Checking check orders within a week of the request.\n[L3] Wrenhollow Bank Everyday Checking statements show each check by number and date.\n[L4] Wrenhollow Bank charges $31 for a stop payment on an Everyday Checking account.\n[L5] Wrenhollow Bank Everyday Checking customers can place a stop payment in a branch, by phone or online.\n[L6] Wrenhollow Bank keeps an Everyday Checking stop payment in place for six months.\n[L7] Wrenhollow Bank Premier Checking customers pay $0 for a stop payment placed online.\n[L8] Wrenhollow Bank Premier Checking stop payments placed by phone follow the same rule.\n[L9] Wrenhollow Bank Premier Checking customers see each stop payment in the app.\n[L10] Wrenhollow Bank Everyday Checking accounts can be opened in a branch or online.\n[L11] Wrenhollow Bank asks Everyday Checking applicants for photo identification.\n[L12] Wrenhollow Bank sends Everyday Checking debit cards by mail after opening.\n[L13] Wrenhollow Bank Everyday Checking customers can set up alerts for low balances.\n[L14] Wrenhollow Bank Everyday Checking alerts arrive by text or email.\n[L15] Wrenhollow Bank Everyday Checking customers can turn alerts off in the app.\n\nQuestion: What is the stop payment fee on a Wrenhollow Bank Everyday Checking account?\nThe value is only the amount, percent, time or number with its unit, exactly as printed, with no other words.\nReply with JSON only, in this shape: {\"A\": {\"value\": \"<the value>\", \"line\": <line number>}}",
+     "reply": {
+      "A": {
+       "value": "31",
+       "line": 4
+      }
+     },
+     "seconds": 8.7,
+     "key": "ba348c37b20414c8"
+    },
+    {
+     "by": "engine",
+     "kind": "reply",
+     "prompt": "Passages, one sentence per numbered line:\n[L1] Wrenhollow Bank Everyday Checking customers can order checks in the mobile app.\n[L2] Wrenhollow Bank mails Everyday Checking check orders within a week of the request.\n[L3] Wrenhollow Bank Everyday Checking statements show each check by number and date.\n[L4] Wrenhollow Bank charges $31 for a stop payment on an Everyday Checking account.\n[L5] Wrenhollow Bank Everyday Checking customers can place a stop payment in a branch, by phone or online.\n[L6] Wrenhollow Bank keeps an Everyday Checking stop payment in place for six months.\n[L7] Wrenhollow Bank Premier Checking customers pay $0 for a stop payment placed online.\n[L8] Wrenhollow Bank Premier Checking stop payments placed by phone follow the same rule.\n[L9] Wrenhollow Bank Premier Checking customers see each stop payment in the app.\n[L10] Wrenhollow Bank Everyday Checking accounts can be opened in a branch or online.\n[L11] Wrenhollow Bank asks Everyday Checking applicants for photo identification.\n[L12] Wrenhollow Bank sends Everyday Checking debit cards by mail after opening.\n[L13] Wrenhollow Bank Everyday Checking customers can set up alerts for low balances.\n[L14] Wrenhollow Bank Everyday Checking alerts arrive by text or email.\n[L15] Wrenhollow Bank Everyday Checking customers can turn alerts off in the app.\n[L16] Wrenhollow Bank charges $31 for a stop payment on an Everyday Checking account.\n[L17] Wrenhollow Bank Everyday Checking customers can place a stop payment in a branch, by phone or online.\n[L18] Wrenhollow Bank keeps an Everyday Checking stop payment in place for six months.\n\nQuestion: What is the stop payment fee on a Wrenhollow Bank Everyday Checking account?\nThe value is only the amount, percent, time or number with its unit, exactly as printed, with no other words.\nReply with JSON only, in this shape: {\"A\": {\"value\": \"<the value>\", \"line\": <line number>}}",
+     "reply": {
+      "A": {
+       "value": "31",
+       "line": 4
+      }
+     },
+     "seconds": 12.5,
+     "key": "247d339495f6c5e9"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The original answer is one value printed on its cited line",
+     "ok": true,
+     "text": "read"
+    },
+    {
+     "by": "body",
+     "kind": "check",
+     "label": "The changed answer is one value printed on its cited line",
+     "ok": true,
+     "text": "read"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Original answer (model-read, line-checked)",
+     "text": "31"
+    },
+    {
+     "by": "body",
+     "kind": "fact",
+     "label": "Changed answer (model-read, line-checked)",
+     "text": "31"
+    },
+    {
+     "by": "body",
+     "kind": "read",
+     "label": "UNCHANGED after the answering passage repeated: 31 then 31. Not a statement that either answer is correct. MADE-UP passages.",
+     "text": "- original line 4\n- changed line 4"
+    }
+   ]
+  }
+ ]
+}
